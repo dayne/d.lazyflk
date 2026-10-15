@@ -1,9 +1,3 @@
-[14:26:10] [Server thread/INFO]: CoolZebra8896 (/203.0.113.1:9057) lost connection: Disconnected
-
-[14:38:04] [Server thread/INFO]: FaintBear7506 (/203.0.113.1:37993) lost connection: Disconnected
-
-[14:48:35] [Server thread/INFO]: SillyMole8560 (/203.0.113.1:53207) lost connection: Disconnected
-
 [14:59:16] [Server thread/INFO]: GladWolf1869 (/203.0.113.1:17705) lost connection: Disconnected
 
 [15:08:41] [Server thread/INFO]: RoyalWolf8978 (/203.0.113.1:34467) lost connection: Disconnected
@@ -77,4 +71,10 @@
 [20:16:46] [Server thread/INFO]: FishNet (/203.0.113.1:61000) lost connection: Disconnected
 
 [20:24:28] [Server thread/INFO]: WildHawk3939 (/203.0.113.1:20901) lost connection: Disconnected
+
+[20:35:58] [Server thread/INFO]: ProudShark4119 (/203.0.113.1:36939) lost connection: Disconnected
+
+[20:47:40] [Server thread/INFO]: LazyLynx0334 (/203.0.113.1:43627) lost connection: Disconnected
+
+[20:58:42] [Server thread/INFO]: SlyLynx7985 (/203.0.113.1:40665) lost connection: Disconnected
 
