@@ -1,24 +1,24 @@
-┌ Logs ─ minecraft-flk / mellow-aurora-7882 ──────────────────────── following ┐
-│ $ flk -a minecraft-flk logs -i 225d58f615e7e6 -n 1000 -f                     │
-│ [19:30:40] [Server thread/INFO]: FuzzyKoala4279 (/203.0.113.1:45123) los… │
-│ [19:42:02] [Server thread/INFO]: QuickWasp1340 (/203.0.113.1:52435) lost … │
-│ [19:52:00] [Server thread/INFO]: NobleCrow5670 (/203.0.113.1:32521) lost … │
-│ [20:01:52] [Server thread/INFO]: BraveMole2456 (/203.0.113.1:36705) lost… │
-│ [20:13:36] [Server thread/INFO]: HollowOwl6474 (/203.0.113.1:13663) lost … │
-│ [20:16:46] [Server thread/INFO]: FishNet (/203.0.113.1:61000) lost conne… │
-│ [20:24:28] [Server thread/INFO]: WildHawk3939 (/203.0.113.1:20901) lost c… │
-│ [20:35:58] [Server thread/INFO]: ProudShark4119 (/203.0.113.1:36939) lost… │
-│ [20:47:40] [Server thread/INFO]: LazyLynx0334 (/203.0.113.1:43627) lost … │
-│ [20:58:42] [Server thread/INFO]: SlyLynx7985 (/203.0.113.1:40665) lost co… │
-│ [21:08:36] [Server thread/INFO]: SillyElk9313 (/203.0.113.1:12953) lost c… │
-│ [21:19:48] [Server thread/INFO]: CoolCrow2147 (/203.0.113.1:56961) lost c… │
-│ [21:31:20] [Server thread/INFO]: SlyBear4387 (/203.0.113.1:47735) lost c… │
-│ [21:34:27] [Server thread/INFO]: FishNet (/203.0.113.1:61000) lost conne… │
-│ [21:42:04] [Server thread/INFO]: FuzzyShark3012 (/203.0.113.1:51633) lost… │
-│ [21:52:46] [Server thread/INFO]: FuzzyMule8984 (/203.0.113.1:52959) lost… │
-│ [22:03:34] [Server thread/INFO]: IcyHeron6680 (/203.0.113.1:32847) lost … │
-│ [22:13:06] [Server thread/INFO]: FishNet (/203.0.113.1:61000) lost conne… │
-│ [22:16:26] [Server thread/INFO]: NobleMango0131 (/203.0.113.1:12193) lost… │
+┌ Logs ─ mqtt-flk / hidden-comet-2020 ──────────────────── ended with an error ┐
+│ $ flk -a mqtt-flk logs -n 1000 -f                                            │
+│ no output                                                                    │
+│ Error: demo mode has no captured output for: flk -a mqtt-flk logs -n 1000 -f │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ f follow  / search  n/N match  w wrap  g/G top/end  esc back  ? help         │
 └──────────────────────────────────────────────────────────────────────────────┘
