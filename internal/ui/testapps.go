@@ -33,6 +33,38 @@ func (m *Model) testGuard(c actions.Command) string {
 	return ""
 }
 
+// --read-only: nothing that changes anything. What only looks stays: a
+// check run now (flk check records its result, as flk's timer does every
+// few minutes anyway), logs, the record, health, files, copies.
+
+// looks reports an action that only looks.
+func looks(a actions.Action) bool {
+	switch a.View {
+	case actions.ViewLogs, actions.ViewRecord, actions.ViewHealth, actions.ViewCopy, actions.ViewFiles:
+		return true
+	}
+	return a.Read
+}
+
+// lookOnly is the menu under --read-only: the actions that only look.
+func lookOnly(acts []actions.Action) []actions.Action {
+	out := []actions.Action{}
+	for _, a := range acts {
+		if looks(a) {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+// readGuard is why a command may not run under --read-only, or "".
+func (m *Model) readGuard(c actions.Command) string {
+	if m.opt.ReadOnly && !c.Read {
+		return "read-only: only what looks runs (started with --read-only)"
+	}
+	return ""
+}
+
 // testOnly greys out what would act on something other than a test app;
 // reads (logs, record, health, files), copies and lazyflk's own files stay.
 func (m *Model) testOnly(acts []actions.Action, app string) []actions.Action {

@@ -57,7 +57,8 @@ a volume of precious data.
    where flk offers one.
 5. **Safe by default.** Destructive actions (destroy app, destroy volume,
    `--delete-data`) need the name typed to confirm. A `--read-only` flag
-   hides all actions. lazyflk never runs anything as root; root steps
+   hides every action that changes something (what only looks stays: logs,
+   health, the record, check now). lazyflk never runs anything as root; root steps
    (`sudo .../setup-host.sh ...`) are shown as commands to copy.
 6. **Never freeze.** All flk calls run in the background with a timeout; the
    UI stays responsive and shows "refreshing..." or the error. A slow or

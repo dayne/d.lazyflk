@@ -57,8 +57,9 @@ tick coming back by itself after the check recovered.
 - [x] Needs attention: flk's `problem` step, once; its fix is "check
   again" (`flk -a APP check`), run without asking.
 - [x] Health: host memory first. Its doctor check stays in the list.
-- [ ] Not done: under `--read-only` the menus are off altogether, so
-  check now isn't offered there (the palette's `check` is).
+- [x] Under `--read-only` enter opens a menu of what only looks (check
+  now, logs, build log, record, health), 2026-12-05. A selection with
+  nothing of the kind (an app's ports) says actions are off.
 
 ### Sprint 3: small wins (lazyflk 0.3.0; done 2026-12-05)
 

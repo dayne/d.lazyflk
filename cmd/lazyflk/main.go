@@ -27,7 +27,7 @@ func main() {
 		fs.PrintDefaults()
 	}
 	demo := fs.Bool("demo", false, "show captured output from fixtures/ instead of running flk")
-	readOnly := fs.Bool("read-only", false, "hide all actions")
+	readOnly := fs.Bool("read-only", false, "only look: no action that changes anything (logs, health and check now stay)")
 	noMouse := fs.Bool("no-mouse", false, "don't use the mouse (leaves click-and-drag selection to the terminal)")
 	refresh := fs.Duration("refresh", 5*time.Second, "how often to reload flk context --all --json (0: load once)")
 	flkPath := fs.String("flk", "", "flk binary (default: $LAZYFLK_FLK, then PATH)")

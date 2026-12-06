@@ -666,7 +666,7 @@ func (m *Model) attnItems() []attnItem {
 	}
 	for _, s := range m.hc.NextSteps {
 		it := attnItem{icon: styleWarn.Render("!"), text: s}
-		if fix, ok := actions.Fix(s, m.apps); ok && !m.opt.ReadOnly {
+		if fix, ok := actions.Fix(s, m.apps); ok && (!m.opt.ReadOnly || looks(fix)) {
 			it.fix = &fix
 		}
 		if k := settingRE.FindStringSubmatch(s); k != nil && !m.opt.ReadOnly {
@@ -1048,6 +1048,9 @@ func (m *Model) footerKeys() []string {
 				keys = append(keys, "d", "deploy")
 			}
 		}
+	}
+	if m.opt.ReadOnly {
+		keys = append(keys, "enter", "look")
 	}
 	keys = append(keys, "l", "logs")
 	if len(m.attnItems()) > 0 && m.hc != nil {

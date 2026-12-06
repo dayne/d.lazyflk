@@ -14,6 +14,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/dayne/d.lazyflk/fixtures"
+	"github.com/dayne/d.lazyflk/internal/actions"
 	"github.com/dayne/d.lazyflk/internal/flk"
 )
 
@@ -243,9 +244,10 @@ func TestReadOnly(t *testing.T) {
 	if s := screen(m); strings.Contains(s, "enter actions") || !strings.Contains(s, "read-only") {
 		t.Errorf("footer:\n%s", s)
 	}
+	goTo(m, kindPorts) // nothing about ports only looks
 	press(m, "enter")
 	if m.menu != nil || !strings.Contains(screen(m), "read-only: actions are off") {
-		t.Error("read-only opened the menu")
+		t.Error("read-only opened the ports menu")
 	}
 	goTo(m, kindMachine)
 	press(m, "s", "d", "y")
@@ -253,6 +255,51 @@ func TestReadOnly(t *testing.T) {
 	press(m, "a", "down", "enter", "y")
 	if len(m.jobs) != 0 {
 		t.Errorf("read-only ran %v", actionCalls(m))
+	}
+	if why := m.readGuard(actions.Command{Args: []string{"-a", "minecraft-flk", "machine", "stop", "x"}}); why == "" {
+		t.Error("a command that changes something has no guard")
+	}
+	if m.runJob("stop", actions.Command{Args: []string{"-a", "minecraft-flk", "machine", "stop", "x"}}); len(m.jobs) != 0 {
+		t.Error("read-only ran a stop handed to runJob")
+	}
+}
+
+// Under --read-only the menus keep what only looks: check now (flk check),
+// logs, the record, health, the build log. Nothing that changes anything.
+func TestReadOnlyLooks(t *testing.T) {
+	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), Disk: fixtureDisk, Demo: true, ReadOnly: true})
+	send(m, tea.WindowSizeMsg{Width: 160, Height: 48})
+	send(m, runCmd(m.Init())...)
+	if !strings.Contains(screen(m), "enter look") {
+		t.Errorf("footer:\n%s", screen(m))
+	}
+	for _, kind := range []nodeKind{kindApp, kindMachine, kindHost} {
+		goTo(m, kind)
+		press(m, "enter")
+		send(m)
+		acts, _ := m.menuActions()
+		if m.menu == nil || len(acts) == 0 {
+			t.Fatalf("no menu on kind %v:\n%s", kind, screen(m))
+		}
+		check := false
+		for _, a := range acts {
+			if !looks(a) {
+				t.Errorf("kind %v offers %q", kind, a.Label)
+			}
+			check = check || a.Label == "check now"
+		}
+		if !check {
+			t.Errorf("kind %v: no check now in:\n%s", kind, screen(m))
+		}
+		press(m, "esc")
+	}
+	goTo(m, kindMachine)
+	press(m, "enter", "C")
+	if m.confirm != nil {
+		press(m, "y")
+	}
+	if got := strings.Join(lastCall(m), " "); got != "-a minecraft-flk check -i 225d58f615e7e6" {
+		t.Errorf("check now ran %q (note %q)", got, m.note)
 	}
 }
 
