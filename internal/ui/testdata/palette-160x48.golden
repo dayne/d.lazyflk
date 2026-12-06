@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●     ┌ flk commands ─ from flk help --all --json ───────────────────────────────────────────────────────┐                             │
-│   ● polar-river-2416        │ : ▏                                                                                              │                             │
+│   ● polar-river-2416 ✔      │ : ▏                                                                                              │                             │
 │   ▢ endata 10GB (external)  │ context             What flk sees right now: host health, the current app, machines, ports, nex… │                             │
 │   ⇄ 10.47.11.3: udp/15637   │ help                Show help for flk, a command, or a topic (cheatsheet, install, first-app, o… │                             │
 │ ▾ minecraft-flk  1/1 ●      │ completion          Print a tab-completion script (bash; zsh via bashcompinit)                   │                             │

@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Images                                                               │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ $ flk doctor --json                                                                                                 │
+│   ● polar-river-2416 ✔                 │ $ flk doctor --json                                                                                                 │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ flk       0.8.0                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │ state     /home/dayne/.local/share/flk                                                                              │
@@ -10,10 +10,10 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ address   10.47.11.3 (advertised; host.toml address)                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │ boot      installed                                                                                                 │
 │   ● hidden-comet-2020                  │ health    ✔ ready                                                                                                   │
-│   ▢ mqttdata 1GB                       │ data dirs /home/dayne/.local/share/flk                                                                              │
-│   ⇄ 10.47.11.3: tcp/1883               │           /data/enshrouded                                                                                          │
-│ ▾ vintagestory-flk  1/1 ●              │           /data/minecraft/flk                                                                                       │
-│   ● frosty-river-2714                  │           /data/valheim                                                                                             │
+│   ▢ mqttdata 1GB                       │ memory    9.4G available of 30.6G · machines are set to use 23.2G                                                   │
+│   ⇄ 10.47.11.3: tcp/1883               │ data dirs /home/dayne/.local/share/flk                                                                              │
+│ ▾ vintagestory-flk  1/1 ●              │           /data/enshrouded                                                                                          │
+│   ● frosty-river-2714                  │           /data/minecraft/flk                                                                                       │
 │   ▢ vsdata 40GB (external)          ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ u  resume all     nothing to resume                                              │                                     │
 │ ▸ gate-flk  stopped                 │ S  stop all       stop every running machine, remembering to resume them         │                                     │
@@ -23,12 +23,13 @@
 │                                     │ h  health         flk doctor: every host check                                   │                                     │
 │ Host                                │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
 │   health ✔                          │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Storage  fullest 67%              │ start every machine that should be running                                       │                                     │
-│                                     │ not now: nothing to resume                                                       │                                     │
-│ ▸ Podman  36 images                 ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
-│ ▸ Services  4 running               └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│                                     │ C  check now      run the host's own checks now (what Health shows; flk check -… │                                     │
+│ ▸ Storage  fullest 67%              │                                                                                  │                                     │
+│                                     │ start every machine that should be running                                       │                                     │
+│ ▸ Podman  36 images                 │ not now: nothing to resume                                                       │                                     │
+│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│ ▸ Services  4 running               │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
+│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
 │                                        │ ✔ exit hook (/home/dayne/flk/bin/flk)                                                                               │
 │                                        │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
 │                                        │ ✔ memory: 30.6G, 9.4G available; machines are set to use 23.2G                                                      │
@@ -39,8 +40,7 @@
 │                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free                               │
 │                                        │ ✔ backups go to /data/flk-backups: 216.1GB now, about 220.9GB at their keep counts; 155.8GB free; full copies (ext4 │
 │                                        │   has no reflinks)                                                                                                  │
-│                                        │ ✔ every backed-up volume has a backup from the last 3 days                                                          │
-│                                        │ … 4 more (pgdn)                                                                                                     │
+│                                        │ … 5 more (pgdn)                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ tcp/25565 → 10.47.11.3:25565                                                                                        │
+│   ● polar-river-2416 ✔                 │ tcp/25565 → 10.47.11.3:25565                                                                                        │
 │   ▢ endata 10GB (external)             │   mellow-aurora-7882 172.30.0.10:25565                                                                              │
 │   ⇄ 10.47.11.3: udp/15637              │ udp/19132 → 10.47.11.3:19132                                                                                        │
 │ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 172.30.0.10:19132                                                                              │

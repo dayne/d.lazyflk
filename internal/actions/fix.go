@@ -20,7 +20,7 @@ var commands = map[string]bool{}
 
 func init() {
 	for _, c := range strings.Fields("context help completion setup doctor version resume stop-all launch " +
-		"deploy status releases apps config machine scale logs console ssh proxy ports secrets volumes") {
+		"deploy status releases apps config machine scale logs console ssh proxy ports secrets volumes check") {
 		commands[c] = true
 	}
 }
@@ -78,10 +78,15 @@ func Fix(step string, apps []flk.App) (act Action, ok bool) {
 		return Action{}, false
 	}
 	line := "flk " + strings.Join(words, " ")
+	shape := strings.Join(words, " ")
 	if args, long, why := runnable(words, a); args != nil {
 		act := Action{Key: "f", Label: "fix: " + flk.CommandLine(args...), Help: text,
 			Confirm: Ask, Long: long, Disabled: why,
 			build: func(map[string]string) Command { return Command{Args: args, Warn: text} }}
+		if shape == "check" { // a failing check's step: look again, which changes nothing
+			act.Label, act.Confirm, act.Read = "check again: "+flk.CommandLine(args...), NoConfirm, true
+			act.build = func(map[string]string) Command { return Command{Args: args, Exits: CheckExits} }
+		}
 		return act, true
 	}
 	return Action{Key: "f", Label: "copy: " + line, Help: "lazyflk doesn't run this one: paste it in a shell",
@@ -116,6 +121,8 @@ func runnable(words []string, a *flk.App) (args []string, long bool, disabled st
 	case n == 5 && words[0] == "volumes" && words[1] == "create" && words[3] == "--size" && a != nil:
 		return scoped(), true, ""
 	case (shape == "releases rollback" || n == 3 && words[1] == "rollback" && versionRE.MatchString(words[2])) && words[0] == "releases" && a != nil:
+		return scoped(), true, ""
+	case shape == "check" && a != nil: // "then check again: flk check"
 		return scoped(), true, ""
 	case shape == "deploy" && a != nil:
 		if a.ConfigPath == "" {

@@ -39,19 +39,26 @@ gets tags and a changelog.
   lists it, else "needs flk 0.6.0 or later (this is 0.4.0)".
 - [x] Tag `v0.1.0` (commit 637fd25, local: not pushed) and `CHANGELOG.md`.
 
-### Sprint 2: live health (lazyflk 0.2.0)
+### Sprint 2: live health (lazyflk 0.2.0; done 2026-12-05)
 
-- [ ] A mark per machine in the tree: failing, passing, or nothing when
-  no check has run. A check only deploys run (`interval` null) never
-  marks a machine.
-- [ ] Machine Overview: the checks (name, type, result, since when, the
-  failing one's detail, the interval).
-- [ ] "Check now" on the machine and app menus (`flk check [-i ID]
-  --json`): a read; exit 2 is "a check is failing", not a broken command.
-- [ ] Needs attention: a failing check comes as a `problem` step with
-  its machine; once, and on that machine.
-- [ ] Health: host memory (total, available, set for the machines), and
-  "check now" for the host (`flk check --host`).
+Checked live on a test app (`flkt-lazyflk-s2`, since destroyed): the
+mark, the Overview, check now with a check failing, the fix, and the
+tick coming back by itself after the check recovered.
+- [x] A mark per machine in the tree: `✘ NAME` failing, `✔` when a check
+  with an interval passes and none fails, nothing otherwise. A check
+  only deploys run never gives the tick; one that fails (run by hand)
+  is marked, as flk lists it as a problem too.
+- [x] Machine Overview: the checks (result, for how long, the failing
+  one's detail, type, interval and last try).
+- [x] `C` check now on the machine, app and host menus (`flk check
+  [-i ID]`, `flk check --host`): a read (`Action.Read`: runs on any app
+  under `--test-apps`, the palette's reads too); exit 2 is "a check is
+  failing". It shows flk's own table, so --json isn't used.
+- [x] Needs attention: flk's `problem` step, once; its fix is "check
+  again" (`flk -a APP check`), run without asking.
+- [x] Health: host memory first. Its doctor check stays in the list.
+- [ ] Not done: under `--read-only` the menus are off altogether, so
+  check now isn't offered there (the palette's `check` is).
 
 ### Sprint 3: small wins (lazyflk 0.3.0)
 

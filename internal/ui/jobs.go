@@ -33,10 +33,11 @@ type job struct {
 	lines   []logLine
 	stream  *flk.Stream
 	err     error
-	stopped bool // interrupted by the admin
-	back    int  // rows scrolled up from the bottom; 0 follows
-	quiet   bool // runs without the job view (a console line); ends in a note
-	nowrap  bool // cut long lines (tables) instead of wrapping them
+	stopped bool           // interrupted by the admin
+	back    int            // rows scrolled up from the bottom; 0 follows
+	quiet   bool           // runs without the job view (a console line); ends in a note
+	exits   map[int]string // exit statuses that aren't the command breaking, and what they mean
+	nowrap  bool           // cut long lines (tables) instead of wrapping them
 }
 
 func (j *job) running() bool { return j.ended.IsZero() }
@@ -60,7 +61,7 @@ func (m *Model) runJob(title string, c actions.Command) tea.Cmd {
 		return nil
 	}
 	m.jobSeq++
-	j := &job{id: m.jobSeq, title: title, args: c.Args, line: c.Line(), started: m.now()}
+	j := &job{id: m.jobSeq, title: title, args: c.Args, line: c.Line(), started: m.now(), exits: c.Exits}
 	m.addJob(j)
 	m.shown = j
 	client, args, stdin := m.runnerFor(c.Program), c.Args, c.Stdin
@@ -178,6 +179,8 @@ func (j *job) status(now time.Time) string {
 		return styleWarn.Render("running since " + j.started.Format("15:04:05"))
 	case j.stopped:
 		return styleWarn.Render("interrupted after " + took(j.ended))
+	case j.found() != "":
+		return styleWarn.Render("! " + j.found() + " (done in " + took(j.ended) + ")")
 	case j.err != nil:
 		if u := unchanged(j); u != "" { // flk says what happened; the exit status adds nothing
 			return styleBad.Render("✘ failed after "+took(j.ended)) + " · " + styleOK.Render(u)
@@ -202,10 +205,23 @@ func (j *job) icon() string {
 		return styleWarn.Render("⟳")
 	case j.stopped:
 		return styleWarn.Render("■")
+	case j.found() != "":
+		return styleWarn.Render("!")
 	case j.err != nil:
 		return styleBad.Render("✘")
 	}
 	return styleOK.Render("✔")
+}
+
+// found is what the command's exit status says it found, when that
+// status isn't a failure of the command itself (flk check: 2, a check
+// is failing); "" otherwise.
+func (j *job) found() string {
+	var ee *exec.ExitError
+	if j.err == nil || !errors.As(j.err, &ee) {
+		return ""
+	}
+	return j.exits[ee.ExitCode()]
 }
 
 func exitText(err error) string {

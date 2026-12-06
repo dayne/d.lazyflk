@@ -60,7 +60,7 @@ func (m *Model) appOverview(a flk.App) []string {
 	}
 	for _, mc := range a.Machines {
 		out = append(out,
-			fmt.Sprintf("%s %s %s %s %s", styleLabel.Render("machine"), mc.ID, machineIcon(mc), stateText(mc), mc.IP),
+			fmt.Sprintf("%s %s %s %s %s", styleLabel.Render("machine"), mc.ID, machineIcon(mc), stateText(mc), mc.IP)+checkMark(mc),
 			fmt.Sprintf("  %s · %s · v%d", or(mc.Name, "-"), size(mc.CPUs, mc.MemoryMB), mc.Release))
 		if live := m.liveShort(mc.ID); live != "" {
 			out = append(out, styleDim.Render("  "+strings.TrimPrefix(live, " · ")))
@@ -112,6 +112,7 @@ func (m *Model) machineOverview(a flk.App, mc flk.Machine) []string {
 	if r := mc.Restart; r != nil {
 		out = append(out, field("restart", restartText(*r, mc.Restarts)))
 	}
+	out = append(out, m.checkLines(mc)...)
 	for i, p := range mc.Ports {
 		label := ""
 		if i == 0 {
@@ -232,6 +233,11 @@ func (m *Model) hostOverview() []string {
 		field("address", or(h.Address, or(h.LanIP, "?"))+styleDim.Render(" (advertised; host.toml address)")),
 		field("boot", boot),
 		field("health", health),
+	}
+	if d, ok := m.doctor(); ok {
+		if mem := memoryLine(d.Memory); mem != "" {
+			out = append(out, field("memory", mem))
+		}
 	}
 	for i, d := range m.hc.MountDirs {
 		label := ""

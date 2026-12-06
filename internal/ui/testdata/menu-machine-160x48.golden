@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk / mellow-aurora-7882 ─  Overview  Logs  Events  Record                                                │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ id        225d58f615e7e6                                                                                            │
+│   ● polar-river-2416 ✔                 │ id        225d58f615e7e6                                                                                            │
 │   ▢ endata 10GB (external)             │ name      mellow-aurora-7882                                                                                        │
 │   ⇄ 10.47.11.3: udp/15637              │ state     ● started                                                                                                 │
 │ ▾ minecraft-flk  1/1 ●                 │ release   v13                                                                                                       │
@@ -15,25 +15,25 @@
 │ ▾ vintagestory-flk  1/1 ●           │ S  stop           stop gracefully; it stays stopped, also after reboots          │                                     │
 │   ● frosty-river-2714               │ r  restart        stop, then boot                                                │                                     │
 │   ▢ vsdata 40GB (external)          │ e  run a command  run one command inside it and show its output (flk exec)       │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ h  shell          a shell inside it (bash, else sh), through flk's agent (flk s… │r-machine names                      │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ h  shell          a shell inside it (bash, else sh), through flk's agent (flk s… │                                     │
 │ ▸ gate-flk  stopped                 │ l  logs           follow its console output                                      │                                     │
-│ ▸ ncm  stopped                      │ c  console        attach to its serial console (detach: Ctrl-b d)                │                                     │
+│ ▸ ncm  stopped                      │ c  console        attach to its serial console (detach: Ctrl-b d)                │r-machine names                      │
 │ ▸ opencode-sandbox  stopped         │ >  send a line    type one line into the app's stdin and watch the log answer (… │                                     │
 │ ▸ valheim-flk  stopped              │ R  record         flk machine status: its record and state                       │                                     │
-│                                     │ 1  who            who's online (RCON)                                            │                                     │
-│ Host                                │ 2  say            broadcast a message to the players (RCON)                      │                                     │
-│   health ✔                          │ 3  save           write the world to disk now and wait until it's saved          │                                     │
-│                                     │ 4  backup         the nightly backup, now: live (no restart, ~25s), checked, ne… │                                     │
-│ ▸ Storage  fullest 67%              │ 5  preflight      can the tools do their job? tools, flk, mounts, space, RCON, … │                                     │
-│                                     │ 6  backup-check   what the backup needs (mc-preflight --for backup); makes no b… │                                     │
-│ ▸ Podman  36 images                 │ 7  whitelist      let a player in: type their name (RCON)                        │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Services  4 running               │ boot it                                                                          │                                     │
+│                                     │ C  check now      run its [checks] now and show what they find (flk check); the… │                                     │
+│ Host                                │ 1  who            who's online (RCON)                                            │                                     │
+│   health ✔                          │ 2  say            broadcast a message to the players (RCON)                      │                                     │
+│                                     │ 3  save           write the world to disk now and wait until it's saved          │                                     │
+│ ▸ Storage  fullest 67%              │ 4  backup         the nightly backup, now: live (no restart, ~25s), checked, ne… │                                     │
+│                                     │ 5  preflight      can the tools do their job? tools, flk, mounts, space, RCON, … │                                     │
+│ ▸ Podman  36 images                 │ 6  backup-check   what the backup needs (mc-preflight --for backup); makes no b… │                                     │
+│                                     │ 7  whitelist      let a player in: type their name (RCON)                        │                                     │
+│ ▸ Services  4 running               │                                                                                  │                                     │
+│                                     │ boot it                                                                          │                                     │
 │                                     │ not now: already running                                                         │                                     │
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
