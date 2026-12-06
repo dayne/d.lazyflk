@@ -1142,17 +1142,48 @@ func hostActions(t Target) []Action {
 	if set, ok := HostSettings(t, ""); ok {
 		acts = append(acts, set)
 	}
+	if fix, ok := SetupFix(t.Help); ok {
+		acts = append(acts, fix)
+	}
 	keys := "123456789"
 	n := 0
 	for _, p := range t.Problems {
 		if cmd := rootStep(p.Hint); cmd != "" && n < len(keys) {
 			acts = append(acts, Action{Key: keys[n : n+1], Label: "copy: " + cmd,
-				Help: "needs root, so lazyflk doesn't run it: paste it in a shell (" + p.Label + ")",
+				Help: RootHelp(p.Hint) + " (" + p.Label + ")",
 				View: ViewCopy, Copy: cmd})
 			n++
 		}
 	}
 	return acts
+}
+
+// RootHelp says who runs a fix that is root's, which lazyflk never does:
+// the admin at a shell, or, where flk found this user has no sudo ("ask
+// an admin to run: sudo ..."), an admin they send it to.
+func RootHelp(hint string) string {
+	if strings.Contains(hint, "ask an admin") {
+		return "root's, and you have no sudo: lazyflk doesn't run it; copy it for an admin"
+	}
+	return "needs root, so lazyflk doesn't run it: paste it in a shell"
+}
+
+// SetupFixes are the doctor checks (by id) that flk setup --fix repairs
+// without root.
+var SetupFixes = map[string]bool{"short_names": true, "firecracker": true, "kernel": true}
+
+// SetupFix is flk setup --fix: the fixes that need no root. Not offered
+// by a flk without the option, or before its command table is in.
+func SetupFix(h *flk.Help) (Action, bool) {
+	if h == nil || !h.HasOption([]string{"setup"}, "--fix") {
+		return Action{}, false
+	}
+	return Action{Key: "f", Label: "fix setup", Help: "the fixes that need no root: firecracker and the guest kernel, the ~/.local/bin/flk link, podman's short image names; then flk doctor (flk setup --fix)",
+		Confirm: Ask, Long: true,
+		build: func(map[string]string) Command {
+			return Command{Args: []string{"setup", "--fix"},
+				Warn: "Downloads firecracker and the guest kernel if they're missing or old, links ~/.local/bin/flk and lets podman resolve short image names (FROM ruby:3.3) where those are missing, then runs flk doctor. No root, and safe to run again. A newer guest kernel replaces the old one: running machines keep theirs until their next start."}
+		}}, true
 }
 
 // settingHelp says what each host setting is for; a key flk adds later

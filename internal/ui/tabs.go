@@ -728,6 +728,52 @@ func doctorLines(d flk.Doctor, w int) []string {
 				out = append(out, "  "+l)
 			}
 		}
+		if c.NeedsRoot && c.Status != "pass" { // flk after 0.8.0: the fix is root's
+			who := "root's: lazyflk doesn't run it; enter on the host copies it"
+			if strings.Contains(c.Hint, "ask an admin") {
+				who = "root's, and you have no sudo: enter on the host copies it, for an admin"
+			}
+			out = append(out, "  "+styleDim.Render(who))
+		}
+	}
+	return append(out, setupLines(d.Setup, w)...)
+}
+
+// setupLines is the record root's setup-host.sh left when it checked its
+// own work (flk after 0.8.0): who it set flk up for, when, and what it
+// found where this user can't look (the firewalls, the sudo rule).
+func setupLines(s *flk.SetupRecord, w int) []string {
+	if s == nil {
+		return nil
+	}
+	head := "set up for " + or(s.User, "?") + " by root's setup-host.sh, " + when(s.At)
+	if s.Version != "" {
+		head += " (flk " + s.Version + ")"
+	}
+	out := []string{"", styleTitle.Render("Host setup") + "  " + styleDim.Render(head)}
+	names := make([]string, 0, len(s.Checks))
+	for n := range s.Checks {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		c := s.Checks[n]
+		icon := styleOK.Render("✔")
+		switch c.Status {
+		case "fail":
+			icon = styleBad.Render("✘")
+		case "warn":
+			icon = styleWarn.Render("!")
+		case "skip":
+			icon = styleDim.Render("–")
+		}
+		for i, l := range wrap(n+": "+c.Detail, w-2) {
+			if i == 0 {
+				out = append(out, icon+" "+l)
+			} else {
+				out = append(out, "  "+l)
+			}
+		}
 	}
 	return out
 }

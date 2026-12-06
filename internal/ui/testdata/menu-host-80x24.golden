@@ -1,7 +1,6 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
 │ Apps                       │ Host                                            │
 │ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
-│ ▾ minecraft-flk  1/1 ●     │                                                 │
 │ ┌ host ─ actions ──────────────────────────────────────────────────────────┐ │
 │ │ u  resume all     nothing to resume                                      │ │
 │ │ S  stop all       stop every running machine, remembering to resume them │ │
@@ -11,6 +10,7 @@
 │ │ h  health         flk doctor: every host check                           │ │
 │ │ F  free space     remove images flk doesn't keep: past keep_releases, o… │ │
 │ │ c  settings       host.toml: backup dir and how many to keep, address, … │ │
+│ │ f  fix setup      the fixes that need no root: firecracker and the gues… │ │
 │ │ C  check now      run the host's own checks now (what Health shows; flk… │ │
 │ │                                                                          │ │
 │ │ start every machine that should be running                               │ │

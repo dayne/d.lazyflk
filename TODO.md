@@ -86,12 +86,20 @@ grown from 527MB to 2GB with a restart, a restore from the other app.
   `local_after` in `config show` and `flk deploy --no-local-hooks`; show
   them beside preflight and before_roll when the fixtures have them.
 
-### Sprint 4: setup (lazyflk 0.4.0)
+### Sprint 4: setup (lazyflk 0.4.0; done 2026-12-05)
 
-- [ ] Health: a fix that is root's is marked (`needs_root`), shown and
-  never run; the setup record (who ran setup-host.sh, when, its firewall
-  and sudo checks).
-- [ ] Host menu: `flk setup --fix` for the fixes that need no root.
+- [x] Health: a fix that is root's is marked (`needs_root`), shown and
+  never run (it was already copy-only; now it says whose it is, and
+  words it for an admin where flk says this user has no sudo); the
+  setup record under "Host setup".
+- [x] Host menu `f` fix setup (`flk setup --fix`), and as the fix of a
+  host step it repairs (doctor ids short_names, firecracker, kernel).
+- Checked live, read-only: the setup record shows on the reference
+  host, and `--test-apps` refuses fix setup (it is the host's, no test
+  app's). Not run for real: the reference host has nothing for it to
+  fix, and it would replace the guest kernel if a newer one is out. A
+  root fix's wording is tested on made-up checks: this host has none
+  failing.
 
 ### Parked
 

@@ -672,6 +672,9 @@ func (m *Model) attnItems() []attnItem {
 		if k := settingRE.FindStringSubmatch(s); k != nil && !m.opt.ReadOnly {
 			it.setting, it.fix = k[1], &actions.Action{Label: "settings: set " + k[1] + " in host.toml"}
 		}
+		if fix, ok := m.setupFixFor(s); ok && !m.opt.ReadOnly {
+			it.fix = &fix
+		}
 		items = append(items, it)
 	}
 	for _, s := range m.diskWarnings() {
@@ -682,6 +685,24 @@ func (m *Model) attnItems() []attnItem {
 		items = append(items, attnItem{icon: styleWarn.Render("!"), text: s})
 	}
 	return items
+}
+
+// setupFixFor is flk setup --fix as the fix of a host step it repairs
+// (podman's short names, a missing firecracker or kernel): flk's hint for
+// those is a shell line or plain "flk setup".
+func (m *Model) setupFixFor(step string) (actions.Action, bool) {
+	h, ok := m.flkHelp()
+	if !ok {
+		return actions.Action{}, false
+	}
+	for _, p := range m.hc.Host.Problems {
+		if actions.SetupFixes[p.ID] && p.Label != "" && strings.Contains(step, p.Label) {
+			fix, ok := actions.SetupFix(&h)
+			fix.Label = "fix: flk setup --fix"
+			return fix, ok
+		}
+	}
+	return actions.Action{}, false
 }
 
 // attention is the Needs attention panel: one entry per problem, wrapped,
