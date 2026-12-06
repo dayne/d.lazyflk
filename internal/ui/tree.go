@@ -302,7 +302,7 @@ func (m *Model) treeLine(n node) string {
 		return s
 	case kindMachine:
 		mc := a.Machines[n.machine]
-		return "  " + machineIcon(mc) + " " + or(mc.Name, mc.ID)
+		return "  " + machineIcon(mc) + " " + or(mc.Name, mc.ID) + checkMark(mc)
 	case kindVolume:
 		v := a.Volumes[n.volume]
 		s := fmt.Sprintf("  ▢ %s %dGB", v.Name, v.SizeGB)

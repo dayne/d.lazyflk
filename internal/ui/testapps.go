@@ -24,7 +24,7 @@ func (m *Model) notTestApp(app string) string {
 
 // testGuard is why a command may not run under --test-apps, or "".
 func (m *Model) testGuard(c actions.Command) string {
-	if m.opt.TestApps == "" {
+	if m.opt.TestApps == "" || c.Read {
 		return ""
 	}
 	if app := actions.TargetApp(c); !m.isTestApp(app) {
@@ -42,6 +42,7 @@ func (m *Model) testOnly(acts []actions.Action, app string) []actions.Action {
 	out := make([]actions.Action, len(acts))
 	for i, a := range acts {
 		switch {
+		case a.Read: // it only looks (check now)
 		case a.View == actions.ViewLogs, a.View == actions.ViewRecord, a.View == actions.ViewHealth,
 			a.View == actions.ViewCopy, a.View == actions.ViewFiles:
 		case a.View == actions.ViewEdit && app == "": // lazyflk's own files (pins), no app's

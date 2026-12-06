@@ -21,10 +21,32 @@ How versions work:
 
 ## Unreleased
 
-Groundwork for flk 0.5.0 to 0.8.0 (TODO.md, sprint 1). Nothing new to
-press yet.
+Nothing yet.
+
+## 0.2.0 (2026-12-05)
+
+Health while running, for flk 0.6.0 and later (TODO.md, sprints 1 and 2).
 
 ### Added
+
+- A machine's tree line says how its checks are: `✘ NAME` when one is
+  failing (its app gets the `!` and sorts first, and Needs attention has
+  flk's step, once), `✔` when flk keeps checking and all is well.
+  Nothing when nothing is known: no checks, only checks a deploy runs,
+  or none run since the boot (needs flk 0.6.0).
+- Machine Overview lists every check: passing or failing and for how
+  long, the failing one's detail, its type, and how often flk tries it.
+  The app's Overview names a failing check on its machine's line.
+- `C` check now, on a machine, an app and the host (`flk check [-i ID]`,
+  `flk check --host`; flk 0.6.0, the host's 0.7.0): runs the checks and
+  shows flk's table. It only looks, so `--test-apps` lets it run on any
+  app, and `flk check` in the palette (`:`) too. When a check fails the
+  job says "a check is failing", not that the command failed. On an
+  older flk the menu says which flk has it.
+- Needs attention: a failing check's fix is "check again", run at once.
+- Health leads with the host's memory: available, total, and what the
+  machines are set to use (a warning when that is more than the host
+  has; flk after 0.8.0).
 
 - Events about the host (`host.problem`, `host.recovered`; flk 0.7.0)
   show on the host's Events tab as the host's, and a live one makes

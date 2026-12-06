@@ -21,6 +21,9 @@ var readOnly = map[string]bool{
 	"status": true, "releases": true, "apps list": true, "config show": true,
 	"machine list": true, "machine status": true, "machine config": true, "logs": true,
 	"ports list": true, "secrets list": true, "volumes list": true, "volumes backups": true,
+	// flk check runs the checks and keeps what they find: a read, by
+	// Dayne's word (2026-12-05), so it runs on real apps under --test-apps
+	"check": true, "ssh mounts": true,
 }
 
 // destroys data: the admin types the name it names.
@@ -34,7 +37,7 @@ var (
 		"deploy": true, "status": true, "releases": true, "config": true, "machine": true, "scale": true,
 		"logs": true, "console": true, "ssh": true, "secrets": true, "volumes": true,
 	}
-	scopeApp = map[string]bool{"context": true, "resume": true, "stop-all": true}
+	scopeApp = map[string]bool{"context": true, "resume": true, "stop-all": true, "check": true}
 )
 
 // notHere says why a command can't run from lazyflk, if it can't.
@@ -172,7 +175,10 @@ func entry(c flk.Command, path []string, app string, readOnlyMode bool) Entry {
 		if runs && len(pos) > 0 {
 			argv = append(append(argv, "--"), pos...)
 		}
-		cmd := Command{Args: argv}
+		cmd := Command{Args: argv, Read: readOnly[name]}
+		if name == "check" {
+			cmd.Exits = CheckExits
+		}
 		if destroys[name] {
 			cmd.TypeName = first
 			if name == "apps destroy" {

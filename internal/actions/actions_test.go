@@ -847,3 +847,60 @@ func TestCheckBuild(t *testing.T) {
 		}
 	}
 }
+
+// Check now is offered where flk has `check` (0.6.0), and for the host
+// where it has `check --host` (0.7.0); an older flk is told what it needs.
+func TestCheckNowNeedsFlk(t *testing.T) {
+	var help flk.Help
+	b, _ := fixtures.FS.ReadFile("help-all.json")
+	json.Unmarshal(b, &help)
+	find := func(acts []Action) *Action {
+		for i := range acts {
+			if acts[i].Key == "C" {
+				return &acts[i]
+			}
+		}
+		return nil
+	}
+	run := flk.Machine{ID: "abc", State: "started", DesiredState: "started", Checks: map[string]flk.CheckResult{"up": {}}}
+	a := flk.App{Name: "flkt-x", Machines: []flk.Machine{run}}
+	if find(For(Target{Kind: Machine, App: a, Machine: run})) != nil {
+		t.Error("not offered before flk's command table is in")
+	}
+	c := find(For(Target{Kind: Machine, App: a, Machine: run, Help: &help}))
+	if c == nil || c.Disabled != "" || !c.Read || c.Command(nil).Line() != "flk -a flkt-x check -i abc" || c.Command(nil).Exits[2] == "" || !c.Command(nil).Read {
+		t.Fatalf("machine: %+v", c)
+	}
+	none := run
+	none.Checks = map[string]flk.CheckResult{}
+	if c := find(For(Target{Kind: Machine, App: a, Machine: none, Help: &help})); c.Disabled != "no [checks] in its flk.toml" {
+		t.Errorf("no checks: %q", c.Disabled)
+	}
+	stopped := run
+	stopped.State, stopped.DesiredState = "stopped", "stopped"
+	if c := find(For(Target{Kind: App, App: flk.App{Name: "flkt-x", Machines: []flk.Machine{stopped}}, Help: &help})); c.Disabled != "nothing running" {
+		t.Errorf("stopped app: %q", c.Disabled)
+	}
+	if c := find(For(Target{Kind: Host, Help: &help})); c == nil || c.Disabled != "" || c.Command(nil).Line() != "flk check --host" {
+		t.Errorf("host: %+v", c)
+	}
+	old := flk.Help{Version: "0.6.0", Commands: []flk.Command{{Name: "check"}}}
+	if c := find(For(Target{Kind: Host, Help: &old})); c.Disabled != "needs flk 0.7.0 or later (this is 0.6.0)" {
+		t.Errorf("host on flk 0.6.0: %q", c.Disabled)
+	}
+	older := flk.Help{Version: "0.4.0"}
+	if c := find(For(Target{Kind: App, App: a, Help: &older})); c.Disabled != "needs flk 0.6.0 or later (this is 0.4.0)" {
+		t.Errorf("app on flk 0.4.0: %q", c.Disabled)
+	}
+	// the palette's flk check is a read too
+	for _, e := range Palette(help, "minecraft-flk", true) {
+		if e.Name == "check" {
+			cmd := e.Action.Command(map[string]string{"-a": "minecraft-flk"})
+			if e.Action.Disabled != "" || e.Action.Confirm != NoConfirm || !cmd.Read || cmd.Exits[2] == "" {
+				t.Errorf("palette check: %+v %+v", e.Action, cmd)
+			}
+			return
+		}
+	}
+	t.Error("no check in the palette")
+}

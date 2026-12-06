@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk / mellow-aurora-7882 ─  Overview  Logs  Events  Record                                                │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ id        225d58f615e7e6                                                                                            │
+│   ● polar-river-2416 ✔                 │ id        225d58f615e7e6                                                                                            │
 │   ▢ endata 10GB (external)             │ name      mellow-aurora-7882                                                                                        │
 │   ⇄ 10.47.11.3: udp/15637              │ state     ● started                                                                                                 │
 │ ▾ minecraft-flk  1/1 ●                 │ release   v13                                                                                                       │
@@ -12,12 +12,12 @@
 │   ● hidden-comet-2020                  │ up        3d 13h                                                                                                    │
 │   ▢ mqttdata 1GB                       │ pid       2941473 (firecracker)                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │ restart   on-failure · 1 retry                                                                                      │
-│ ▾ vintagestory-flk  1/1 ●              │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
-│   ● frosty-river-2714                  │           udp/19132 → 10.47.11.3:19132                                                                              │
-│   ▢ vsdata 40GB (external)             │           tcp/19132 → 10.47.11.3:19132                                                                              │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
-│ ▸ gate-flk  stopped                    │ volumes   world → /server                                                                                           │
-│ ▸ ncm  stopped                      ┌ stop ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────────────┐                                     │
+│ ▾ vintagestory-flk  1/1 ●              │ checks    – port   not run since this boot · tcp · at deploys and check now (C)                                     │
+│   ● frosty-river-2714                  │           – ready  not run since this boot · log · at deploys and check now (C)                                     │
+│   ▢ vsdata 40GB (external)             │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           udp/19132 → 10.47.11.3:19132                                                                              │
+│ ▸ gate-flk  stopped                    │           tcp/19132 → 10.47.11.3:19132                                                                              │
+│ ▸ ncm  stopped                      ┌ stop ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────────────┐r-machine names                      │
 │ ▸ opencode-sandbox  stopped         │ $ flk -a minecraft-flk machine stop 225d58f615e7e6                               │                                     │
 │ ▸ valheim-flk  stopped              │                                                                                  │                                     │
 │                                     │ 225d58f615e7e6 [mellow-aurora-7882] stops (SIGTERM to the app, killed after its  │                                     │

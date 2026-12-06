@@ -13,10 +13,10 @@
 │ ▸ valheim-flk  stopped     │ up        3d 13h                                │
 │                            │ pid       2941473 (firecracker)                 │
 │ Host                       │ restart   on-failure · 1 retry                  │
-│   health ✔                 │ ports     tcp/25565 → 10.47.11.3:25565          │
-│                            │           udp/19132 → 10.47.11.3:19132          │
-│ ▸ Storage  fullest 67%     │           tcp/19132 → 10.47.11.3:19132          │
-│                            │ … 6 more (pgdn)                                 │
+│   health ✔                 │ checks    – port   not run since this boot ·    │
+│                            │           tcp · at deploys and check now (C)    │
+│ ▸ Storage  fullest 67%     │           – ready  not run since this boot ·    │
+│                            │ … 10 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

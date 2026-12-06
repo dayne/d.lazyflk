@@ -88,6 +88,12 @@ type Command struct {
 	// Program is what runs: "" for flk, else another tool on the host
 	// (podman, sh for an app's own actions).
 	Program string
+	// Read: it only looks (flk check), so it runs on any app under
+	// --test-apps.
+	Read bool
+	// Exits says what a non-zero exit status means when it isn't the
+	// command breaking (flk check exits 2 when a check fails).
+	Exits map[int]string
 }
 
 // Line is the command as the admin would type it.
@@ -127,6 +133,7 @@ type Action struct {
 	Seed     string   // for ViewEdit: written to File first when it doesn't exist yet
 	Notes    []string // flk's notes on the command, shown in its form
 	Logs     *Command // for ViewLogs from a provider: the command to follow
+	Read     bool     // it only looks: offered on any app under --test-apps
 	check    func(vals map[string]string) string
 	build    func(vals map[string]string) Command
 }
@@ -146,7 +153,9 @@ func (a Action) Command(vals map[string]string) Command {
 	for k, v := range vals {
 		full[k] = v
 	}
-	return a.build(full)
+	c := a.build(full)
+	c.Read = c.Read || a.Read
+	return c
 }
 
 // Check reports what's wrong with the form's values, or "".
@@ -192,17 +201,72 @@ func machineName(m flk.Machine) string {
 func For(t Target) []Action {
 	switch t.Kind {
 	case Machine:
-		return machineActions(t.App, t.Machine)
+		return append(machineActions(t.App, t.Machine), checkNow(t)...)
 	case App:
-		return appActions(t)
+		return append(appActions(t), checkNow(t)...)
 	case Volume:
 		return volumeActions(t)
 	case Ports:
 		return []Action{portsSync()}
 	case Host:
-		return hostActions(t)
+		return append(hostActions(t), checkNow(t)...)
 	}
 	return nil
+}
+
+// CheckExits is what flk check's exit status 2 means: it ran, and a check
+// fails. Not the command breaking.
+var CheckExits = map[int]string{2: "a check is failing"}
+
+// checkNow runs the [checks] now (flk check, flk 0.6.0) and shows flk's
+// table: a machine's, an app's, or the host's own (flk 0.7.0). It only
+// looks, and keeps what it finds for flk status. Not offered until flk's
+// command table is in; a flk without it says which flk has it.
+func checkNow(t Target) []Action {
+	if t.Help == nil {
+		return nil
+	}
+	act := Action{Key: "C", Label: "check now", Read: true, Long: true}
+	feat := flk.FeatCheck
+	var args []string
+	switch t.Kind {
+	case Machine:
+		act.Help = "run its [checks] now and show what they find (flk check); the next one flk runs itself is at each check's interval"
+		args = app(t.App, "check", "-i", machineRef(t.Machine))
+		switch {
+		case !t.Machine.Started():
+			act.Disabled = "not running"
+		case t.Machine.Checks != nil && len(t.Machine.Checks) == 0:
+			act.Disabled = "no [checks] in its flk.toml"
+		}
+	case App:
+		act.Help = "run the [checks] of its running machines now and show what they find (flk check)"
+		args = app(t.App, "check")
+		running, checks := 0, 0
+		for _, m := range t.App.Machines {
+			if m.Started() {
+				running++
+				checks += len(m.Checks)
+			}
+		}
+		switch {
+		case running == 0:
+			act.Disabled = "nothing running"
+		case checks == 0 && t.App.Machines[0].Checks != nil:
+			act.Disabled = "no [checks] in its flk.toml"
+		}
+	case Host:
+		feat = flk.FeatHostCheck
+		act.Help = "run the host's own checks now (what Health shows; flk check --host): flk's timer does every 5 minutes"
+		args = []string{"check", "--host"}
+	default:
+		return nil
+	}
+	if why := t.Help.Needs(feat); why != "" {
+		act.Disabled = why
+	}
+	act.build = func(map[string]string) Command { return Command{Args: args, Exits: CheckExits} }
+	return []Action{act}
 }
 
 func machineActions(a flk.App, m flk.Machine) []Action {

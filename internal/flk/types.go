@@ -2,6 +2,7 @@ package flk
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -196,6 +197,48 @@ type CheckResult struct {
 
 // Failing reports a check whose last run failed.
 func (c CheckResult) Failing() bool { return c.OK != nil && !*c.OK }
+
+// Watched reports a check flk tries again while the machine runs: one
+// with an interval. The others ran at the deploy, and whoever runs flk
+// check since.
+func (c CheckResult) Watched() bool { return c.Interval != nil }
+
+// CheckNames are the machine's checks by name, in order.
+func (m Machine) CheckNames() []string {
+	names := make([]string, 0, len(m.Checks))
+	for n := range m.Checks {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	return names
+}
+
+// FailingChecks names the checks whose last run failed: flk lists each as
+// a problem, whether or not it has an interval.
+func (m Machine) FailingChecks() []string {
+	var out []string
+	for _, n := range m.CheckNames() {
+		if m.Checks[n].Failing() {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+// ChecksPass reports a running machine that is known to be well: nothing
+// fails, and a check flk keeps trying has passed. A check only deploys
+// run says how the machine was then, so by itself it says nothing now.
+func (m Machine) ChecksPass() bool {
+	if !m.Started() || len(m.FailingChecks()) > 0 {
+		return false
+	}
+	for _, c := range m.Checks {
+		if c.Watched() && c.OK != nil && *c.OK {
+			return true
+		}
+	}
+	return false
+}
 
 // CheckRun is a row of `flk check --json` (flk 0.6.0): a check just run.
 // A host check's row (flk check --host, flk 0.7.0) has no App or Machine,

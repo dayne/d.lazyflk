@@ -12,11 +12,11 @@
 │ ▸ opencode-sandbox  stopp… │           address)                              │
 │ ▸ valheim-flk  stopped     │ boot      installed                             │
 │                            │ health    ✔ ready                               │
-│ Host                       │ data dirs /home/dayne/.local/share/flk          │
-│   health ✔                 │           /data/enshrouded                      │
-│                            │           /data/minecraft/flk                   │
-│ ▸ Storage  fullest 67%     │           /data/valheim                         │
-│                            │ … 47 more (pgdn)                                │
+│ Host                       │ memory    9.4G available of 30.6G · machines    │
+│   health ✔                 │           are set to use 23.2G                  │
+│                            │ data dirs /home/dayne/.local/share/flk          │
+│ ▸ Storage  fullest 67%     │           /data/enshrouded                      │
+│                            │ … 49 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

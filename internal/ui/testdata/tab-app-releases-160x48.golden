@@ -1,7 +1,7 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ $ flk -a minecraft-flk releases --json                                                                              │
+│   ● polar-river-2416 ✔                 │ $ flk -a minecraft-flk releases --json                                                                              │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ v13  2026-11-21 04:56Z  Dockerfile  current                                                                         │
 │ ▾ minecraft-flk  1/1 ●                 │      build log: /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log                                      │

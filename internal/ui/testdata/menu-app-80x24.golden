@@ -18,7 +18,7 @@
 │ │ E  edit flk.toml     open it in your editor; then Config shows how flk … │ │
 │ │ A  edit app actions  this menu's own commands for the app: .lazyflk.tom… │ │
 ├ │ D  destroy app       delete the app, its machines, releases and volumes  │─┤
-│ │ 1  who               who's online (RCON)                                 │ │
-├─│ 2  say               broadcast a message to the players (RCON)           │─┤
-│ │ 3  save              write the world to disk now and wait until it's sa… │ │
-└─│ 4  backup            the nightly backup, now: live (no restart, ~25s), … │─┘
+│ │ C  check now         run the [checks] of its running machines now and s… │ │
+├─│ 1  who               who's online (RCON)                                 │─┤
+│ │ 2  say               broadcast a message to the players (RCON)           │ │
+└─│ 3  save              write the world to disk now and wait until it's sa… │─┘
