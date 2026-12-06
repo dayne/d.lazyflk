@@ -21,6 +21,10 @@ How versions work:
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.4.1 (2026-12-05)
+
 ### Changed
 
 - `--read-only` keeps what only looks. Enter opens a menu of those
