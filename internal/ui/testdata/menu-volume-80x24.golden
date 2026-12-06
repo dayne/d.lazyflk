@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
 │ Apps                       │ minecraft-flk / volume world                    │
 │ ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────┐ │
-│ │ f  browse files       look inside it, or a backup of it: list, read, co… │ │
-│ │ b  back up            copy world to the backup dir, then prune old copi… │ │
-│ │ v  verify             check backups without changing them: e2fsck -n, t… │ │
-│ │ c  copy               copy a backup off this disk or host (rsync), then… │ │
-│ │ t  restore            machine 225d58f615e7e6 [mellow-aurora-7882] is us… │ │
-│ │ a  restore as new     copy a backup into a new volume, to test it or lo… │ │
-│ │ g  extend             machine 225d58f615e7e6 [mellow-aurora-7882] is us… │ │
-│ │ m  move               machine 225d58f615e7e6 [mellow-aurora-7882] is us… │ │
-│ │ o  owner              machine 225d58f615e7e6 [mellow-aurora-7882] is us… │ │
-│ │ D  unregister         attached to machine 225d58f615e7e6: destroy that … │ │
-│ │ X  destroy with data  attached to machine 225d58f615e7e6: destroy that … │ │
-│ │ n  new volume         create a volume for [[mounts]] source = NAME       │ │
+│ │ f  browse files              look inside it, or a backup of it: list, r… │ │
+│ │ b  back up                   copy world to the backup dir, then prune o… │ │
+│ │ v  verify                    check backups without changing them: e2fsc… │ │
+│ │ c  copy                      copy a backup off this disk or host (rsync… │ │
+│ │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ a  restore as new            copy a backup into a new volume, to test i… │ │
+│ │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ F  restore from another app  copy another app's backup into a new volum… │ │
+│ │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ D  unregister                attached to machine 225d58f615e7e6: destro… │ │
+│ │ X  destroy with data         attached to machine 225d58f615e7e6: destro… │ │
+│ │ n  new volume                create a volume for [[mounts]] source = NA… │ │
 │ │                                                                          │ │
 │ │ look inside it, or a backup of it: list, read, copy out (flk files)      │ │
 │ │ opens in lazyflk                                                         │ │
-│ ├──────────────────────────────────────────────────────────────────────────┤ │
-├ │ ↑↓ enter choose (or press its key)  esc close                            │─┤
-│ └──────────────────────────────────────────────────────────────────────────┘ │
-├──────────────────────────────────────────────────────────────────────────────┤
+├ ├──────────────────────────────────────────────────────────────────────────┤─┤
+│ │ ↑↓ enter choose (or press its key)  esc close                            │ │
+├─└──────────────────────────────────────────────────────────────────────────┘─┤
 │ ↑↓ move  tab tabs  enter actions  l logs  L cmd log  ? help  q quit  ←→ fold │
 └──────────────────────────────────────────────────────────────────────────────┘

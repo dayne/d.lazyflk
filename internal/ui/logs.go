@@ -16,6 +16,7 @@ import (
 const (
 	logBacklog = 1000  // lines flk prints before following
 	logMax     = 20000 // lines kept in memory
+	bootHead   = 5000  // of those, a boot's first lines when reading since the boot
 )
 
 // logsView follows `flk logs -f` for one machine or all of an app's
@@ -47,6 +48,14 @@ type logsView struct {
 	banner  string
 	started time.Time
 	now     func() time.Time
+
+	// boot: one machine's log from its latest boot on (flk logs --boot,
+	// flk 0.6.0), opened at its first line, instead of the last lines.
+	// bootWhy is why this flk can't ("" when it can); cut counts the lines
+	// dropped from the middle of a boot longer than logMax.
+	boot    bool
+	bootWhy string
+	cut     int
 
 	canSend bool   // > types a line into the machine's console (not read-only)
 	sending bool   // the > prompt is open
@@ -101,6 +110,9 @@ func (v *logsView) args() []string {
 		return v.fixed
 	}
 	args := []string{"-a", v.app, "logs"}
+	if mc, ok := v.sendTarget(); ok && v.boot {
+		return append(args, "-i", mc.ID, "--boot", "-f")
+	}
 	if v.sel >= 0 {
 		args = append(args, "-i", v.machines[v.sel].ID)
 	}
@@ -134,7 +146,13 @@ func (v *logsView) start() tea.Cmd {
 	v.stop()
 	v.gen++
 	v.lines, v.top, v.follow, v.match, v.ended, v.err, v.note = nil, 0, true, -1, false, nil, ""
-	v.banner, v.started = "", v.clock()
+	v.banner, v.started, v.cut = "", v.clock(), 0
+	if _, one := v.sendTarget(); !one {
+		v.boot = false // a boot is one machine's
+	}
+	if v.boot {
+		v.follow = false // read it from its first line
+	}
 	c, args, gen := v.client, v.args(), v.gen
 	return func() tea.Msg {
 		s, err := c.Stream(context.Background(), args...)
@@ -206,7 +224,23 @@ func (v *logsView) handleChunk(msg logChunkMsg) tea.Cmd {
 			v.banner = v.clock().Format("15:04") + "  " + ll.text
 		}
 	}
-	if drop := len(v.lines) - logMax; drop > 0 {
+	if drop := len(v.lines) - logMax; drop > 0 && v.boot {
+		// a long boot: keep how it began and the newest lines; what's
+		// between goes, with a line saying so
+		v.cut += drop
+		if v.cut == drop {
+			v.cut++ // the line the note replaces
+		}
+		v.lines = append(v.lines[:bootHead+1], v.lines[bootHead+1+drop:]...)
+		v.lines[bootHead] = logLine{kind: logBanner,
+			text: fmt.Sprintf("── %d lines not kept here: flk logs -i ID --boot has them all ──", v.cut)}
+		if v.top > bootHead {
+			v.top = max(v.top-drop, bootHead)
+		}
+		if v.match > bootHead {
+			v.match = max(v.match-drop, -1)
+		}
+	} else if drop > 0 {
 		v.lines = append([]logLine(nil), v.lines[drop:]...)
 		v.top = max(v.top-drop, 0)
 		if v.match >= 0 {
@@ -409,6 +443,18 @@ func (v *logsView) key(msg tea.KeyPressMsg, w, h int) (tea.Cmd, bool) {
 		v.openSend()
 	case "x":
 		v.banner = ""
+	case "b":
+		_, one := v.sendTarget()
+		switch {
+		case v.fixed != nil:
+		case v.bootWhy != "":
+			v.note = "this boot: " + v.bootWhy
+		case !one:
+			v.note = "a boot is one machine's: pick it with [ ]"
+		default:
+			v.boot = !v.boot
+			return v.start(), true
+		}
 	case "n":
 		v.find(1, w, h)
 	case "N":
@@ -458,6 +504,9 @@ func (v *logsView) render(w, h int) string {
 		status = append(status, "following")
 	default:
 		status = append(status, "paused")
+	}
+	if v.boot {
+		status = append([]string{"since its boot"}, status...)
 	}
 	if v.query != "" {
 		pos, total := v.matchCount()
@@ -511,6 +560,13 @@ func (v *logsView) render(w, h int) string {
 	hints := []string{"f", "follow", "/", "search", "n/N", "match", "w", "wrap", "g/G", "top/end"}
 	if len(v.machines) > 1 {
 		hints = append(hints, "[ ]", "machine")
+	}
+	if _, one := v.sendTarget(); one && v.fixed == nil && v.bootWhy == "" {
+		if v.boot {
+			hints = append(hints, "b", "last lines")
+		} else {
+			hints = append(hints, "b", "this boot")
+		}
 	}
 	if v.banner != "" {
 		hints = append([]string{"x", "dismiss ⚑"}, hints...)

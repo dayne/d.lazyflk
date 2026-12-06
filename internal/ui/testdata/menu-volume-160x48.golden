@@ -13,25 +13,25 @@
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
 │ ▾ vintagestory-flk  1/1 ●           ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────────────┐                                     │
-│   ● frosty-river-2714               │ f  browse files       look inside it, or a backup of it: list, read, copy out (… │                                     │
-│   ▢ vsdata 40GB (external)          │ b  back up            copy world to the backup dir, then prune old copies        │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ v  verify             check backups without changing them: e2fsck -n, then the … │                                     │
-│ ▸ gate-flk  stopped                 │ c  copy               copy a backup off this disk or host (rsync), then prune o… │                                     │
-│ ▸ ncm  stopped                      │ t  restore            machine 225d58f615e7e6 [mellow-aurora-7882] is using it: … │                                     │
-│ ▸ opencode-sandbox  stopped         │ a  restore as new     copy a backup into a new volume, to test it or look insid… │                                     │
-│ ▸ valheim-flk  stopped              │ g  extend             machine 225d58f615e7e6 [mellow-aurora-7882] is using it: … │                                     │
-│                                     │ m  move               machine 225d58f615e7e6 [mellow-aurora-7882] is using it: … │                                     │
-│ Host                                │ o  owner              machine 225d58f615e7e6 [mellow-aurora-7882] is using it: … │                                     │
-│   health ✔                          │ D  unregister         attached to machine 225d58f615e7e6: destroy that machine … │                                     │
-│                                     │ X  destroy with data  attached to machine 225d58f615e7e6: destroy that machine … │                                     │
-│ ▸ Storage  fullest 67%              │ n  new volume         create a volume for [[mounts]] source = NAME               │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Podman  36 images                 │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
-│                                     │ opens in lazyflk                                                                 │                                     │
-│ ▸ Services  4 running               ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│   ● frosty-river-2714               │ f  browse files              look inside it, or a backup of it: list, read, cop… │                                     │
+│   ▢ vsdata 40GB (external)          │ b  back up                   copy world to the backup dir, then prune old copies │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ v  verify                    check backups without changing them: e2fsck -n, th… │                                     │
+│ ▸ gate-flk  stopped                 │ c  copy                      copy a backup off this disk or host (rsync), then … │                                     │
+│ ▸ ncm  stopped                      │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ opencode-sandbox  stopped         │ a  restore as new            copy a backup into a new volume, to test it or loo… │                                     │
+│ ▸ valheim-flk  stopped              │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│                                     │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ Host                                │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
+│   health ✔                          │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│                                     │ D  unregister                attached to machine 225d58f615e7e6: destroy that m… │                                     │
+│ ▸ Storage  fullest 67%              │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
+│                                     │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
+│ ▸ Podman  36 images                 │                                                                                  │                                     │
+│                                     │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
+│ ▸ Services  4 running               │ opens in lazyflk                                                                 │                                     │
+│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

@@ -18,6 +18,68 @@ func (m *Model) doctorSource() *source {
 	return flkSource([]string{"doctor", "--json"}, 30*time.Second, m.opt.Client.Doctor)
 }
 
+// mountsSource lists the ssh mounts of every app (flk 0.5.0); nil on a
+// flk without them, or before its command table is in.
+func (m *Model) mountsSource() *source {
+	if h, ok := m.flkHelp(); !ok || !h.Has(flk.FeatSSHMount) {
+		return nil
+	}
+	return flkSource([]string{"ssh", "mounts", "--json"}, 15*time.Second, m.opt.Client.SSHMounts)
+}
+
+// mounts are an app's ssh mounts (one machine's when id isn't ""), if
+// loaded.
+func (m *Model) mounts(app, id string) []flk.SSHMount {
+	src := m.mountsSource()
+	if src == nil || m.cache[src.cmd] == nil {
+		return nil
+	}
+	all, _ := m.cache[src.cmd].val.([]flk.SSHMount)
+	var out []flk.SSHMount
+	for _, mt := range all {
+		if mt.App == app && (id == "" || mt.Machine == id) {
+			out = append(out, mt)
+		}
+	}
+	return out
+}
+
+// mountLines are the ssh mounts for an Overview: what is mounted where,
+// as whom, and whether it still works.
+func mountLines(mounts []flk.SSHMount) []string {
+	var out []string
+	for i, mt := range mounts {
+		label := ""
+		if i == 0 {
+			label = "mounted"
+		}
+		out = append(out, field(label, mountText(mt)))
+	}
+	if len(out) > 0 {
+		out = append(out, field("", styleDim.Render("on this host with sshfs (flk ssh mount); M in the app's menu unmounts")))
+	}
+	return out
+}
+
+// mountText is one ssh mount: the machine's directory, where it is on the
+// host, as whom, and what's wrong with it if anything.
+func mountText(mt flk.SSHMount) string {
+	s := mt.Path + " → " + mt.Dir
+	how := "as " + or(mt.User, "root")
+	if mt.ReadOnly {
+		how += ", read-only"
+	}
+	s += styleDim.Render(" (" + how + ")")
+	switch mt.State {
+	case "", "ok":
+	case "machine gone":
+		s += " " + styleWarn.Render("machine gone: unmount it (M)")
+	default:
+		s += " " + styleWarn.Render(mt.State+": files there fail until it runs again")
+	}
+	return s
+}
+
 func (m *Model) statsSource() *source {
 	return flkSource([]string{"machine", "stats", "--all", "--json"}, 5*time.Second, m.opt.Client.Stats)
 }

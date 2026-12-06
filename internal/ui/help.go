@@ -12,7 +12,8 @@ var mainHelp = struct {
 	keys  []helpKey
 }{
 	about: "Everything flk runs on this host. Left: apps, with their machines (● running, " +
-		"○ stopped, ! should run but doesn't), volumes (▢) and forwarded ports (⇄), " +
+		"○ stopped, ! should run but doesn't; ✘ NAME a health check that fails, ✔ flk " +
+		"keeps checking and all is well), volumes (▢) and forwarded ports (⇄), " +
 		"then the host. Right: tabs for the selection. Bottom: what needs attention, " +
 		"from flk context --all. Below Host: Storage, Podman and Services, the rest of " +
 		"what this host runs. What's healthy folds (▸) to one line, and opens (▾) by " +
@@ -27,7 +28,7 @@ var mainHelp = struct {
 		{"1 … 9", "jump to a tab"},
 		{"pgup pgdn", "scroll the tab (also ctrl+u ctrl+d)"},
 		{"l", "follow logs: the machine, or all of the app's machines"},
-		{"enter  x", "actions for the selection (start, stop, deploy, secrets, volumes…)"},
+		{"enter  x", "actions for the selection (start, stop, deploy, secrets, volumes…; C runs its health checks now)"},
 		{"s", "start or stop the selected machine, or all of an app's"},
 		{"c", "attach to the machine's console (detach: Ctrl-b d)"},
 		{"!", "a shell inside the machine (flk ssh console; exit to come back)"},
@@ -60,6 +61,7 @@ var logsHelp = struct {
 		{"n  N", "next or previous match"},
 		{"w", "wrap long lines on or off"},
 		{"[  ]", "previous or next machine (or all machines)"},
+		{"b", "this boot: one machine's log from its latest boot on, from its first line; again: the last lines"},
 		{"x", "dismiss the banner (a reboot or log rotation seen while watching)"},
 		{">", "type a line into this machine's console (its stdin); the answer shows here"},
 		{"esc  q", "back to the main view"},

@@ -1,6 +1,7 @@
 ┌ Help ─ main view ────────────────────────────────────────────────────────────┐
 │ Everything flk runs on this host. Left: apps, with their machines (●         │
-│ running, ○ stopped, ! should run but doesn't), volumes (▢) and forwarded     │
+│ running, ○ stopped, ! should run but doesn't; ✘ NAME a health check that     │
+│ fails, ✔ flk keeps checking and all is well), volumes (▢) and forwarded      │
 │ ports (⇄), then the host. Right: tabs for the selection. Bottom: what needs  │
 │ attention, from flk context --all. Below Host: Storage, Podman and Services, │
 │ the rest of what this host runs. What's healthy folds (▸) to one line, and   │
@@ -17,8 +18,7 @@
 │ pgup pgdn          scroll the tab (also ctrl+u ctrl+d)                       │
 │ l                  follow logs: the machine, or all of the app's machines    │
 │ enter  x           actions for the selection (start, stop, deploy, secrets,… │
-│ s                  start or stop the selected machine, or all of an app's    │
-│ … 12 more (↓)                                                                │
+│ … 13 more (↓)                                                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ scroll · any other key closes this help                                   │
 └──────────────────────────────────────────────────────────────────────────────┘

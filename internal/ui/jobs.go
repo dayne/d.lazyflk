@@ -150,6 +150,27 @@ func (m *Model) jobEnded(j *job) tea.Cmd {
 	return m.reload()
 }
 
+// failedDeploy is the app whose deploy this job was, when it failed: its
+// build's whole output is one key away (flk releases log: the newest
+// build, failed or not).
+func (j *job) failedDeploy() string {
+	if j.running() || j.err == nil || j.stopped {
+		return ""
+	}
+	for i, a := range j.args {
+		if a == "deploy" && i == 2 && j.args[0] == "-a" {
+			return j.args[1]
+		}
+	}
+	return ""
+}
+
+// canBuildLog reports a flk with `releases log` (flk c4afa65).
+func (m *Model) canBuildLog() bool {
+	h, ok := m.flkHelp()
+	return ok && h.HasCommand("releases", "log")
+}
+
 func (m *Model) runningJob() *job {
 	for _, j := range m.jobs {
 		if j.running() {
@@ -286,6 +307,9 @@ func (m *Model) jobScreen(j *job) string {
 		keys = m.hints("ctrl+c", "interrupt", "esc", "hide (it keeps running)", "↑↓ pgup/dn", "scroll", "y", "copy command")
 	} else {
 		keys = m.hints("esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "y", "copy command", "L", "command log")
+		if j.failedDeploy() != "" && m.canBuildLog() {
+			keys = m.hints("l", "build log", "esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "y", "copy command", "L", "command log")
+		}
 	}
 	if m.note != "" {
 		keys = m.note
@@ -324,6 +348,11 @@ func (m *Model) jobKey(k string) tea.Cmd {
 		j.nowrap = !j.nowrap
 	case "y":
 		return m.copy(j.line)
+	case "l":
+		if app := j.failedDeploy(); app != "" && m.canBuildLog() {
+			m.shown = nil
+			return m.openCommandLogs(actions.Command{Args: []string{"-a", app, "releases", "log"}}, "build log ─ "+app)
+		}
 	case "L":
 		m.shown = nil
 		m.cmdlog = &cmdlogView{}

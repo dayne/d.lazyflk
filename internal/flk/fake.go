@@ -121,7 +121,7 @@ func fixtureFor(args []string) (string, bool) {
 		return "check-failing.json", true // any app's: a test app with one check failing
 	case len(args) > 0 && args[0] == "logs" && hasAny(args, "--boot") && !hasAny(args, "-f", "--follow"):
 		return "logs-boot.txt", true // any machine's: a test app's boot
-	case cmd == "releases log": // any app's: a test app's build (see fixtures/README.md)
+	case len(args) >= 2 && args[0] == "releases" && args[1] == "log": // any app's, any release's: a test app's build (see fixtures/README.md)
 		return "releases-log.txt", true
 	case cmd == "releases --json":
 		return "releases-" + app + ".json", true

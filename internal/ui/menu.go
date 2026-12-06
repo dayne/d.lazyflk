@@ -62,6 +62,7 @@ func (m *Model) target(n node) (actions.Target, string, bool) {
 	switch n.kind {
 	case kindApp:
 		t.Kind = actions.App
+		t.Mounts = m.mounts(t.App.Name, "")
 		t.Releases = m.releases(t.App.Name)
 		t.Backups, t.BackupsErr = m.backups(t.App.Name)
 	case kindMachine:
@@ -125,7 +126,7 @@ func (m *Model) openMenu() tea.Cmd {
 		a := m.apps[n.app]
 		cmds := []tea.Cmd{m.want(m.helpSource())} // options this flk has (volumes create --owner)
 		if n.kind == kindApp {
-			cmds = append(cmds, m.want(m.releasesSource(a.Name)))
+			cmds = append(cmds, m.want(m.releasesSource(a.Name)), m.want(m.mountsSource()))
 			if len(a.Volumes) > 0 { // roll back --with-volumes needs them
 				cmds = append(cmds, m.want(m.backupSource(a.Name)))
 			}
@@ -182,6 +183,9 @@ func (m *Model) choose(title string, a actions.Action) tea.Cmd {
 	}
 	switch a.View {
 	case actions.ViewLogs:
+		if a.Logs != nil && len(a.Fields) > 0 { // which one (a release's build log): its form first
+			break
+		}
 		if a.Logs != nil {
 			return m.openCommandLogs(*a.Logs, title)
 		}
@@ -235,6 +239,9 @@ func (m *Model) choose(title string, a actions.Action) tea.Cmd {
 }
 
 func (m *Model) confirmOrRun(title string, a actions.Action, c actions.Command) tea.Cmd {
+	if a.View == actions.ViewLogs { // a form picked what to read
+		return m.openCommandLogs(c, title)
+	}
 	if why := m.testGuard(c); why != "" {
 		m.note = why
 		return nil

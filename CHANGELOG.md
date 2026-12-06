@@ -23,6 +23,44 @@ How versions work:
 
 Nothing yet.
 
+## 0.3.0 (2026-12-05)
+
+What flk 0.4.0 to 0.8.0 know about a machine, a release and a backup,
+and the actions that came with them (TODO.md, sprint 3).
+
+### Added
+
+- Logs: `b` reads one machine's log from its latest boot on (`flk logs
+  --boot`, flk 0.6.0), opened at the boot's first line; `b` again is the
+  last lines. A boot longer than the viewer keeps shows how it began and
+  its newest lines, with a line saying what's left out.
+- Machine Overview: the root disk's size, and the kernel its latest boot
+  ran. A running machine says when the host has another kernel since:
+  it boots that one at its next start (flk 0.7.0).
+- Machine menu `g` extend root disk (`flk machine extend`, flk 0.4.0):
+  for a / that filled up. A running machine is restarted for it, and
+  the confirm says so.
+- Directories of a machine mounted on the host (`flk ssh mount`, flk
+  0.5.0) show on the app's and the machine's Overview, with a warning
+  when the machine is stopped or gone; app menu `M` unmounts one, or all.
+  Mounting stays on the command line.
+- App and volume menu `F` restore from another app (`flk volumes restore
+  NAME --from-app APP`, flk after 0.8.0): that app's backup as a new
+  volume of this one, for a restore drill. A volume made that way says
+  whose backup it was.
+- Releases: where another host sent a release from (flk 0.8.0), and its
+  guest kernel, on the current release and where an older one differs.
+- Config: each check says its kind (exec, disk and udp were shown as a
+  port) and its interval; the deploy's `preflight` and `before_roll`
+  commands; `[flk] log_max_mb`.
+- Deploy's form: "before_roll: skip it" (`--no-before-roll`, flk after
+  0.8.0).
+- Backups: one a later `backup --if-changed` found nothing new since
+  says "current as of" then, and why.
+- App menu `B` build log asks which build when flk has several logs: the
+  newest, or a release's. After a failed deploy, `l` in its output opens
+  the build's log.
+
 ## 0.2.0 (2026-12-05)
 
 Health while running, for flk 0.6.0 and later (TODO.md, sprints 1 and 2).

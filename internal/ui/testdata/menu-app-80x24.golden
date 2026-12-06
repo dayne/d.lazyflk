@@ -1,24 +1,24 @@
 ┌ ┌ minecraft-flk ─ actions ─────────────────────────────────────────────────┐ ┐
-│ │ d  deploy            build the image and roll machines to a new release  │ │
-│ │ r  roll back         back to an older release's image and config, rolle… │ │
-│ │ B  build log         the newest build's output, failed or not (flk rele… │ │
-│ │ K  check build       build the image and say how it would boot, and wha… │ │
-│ │ s  start             all running                                         │ │
-│ │ S  stop              stop every machine gracefully; they stay stopped, … │ │
-│ │ R  restart           stop and boot every machine, one at a time          │ │
-│ │ c  scale             set the number of machines                          │ │
-│ │ u  resume            nothing to resume                                   │ │
-│ │ p  stop all          stop its running machines for now: they stay meant… │ │
-│ │ e  set secret        set a secret; the value goes to flk on stdin, neve… │ │
-│ │ U  unset secret      no secrets                                          │ │
-│ │ n  new volume        create a volume for [[mounts]] source = NAME        │ │
-│ │ i  import volume     register an existing ext4 image; flk never deletes… │ │
-│ │ b  back up           copy all of minecraft-flk's volumes to the backup … │ │
-│ │ l  logs              follow all its machines' console output             │ │
-│ │ E  edit flk.toml     open it in your editor; then Config shows how flk … │ │
-│ │ A  edit app actions  this menu's own commands for the app: .lazyflk.tom… │ │
-├ │ D  destroy app       delete the app, its machines, releases and volumes  │─┤
-│ │ C  check now         run the [checks] of its running machines now and s… │ │
-├─│ 1  who               who's online (RCON)                                 │─┤
-│ │ 2  say               broadcast a message to the players (RCON)           │ │
-└─│ 3  save              write the world to disk now and wait until it's sa… │─┘
+│ │ d  deploy                    build the image and roll machines to a new… │ │
+│ │ r  roll back                 back to an older release's image and confi… │ │
+│ │ B  build log                 a build's output, failed or not: the newes… │ │
+│ │ K  check build               build the image and say how it would boot,… │ │
+│ │ s  start                     all running                                 │ │
+│ │ S  stop                      stop every machine gracefully; they stay s… │ │
+│ │ R  restart                   stop and boot every machine, one at a time  │ │
+│ │ c  scale                     set the number of machines                  │ │
+│ │ u  resume                    nothing to resume                           │ │
+│ │ p  stop all                  stop its running machines for now: they st… │ │
+│ │ e  set secret                set a secret; the value goes to flk on std… │ │
+│ │ U  unset secret              no secrets                                  │ │
+│ │ n  new volume                create a volume for [[mounts]] source = NA… │ │
+│ │ i  import volume             register an existing ext4 image; flk never… │ │
+│ │ b  back up                   copy all of minecraft-flk's volumes to the… │ │
+│ │ F  restore from another app  copy another app's backup into a new volum… │ │
+│ │ l  logs                      follow all its machines' console output     │ │
+│ │ E  edit flk.toml             open it in your editor; then Config shows … │ │
+├ │ A  edit app actions          this menu's own commands for the app: .laz… │─┤
+│ │ D  destroy app               delete the app, its machines, releases and… │ │
+├─│ C  check now                 run the [checks] of its running machines n… │─┤
+│ │ 1  who                       who's online (RCON)                         │ │
+└─│ 2  say                       broadcast a message to the players (RCON)   │─┘

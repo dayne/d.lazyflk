@@ -1,24 +1,24 @@
 ┌ ┌ minecraft-flk / mellow-aurora-7882 ─ actions ────────────────────────────┐ ┐
-│ │ s  start          already running                                        │ │
-│ │ S  stop           stop gracefully; it stays stopped, also after reboots  │ │
-│ │ r  restart        stop, then boot                                        │ │
-│ │ e  run a command  run one command inside it and show its output (flk ex… │ │
-│ │ h  shell          a shell inside it (bash, else sh), through flk's agen… │ │
-│ │ l  logs           follow its console output                              │ │
-│ │ c  console        attach to its serial console (detach: Ctrl-b d)        │ │
-│ │ >  send a line    type one line into the app's stdin and watch the log … │ │
-│ │ R  record         flk machine status: its record and state               │ │
-│ │ C  check now      run its [checks] now and show what they find (flk che… │ │
-│ │ 1  who            who's online (RCON)                                    │ │
-│ │ 2  say            broadcast a message to the players (RCON)              │ │
-│ │ 3  save           write the world to disk now and wait until it's saved  │ │
-│ │ 4  backup         the nightly backup, now: live (no restart, ~25s), che… │ │
-│ │ 5  preflight      can the tools do their job? tools, flk, mounts, space… │ │
-│ │ 6  backup-check   what the backup needs (mc-preflight --for backup); ma… │ │
-│ │ 7  whitelist      let a player in: type their name (RCON)                │ │
-│ │                                                                          │ │
-├ │ boot it                                                                  │─┤
-│ │ not now: already running                                                 │ │
-├─├──────────────────────────────────────────────────────────────────────────┤─┤
-│ │ ↑↓ enter choose (or press its key)  esc close                            │ │
-└─└──────────────────────────────────────────────────────────────────────────┘─┘
+│ │ s  start             already running                                     │ │
+│ │ S  stop              stop gracefully; it stays stopped, also after rebo… │ │
+│ │ r  restart           stop, then boot                                     │ │
+│ │ e  run a command     run one command inside it and show its output (flk… │ │
+│ │ h  shell             a shell inside it (bash, else sh), through flk's a… │ │
+│ │ l  logs              follow its console output                           │ │
+│ │ c  console           attach to its serial console (detach: Ctrl-b d)     │ │
+│ │ >  send a line       type one line into the app's stdin and watch the l… │ │
+│ │ R  record            flk machine status: its record and state            │ │
+│ │ g  extend root disk  grow its / (grow only): for a root disk that fille… │ │
+│ │ C  check now         run its [checks] now and show what they find (flk … │ │
+│ │ 1  who               who's online (RCON)                                 │ │
+│ │ 2  say               broadcast a message to the players (RCON)           │ │
+│ │ 3  save              write the world to disk now and wait until it's sa… │ │
+│ │ 4  backup            the nightly backup, now: live (no restart, ~25s), … │ │
+│ │ 5  preflight         can the tools do their job? tools, flk, mounts, sp… │ │
+│ │ 6  backup-check      what the backup needs (mc-preflight --for backup);… │ │
+│ │ 7  whitelist         let a player in: type their name (RCON)             │ │
+├ │                                                                          │─┤
+│ │ boot it                                                                  │ │
+├─│ not now: already running                                                 │─┤
+│ ├──────────────────────────────────────────────────────────────────────────┤ │
+└─│ ↑↓ enter choose (or press its key)  esc close                            │─┘

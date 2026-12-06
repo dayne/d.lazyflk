@@ -8,15 +8,15 @@
 │ ▸ mqtt-flk  1/1 ●          │ release   v13                                   │
 │ ▸ vintagestory-flk  1/1 ●  │ ip        172.30.0.10:25565                     │
 │ ▸ gate-flk  stopped        │ size      4 cpus · 11264MB                      │
-│ ▸ ncm  stopped             │ cpu       2% (100% = one host CPU; it has 4)    │
-│ ▸ opencode-sandbox  stopp… │ memory    10822MB used of 11264MB               │
-│ ▸ valheim-flk  stopped     │ up        3d 13h                                │
-│                            │ pid       2941473 (firecracker)                 │
-│ Host                       │ restart   on-failure · 1 retry                  │
-│   health ✔                 │ checks    – port   not run since this boot ·    │
-│                            │           tcp · at deploys and check now (C)    │
-│ ▸ Storage  fullest 67%     │           – ready  not run since this boot ·    │
-│                            │ … 10 more (pgdn)                                │
+│ ▸ ncm  stopped             │ root disk 954MB (g in its menu grows it, until  │
+│ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
+│ ▸ valheim-flk  stopped     │ kernel    6.18.56+ · the host has 6.18.62+ now: │
+│                            │           it boots that at its next start       │
+│ Host                       │ cpu       2% (100% = one host CPU; it has 4)    │
+│   health ✔                 │ memory    10822MB used of 11264MB               │
+│                            │ up        3d 13h                                │
+│ ▸ Storage  fullest 67%     │ pid       2941473 (firecracker)                 │
+│                            │ … 14 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

@@ -383,7 +383,7 @@ exit 0
 // isRead is a command lazyflk runs on its own to show things, not an action.
 func isRead(argv []string) bool {
 	line := strings.Join(argv, " ")
-	for _, p := range []string{"context --all --json", "doctor --json", "machine stats --all --json", "disk --json", "images --json", "help --all --json"} {
+	for _, p := range []string{"context --all --json", "doctor --json", "machine stats --all --json", "disk --json", "images --json", "help --all --json", "ssh mounts --json"} {
 		if strings.HasPrefix(line, p) {
 			return true
 		}
@@ -448,6 +448,12 @@ func TestBuildLogOpens(t *testing.T) {
 	m := demoModel(t, 160, 48)
 	m.opt.TestApps = "flkt-"
 	press(m, "enter", "B")
+	// which build: the newest unless another is picked
+	if m.form == nil || m.form.act.Fields[0].Choices[0] != "newest build" || len(m.form.act.Fields[0].Choices) < 2 {
+		t.Fatalf("no form to pick the build:\n%s", screen(m))
+	}
+	older := m.form.act.Fields[0].Choices[1]
+	press(m, "enter")
 	if m.logs == nil {
 		t.Fatalf("no log viewer:\n%s", screen(m))
 	}
@@ -460,5 +466,10 @@ func TestBuildLogOpens(t *testing.T) {
 	}
 	if len(m.jobs) != 0 {
 		t.Error("reading a log isn't an action")
+	}
+	// an older release's: its version is what flk releases log takes
+	press(m, "esc", "enter", "B", "right", "enter")
+	if m.logs == nil || !strings.Contains(screen(m), "$ flk -a minecraft-flk releases log "+older) || !strings.HasPrefix(older, "v") {
+		t.Errorf("picked %q:\n%s", older, screen(m))
 	}
 }
