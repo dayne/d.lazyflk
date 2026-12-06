@@ -154,6 +154,12 @@ func (c *Client) Ports(ctx context.Context) (PortsList, error) {
 	return decode[PortsList](c, ctx, "ports", "list", "--json")
 }
 
+// SSHMounts are the directories of running machines mounted on the host
+// with sshfs, every app's (flk 0.5.0).
+func (c *Client) SSHMounts(ctx context.Context) ([]SSHMount, error) {
+	return decode[[]SSHMount](c, ctx, "ssh", "mounts", "--json")
+}
+
 func (c *Client) Status(ctx context.Context, app string) (Status, error) {
 	return decode[Status](c, ctx, "-a", app, "status", "--json")
 }

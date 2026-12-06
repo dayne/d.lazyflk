@@ -483,6 +483,13 @@ func backupLines(v flk.Volume, all []flk.Backup) []string {
 		out = append(out, styleTitle.Render(b.File),
 			fmt.Sprintf("  %s · %s used · %s", when(b.CreatedAt), host.Human(b.BytesUsed/1024), checkText(b)),
 			styleDim.Render(fmt.Sprintf("  %s · took %.0fs", how, b.Seconds)))
+		if b.CheckedAt != "" { // a later backup --if-changed found nothing new since
+			s := "  " + styleOK.Render("current as of "+when(b.CheckedAt))
+			if b.CheckedDetail != "" {
+				s += styleDim.Render(": " + oneLine(b.CheckedDetail))
+			}
+			out = append(out, s)
+		}
 		if v := verifyText(b); v != "" {
 			out = append(out, "  "+v)
 		}
@@ -506,6 +513,12 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 	sorted := append([]flk.Release(nil), rels...)
 	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Version > sorted[j].Version })
 	kept := 0
+	currentKernel := ""
+	for _, r := range sorted {
+		if r.Version == current && r.Kernel != nil {
+			currentKernel = r.Kernel.SHA256
+		}
+	}
 	var out []string
 	for _, r := range sorted {
 		s := fmt.Sprintf("v%-3d %s  %s", r.Version, when(r.CreatedAt), or(r.Source, "?"))
@@ -534,6 +547,25 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 		}
 		if r.BuildLog != "" && (r.Failed() || r.Version == current) {
 			out = append(out, styleDim.Render("     build log: "+r.BuildLog))
+		}
+		if o := r.Origin; o != nil { // sent from another host (flk 0.8.0)
+			from := "     sent from " + o.Host + ":" + o.Path
+			if o.Commit != "" {
+				c := o.Commit
+				if len(c) > 10 {
+					c = c[:10]
+				}
+				from += " at " + c
+				if o.Dirty {
+					from += ", with uncommitted changes"
+				}
+			}
+			out = append(out, styleDim.Render(from))
+		}
+		// its guest kernel (flk 0.7.0): on the current release, and where
+		// an older one differs from it
+		if k := r.Kernel; k != nil && k.Version != "" && (r.Version == current || currentKernel == "" || k.SHA256 != currentKernel) {
+			out = append(out, styleDim.Render("     kernel "+k.Version))
 		}
 		if names := running[r.Version]; len(names) > 0 {
 			out = append(out, styleDim.Render("     on "+strings.Join(names, ", ")))
@@ -604,6 +636,17 @@ func configLines(text string, w int) []string {
 		if len(cs.MachineConfig.Checks) == 0 {
 			out = append(out, field("checks", styleDim.Render("none: deploy waits up to 30s for internal_port")))
 		}
+		for _, h := range []struct {
+			name, when string
+			cmd        any
+		}{{"preflight", "before anything changes", cs.Preflight}, {"before_roll", "after the build, before the first machine", cs.BeforeRoll}} {
+			if cmd := commandText(h.cmd); cmd != "" {
+				out = append(out, field("deploy", h.name+": "+cmd+styleDim.Render(" ("+h.when+"; a failure stops the deploy)")))
+			}
+		}
+		if mb := cs.MachineConfig.LogMaxMB; mb != nil {
+			out = append(out, field("log", fmt.Sprintf("console.log up to %.0fMB before it rotates ([flk] log_max_mb)", *mb)))
+		}
 		if ih := cs.MachineConfig.InternalHosts; ih != nil {
 			v := styleDim.Render("off: [flk] internal_hosts = true for APP.internal names")
 			if *ih {
@@ -624,10 +667,37 @@ func checkLine(c flk.Check) string {
 		what = fmt.Sprintf("log line %q", c.Match)
 	case "http":
 		what = fmt.Sprintf("http :%d%s", c.Port, c.Path)
+	case "exec":
+		what = "exec " + commandText(c.Command)
+	case "disk":
+		what = fmt.Sprintf("disk %s under %d%%", c.Path, c.MaxPercent)
 	default:
 		what = fmt.Sprintf("%s :%d", c.Type, c.Port)
 	}
-	return fmt.Sprintf("%s: %s within %ds", c.Name, what, c.GracePeriod)
+	s := fmt.Sprintf("%s: %s within %ds", c.Name, what, c.GracePeriod)
+	if c.Interval != nil { // flk 0.6.0: also while the machine runs
+		s += ", then every " + span(time.Duration(*c.Interval*float64(time.Second)))
+	}
+	return s
+}
+
+// commandText is a command flk reports as a line or as its words
+// (["sh", "-c", "test ..."]): the line an admin would type.
+func commandText(v any) string {
+	switch c := v.(type) {
+	case string:
+		return c
+	case []any:
+		var words []string
+		for _, w := range c {
+			words = append(words, fmt.Sprint(w))
+		}
+		if len(words) == 3 && words[0] == "sh" && words[1] == "-c" {
+			return words[2]
+		}
+		return strings.Join(words, " ")
+	}
+	return ""
 }
 
 func secretLines(secs []flk.Secret) []string {

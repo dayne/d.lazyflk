@@ -159,7 +159,7 @@ func (m *Model) sync() tea.Cmd {
 		cmds = append(cmds, m.want(m.doctorSource()))
 	}
 	if tab == "Overview" && (n.kind == kindMachine || n.kind == kindApp) && m.hc.Schema >= 1 {
-		cmds = append(cmds, m.want(m.statsSource()))
+		cmds = append(cmds, m.want(m.statsSource()), m.want(m.mountsSource()))
 	}
 	if n.kind == kindHost && tab == "Disk" && m.hc.Schema >= 1 {
 		cmds = append(cmds, m.want(m.diskUseSource()))
@@ -443,6 +443,10 @@ func (m *Model) openLogs() tea.Cmd {
 	}
 	m.logs = newLogsView(m.opt.Client, a.Name, a.Machines, sel)
 	m.logs.canSend = !m.opt.ReadOnly
+	m.logs.bootWhy = "flk's command table isn't in yet: try again"
+	if h, ok := m.flkHelp(); ok {
+		m.logs.bootWhy = h.Needs(flk.FeatBootLog)
+	}
 	return m.logs.start()
 }
 

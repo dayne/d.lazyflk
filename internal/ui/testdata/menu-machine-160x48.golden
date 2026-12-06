@@ -7,27 +7,27 @@
 │ ▾ minecraft-flk  1/1 ●                 │ release   v13                                                                                                       │
 │   ● mellow-aurora-7882                 │ ip        172.30.0.10:25565                                                                                         │
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│ ▾ mqtt-flk  1/1 ●                      │ memory    10822MB used of 11264MB                                                                                   │
-│   ● hidden-comet-2020                  │ up        3d 13h                                                                                                    │
-│   ▢ mqttdata 1GB                    ┌ minecraft-flk / mellow-aurora-7882 ─ actions ────────────────────────────────────┐                                     │
-│   ⇄ 10.47.11.3: tcp/1883            │ s  start          already running                                                │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ S  stop           stop gracefully; it stays stopped, also after reboots          │                                     │
-│   ● frosty-river-2714               │ r  restart        stop, then boot                                                │                                     │
-│   ▢ vsdata 40GB (external)          │ e  run a command  run one command inside it and show its output (flk exec)       │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ h  shell          a shell inside it (bash, else sh), through flk's agent (flk s… │                                     │
-│ ▸ gate-flk  stopped                 │ l  logs           follow its console output                                      │                                     │
-│ ▸ ncm  stopped                      │ c  console        attach to its serial console (detach: Ctrl-b d)                │r-machine names                      │
-│ ▸ opencode-sandbox  stopped         │ >  send a line    type one line into the app's stdin and watch the log answer (… │                                     │
-│ ▸ valheim-flk  stopped              │ R  record         flk machine status: its record and state                       │                                     │
-│                                     │ C  check now      run its [checks] now and show what they find (flk check); the… │                                     │
-│ Host                                │ 1  who            who's online (RCON)                                            │                                     │
-│   health ✔                          │ 2  say            broadcast a message to the players (RCON)                      │                                     │
-│                                     │ 3  save           write the world to disk now and wait until it's saved          │                                     │
-│ ▸ Storage  fullest 67%              │ 4  backup         the nightly backup, now: live (no restart, ~25s), checked, ne… │                                     │
-│                                     │ 5  preflight      can the tools do their job? tools, flk, mounts, space, RCON, … │                                     │
-│ ▸ Podman  36 images                 │ 6  backup-check   what the backup needs (mc-preflight --for backup); makes no b… │                                     │
-│                                     │ 7  whitelist      let a player in: type their name (RCON)                        │                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
+│ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.56+ · the host has 6.18.62+ now: it boots that at its next start                                     │
+│   ● hidden-comet-2020               ┌ minecraft-flk / mellow-aurora-7882 ─ actions ────────────────────────────────────┐                                     │
+│   ▢ mqttdata 1GB                    │ s  start             already running                                             │                                     │
+│   ⇄ 10.47.11.3: tcp/1883            │ S  stop              stop gracefully; it stays stopped, also after reboots       │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ r  restart           stop, then boot                                             │                                     │
+│   ● frosty-river-2714               │ e  run a command     run one command inside it and show its output (flk exec)    │                                     │
+│   ▢ vsdata 40GB (external)          │ h  shell             a shell inside it (bash, else sh), through flk's agent (fl… │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ l  logs              follow its console output                                   │                                     │
+│ ▸ gate-flk  stopped                 │ c  console           attach to its serial console (detach: Ctrl-b d)             │                                     │
+│ ▸ ncm  stopped                      │ >  send a line       type one line into the app's stdin and watch the log answe… │                                     │
+│ ▸ opencode-sandbox  stopped         │ R  record            flk machine status: its record and state                    │                                     │
+│ ▸ valheim-flk  stopped              │ g  extend root disk  grow its / (grow only): for a root disk that filled up; la… │r-machine names                      │
+│                                     │ C  check now         run its [checks] now and show what they find (flk check); … │                                     │
+│ Host                                │ 1  who               who's online (RCON)                                         │                                     │
+│   health ✔                          │ 2  say               broadcast a message to the players (RCON)                   │                                     │
+│                                     │ 3  save              write the world to disk now and wait until it's saved       │                                     │
+│ ▸ Storage  fullest 67%              │ 4  backup            the nightly backup, now: live (no restart, ~25s), checked,… │                                     │
+│                                     │ 5  preflight         can the tools do their job? tools, flk, mounts, space, RCO… │                                     │
+│ ▸ Podman  36 images                 │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
+│                                     │ 7  whitelist         let a player in: type their name (RCON)                     │                                     │
 │ ▸ Services  4 running               │                                                                                  │                                     │
 │                                     │ boot it                                                                          │                                     │
 │                                     │ not now: already running                                                         │                                     │

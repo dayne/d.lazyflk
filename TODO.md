@@ -60,22 +60,31 @@ tick coming back by itself after the check recovered.
 - [ ] Not done: under `--read-only` the menus are off altogether, so
   check now isn't offered there (the palette's `check` is).
 
-### Sprint 3: small wins (lazyflk 0.3.0)
+### Sprint 3: small wins (lazyflk 0.3.0; done 2026-12-05)
 
-- [ ] Logs: "this boot" (`flk logs -i ID --boot`).
-- [ ] Machine: root disk size on the Overview, "extend root disk"
-  (`flk machine extend`); a note when a running machine boots a newer
-  kernel at its next start (the fixtures have a real case: the test app
-  booted 6.18.62+, minecraft-flk still runs the one before).
-- [ ] ssh mounts on the app Overview with their state; unmount.
-- [ ] Releases and Config: where a release was sent from, its kernel,
-  `before_roll` beside `preflight`, "skip before_roll" in deploy's form;
-  the type of each check (exec, udp, disk).
-- [ ] Backups: "current as of" for a backup a later `--if-changed` run
-  confirmed; `backup.skipped` in Events; "restore from another app" on
-  the volume menu.
-- [ ] `l` from a failed deploy's event or job opens its build log, and
-  an older release's log can be picked (left over from 2026-11-11).
+Checked live on two test apps (`flkt-lazyflk-s3`, `-s3b`, since
+destroyed): the boot's log, a mount shown and unmounted, the root disk
+grown from 527MB to 2GB with a restart, a restore from the other app.
+- [x] Logs: `b` this boot (`flk logs -i ID --boot -f`), from its first
+  line; a boot past 20000 lines keeps its first 5000 and its newest.
+- [x] Machine: root disk on the Overview, `g` extend root disk; the
+  kernel, with a note when a running machine boots another at its next
+  start (the fixtures' minecraft-flk is a real case).
+- [x] ssh mounts on the app's and machine's Overview (`flk ssh mounts
+  --json`, every 15s while an Overview shows: no event says a mount
+  changed); app menu `M` unmount.
+- [x] Releases: origin and kernel. Config: each check's kind and
+  interval, `preflight` / `before_roll`, `log_max_mb`. Deploy's form:
+  skip before_roll.
+- [x] Backups: "current as of"; `backup.skipped` shows in Events as any
+  event does. `F` restore from another app, on the volume menu and the
+  app's (an app without volumes has no volume to open a menu on).
+- [x] `B` build log picks a release's log; `l` on a failed deploy's
+  output opens the newest build's. Not from an event: the Events tabs
+  are lists without a cursor.
+- [ ] Coming in flk (its `local-deploy-hooks` branch): `local_before` /
+  `local_after` in `config show` and `flk deploy --no-local-hooks`; show
+  them beside preflight and before_roll when the fixtures have them.
 
 ### Sprint 4: setup (lazyflk 0.4.0)
 

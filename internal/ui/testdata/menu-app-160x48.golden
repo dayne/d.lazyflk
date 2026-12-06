@@ -4,35 +4,35 @@
 │   ● polar-river-2416 ✔                 │ release v13 (of 13) · 2026-11-21 04:56Z                                                                             │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10                                                                        │
-│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v13                                                                       │
-│   ● mellow-aurora-7882              ┌ minecraft-flk ─ actions ─────────────────────────────────────────────────────────┐                                     │
-│   ▢ world 40GB (external)           │ d  deploy            build the image and roll machines to a new release          │                                     │
-│   ⇄ tcp/25565 udp/19132 tcp/19132   │ r  roll back         back to an older release's image and config, rolled out li… │                                     │
-│ ▾ mqtt-flk  1/1 ●                   │ B  build log         the newest build's output, failed or not (flk releases log) │                                     │
-│   ● hidden-comet-2020               │ K  check build       build the image and say how it would boot, and what flk wa… │                                     │
-│   ▢ mqttdata 1GB                    │ s  start             all running                                                 │                                     │
-│   ⇄ 10.47.11.3: tcp/1883            │ S  stop              stop every machine gracefully; they stay stopped, also aft… │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ R  restart           stop and boot every machine, one at a time                  │                                     │
-│   ● frosty-river-2714               │ c  scale             set the number of machines                                  │                                     │
-│   ▢ vsdata 40GB (external)          │ u  resume            nothing to resume                                           │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ p  stop all          stop its running machines for now: they stay meant to run,… │                                     │
-│ ▸ gate-flk  stopped                 │ e  set secret        set a secret; the value goes to flk on stdin, never on the… │                                     │
-│ ▸ ncm  stopped                      │ U  unset secret      no secrets                                                  │                                     │
-│ ▸ opencode-sandbox  stopped         │ n  new volume        create a volume for [[mounts]] source = NAME                │                                     │
-│ ▸ valheim-flk  stopped              │ i  import volume     register an existing ext4 image; flk never deletes it       │                                     │
-│                                     │ b  back up           copy all of minecraft-flk's volumes to the backup dir, the… │                                     │
-│ Host                                │ l  logs              follow all its machines' console output                     │                                     │
-│   health ✔                          │ E  edit flk.toml     open it in your editor; then Config shows how flk reads it… │                                     │
-│                                     │ A  edit app actions  this menu's own commands for the app: .lazyflk.toml next t… │                                     │
-│ ▸ Storage  fullest 67%              │ D  destroy app       delete the app, its machines, releases and volumes          │                                     │
-│                                     │ C  check now         run the [checks] of its running machines now and show what… │                                     │
-│ ▸ Podman  36 images                 │ 1  who               who's online (RCON)                                         │                                     │
-│                                     │ 2  say               broadcast a message to the players (RCON)                   │                                     │
-│ ▸ Services  4 running               │ 3  save              write the world to disk now and wait until it's saved       │                                     │
-│                                     │ 4  backup            the nightly backup, now: live (no restart, ~25s), checked,… │                                     │
-│                                     │ 5  preflight         can the tools do their job? tools, flk, mounts, space, RCO… │                                     │
-│                                     │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
-│                                     │ 7  whitelist         let a player in: type their name (RCON)                     │                                     │
+│ ▾ minecraft-flk  1/1 ●              ┌ minecraft-flk ─ actions ─────────────────────────────────────────────────────────┐                                     │
+│   ● mellow-aurora-7882              │ d  deploy                    build the image and roll machines to a new release  │                                     │
+│   ▢ world 40GB (external)           │ r  roll back                 back to an older release's image and config, rolle… │                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132   │ B  build log                 a build's output, failed or not: the newest, or a … │                                     │
+│ ▾ mqtt-flk  1/1 ●                   │ K  check build               build the image and say how it would boot, and wha… │                                     │
+│   ● hidden-comet-2020               │ s  start                     all running                                         │                                     │
+│   ▢ mqttdata 1GB                    │ S  stop                      stop every machine gracefully; they stay stopped, … │                                     │
+│   ⇄ 10.47.11.3: tcp/1883            │ R  restart                   stop and boot every machine, one at a time          │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ c  scale                     set the number of machines                          │                                     │
+│   ● frosty-river-2714               │ u  resume                    nothing to resume                                   │                                     │
+│   ▢ vsdata 40GB (external)          │ p  stop all                  stop its running machines for now: they stay meant… │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ e  set secret                set a secret; the value goes to flk on stdin, neve… │                                     │
+│ ▸ gate-flk  stopped                 │ U  unset secret              no secrets                                          │                                     │
+│ ▸ ncm  stopped                      │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
+│ ▸ opencode-sandbox  stopped         │ i  import volume             register an existing ext4 image; flk never deletes… │                                     │
+│ ▸ valheim-flk  stopped              │ b  back up                   copy all of minecraft-flk's volumes to the backup … │                                     │
+│                                     │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
+│ Host                                │ l  logs                      follow all its machines' console output             │                                     │
+│   health ✔                          │ E  edit flk.toml             open it in your editor; then Config shows how flk … │                                     │
+│                                     │ A  edit app actions          this menu's own commands for the app: .lazyflk.tom… │                                     │
+│ ▸ Storage  fullest 67%              │ D  destroy app               delete the app, its machines, releases and volumes  │                                     │
+│                                     │ C  check now                 run the [checks] of its running machines now and s… │                                     │
+│ ▸ Podman  36 images                 │ 1  who                       who's online (RCON)                                 │                                     │
+│                                     │ 2  say                       broadcast a message to the players (RCON)           │                                     │
+│ ▸ Services  4 running               │ 3  save                      write the world to disk now and wait until it's sa… │                                     │
+│                                     │ 4  backup                    the nightly backup, now: live (no restart, ~25s), … │                                     │
+│                                     │ 5  preflight                 can the tools do their job? tools, flk, mounts, sp… │                                     │
+│                                     │ 6  backup-check              what the backup needs (mc-preflight --for backup);… │                                     │
+│                                     │ 7  whitelist                 let a player in: type their name (RCON)             │                                     │
 │                                     │                                                                                  │                                     │
 │                                     │ build the image and roll machines to a new release                               │                                     │
 │                                     │ $ flk -a minecraft-flk deploy                                                    │                                     │

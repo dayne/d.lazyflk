@@ -40,6 +40,7 @@ type Target struct {
 	StateDir   string          // flk's state dir: volumes outside it are external
 	Help       *flk.Help       // flk's command table, for options newer flks have; nil until loaded
 	HostConfig *flk.HostConfig // Host: host.toml's settings (flk config show --host); nil until loaded
+	Mounts     []flk.SSHMount  // App, Machine: its directories mounted on the host (flk ssh mounts)
 }
 
 // has reports whether the flk in use takes an option (see flk.Help.HasOption).
@@ -201,9 +202,9 @@ func machineName(m flk.Machine) string {
 func For(t Target) []Action {
 	switch t.Kind {
 	case Machine:
-		return append(machineActions(t.App, t.Machine), checkNow(t)...)
+		return append(append(machineActions(t.App, t.Machine), extendRoot(t)...), checkNow(t)...)
 	case App:
-		return append(appActions(t), checkNow(t)...)
+		return append(append(appActions(t), unmount(t)...), checkNow(t)...)
 	case Volume:
 		return volumeActions(t)
 	case Ports:
@@ -212,6 +213,103 @@ func For(t Target) []Action {
 		return append(hostActions(t), checkNow(t)...)
 	}
 	return nil
+}
+
+// buildLogs are the builds whose log flk still has, for the build log
+// form: "newest build" first, then each release, newest first, with what
+// flk releases log takes for it (vN, or a failed build's file name).
+func buildLogs(rels []flk.Release) (choices []string, ref map[string]string) {
+	choices, ref = []string{"newest build"}, map[string]string{}
+	sorted := append([]flk.Release(nil), rels...)
+	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Version > sorted[j].Version })
+	for _, r := range sorted {
+		if r.BuildLog == "" {
+			continue
+		}
+		label, arg := fmt.Sprintf("v%d", r.Version), fmt.Sprintf("v%d", r.Version)
+		if r.Failed() {
+			label, arg = label+" (failed)", filepath.Base(r.BuildLog)
+		}
+		if _, dup := ref[label]; dup {
+			continue
+		}
+		choices, ref[label] = append(choices, label), arg
+	}
+	return choices, ref
+}
+
+// extendRoot grows a machine's root disk (flk machine extend, flk 0.4.0):
+// for a / that filled up after the boot. It lasts until the next deploy.
+func extendRoot(t Target) []Action {
+	if t.Help == nil || !t.Help.Has(flk.FeatExtend) {
+		return nil
+	}
+	a, m := t.App, t.Machine
+	now := 0
+	if m.RootDiskMB != nil {
+		now = (*m.RootDiskMB + 1023) / 1024
+	}
+	act := Action{Key: "g", Label: "extend root disk", Help: "grow its / (grow only): for a root disk that filled up; lasts until the next deploy (flk machine extend)",
+		Confirm: Ask, Long: true,
+		Fields: []Field{{Name: "size", Label: "new size GB", Default: strconv.Itoa(now + 1), Required: true, Number: true,
+			Help: "sparse: the new room takes host disk only as it's used"}},
+		check: func(v map[string]string) string {
+			if n, err := strconv.Atoi(strings.TrimSpace(v["size"])); err == nil && m.RootDiskMB != nil && n*1024 <= *m.RootDiskMB {
+				return fmt.Sprintf("it is %dMB now: grow only", *m.RootDiskMB)
+			}
+			return ""
+		},
+		build: func(v map[string]string) Command {
+			size := strings.TrimSpace(v["size"])
+			args := app(a, "machine", "extend", machineRef(m), "--size", size)
+			warn := fmt.Sprintf("Grows the root disk of %s to %sGB. Files on / are kept.", machineName(m), size)
+			if m.RootDiskMB != nil {
+				warn = fmt.Sprintf("Grows the root disk of %s from %dMB to %sGB. Files on / are kept.", machineName(m), *m.RootDiskMB, size)
+			}
+			if m.Started() {
+				args = append(args, "--restart")
+				warn += " It is running: flk stops it for this and starts it again (--restart)."
+			}
+			return Command{Args: args, Warn: warn + " The next deploy or rollback starts from the release's image again: for room on every deploy, raise [flk] rootfs_extra_mb in flk.toml."}
+		}}
+	if m.ShouldRun() {
+		act.Disabled = "it should be running but isn't: start it first, or stop it"
+	}
+	return []Action{act}
+}
+
+// unmount takes away a directory of the app's machines that flk ssh
+// mount put on the host (flk 0.5.0). Offered while there is one; making
+// a mount stays on the command line (it needs a path and a directory).
+func unmount(t Target) []Action {
+	if len(t.Mounts) == 0 {
+		return nil
+	}
+	a := t.App
+	var dirs []string
+	for _, mt := range t.Mounts {
+		dirs = append(dirs, mt.Dir)
+	}
+	if len(dirs) > 1 {
+		dirs = append(dirs, "all of them")
+	}
+	return []Action{{Key: "M", Label: "unmount", Help: "take a mounted directory of its machine off the host (flk ssh unmount); the directory stays, empty",
+		Confirm: Ask,
+		Fields: []Field{{Name: "dir", Label: "mounted at", Choices: dirs},
+			{Name: "force", Label: "if busy", Choices: []string{"refuse", "detach anyway"}, Help: "detach anyway: also when something has files open there (--force)"}},
+		build: func(v map[string]string) Command {
+			args := app(a, "ssh", "unmount")
+			what := v["dir"]
+			if what == "all of them" {
+				args, what = append(args, "--all"), "every mount of "+a.Name
+			} else {
+				args = append(args, what)
+			}
+			if v["force"] == "detach anyway" {
+				args = append(args, "--force")
+			}
+			return Command{Args: args, Warn: "Unmounts " + what + ". Nothing in the machine changes; whatever has files open there loses them."}
+		}}}
 }
 
 // CheckExits is what flk check's exit status 2 means: it ran, and a check
@@ -361,16 +459,35 @@ func appActions(t Target) []Action {
 				args = append(args, "--no-backup")
 				warn += " No before-deploy backup of its volumes (--no-backup): roll back can't take the data back to before this deploy."
 			}
+			if v["before_roll"] == "skip it" {
+				args = append(args, "--no-before-roll")
+				warn += " The app's [deploy] before_roll command isn't run (--no-before-roll)."
+			}
 			return withChecks(Command{Args: args, Warn: warn}, v)
 		}}
 	if t.has("--no-backup", "deploy") { // flk R1
 		deploy.Fields = append(deploy.Fields, Field{Name: "backup", Label: "backup first", Choices: []string{"as configured", "skip it"},
 			Help: "with [flk.backup] before_deploy, volumes are backed up first and a failed backup stops the deploy; skip it: deploy without (--no-backup)"})
 	}
-	// flk c4afa65: the newest build's whole output, failed or not (what to
-	// read after a failed deploy). It opens in the log viewer.
-	buildLog := Action{Key: "B", Label: "build log", Help: "the newest build's output, failed or not (flk releases log)",
+	if t.has("--no-before-roll", "deploy") { // flk after 0.8.0
+		deploy.Fields = append(deploy.Fields, Field{Name: "before_roll", Label: "before_roll", Choices: []string{"as configured", "skip it"},
+			Help: "with [deploy] before_roll, that command runs once the image is built and can stop the deploy before a machine is touched; skip it: --no-before-roll"})
+	}
+	// flk c4afa65: a build's whole output, failed or not (what to read
+	// after a failed deploy). It opens in the log viewer: the newest
+	// build's, or one picked from the releases whose log flk still has.
+	buildLog := Action{Key: "B", Label: "build log", Help: "a build's output, failed or not: the newest, or a release's (flk releases log)",
 		View: ViewLogs, Logs: &Command{Args: app(a, "releases", "log")}}
+	if which, refs := buildLogs(t.Releases); len(which) > 1 {
+		buildLog.Fields = []Field{{Name: "which", Label: "build", Choices: which, Help: "newest first; flk keeps the logs of the kept releases and the last few failures"}}
+		buildLog.build = func(v map[string]string) Command {
+			args := app(a, "releases", "log")
+			if ref := refs[v["which"]]; ref != "" {
+				args = append(args, ref)
+			}
+			return Command{Args: args, Read: true}
+		}
+	}
 	// flk 2ca82f0: what a deploy would build and how it would boot, with
 	// flk's warnings, and no release or machine touched.
 	checkBuild := Action{Key: "K", Label: "check build", Help: "build the image and say how it would boot, and what flk warns about; no release, no machine touched (flk build)",
@@ -476,6 +593,11 @@ func appActions(t Target) []Action {
 			}},
 		unset,
 		volumeCreate(t, ""), volumeImport(a), backup(t, nil),
+	)
+	if t.Help != nil && t.Help.Has(flk.FeatRestoreFromApp) { // an app without volumes can take one too
+		acts = append(acts, restoreFromApp(a, ""))
+	}
+	acts = append(acts,
 		Action{Key: "l", Label: "logs", Help: "follow all its machines' console output", View: ViewLogs},
 		edit, editActions,
 		destroy,
@@ -927,6 +1049,9 @@ func volumeActions(t Target) []Action {
 		}}
 
 	acts := []Action{browse, backup(t, &v), verify, cp, restore, restoreAs, extend, move}
+	if t.Help != nil && t.Help.Has(flk.FeatRestoreFromApp) {
+		acts = append(acts, restoreFromApp(a, v.Name))
+	}
 	if t.Help != nil && t.Help.HasCommand("files", "chown") {
 		acts = append(acts, owner)
 	}
@@ -1164,6 +1289,46 @@ func HostSettings(t Target, first string) (Action, bool) {
 		return Command{Args: append([]string{"config", "set"}, set...), Warn: "Writes " + hc.File + "." + check + ports}
 	}
 	return act, true
+}
+
+// restoreFromApp copies another app's backup into a new volume of this
+// app (flk volumes restore NAME --from-app APP --as NEW): a restore drill
+// in a trial app. The other app isn't touched, and may be gone.
+func restoreFromApp(a flk.App, name string) Action {
+	return Action{Key: "F", Label: "restore from another app", Help: "copy another app's backup into a new volume of this app: a restore drill; that app isn't touched",
+		Confirm: Ask, Long: true,
+		Fields: []Field{{Name: "from", Label: "from app", Required: true, Help: "the app whose backup it is (it may be an app that's gone)"},
+			{Name: "volume", Label: "its volume", Default: name, Required: true, Help: "the volume's name in that app"},
+			{Name: "backup", Label: "backup", Help: "a file name from that app's backups, or part of it (its date); empty: the latest"},
+			{Name: "as", Label: "new volume", Help: "its name here (empty: the same name); if it's a [[mounts]] source, the next machine that needs one may attach it"}},
+		check: func(val map[string]string) string {
+			from, as := strings.TrimSpace(val["from"]), strings.TrimSpace(val["as"])
+			switch {
+			case from == a.Name:
+				return "that is this app: a volume's restore as new (a) copies its own backups"
+			case as != "" && !volumeNameRE.MatchString(as):
+				return "volume names: up to 30 lowercase letters, digits, underscores"
+			}
+			here := or(as, strings.TrimSpace(val["volume"]))
+			for _, x := range a.Volumes {
+				if x.Name == here {
+					return a.Name + " already has a volume " + here + ": give the new one another name"
+				}
+			}
+			return ""
+		},
+		build: func(val map[string]string) Command {
+			from, vol, as := strings.TrimSpace(val["from"]), strings.TrimSpace(val["volume"]), strings.TrimSpace(val["as"])
+			args := app(a, "volumes", "restore", vol)
+			if b := strings.TrimSpace(val["backup"]); b != "" {
+				args = append(args, b)
+			}
+			args = append(args, "--from-app", from)
+			if as != "" {
+				args = append(args, "--as", as)
+			}
+			return Command{Args: args, Warn: fmt.Sprintf("Copies %s's backup of %s into a new, unattached volume %s of %s. Nothing stops, and %s isn't touched.", from, vol, or(as, vol), a.Name, from)}
+		}}
 }
 
 var ownerRE = regexp.MustCompile(`^[0-9]+(:[0-9]+)?$`)

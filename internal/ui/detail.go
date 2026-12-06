@@ -75,6 +75,9 @@ func (m *Model) appOverview(a flk.App) []string {
 	if len(a.Secrets) > 0 {
 		out = append(out, styleLabel.Render("secrets")+" "+strings.Join(a.Secrets, " "))
 	}
+	for _, mt := range m.mounts(a.Name, "") {
+		out = append(out, styleLabel.Render("mounted")+" "+mountText(mt))
+	}
 	if probs := appProblems(a, m.hc.NextSteps); len(probs) > 0 {
 		out = append(out, "")
 		for _, p := range probs {
@@ -107,6 +110,12 @@ func (m *Model) machineOverview(a flk.App, mc flk.Machine) []string {
 		field("release", fmt.Sprintf("v%d", mc.Release)),
 		field("ip", mc.IP+portSuffix(mc.InternalPort)),
 		field("size", size(mc.CPUs, mc.MemoryMB)+hugePages(mc.HugePages)),
+	}
+	if mc.RootDiskMB != nil {
+		out = append(out, field("root disk", fmt.Sprintf("%dMB", *mc.RootDiskMB)+styleDim.Render(" (g in its menu grows it, until the next deploy)")))
+	}
+	if k := m.kernelText(mc); k != "" {
+		out = append(out, field("kernel", k))
 	}
 	out = append(out, m.liveLines(mc)...)
 	if r := mc.Restart; r != nil {
@@ -146,7 +155,41 @@ func (m *Model) machineOverview(a flk.App, mc flk.Machine) []string {
 		}
 		out = append(out, field(label, name+" → "+mt.Destination))
 	}
+	out = append(out, mountLines(m.mounts(a.Name, mc.ID))...)
 	return append(out, field("created", when(mc.CreatedAt)), field("updated", when(mc.UpdatedAt)))
+}
+
+// hostKernel is the guest kernel machines boot from now on (flk 0.7.0):
+// from flk's context, else from the doctor.
+func (m *Model) hostKernel() *flk.Kernel {
+	if k := m.hc.Flk.Kernel; k != nil {
+		return k
+	}
+	if d, ok := m.doctor(); ok {
+		return d.Kernel
+	}
+	return nil
+}
+
+// kernelText is the kernel a machine's latest boot ran, and, for a
+// running one, whether the host has another since: it boots that one at
+// its next start. "" from a flk that doesn't record kernels.
+func (m *Model) kernelText(mc flk.Machine) string {
+	if mc.Kernel == nil || mc.Kernel.Version == "" {
+		return ""
+	}
+	s := mc.Kernel.Version
+	if host := m.hostKernel(); host != nil && host.SHA256 != "" && mc.Kernel.SHA256 != "" && host.SHA256 != mc.Kernel.SHA256 {
+		next := "the host has " + or(host.Version, "another") + " now"
+		if host.Version == mc.Kernel.Version {
+			next = "the host has another build of it now"
+		}
+		if mc.Started() {
+			return s + styleDim.Render(" · "+next+": it boots that at its next start")
+		}
+		return s + styleDim.Render(" at its last boot · "+next)
+	}
+	return s
 }
 
 // hugePages notes guest memory backed by huge pages ([[vm]] huge_pages).
@@ -206,7 +249,10 @@ func (m *Model) volumeOverview(a flk.App, v flk.Volume) []string {
 		out = append(out, field("", styleDim.Render("external: outside flk's state dir")))
 	}
 	out = append(out, field("attached", attached), field("created", when(v.CreatedAt)))
-	if v.RestoredFrom != "" {
+	switch {
+	case v.RestoredFrom != "" && v.RestoredFromApp != "":
+		out = append(out, field("restored", "from "+v.RestoredFrom+" of "+v.RestoredFromApp+styleDim.Render(" (another app's backup)")))
+	case v.RestoredFrom != "":
 		out = append(out, field("restored", "from "+v.RestoredFrom))
 	}
 	if v.OwnerFromImage {
