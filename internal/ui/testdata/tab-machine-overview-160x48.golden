@@ -4,27 +4,27 @@
 │   ● polar-river-2416 ✔                 │ id        225d58f615e7e6                                                                                            │
 │   ▢ endata 10GB (external)             │ name      mellow-aurora-7882                                                                                        │
 │   ⇄ 10.47.11.3: udp/15637              │ state     ● started                                                                                                 │
-│ ▾ minecraft-flk  1/1 ●                 │ release   v13                                                                                                       │
-│   ● mellow-aurora-7882                 │ ip        172.30.0.10:25565                                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │ release   v14                                                                                                       │
+│   ● mellow-aurora-7882 ✔               │ ip        172.30.0.10:25565                                                                                         │
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
-│ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.56+ · the host has 6.18.62+ now: it boots that at its next start                                     │
+│ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
 │   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    10822MB used of 11264MB                                                                                   │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        3d 13h                                                                                                    │
-│ ▾ vintagestory-flk  1/1 ●              │ pid       2941473 (firecracker)                                                                                     │
+│   ▢ mqttdata 1GB                       │ memory    9477MB used of 11264MB                                                                                    │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        27m                                                                                                       │
+│ ▾ vintagestory-flk  1/1 ●              │ pid       3579216 (firecracker)                                                                                     │
 │   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ vsdata 40GB (external)             │ checks    – port   not run since this boot · tcp · at deploys and check now (C)                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           – ready  not run since this boot · log · at deploys and check now (C)                                     │
-│ ▸ gate-flk  stopped                    │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
-│ ▸ ncm  stopped                         │           udp/19132 → 10.47.11.3:19132                                                                              │
-│ ▸ opencode-sandbox  stopped            │           tcp/19132 → 10.47.11.3:19132                                                                              │
-│ ▸ valheim-flk  stopped                 │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
-│                                        │ volumes   world → /server                                                                                           │
-│ Host                                   │ created   2026-10-12 05:01Z                                                                                         │
-│   health ✔                             │ updated   2026-12-02 15:23Z                                                                                         │
-│                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 26m · tcp · every 5m, last 1m ago                                                  │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 26m · disk · every 1h, last 26m ago                                                │
+│ ▸ gate-flk  stopped                    │           ✔ port     passing for 26m · tcp · every 5m, last 1m ago                                                  │
+│ ▸ ncm  stopped                         │           ✔ ready    passed 26m ago · log · at deploys and check now (C)                                            │
+│ ▸ opencode-sandbox  stopped            │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
+│ ▸ valheim-flk  stopped                 │           udp/19132 → 10.47.11.3:19132                                                                              │
+│                                        │           tcp/19132 → 10.47.11.3:19132                                                                              │
+│ Host                                   │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
+│   health ✔                             │ volumes   world → /server                                                                                           │
+│                                        │ created   2026-10-12 05:01Z                                                                                         │
+│ ▸ Storage  fullest 67%                 │ updated   2026-12-06 06:02Z                                                                                         │
 │                                        │                                                                                                                     │
 │ ▸ Podman  36 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │

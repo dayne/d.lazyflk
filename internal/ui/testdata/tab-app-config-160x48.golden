@@ -5,30 +5,32 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ E edits flk.toml in your editor; d deploys it                                                                       │
 │ ▾ minecraft-flk  1/1 ●                 │                                                                                                                     │
-│   ● mellow-aurora-7882                 │ checks    ready: log line "Run /geyser help for help" within 300s                                                   │
-│   ▢ world 40GB (external)              │           port: tcp :25565 within 300s                                                                              │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
-│ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
-│   ● hidden-comet-2020                  │ {                                                                                                                   │
-│   ▢ mqttdata 1GB                       │   "file": "/home/dayne/minecraft.flk/flk.toml",                                                                     │
-│   ⇄ 10.47.11.3: tcp/1883               │   "parsed": {                                                                                                       │
-│ ▾ vintagestory-flk  1/1 ●              │     "app": "minecraft-flk",                                                                                         │
-│   ● frosty-river-2714                  │     "kill_timeout": 120,                                                                                            │
-│   ▢ vsdata 40GB (external)             │     "build": {                                                                                                      │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │       "dockerfile": "Dockerfile"                                                                                    │
-│ ▸ gate-flk  stopped                    │     },                                                                                                              │
-│ ▸ ncm  stopped                         │     "env": {                                                                                                        │
-│ ▸ opencode-sandbox  stopped            │       "TZ": "America/Anchorage",                                                                                    │
-│ ▸ valheim-flk  stopped                 │       "MC_HEAP": "8G",                                                                                              │
-│                                        │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
-│ Host                                   │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
-│   health ✔                             │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
+│   ● mellow-aurora-7882 ✔               │ checks    ready: log line "Run /geyser help for help" within 300s                                                   │
+│   ▢ world 40GB (external)              │           port: tcp :25565 within 300s, then every 5m                                                               │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │           bedrock: tcp :19132 within 300s, then every 5m                                                            │
+│ ▾ mqtt-flk  1/1 ●                      │           disk: disk /server under 85% within 300s, then every 1h                                                   │
+│   ● hidden-comet-2020                  │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
+│   ▢ mqttdata 1GB                       │                                                                                                                     │
+│   ⇄ 10.47.11.3: tcp/1883               │ {                                                                                                                   │
+│ ▾ vintagestory-flk  1/1 ●              │   "file": "/home/dayne/minecraft.flk/flk.toml",                                                                     │
+│   ● frosty-river-2714                  │   "parsed": {                                                                                                       │
+│   ▢ vsdata 40GB (external)             │     "app": "minecraft-flk",                                                                                         │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     "kill_timeout": 120,                                                                                            │
+│ ▸ gate-flk  stopped                    │     "build": {                                                                                                      │
+│ ▸ ncm  stopped                         │       "dockerfile": "Dockerfile"                                                                                    │
+│ ▸ opencode-sandbox  stopped            │     },                                                                                                              │
+│ ▸ valheim-flk  stopped                 │     "env": {                                                                                                        │
+│                                        │       "TZ": "America/Anchorage",                                                                                    │
+│ Host                                   │       "MC_HEAP": "8G",                                                                                              │
+│   health ✔                             │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
+│                                        │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
+│ ▸ Storage  fullest 67%                 │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
 │                                        │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
-│ ▸ Storage  fullest 67%                 │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
+│ ▸ Podman  36 images                    │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
 │                                        │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
-│ ▸ Podman  36 images                    │       "RESTART_DELAY": "10",                                                                                        │
+│ ▸ Services  4 running                  │       "RESTART_DELAY": "10",                                                                                        │
 │                                        │       "MAX_RESTARTS": "5",                                                                                          │
-│ ▸ Services  4 running                  │       "RESTART_WINDOW": "600",                                                                                      │
+│                                        │       "RESTART_WINDOW": "600",                                                                                      │
 │                                        │       "STOP_TIMEOUT": "100"                                                                                         │
 │                                        │     },                                                                                                              │
 │                                        │     "restart": [                                                                                                    │
@@ -38,9 +40,7 @@
 │                                        │       }                                                                                                             │
 │                                        │     ],                                                                                                              │
 │                                        │     "flk": {                                                                                                        │
-│                                        │       "backup": {                                                                                                   │
-│                                        │         "mode": "live",                                                                                             │
-│                                        │ … 151 more (pgdn)                                                                                                   │
+│                                        │ … 187 more (pgdn)                                                                                                   │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

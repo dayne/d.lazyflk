@@ -21,6 +21,7 @@ const (
 	FeatRestoreFromApp = "volumes restore --from-app"
 	FeatBackupIfNew    = "volumes backup --if-changed"
 	FeatNoBeforeRoll   = "deploy --no-before-roll"
+	FeatNoLocalHooks   = "deploy --no-local-hooks"
 )
 
 var features = map[string]Feature{
@@ -32,6 +33,7 @@ var features = map[string]Feature{
 	FeatRestoreFromApp: {Path: []string{"volumes", "restore"}, Option: "--from-app"},
 	FeatBackupIfNew:    {Path: []string{"volumes", "backup"}, Option: "--if-changed"},
 	FeatNoBeforeRoll:   {Path: []string{"deploy"}, Option: "--no-before-roll"},
+	FeatNoLocalHooks:   {Path: []string{"deploy"}, Option: "--no-local-hooks"},
 }
 
 // lastRelease is the newest flk release when the features above were

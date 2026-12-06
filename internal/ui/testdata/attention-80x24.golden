@@ -2,12 +2,12 @@
 │ Apps                       │ minecraft-flk                                   │
 │ ▾ minecraft-flk  0/1 ○ !   │  Overview  Logs  Events  Ports  Volumes ›       │
 │   ! mellow-aurora-7882     │                                                 │
-│   ▢ world 40GB (external)  │ release v13 (of 13) · 2026-11-21 04:56Z         │
+│   ▢ world 40GB (external)  │ release v14 (of 14) · 2026-12-06 05:22Z         │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ enshrouded-flk  1/1 ●    │ machine 225d58f615e7e6 ! stopped, should be     │
 │ ▸ mqtt-flk  1/1 ●          │   started 172.30.0.10                           │
-│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 · 4 cpus · 11264MB · v13   │
-│ ▸ gate-flk  stopped        │   cpu 2% · 10822MB used · up 3d 13h             │
+│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 · 4 cpus · 11264MB · v14   │
+│ ▸ gate-flk  stopped        │   cpu 2% · 9477MB used · up 27m                 │
 │ ▸ ncm  stopped             │                                                 │
 │ ▸ opencode-sandbox  stopp… │ ports  tcp/25565 → 10.47.11.3:25565             │
 │ ▸ valheim-flk  stopped     │ … 14 more (pgdn)                                │

@@ -1,6 +1,6 @@
 # Fixtures
 
-Real output from the reference host (flk 0.8.0 plus, commit 7a0b563, 2026-12-05:
+Real output from the reference host (flk 0.8.0 plus, commit 9420297, 2026-12-05:
 eight apps, four of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
@@ -39,6 +39,7 @@ digests only.
 | events.txt | `flk events --all --json -n 60` at flk c0a98f4 (JSON lines; mostly the flk session's test apps). The fake serves it for any `events` command |
 | events-host.txt | `flk events --all --json -n 100000 \| grep '"type":"host\.'` at flk 7a0b563: the host's own events (their `app` is null). The fake serves them after events.txt |
 | status-, context-, config-, releases-flkt-lazyflk-s1.json, check-failing.json, ssh-mounts.json | `flk -a flkt-lazyflk-s1 status --json`, `context --json`, `config show --json`, `releases --json`, `check --json` (exit 2) and `flk ssh mounts --json` at flk 7a0b563: a test app (tests/apps/sftp with a volume and four checks, since destroyed) with its exec check failing (`flk exec -- touch /tmp/sick`) and /home/dev mounted. The fake serves check-failing.json for any app's `check --json` |
+| config-flkt-lazyflk-s5.json | `flk -a flkt-lazyflk-s5 config show --json` at flk 9420297: a test app (tests/apps/hello, since destroyed) whose flk.toml has `[deploy] preflight`, `local_before` and `local_after`. The fake serves it for that name |
 | check-passing.json, check-stopped.json | the same app's `check --json` before the check failed, and with its machine stopped (every row skipped) |
 | check-host.json | `flk check --host --json`: the host's checks as rows (it keeps what it finds, like the timer's run every 5 minutes, so capture.sh leaves it out) |
 | logs-boot.txt | `flk -a flkt-lazyflk-s1 logs -i ID --boot --no-tail`: the machine's log from its boot line on. The fake serves it for any `logs --boot` |

@@ -256,7 +256,7 @@
     },
     {
       "name": "deploy",
-      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup] [--no-preflight] [--no-before-roll]",
+      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup] [--no-preflight] [--no-before-roll] [--no-local-hooks]",
       "summary": "Build the image and roll machines to a new release",
       "options": [
         {
@@ -288,6 +288,12 @@
             "--no-before-roll"
           ],
           "description": "Skip the [deploy] before_roll command"
+        },
+        {
+          "switches": [
+            "--no-local-hooks"
+          ],
+          "description": "Skip the [deploy] local_before and local_after commands"
         }
       ],
       "json": false,
@@ -298,6 +304,7 @@
         "Without checks it waits up to 30s per machine for a tcp internal_port to accept connections, then warns but carries on. A udp one can't be waited for: add a [checks] type = \"udp\" (or \"log\") to have the deploy wait for the app.",
         "With [deploy] preflight = \"CMD\", the deploy first runs CMD on the host in the config's directory (env FLK_APP, FLK_RELEASE = the new version); a non-zero exit stops it before any backup or build, machines unchanged.",
         "With [deploy] before_roll = \"CMD\", it runs CMD the same way once the image is built, just before the first machine is touched (also FLK_IMAGE, the new image's tag): for what a long build may have changed, such as players joining. A non-zero exit stops the deploy with machines unchanged and no release; the image is kept, so the next deploy's build comes from the cache. `flk releases rollback` runs neither command.",
+        "With [deploy] local_before / local_after, those commands run on the host where flk deploy is typed (for an app on another host: here, not there), before anything else and once the deploy is over, however it ended (FLK_DEPLOY_RESULT = succeeded or failed). A failing local_before stops the deploy before it starts.",
         "Warns about flk.toml keys it doesn't know (typos).",
         "Volumes named in [[mounts]] must exist first: flk volumes create NAME --size 1 (one per machine).",
         "With [flk.backup] before_deploy, a backup that fails (its verify hook, say) stops the deploy and the machine starts again on its old release; --no-backup deploys without it. When the machine's release never passed its health checks, a failed verify only warns: there's nothing good on the volume to protect."
@@ -645,7 +652,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, peers",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
             "Examples: flk config set backup_dir=/mnt/backups   flk config set backup_keep=5   flk config set bind=10.0.0.5,10.0.0.6",
             "bind=A,B (a comma) writes a list; one address stays a string.",
             "For flk doctor and the host checks: disk_warn_percent (default 90) warns when a disk under flk's state or volumes is that full; backup_warn_days (unset: not checked) warns when a volume that has backups has none that recent, which is how a backup job that stopped shows.",
@@ -662,7 +669,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, peers. A key that isn't set is reported, not an error.",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name. A key that isn't set is reported, not an error.",
             "Checked like set before the file is replaced."
           ]
         }
@@ -970,7 +977,7 @@
         "A check with interval = \"5m\" in flk.toml is run on its own: flk-check.timer (sudo /home/dayne/flk/setup-host.sh) runs flk check --all --due every minute. A failing check is tried every minute until it passes again. flk doctor says when checks have an interval and the timer isn't running.",
         "Not counted as failures: a check that hasn't passed yet within its grace_period after a boot (starting), and a machine flk is stopping, restarting or has paused for a backup. Stopped machines are skipped.",
         "A log check is a fact of the boot: once its line is found it stays passed until the next boot. It reads the whole boot's console output, like flk logs --boot.",
-        "--json prints [{ app, machine, name, type, what, interval, ok, at, since, detail?, changed?, skipped? }]: ok is null with skipped (why it wasn't run or counted); changed is failed, recovered or passed when this run changed the result. Exit code 2 when a check it ran is failing.",
+        "--json prints [{ app, machine, name, type, what, interval, ok, at, since, detail?, changed?, skipped? }]: ok is null with skipped (a sentence: why it wasn't run or counted); changed is a word, or null when this run changed nothing: failed, recovered or passed (the boot's first pass) for an app's check, problem or recovered for a host row. Exit code 2 when a check it ran is failing.",
         "--host runs the host's checks, the ones flk doctor shows (bridge, units, the port helper, room on the disks, backups and their copies...), keeps each result, and sends an event when one changes: host.problem when a check starts to warn or fail, host.recovered when it passes again (the first run only takes stock). The timer's run (--all --due) includes them every 5 minutes, so a host that has the timer is watched without anyone running flk doctor. flk doctor and flk context look for themselves and send nothing.",
         "Host rows in --json have the same fields: name is the check's id (as in flk doctor --json), type \"host\", what its label, detail the fix, status pass, warn or fail; app and machine are null. ok is false, and the exit code 2, only for a failure: a warning is an optional thing that's off, as in flk doctor."
       ]
@@ -1949,7 +1956,7 @@
       "default": null,
       "flk_only": false,
       "read": true,
-      "doc": "[deploy] preflight and before_roll."
+      "doc": "[deploy] preflight, before_roll, local_before and local_after."
     },
     {
       "key": "vm",
@@ -2100,6 +2107,26 @@
       "flk_only": true,
       "read": true,
       "doc": "A host command a deploy runs once the image is built, just before it touches the first machine, with FLK_APP, FLK_RELEASE and FLK_IMAGE; non-zero stops the deploy with machines unchanged."
+    },
+    {
+      "key": "deploy.local_before",
+      "table": "[deploy]",
+      "name": "local_before",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A command run where `flk deploy` was typed (not on the app's host, if that is another), before anything else; non-zero stops the deploy with nothing sent, built or changed."
+    },
+    {
+      "key": "deploy.local_after",
+      "table": "[deploy]",
+      "name": "local_after",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A command run where `flk deploy` was typed once the deploy is over, however it ended (also Ctrl-C), with FLK_DEPLOY_RESULT = succeeded or failed."
     },
     {
       "key": "vm.cpus",
@@ -3170,6 +3197,67 @@
       "flk_only": false,
       "read": false,
       "doc": "A fly.toml key: accepted, not used."
+    }
+  ],
+  "host_keys": [
+    {
+      "name": "backup_dir",
+      "type": "string",
+      "settable": true
+    },
+    {
+      "name": "backup_keep",
+      "type": "number",
+      "settable": true
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "settable": true
+    },
+    {
+      "name": "bind",
+      "type": "list",
+      "settable": true
+    },
+    {
+      "name": "backup_copy_to",
+      "type": "string",
+      "settable": true
+    },
+    {
+      "name": "backup_copy_keep",
+      "type": "number",
+      "settable": true
+    },
+    {
+      "name": "backup_copy_warn_days",
+      "type": "number",
+      "settable": true
+    },
+    {
+      "name": "backup_warn_days",
+      "type": "number",
+      "settable": true,
+      "min": 1,
+      "max": 3650
+    },
+    {
+      "name": "disk_warn_percent",
+      "type": "number",
+      "settable": true,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "settable": true
+    },
+    {
+      "name": "peers",
+      "type": "table",
+      "settable": false
     }
   ],
   "topics": {

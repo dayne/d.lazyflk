@@ -183,7 +183,7 @@ func TestEveryFixtureServed(t *testing.T) {
 	c.Help(ctx)
 	c.Logs(ctx, "minecraft-flk", "", 40)
 	if cs, err := c.ConfigShow(ctx, "minecraft-flk"); err != nil || cs.Warnings == nil || len(cs.Warnings) != 0 ||
-		len(cs.MachineConfig.Checks) != 2 || cs.MachineConfig.Checks[0].Type != "log" || cs.MachineConfig.Checks[1].Port != 25565 {
+		len(cs.MachineConfig.Checks) < 2 || cs.MachineConfig.Checks[0].Type != "log" || cs.MachineConfig.Checks[1].Port != 25565 {
 		t.Errorf("config show: %+v %v", cs, err)
 	}
 	if rs, err := c.Releases(ctx, "minecraft-flk"); err != nil || !rs[len(rs)-1].Current || !rs[len(rs)-1].Image || rs[len(rs)-1].Machines != 1 || rs[0].Image {
@@ -252,7 +252,8 @@ func TestEveryFixtureServed(t *testing.T) {
 		decodedBelow := map[string]bool{"df.txt": true, "events-host.txt": true, "events-test-app.txt": true, "backups-sample.json": true,
 			"backups-verified.json": true, "backups-pruned.json": true, "releases-warnings.json": true, "config-warnings.json": true,
 			"backups-skipped.json": true, "volumes-restored-from-app.json": true, "check-passing.json": true, "check-stopped.json": true,
-			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true}
+			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true,
+			"config-flkt-lazyflk-s5.json": true}
 		hostTool := strings.HasPrefix(name, "lazyflk-") || strings.HasPrefix(name, "podman-") || strings.HasPrefix(name, "journal-") ||
 			strings.HasPrefix(name, "lsblk") || name == "systemctl-show.txt" || name == "systemctl-show-sockets.txt" || name == "id-groups.txt" || name == "buildah-version.txt"
 		if !served[name] && !decodedBelow[name] && !hostTool {
@@ -419,9 +420,9 @@ func TestFieldsSinceFlk05(t *testing.T) {
 	if all := fixture[[]SSHMount](t, "ssh-mounts.json"); len(all) != 1 || all[0] != st.SSHMounts[0] {
 		t.Errorf("flk ssh mounts: %+v", all)
 	}
-	// a real machine whose checks only deploys run: nothing known, not failing
+	// a real machine, healthy on the day: whatever its checks, none failing
 	for name, c := range fixture[Status](t, "status-minecraft-flk.json").Machines[0].Checks {
-		if c.Failing() || c.Interval != nil {
+		if c.Failing() {
 			t.Errorf("minecraft-flk check %s: %+v", name, c)
 		}
 	}
@@ -471,6 +472,21 @@ func TestFieldsSinceFlk05(t *testing.T) {
 	}
 	if v := fixture[[]Volume](t, "volumes-restored-from-app.json"); len(v) != 1 || v[0].RestoredFromApp != "flkt-lazyflk-s1" || v[0].RestoredFrom == "" {
 		t.Errorf("restore --from-app: %+v", v)
+	}
+	// flk 14d3109: the deploy's commands of the host it is typed at
+	if h := fixture[ConfigShow](t, "config-flkt-lazyflk-s5.json"); h.LocalBefore != "echo before $FLK_APP >> hooks.log" ||
+		h.LocalAfter != "echo after $FLK_DEPLOY_RESULT >> hooks.log" || h.Preflight != "true" || h.BeforeRoll != nil {
+		t.Errorf("local hooks: %+v", h)
+	}
+	// flk 5e9745d: host.toml's keys with their types
+	hk := fixture[Help](t, "help-all.json")
+	keys := map[string]HostKey{}
+	for _, k := range hk.HostKeys {
+		keys[k.Name] = k
+	}
+	if p, d := keys["peers"], keys["disk_warn_percent"]; p.Type != "table" || p.Settable || d.Type != "number" || !d.Settable ||
+		d.Min == nil || *d.Min != 1 || d.Max == nil || *d.Max != 100 || keys["bind"].Type != "list" || !hk.Has(FeatNoLocalHooks) {
+		t.Errorf("host keys: %+v", hk.HostKeys)
 	}
 	cs := fixture[ConfigShow](t, "config-flkt-lazyflk-s1.json")
 	if ck := cs.MachineConfig.Checks; len(ck) != 4 || ck[1].Type != "exec" || ck[1].Interval == nil || *ck[1].Interval != 300 || ck[1].Command == nil ||

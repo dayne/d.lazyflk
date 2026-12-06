@@ -10,6 +10,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/dayne/d.lazyflk/internal/actions"
 	"github.com/dayne/d.lazyflk/internal/flk"
 	"github.com/dayne/d.lazyflk/internal/host"
 )
@@ -90,7 +91,7 @@ func (m *Model) tabSource(n node, tab string) *source {
 			return flkSource([]string{"-a", app, "secrets", "list", "--json"}, 15*time.Second,
 				func(ctx context.Context) ([]flk.Secret, error) { return c.Secrets(ctx, app) })
 		case "Config":
-			return m.textSource([]string{"-a", app, "config", "show", "--json"}, 15*time.Second)
+			return m.configSource(app)
 		case "Volumes":
 			if len(m.apps[n.app].Volumes) > 0 {
 				return m.backupSource(app)
@@ -138,6 +139,26 @@ func (m *Model) hostConfigSource() *source {
 }
 
 // releases is an app's releases if loaded, else nil.
+// configSource is an app's config as flk reads it (flk config show).
+func (m *Model) configSource(app string) *source {
+	return m.textSource([]string{"-a", app, "config", "show", "--json"}, 15*time.Second)
+}
+
+// localHooks are the app's [deploy] local_before / local_after, from its
+// config show; nil while that isn't in (or couldn't be read).
+func (m *Model) localHooks(app string) *actions.LocalHooks {
+	f := m.cache[m.configSource(app).cmd]
+	if f == nil {
+		return nil
+	}
+	text, _ := f.val.(string)
+	var cs flk.ConfigShow
+	if text == "" || json.Unmarshal([]byte(text), &cs) != nil {
+		return nil
+	}
+	return &actions.LocalHooks{Before: commandText(cs.LocalBefore), After: commandText(cs.LocalAfter)}
+}
+
 func (m *Model) releases(app string) []flk.Release {
 	if f := m.cache[m.releasesSource(app).cmd]; f != nil {
 		r, _ := f.val.([]flk.Release)
@@ -643,6 +664,13 @@ func configLines(text string, w int) []string {
 			if cmd := commandText(h.cmd); cmd != "" {
 				out = append(out, field("deploy", h.name+": "+cmd+styleDim.Render(" ("+h.when+"; a failure stops the deploy)")))
 			}
+		}
+		// the host flk deploy is typed at: for a deploy from lazyflk, this one
+		if cmd := commandText(cs.LocalBefore); cmd != "" {
+			out = append(out, field("deploy", "local_before: "+cmd+styleDim.Render(" (on the host flk deploy is typed at, first; a failure stops the deploy)")))
+		}
+		if cmd := commandText(cs.LocalAfter); cmd != "" {
+			out = append(out, field("deploy", "local_after: "+cmd+styleDim.Render(" (on that host, once the deploy is over, however it ended)")))
 		}
 		if mb := cs.MachineConfig.LogMaxMB; mb != nil {
 			out = append(out, field("log", fmt.Sprintf("console.log up to %.0fMB before it rotates ([flk] log_max_mb)", *mb)))

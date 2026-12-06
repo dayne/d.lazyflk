@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ enshrouded-flk                                                                                                      │
 │ ▾ minecraft-flk  1/1 ●                 │   v12    9.5G  running · current                                                                                    │
-│   ● mellow-aurora-7882                 │               built 2026-12-04 21:28Z · ce887f331943                                                                │
+│   ● mellow-aurora-7882 ✔               │               built 2026-12-04 21:28Z · ce887f331943                                                                │
 │   ▢ world 40GB (external)              │   v11    9.5G  older release                                                                                        │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │               built 2026-12-02 04:28Z · 2df71d41c2d5                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
@@ -38,8 +38,8 @@
 │                                        │               built 2026-11-11 00:36Z · 52ee2425a677                                                                │
 │                                        │                                                                                                                     │
 │                                        │ minecraft-flk                                                                                                       │
-│                                        │   v13    346M  running · current                                                                                    │
-│                                        │               built 2026-11-21 04:56Z · a05ae0cb8616                                                                │
+│                                        │   v14    346M  running · current                                                                                    │
+│                                        │               built 2026-12-06 05:22Z · 7eccffb8a66a                                                                │
 │                                        │ … 16 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │

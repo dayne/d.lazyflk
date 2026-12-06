@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │   /data/valheim /data/vintagestory/flk                                                                              │
 │   ⇄ 10.47.11.3: udp/15637              │                                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │  67% ██████░░░░ /                                                                                                   │
-│   ● mellow-aurora-7882                 │      47G free of 147G                                                                                               │
+│   ● mellow-aurora-7882 ✔               │      47G free of 147G                                                                                               │
 │   ▢ world 40GB (external)              │      holds /home/dayne/.local/share/flk                                                                             │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │   2% ░░░░░░░░░░ /data/enshrouded                                                                                    │
@@ -31,13 +31,13 @@
 │ ▸ Services  4 running                  │ app                images   rootfs  volumes     logs external                                                       │
 │                                        │ enshrouded-flk        19G     9.6G        -      12M     236M                                                       │
 │                                        │ gate-flk             545M     261M      33M     148K        -                                                       │
-│                                        │ minecraft-flk        1.1G     380M        -     7.2M      21G                                                       │
-│                                        │ mqtt-flk             139M      51M      71M     5.4M        -                                                       │
+│                                        │ minecraft-flk        1.1G     367M        -     7.3M      21G                                                       │
+│                                        │ mqtt-flk             139M      51M      71M     5.5M        -                                                       │
 │                                        │ ncm                  2.9G     1.4G     420M      48K        -                                                       │
 │                                        │ opencode-sandbox     1.9G     1.7G     818M     300K        -                                                       │
 │                                        │ valheim-flk          6.6G     2.2G        -     316K      78M                                                       │
-│                                        │ vintagestory-flk     2.0G     688M        -      19M     9.5G                                                       │
-│                                        │ all                   34G      16G     1.3G      44M      31G                                                       │
+│                                        │ vintagestory-flk     2.0G     688M        -      20M     9.5G                                                       │
+│                                        │ all                   34G      16G     1.3G      45M      31G                                                       │
 │                                        │                                                                                                                     │
 │                                        │ backups   217G in /data/flk-backups                                                                                 │
 │                                        │ … 18 more (pgdn)                                                                                                    │

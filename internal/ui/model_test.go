@@ -77,10 +77,32 @@ func press(m *Model, keys ...string) {
 }
 
 func newDemo(fsys fs.FS) *Model {
-	return New(Options{Client: flk.New(flk.NewFake(fsys)), Disk: fixtureDisk, Demo: true,
+	m := New(Options{Client: flk.New(flk.NewFake(fsys)), Disk: fixtureDisk, Demo: true,
 		Host:       (&providers.Fake{FS: fsys, Files: providers.DemoFiles}).For,
 		AppActions: providers.DemoAppActions(fsys),
 		Providers:  []providers.Provider{providers.Storage{}, providers.Podman{Now: demoNow}, providers.Services{}}})
+	m.now = captureNow(fsys)
+	return m
+}
+
+// captureNow is the model's clock for the tests: a minute after the
+// newest check result in the fixtures' context, so "passing for 34m" and
+// the like are the same on any day, and still right after a recapture.
+func captureNow(fsys fs.FS) func() time.Time {
+	var hc flk.HostContext
+	raw, _ := fs.ReadFile(fsys, "context-all.json")
+	json.Unmarshal(raw, &hc)
+	newest := time.Date(2026, 10, 13, 7, 0, 0, 0, time.UTC)
+	for _, a := range hc.Apps {
+		for _, mc := range a.Machines {
+			for _, c := range mc.Checks {
+				if at, err := time.Parse(time.RFC3339, c.At); err == nil && at.After(newest) {
+					newest = at
+				}
+			}
+		}
+	}
+	return func() time.Time { return newest.Add(time.Minute) }
 }
 
 // demoNow is when the fixtures were captured, for anything showing ages.
@@ -612,7 +634,7 @@ func TestConfigLines(t *testing.T) {
 	raw, _ := fixtures.FS.ReadFile("config-minecraft-flk.json")
 	s := ansi.Strip(strings.Join(configLines(string(raw), 80), "\n"))
 	// which log line the app waits for is the app's business, and changes
-	if !regexp.MustCompile(`^checks    ready: log line ".+" within 300s\n          port: tcp :25565 within 300s\ninternal  off: \[flk\] internal_hosts = true for APP.internal names\n\n\{`).MatchString(s) {
+	if !regexp.MustCompile(`^checks    ready: log line ".+" within 300s\n          port: tcp :25565 within 300s[^\n]*\n(          [^\n]+\n)*internal  off: \[flk\] internal_hosts = true for APP.internal names\n\n\{`).MatchString(s) {
 		t.Errorf("fixture:\n%s", s)
 	}
 	s = ansi.Strip(strings.Join(configLines(`{"warnings": ["unknown key kill_timout; flk ignores it (did you mean kill_timeout?)"], "machine_config": {}}`, 80), "\n"))

@@ -12,7 +12,7 @@ host: ready, address 10.47.11.3, boot service installed
   a07cd47609ae13 [quiet-otter-5699] stopped 172.30.0.17
   volumes: gate_tailscale 1GB
 
-## minecraft-flk  (v13, 1/1 started)
+## minecraft-flk  (v14, 1/1 started)
   225d58f615e7e6 [mellow-aurora-7882] started 172.30.0.10:25565
   port 10.47.11.3:tcp/25565 -> 10.47.11.3:25565
   port 10.47.11.3:udp/19132 -> 10.47.11.3:19132

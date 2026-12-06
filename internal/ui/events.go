@@ -173,6 +173,13 @@ func (m *Model) eventsChanged(apps map[string]bool) tea.Cmd {
 	for key := range m.cache {
 		for app := range apps {
 			if strings.Contains(key, " -a "+app+" ") || strings.HasPrefix(key, "flk -a "+app+" ") {
+				if strings.HasSuffix(key, " config show --json") {
+					// kept, to be read again when next asked for: a deploy's
+					// confirm names the app's local hooks from it, and an
+					// app's events come in while its deploy form is open
+					m.cache[key].at = time.Time{}
+					continue
+				}
 				delete(m.cache, key)
 			}
 		}

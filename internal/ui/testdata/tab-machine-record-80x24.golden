@@ -2,7 +2,7 @@
 │ Apps                       │ minecraft-flk / mellow-aurora-7882              │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Logs  Events  Record                 │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ $ flk -a minecraft-flk machine status           │
+│   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk machine status           │
 │   ▢ world 40GB (external)  │   225d58f615e7e6                                │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ {                                               │
@@ -12,11 +12,11 @@
 │ ▸ opencode-sandbox  stopp… │   "tap_index": 0,                               │
 │ ▸ valheim-flk  stopped     │   "ip": "172.30.0.10",                          │
 │                            │   "mac": "06:00:ac:1e:00:0a",                   │
-│ Host                       │   "release": 13,                                │
+│ Host                       │   "release": 14,                                │
 │   health ✔                 │   "config": {                                   │
 │                            │     "cpus": 4,                                  │
 │ ▸ Storage  fullest 67%     │     "memory_mb": 11264,                         │
-│                            │ … 95 more (pgdn)                                │
+│                            │ … 113 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

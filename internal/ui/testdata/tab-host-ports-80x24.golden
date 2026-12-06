@@ -2,7 +2,7 @@
 │ Apps                       │ Host                                            │
 │ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ $ flk ports list --json                         │
+│   ● mellow-aurora-7882 ✔   │ $ flk ports list --json                         │
 │   ▢ world 40GB (external)  │                                                 │
 │   ⇄ tcp/25565 udp/19132 t… │ helper    installed                             │
 │ ▸ mqtt-flk  1/1 ●          │ host      10.47.11.3 · ports from 1024          │

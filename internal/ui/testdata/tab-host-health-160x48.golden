@@ -5,12 +5,12 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ flk       0.8.0                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │ state     /home/dayne/.local/share/flk                                                                              │
-│   ● mellow-aurora-7882                 │ source    /home/dayne/flk                                                                                           │
+│   ● mellow-aurora-7882 ✔               │ source    /home/dayne/flk                                                                                           │
 │   ▢ world 40GB (external)              │ LAN IP    10.47.11.110                                                                                              │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ address   10.47.11.3 (advertised; host.toml address)                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │ boot      installed                                                                                                 │
 │   ● hidden-comet-2020                  │ health    ✔ ready                                                                                                   │
-│   ▢ mqttdata 1GB                       │ memory    9.4G available of 30.6G · machines are set to use 23.2G                                                   │
+│   ▢ mqttdata 1GB                       │ memory    12.5G available of 30.6G · machines are set to use 23.2G                                                  │
 │   ⇄ 10.47.11.3: tcp/1883               │ data dirs /home/dayne/.local/share/flk                                                                              │
 │ ▾ vintagestory-flk  1/1 ●              │           /data/enshrouded                                                                                          │
 │   ● frosty-river-2714                  │           /data/minecraft/flk                                                                                       │
@@ -32,13 +32,13 @@
 │                                        │ ✔ boot service (machines come back after a reboot)                                                                  │
 │                                        │ ✔ exit hook (/home/dayne/flk/bin/flk)                                                                               │
 │                                        │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
-│                                        │ ✔ memory: 30.6G, 9.4G available; machines are set to use 23.2G                                                      │
-│                                        │ ✔ disk / (flk's state): 68% used, 46.9GB free                                                                       │
+│                                        │ ✔ memory: 30.6G, 12.5G available; machines are set to use 23.2G                                                     │
+│                                        │ ✔ disk / (flk's state): 68% used, 46.6GB free                                                                       │
 │                                        │ ✔ disk /data/enshrouded (volumes in /data/enshrouded): 6% used, 18.3GB free                                         │
 │                                        │ ✔ disk /data/minecraft (volumes in /data/minecraft/flk): 68% used, 31.4GB free                                      │
 │                                        │ ✔ disk /data/valheim (volumes in /data/valheim): 6% used, 18.4GB free                                               │
 │                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free                               │
-│                                        │ ✔ backups go to /data/flk-backups: 216.1GB now, about 220.9GB at their keep counts; 155.8GB free; full copies (ext4 │
+│                                        │ ✔ backups go to /data/flk-backups: 216.4GB now, about 220.9GB at their keep counts; 155.3GB free; full copies (ext4 │
 │                                        │   has no reflinks)                                                                                                  │
 │                                        │ … 11 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

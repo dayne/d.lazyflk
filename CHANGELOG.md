@@ -23,6 +23,28 @@ How versions work:
 
 Nothing yet.
 
+## 0.5.0 (2026-12-05)
+
+Two things flk added after 0.8.0 (TODO.md, sprint 5).
+
+### Added
+
+- A deploy from lazyflk runs the app's `[deploy] local_before` and
+  `local_after` commands on the host lazyflk runs on, as you. The
+  deploy's confirm names them before you press y, Config shows them
+  beside `preflight` and `before_roll`, and the deploy form has "local
+  hooks: skip them" (`--no-local-hooks`). An app without them gets
+  neither the field nor the words.
+
+### Changed
+
+- The host settings form goes by flk's own list of host.toml keys
+  (`host_keys` in `flk help --all --json`): which are numbers, lists or
+  tables, and a number's limits, said in the field's help and checked
+  before flk is asked (disk_warn_percent: 1 to 100). A key a newer flk
+  adds gets the right kind of field by itself. With a flk before the
+  list, the form is as it was.
+
 ## 0.4.1 (2026-12-05)
 
 ### Changed

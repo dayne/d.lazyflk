@@ -83,9 +83,7 @@ grown from 527MB to 2GB with a restart, a restore from the other app.
 - [x] `B` build log picks a release's log; `l` on a failed deploy's
   output opens the newest build's. Not from an event: the Events tabs
   are lists without a cursor.
-- [ ] Coming in flk (its `local-deploy-hooks` branch): `local_before` /
-  `local_after` in `config show` and `flk deploy --no-local-hooks`; show
-  them beside preflight and before_roll when the fixtures have them.
+- [x] `local_before` / `local_after`: sprint 5.
 
 ### Sprint 4: setup (lazyflk 0.4.0; done 2026-12-05)
 
@@ -101,6 +99,28 @@ grown from 527MB to 2GB with a restart, a restore from the other app.
   fix, and it would replace the guest kernel if a newer one is out. A
   root fix's wording is tested on made-up checks: this host has none
   failing.
+
+### Sprint 5: flk's typed host keys, local deploy hooks (lazyflk 0.5.0; done 2026-12-05)
+
+Fixtures recaptured at flk 9420297 (minecraft-flk had been deployed
+since: it has four checks now, two on a timer, and the host's kernel).
+- [x] Host settings form from `host_keys` (flk 5e9745d): number, list
+  and table by flk's word, a number's min and max in the field's help
+  and checked in the form. Without `host_keys`: the key names from
+  config set's notes and the endings, as before.
+- [x] Local deploy hooks (flk 14d3109): on Config; named in the
+  deploy's confirm ("Runs on this host, as you: ..."), as Dayne chose;
+  "local hooks: skip them" in the form. The form may open (`d`) before
+  the app's config is in, so the deploy action is made again when the
+  form is submitted; if the config still isn't in, the confirm says
+  such commands would run here. An app's events used to drop its
+  cached config, which happened under an open deploy form right after
+  a deploy: it is kept now and read again when next asked for.
+- Checked live on `flkt-lazyflk-s5` (since destroyed): a deploy from
+  lazyflk ran both hooks (its hooks.log had "before" and "after
+  succeeded"), one with "skip them" ran neither. The settings form was
+  looked at in --demo only: `--test-apps` refuses it, and nothing was
+  set on the reference host.
 
 ### Parked
 

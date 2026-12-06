@@ -5,7 +5,7 @@
   "tap_index": 0,
   "ip": "172.30.0.10",
   "mac": "06:00:ac:1e:00:0a",
-  "release": 13,
+  "release": 14,
   "config": {
     "cpus": 4,
     "memory_mb": 11264,
@@ -62,11 +62,29 @@
         "name": "port",
         "type": "tcp",
         "grace_period": 300,
+        "interval": 300,
         "port": 25565
+      },
+      {
+        "name": "bedrock",
+        "type": "tcp",
+        "grace_period": 300,
+        "interval": 300,
+        "port": 19132
+      },
+      {
+        "name": "disk",
+        "type": "disk",
+        "grace_period": 300,
+        "interval": 3600,
+        "path": "/server",
+        "max_percent": 85,
+        "timeout": 10
       }
     ],
     "huge_pages": null,
     "internal_hosts": false,
+    "log_max_mb": null,
     "mounts": [
       {
         "volume": "vol_28392490d0d4d4c7",
@@ -75,13 +93,13 @@
     ]
   },
   "created_at": "2026-10-12T05:01:50Z",
-  "updated_at": "2026-12-02T15:23:14Z",
-  "started_at": "2026-12-02T15:23:14Z",
-  "stopped_at": "2026-12-02T15:23:14Z",
+  "updated_at": "2026-12-06T06:02:20Z",
+  "started_at": "2026-12-06T06:02:20Z",
+  "stopped_at": "2026-12-06T06:02:18Z",
   "desired_state": "started",
   "kernel": {
-    "version": "6.18.56+",
-    "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+    "version": "6.18.62+",
+    "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
   },
   "state": "started"
 }

@@ -29,7 +29,7 @@
                      "size": 644245094400,
                      "fstype": "ext4",
                      "fssize": 632984600576,
-                     "fsavail": 440199741440,
+                     "fsavail": 439856050176,
                      "mountpoints": [
                          "/data/backup"
                      ],
@@ -91,7 +91,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157934215168,
-                     "fsavail": 50345410560,
+                     "fsavail": 50006618112,
                      "mountpoints": [
                          "/"
                      ],
@@ -127,7 +127,7 @@
                      "size": 429496729600,
                      "fstype": "ext4",
                      "fssize": 421606629376,
-                     "fsavail": 167260794880,
+                     "fsavail": 166788263936,
                      "mountpoints": [
                          "/data/flk-backups"
                      ],

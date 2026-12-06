@@ -904,3 +904,97 @@ func TestCheckNowNeedsFlk(t *testing.T) {
 	}
 	t.Error("no check in the palette")
 }
+
+// The settings form goes by flk's own list of host.toml keys (host_keys):
+// which are numbers, lists or tables, and a number's limits. A flk without
+// the list gets what lazyflk knew of flk 0.8.0's keys.
+func TestHostSettingsFromHostKeys(t *testing.T) {
+	one, hundred := 1.0, 100.0
+	help := flk.Help{Commands: []flk.Command{{Name: "config", Subcommands: []flk.Command{{Name: "set"}, {Name: "unset"}}}},
+		HostKeys: []flk.HostKey{{Name: "backup_dir", Type: "string", Settable: true}, {Name: "fill", Type: "number", Settable: true, Min: &one, Max: &hundred},
+			{Name: "listen", Type: "list", Settable: true}, {Name: "routes", Type: "table"}, {Name: "frozen", Type: "string"}}}
+	cfg := &flk.HostConfig{File: "/h/host.toml", Settings: map[string]any{"backup_dir": "/b", "fill": float64(80)}}
+	set, ok := HostSettings(Target{Kind: Host, Help: &help, HostConfig: cfg}, "")
+	if !ok {
+		t.Fatal("no form")
+	}
+	fields := map[string]Field{}
+	vals := map[string]string{}
+	for _, f := range set.Fields {
+		fields[f.Name] = f
+		vals[f.Name] = f.Default
+	}
+	notes := strings.Join(set.Notes, "\n")
+	if len(fields) != 3 || !fields["fill"].Number || fields["backup_dir"].Number || !strings.Contains(fields["fill"].Help, "1 to 100") ||
+		!strings.Contains(fields["listen"].Help, "several: A,B") || !strings.Contains(notes, "[routes] is a table: edit /h/host.toml") ||
+		!strings.Contains(notes, "[frozen] is a table") {
+		t.Errorf("fields %+v, notes %q", fields, notes)
+	}
+	vals["fill"] = "101"
+	if why := set.Check(vals); why != "fill: 1 to 100" {
+		t.Errorf("over the limit: %q", why)
+	}
+	vals["fill"], vals["listen"] = "95", "10.0.0.1, 10.0.0.2"
+	if why := set.Check(vals); why != "" {
+		t.Fatal(why)
+	}
+	if got := set.Command(vals).Line(); got != "flk config set fill=95 listen=10.0.0.1,10.0.0.2" {
+		t.Error(got)
+	}
+	if rangeText(flk.HostKey{Min: &one}) != "1 or more" || rangeText(flk.HostKey{Max: &hundred}) != "100 or less" {
+		t.Error("limits in words")
+	}
+}
+
+// A deploy runs the app's [deploy] local_before / local_after on the host
+// lazyflk runs on: the confirm names them, and the form can skip them.
+func TestDeployNamesLocalHooks(t *testing.T) {
+	help := flk.Help{Commands: []flk.Command{{Name: "deploy", Options: []flk.Option{{Switches: []string{"--no-local-hooks"}}}}}}
+	a := flk.App{Name: "web", ConfigPath: "/srv/web/flk.toml"}
+	deploy := func(tg Target) Action {
+		tg.Kind, tg.App = App, a
+		for _, act := range For(tg) {
+			if act.Label == "deploy" {
+				return act
+			}
+		}
+		t.Fatal("no deploy")
+		return Action{}
+	}
+	has := func(act Action, name string) bool {
+		for _, f := range act.Fields {
+			if f.Name == name {
+				return true
+			}
+		}
+		return false
+	}
+	both := deploy(Target{Help: &help, Hooks: &LocalHooks{Before: "bin/tell start", After: "bin/tell done"}})
+	c := both.Command(map[string]string{})
+	if !has(both, "local_hooks") || c.Line() != "flk -a web deploy" ||
+		!strings.Contains(c.Warn, "Runs on this host, as you: local_before: bin/tell start (first; if it fails, nothing is deployed). local_after: bin/tell done (once the deploy is over, however it ended).") {
+		t.Errorf("both: %q", c.Warn)
+	}
+	c = both.Command(map[string]string{"local_hooks": "skip them"})
+	if c.Line() != "flk -a web deploy --no-local-hooks" || !strings.Contains(c.Warn, "aren't run (--no-local-hooks)") || strings.Contains(c.Warn, "Runs on this host") {
+		t.Errorf("skipped: %s: %q", c.Line(), c.Warn)
+	}
+	after := deploy(Target{Help: &help, Hooks: &LocalHooks{After: "bin/tell done"}}).Command(nil)
+	if strings.Contains(after.Warn, "local_before") || !strings.Contains(after.Warn, "local_after: bin/tell done") {
+		t.Errorf("after only: %q", after.Warn)
+	}
+	// none: nothing to say or skip; not loaded yet: say they may be there
+	none := deploy(Target{Help: &help, Hooks: &LocalHooks{}})
+	if has(none, "local_hooks") || strings.Contains(none.Command(nil).Warn, "local") {
+		t.Errorf("none: %q", none.Command(nil).Warn)
+	}
+	unknown := deploy(Target{Help: &help})
+	if !has(unknown, "local_hooks") || !strings.Contains(unknown.Command(nil).Warn, "If its flk.toml has [deploy] local_before or local_after, those commands run on this host") {
+		t.Errorf("unknown: %q", unknown.Command(nil).Warn)
+	}
+	// a flk before local hooks: nothing about them
+	old := deploy(Target{Help: &flk.Help{Commands: []flk.Command{{Name: "deploy"}}}})
+	if has(old, "local_hooks") || strings.Contains(old.Command(nil).Warn, "local") {
+		t.Errorf("old flk: %q", old.Command(nil).Warn)
+	}
+}

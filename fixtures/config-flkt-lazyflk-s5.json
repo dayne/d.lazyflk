@@ -1,0 +1,60 @@
+{
+  "file": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s5/flk.toml",
+  "parsed": {
+    "app": "flkt-lazyflk-s5",
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "env": {
+      "GREETING": "hello world"
+    },
+    "vm": [
+      {
+        "cpus": 1,
+        "memory_mb": 128
+      }
+    ],
+    "deploy": {
+      "preflight": "true",
+      "local_before": "echo before $FLK_APP >> hooks.log",
+      "local_after": "echo after $FLK_DEPLOY_RESULT >> hooks.log"
+    }
+  },
+  "machine_config": {
+    "cpus": 1,
+    "memory_mb": 128,
+    "env": {
+      "GREETING": "hello world"
+    },
+    "mount_specs": [
+
+    ],
+    "internal_port": null,
+    "internal_protocol": null,
+    "ports": [
+
+    ],
+    "kill_timeout": 10,
+    "kernel_args": null,
+    "stdin": "console",
+    "restart": {
+      "policy": "on-failure",
+      "retries": 10
+    },
+    "bind": null,
+    "checks": [
+
+    ],
+    "huge_pages": null,
+    "internal_hosts": false,
+    "log_max_mb": null
+  },
+  "preflight": "true",
+  "before_roll": null,
+  "local_before": "echo before $FLK_APP >> hooks.log",
+  "local_after": "echo after $FLK_DEPLOY_RESULT >> hooks.log",
+  "warnings": [
+
+  ],
+  "image_warnings": null
+}

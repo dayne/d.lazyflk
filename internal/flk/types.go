@@ -520,6 +520,10 @@ type ConfigShow struct {
 	// build, and after it just before the first machine (flk after 0.8.0).
 	Preflight  any `json:"preflight"`
 	BeforeRoll any `json:"before_roll"`
+	// LocalBefore and LocalAfter are [deploy]'s commands of the host flk
+	// deploy is typed at, around the whole deploy (flk 14d3109).
+	LocalBefore any `json:"local_before"`
+	LocalAfter  any `json:"local_after"`
 }
 
 // Help is `flk help --all --json`: the command table.
@@ -533,6 +537,19 @@ type Help struct {
 	Topics        map[string]string `json:"topics"`
 	// ConfigKeys are the flk.toml keys this flk reads; nil from an older one.
 	ConfigKeys []ConfigKey `json:"config_keys"`
+	// HostKeys are host.toml's keys with their types (flk 5e9745d); nil
+	// from an older flk.
+	HostKeys []HostKey `json:"host_keys"`
+}
+
+// HostKey is one host.toml key: Type is string, number, list or table;
+// Settable, whether flk config set writes it (a table it doesn't).
+type HostKey struct {
+	Name     string   `json:"name"`
+	Type     string   `json:"type"`
+	Settable bool     `json:"settable"`
+	Min      *float64 `json:"min"`
+	Max      *float64 `json:"max"`
 }
 
 // ConfigKey is one flk.toml key: Key is its whole path

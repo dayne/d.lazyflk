@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ used      67% · 31G free of 98G                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │ holds     /data/minecraft/flk                                                                                       │
-│   ● mellow-aurora-7882                 │                                                                                                                     │
+│   ● mellow-aurora-7882 ✔               │                                                                                                                     │
 │   ▢ world 40GB (external)              │ devices, from the filesystem down:                                                                                  │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G, ext4                                                                  │
 │ ▾ mqtt-flk  1/1 ●                      │   /dev/nvme0n1p3  part, 1.8T, LVM2_member                                                                           │

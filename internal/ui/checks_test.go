@@ -3,6 +3,7 @@ package ui
 import (
 	"encoding/json"
 	"os/exec"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -89,9 +90,9 @@ func TestFailingCheckShows(t *testing.T) {
 	if n := strings.Count(s, "check well has been failing"); n != 1 {
 		t.Errorf("the failing check is in Needs attention %d times", n)
 	}
-	// minecraft-flk's checks are deploy-only and not run since its boot
-	if strings.Contains(s, "mellow-aurora-7882 ✔") || strings.Contains(s, "mellow-aurora-7882 ✘") {
-		t.Errorf("a machine nothing is known about has a mark:\n%s", s)
+	// minecraft-flk was healthy on the day
+	if strings.Contains(s, "mellow-aurora-7882 ✘") {
+		t.Errorf("a healthy machine has a failing mark:\n%s", s)
 	}
 
 	goToKey(t, m, "machine/"+checkApp+"/"+checkMachine)
@@ -183,7 +184,8 @@ func TestHostMemory(t *testing.T) {
 	m := demoModel(t, 160, 48)
 	goTo(m, kindHost)
 	send(m)
-	if s := screen(m); !strings.Contains(s, "memory    9.4G available of 30.6G · machines are set to use 23.2G") {
+	// the day's numbers
+	if s := screen(m); !regexp.MustCompile(`memory    [0-9.]+G available of [0-9.]+G · machines are set to use [0-9.]+G`).MatchString(s) {
 		t.Errorf("health:\n%s", s)
 	}
 	if got := ansi.Strip(memoryLine(&flk.HostMemory{TotalMB: 8192, AvailableMB: 1024, MachinesMB: 12288, RunningMB: 4096})); got != "1.0G available of 8.0G · machines are set to use 12.0G (the running ones 4.0G): more than the host has" {

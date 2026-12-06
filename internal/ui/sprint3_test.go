@@ -83,9 +83,7 @@ func TestMachineFacts(t *testing.T) {
 	goTo(m, kindMachine)
 	send(m)
 	s := screen(m)
-	// captured as it was: minecraft-flk runs the kernel from before the host got 6.18.62+
-	for _, want := range []string{"root disk 954MB (g in its menu grows it, until the next deploy)",
-		"kernel    6.18.56+ · the host has 6.18.62+ now: it boots that at its next start"} {
+	for _, want := range []string{"root disk 954MB (g in its menu grows it, until the next deploy)", "kernel    " + m.hostKernel().Version} {
 		if !strings.Contains(s, want) {
 			t.Errorf("no %q in:\n%s", want, s)
 		}
@@ -95,6 +93,12 @@ func TestMachineFacts(t *testing.T) {
 	same.Kernel = &flk.Kernel{Version: "6.18.62+", SHA256: m.hostKernel().SHA256}
 	if got := ansi.Strip(m.kernelText(same)); got != "6.18.62+" {
 		t.Errorf("the host's own kernel: %q", got)
+	}
+	// a machine still on the kernel from before the host got a newer one
+	older := mc
+	older.Kernel = &flk.Kernel{Version: "6.18.56+", SHA256: "before"}
+	if got := ansi.Strip(m.kernelText(older)); got != "6.18.56+ · the host has "+m.hostKernel().Version+" now: it boots that at its next start" {
+		t.Errorf("an older kernel: %q", got)
 	}
 	mc.Kernel = nil
 	if m.kernelText(mc) != "" {
@@ -257,5 +261,77 @@ func TestFailedDeployBuildLog(t *testing.T) {
 	stop := &job{args: []string{"-a", "minecraft-flk", "machine", "stop", "x"}, started: m.now(), ended: m.now(), err: fail}
 	if ok.failedDeploy() != "" || stop.failedDeploy() != "" {
 		t.Error("only a failed deploy has a build log to open")
+	}
+}
+
+// A deploy from lazyflk runs the app's local hooks on this host: Config
+// shows them, and the deploy's confirm names them, also when the form
+// opened (d) before the app's config was in.
+func TestDeployConfirmNamesLocalHooks(t *testing.T) {
+	const app = "flkt-lazyflk-s5" // config-flkt-lazyflk-s5.json: a test app with both hooks
+	m := demoModel(t, 160, 48)
+	hc := *m.hc
+	hc.Apps = append(append([]flk.App(nil), hc.Apps...), flk.App{Name: app, ConfigPath: "/x/flk.toml"})
+	m.setContext(hc)
+	goToKey(t, m, "app/"+app)
+	if m.localHooks(app) != nil {
+		t.Fatal("its config is in before anything asked for it")
+	}
+	press(m, "d") // the form opens at once; the config comes in behind it
+	if m.form == nil {
+		t.Fatalf("no deploy form:\n%s", screen(m))
+	}
+	send(m)
+	press(m, "enter")
+	if m.confirm == nil || m.confirm.cmd.Line() != "flk -a "+app+" deploy" {
+		t.Fatalf("confirm: %+v\n%s", m.confirm, screen(m))
+	}
+	for _, want := range []string{"Runs on this host, as you:", "local_before: echo before $FLK_APP >> hooks.log", "local_after: echo after $FLK_DEPLOY_RESULT >> hooks.log"} {
+		if !strings.Contains(m.confirm.cmd.Warn, want) {
+			t.Errorf("no %q in %q", want, m.confirm.cmd.Warn)
+		}
+	}
+	press(m, "esc")
+
+	raw, _ := fixtures.FS.ReadFile("config-" + app + ".json")
+	s := ansi.Strip(strings.Join(configLines(string(raw), 140), "\n"))
+	for _, want := range []string{"deploy    preflight: true (before anything changes",
+		"deploy    local_before: echo before $FLK_APP >> hooks.log (on the host flk deploy is typed at, first; a failure stops the deploy)",
+		"deploy    local_after: echo after $FLK_DEPLOY_RESULT >> hooks.log (on that host, once the deploy is over, however it ended)"} {
+		if !strings.Contains(s, want) {
+			t.Errorf("no %q in:\n%s", want, s)
+		}
+	}
+	// minecraft-flk has none: its deploy says nothing of them
+	goTo(m, kindApp)
+	press(m, "enter")
+	send(m)
+	press(m, "d", "enter")
+	if m.confirm == nil || strings.Contains(m.confirm.cmd.Warn, "local") {
+		t.Errorf("an app without hooks: %+v", m.confirm)
+	}
+}
+
+// An app's events drop its cached tab data, but not its config: the
+// deploy form open on it still names the local hooks (it is read again
+// when next asked for).
+func TestEventsKeepConfigForDeploy(t *testing.T) {
+	const app = "flkt-lazyflk-s5"
+	m := demoModel(t, 160, 48)
+	hc := *m.hc
+	hc.Apps = append(append([]flk.App(nil), hc.Apps...), flk.App{Name: app, ConfigPath: "/x/flk.toml"})
+	m.setContext(hc)
+	goToKey(t, m, "app/"+app)
+	press(m, "d")
+	send(m)
+	key := m.configSource(app).cmd
+	m.cache[m.releasesSource(app).cmd] = &fetched{}
+	m.eventsChanged(map[string]bool{app: true})
+	if f := m.cache[key]; f == nil || !f.at.IsZero() || m.localHooks(app) == nil || m.cache[m.releasesSource(app).cmd] != nil {
+		t.Fatalf("after an event: config %+v", m.cache[key])
+	}
+	press(m, "enter")
+	if m.confirm == nil || !strings.Contains(m.confirm.cmd.Warn, "local_before: echo before") {
+		t.Errorf("confirm: %+v", m.confirm)
 	}
 }
