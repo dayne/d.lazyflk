@@ -26,7 +26,7 @@ digests only.
 | volumes-minecraft-flk.json | `flk -a minecraft-flk volumes list --json` |
 | secrets-minecraft-flk.json | `flk -a minecraft-flk secrets list --json` |
 | machine-status.json | `flk -a minecraft-flk machine status ID` |
-| logs-minecraft-flk.txt | `flk -a minecraft-flk logs -n 40 --no-tail` |
+| logs-minecraft-flk.txt | `flk -a minecraft-flk logs -n 40 --no-tail`, through capture.sh's `mask_log`: a real server's log, so player names are player1, player2..., chat and commands are dropped, account UUIDs zeroed and outside addresses 203.0.113.1. The one fixture that isn't flk's output as it came |
 | config-minecraft-flk.json | `flk -a minecraft-flk config show --json` (same as without --json) |
 | backups-minecraft-flk.json | `flk -a minecraft-flk volumes backups --json` |
 | backups-sample.json | `flk -a flkt-lazyflk-m2 volumes backups --json` at flk 407ff4d: a test app (since destroyed) after one offline and one stop-mode backup |

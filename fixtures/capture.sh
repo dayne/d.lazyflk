@@ -10,6 +10,42 @@ cd "$(dirname "$0")"
 APP=minecraft-flk
 F() { NO_COLOR=1 flk "$@"; }
 
+# mask_log takes what identifies people out of a Minecraft server's log:
+# player names become player1, player2... (learned from the lines that
+# introduce one: joined, left, logged in, lost connection, UUID of player,
+# Geyser's "connected with username"; a name that only shows in some other
+# line of the 40 stays, so read the diff),
+# what they said or ran is dropped, account UUIDs are zeroed, and every
+# address that isn't the machine's own side (0.0.0.0, 127.*, flk's
+# 172.30.*) becomes 203.0.113.1, a documentation address.
+mask_log() {
+  python3 -c '
+import re, sys
+lines = sys.stdin.read().split("\n")
+name = r"([.*]?[A-Za-z0-9_]{2,16})"   # Bedrock players (Floodgate) lead with . or *
+intro = [r"UUID of player " + name + r" is", r"\]: " + name + r" joined the game", r"\]: " + name + r" left the game",
+         r"\]: " + name + r"\[/[0-9a-fA-F.:\[\]]+\] logged in", r"\]: " + name + r" lost connection",
+         r"\]: " + name + r" \(/[0-9.:]+\) lost connection", r"\]: (?:\[Not Secure\] )?<" + name + r">",
+         r"\]: " + name + r" issued server command", r"Disconnecting " + name + r" \(/", r"com\.mojang\.authlib\.GameProfile@\w+\[id=[^,]*,name=" + name,
+         r"Player connected with username " + name, r"logged in as:? " + name, r"\"player\":\"" + name + r"\""]
+names = {}
+for l in lines:
+    for pat in intro:
+        for n in re.findall(pat, l):
+            names.setdefault(n.lstrip(".*"), "player%d" % (len(names) + 1))   # Geyser writes the same player without the mark
+out = []
+for l in lines:
+    l = re.sub(r"(\]: (?:\[Not Secure\] )?<[^>]+>).*", r"\1 (masked)", l)        # chat
+    l = re.sub(r"( issued server command: ).*", r"\1(masked)", l)
+    for n in sorted(names, key=len, reverse=True):
+        l = re.sub(r"(?<![A-Za-z0-9_])[.*]?" + re.escape(n) + r"(?![A-Za-z0-9_])", names[n], l)
+    l = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "00000000-0000-0000-0000-000000000000", l)
+    l = re.sub(r"(?<![0-9.])(?!0\.0\.0\.0|127\.|172\.30\.)[0-9]{1,3}(?:\.[0-9]{1,3}){3}(?![0-9.])", "203.0.113.1", l)
+    out.append(l)
+sys.stdout.write("\n".join(out))
+'
+}
+
 F context --all --json > context-all.json
 F context --all > context-all.txt
 F context --all --json --no-host > context-all-nohost.json
@@ -27,7 +63,8 @@ F -a $APP volumes list --json > volumes-$APP.json
 F -a $APP secrets list --json > secrets-$APP.json
 ID=$(python3 -c "import json; print(json.load(open('context-$APP.json'))['app']['machines'][0]['id'])")
 F -a $APP machine status "$ID" > machine-status.json
-F -a $APP logs -n 40 --no-tail > logs-$APP.txt
+# a real server's log: players' names, chat and addresses don't go in the repo
+F -a $APP logs -n 40 --no-tail | mask_log > logs-$APP.txt
 F -a $APP config show --json > config-$APP.json
 F -a $APP volumes backups --json > backups-$APP.json
 F config show --host > config-host.json
