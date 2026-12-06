@@ -23,6 +23,25 @@ How versions work:
 
 Nothing yet.
 
+## 0.4.0 (2026-12-05)
+
+Whose a host fix is, and what root's setup left on record (TODO.md,
+sprint 4; flk after 0.8.0).
+
+### Added
+
+- Health: a failing host check whose fix is root's says so under its
+  hint: lazyflk doesn't run it, enter on the host copies it. Where flk
+  found this user has no sudo, it is worded for sending to an admin; the
+  host menu's copy entries and Needs attention say the same.
+- Health ends with "Host setup": who root's `setup-host.sh` set flk up
+  for, when, with which flk, and what it found where this user can't
+  look (ufw, firewalld, Docker's rules, the sudo rule).
+- Host menu `f` fix setup (`flk setup --fix`): the fixes that need no
+  root. It is also the fix Needs attention offers for a host step it
+  repairs (podman's short image names, a missing firecracker or guest
+  kernel).
+
 ## 0.3.0 (2026-12-05)
 
 What flk 0.4.0 to 0.8.0 know about a machine, a release and a backup,

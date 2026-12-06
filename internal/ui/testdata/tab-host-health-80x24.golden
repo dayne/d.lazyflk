@@ -16,7 +16,7 @@
 │   health ✔                 │           are set to use 23.2G                  │
 │                            │ data dirs /home/dayne/.local/share/flk          │
 │ ▸ Storage  fullest 67%     │           /data/enshrouded                      │
-│                            │ … 49 more (pgdn)                                │
+│                            │ … 59 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

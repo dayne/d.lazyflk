@@ -13,16 +13,16 @@
 │   ▢ mqttdata 1GB                       │ memory    9.4G available of 30.6G · machines are set to use 23.2G                                                   │
 │   ⇄ 10.47.11.3: tcp/1883               │ data dirs /home/dayne/.local/share/flk                                                                              │
 │ ▾ vintagestory-flk  1/1 ●              │           /data/enshrouded                                                                                          │
-│   ● frosty-river-2714                  │           /data/minecraft/flk                                                                                       │
-│   ▢ vsdata 40GB (external)          ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ u  resume all     nothing to resume                                              │                                     │
-│ ▸ gate-flk  stopped                 │ S  stop all       stop every running machine, remembering to resume them         │                                     │
-│ ▸ ncm  stopped                      │ p  sync ports     rewrite the host's port map from the running machines          │                                     │
-│ ▸ opencode-sandbox  stopped         │ P  prune images   remove container images of apps that no longer exist           │                                     │
-│ ▸ valheim-flk  stopped              │ B  prune backups  delete the backups of apps that no longer exist                │                                     │
-│                                     │ h  health         flk doctor: every host check                                   │                                     │
-│ Host                                │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
-│   health ✔                          │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
+│   ● frosty-river-2714               ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
+│   ▢ vsdata 40GB (external)          │ u  resume all     nothing to resume                                              │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ S  stop all       stop every running machine, remembering to resume them         │                                     │
+│ ▸ gate-flk  stopped                 │ p  sync ports     rewrite the host's port map from the running machines          │                                     │
+│ ▸ ncm  stopped                      │ P  prune images   remove container images of apps that no longer exist           │                                     │
+│ ▸ opencode-sandbox  stopped         │ B  prune backups  delete the backups of apps that no longer exist                │                                     │
+│ ▸ valheim-flk  stopped              │ h  health         flk doctor: every host check                                   │                                     │
+│                                     │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
+│ Host                                │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
+│   health ✔                          │ f  fix setup      the fixes that need no root: firecracker and the guest kernel… │                                     │
 │                                     │ C  check now      run the host's own checks now (what Health shows; flk check -… │                                     │
 │ ▸ Storage  fullest 67%              │                                                                                  │                                     │
 │                                     │ start every machine that should be running                                       │                                     │
@@ -40,7 +40,7 @@
 │                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free                               │
 │                                        │ ✔ backups go to /data/flk-backups: 216.1GB now, about 220.9GB at their keep counts; 155.8GB free; full copies (ext4 │
 │                                        │   has no reflinks)                                                                                                  │
-│                                        │ … 5 more (pgdn)                                                                                                     │
+│                                        │ … 11 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

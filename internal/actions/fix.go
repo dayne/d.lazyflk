@@ -56,7 +56,7 @@ func Fix(step string, apps []flk.App) (act Action, ok bool) {
 		}
 	}
 	if cmd := rootStep(text); cmd != "" {
-		return Action{Key: "f", Label: "copy: " + cmd, Help: "needs root, so lazyflk doesn't run it: paste it in a shell",
+		return Action{Key: "f", Label: "copy: " + cmd, Help: RootHelp(text),
 			View: ViewCopy, Copy: cmd}, true
 	}
 	// "(or flk deploy)", "(run 2 times)": asides, not the fix
