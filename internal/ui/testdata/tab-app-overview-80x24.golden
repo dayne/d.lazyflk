@@ -2,23 +2,23 @@
 │ Apps                       │ minecraft-flk                                   │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Logs  Events  Ports  Volumes ›       │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │ release v10 (of 10) · 2026-10-17 20:46Z         │
+│ ▸ mqtt-flk  1/1 ●          │ release v13 (of 13) · 2026-11-21 04:56Z         │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ ncm  stopped             │ machine 225d58f615e7e6 ● started 172.30.0.10    │
-│ ▸ opencode-sandbox  stopp… │   mellow-aurora-7882 · 4 cpus · 11264MB · v10   │
-│ ▸ valheim-flk  stopped     │   cpu 4% · 10963MB used · up 6d 9h              │
-│                            │                                                 │
-│ Host                       │ ports  tcp/25565 → 10.47.11.3:25565             │
-│   health ✔                 │        udp/19132 → 10.47.11.3:19132             │
+│ ▸ gate-flk  stopped        │ machine 225d58f615e7e6 ● started 172.30.0.10    │
+│ ▸ ncm  stopped             │   mellow-aurora-7882 · 4 cpus · 11264MB · v13   │
+│ ▸ opencode-sandbox  stopp… │   cpu 2% · 10822MB used · up 3d 13h             │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │ ports  tcp/25565 → 10.47.11.3:25565             │
+│ Host                       │        udp/19132 → 10.47.11.3:19132             │
+│   health ✔                 │        tcp/19132 → 10.47.11.3:19132             │
 │                            │ volume world 40GB (external)                    │
 │ ▸ Storage  fullest 67%     │   /data/minecraft/flk/world.ext4                │
 │                            │                                                 │
-│ ▸ Podman  11 images        │                                                 │
+│ ▸ Podman  36 images        │                                                 │
 │                            │                                                 │
 │ ▸ Services  4 running      │                                                 │
-│                            │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘

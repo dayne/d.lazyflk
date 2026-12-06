@@ -83,7 +83,9 @@ func hostFromDoctor(d flk.Doctor, lan string) flk.Host {
 		if c.Status != "pass" {
 			h.Problems = append(h.Problems, c)
 		}
-		if strings.HasPrefix(c.Label, "boot service (") {
+		// flk's own rule: the boot_service check passes (ids: flk 0.7.0;
+		// before them the passing check's label said it)
+		if (c.ID == "boot_service" && c.Status == "pass") || (c.ID == "" && strings.HasPrefix(c.Label, "boot service (")) {
 			h.BootService = true
 		}
 	}

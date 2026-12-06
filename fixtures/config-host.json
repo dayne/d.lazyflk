@@ -9,6 +9,7 @@
     ],
     "backup_copy_to": "/data/backup/flk",
     "backup_copy_keep": 3,
-    "backup_copy_warn_days": 2
+    "backup_copy_warn_days": 2,
+    "backup_warn_days": 3
   }
 }

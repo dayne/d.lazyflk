@@ -3,7 +3,6 @@ package flk
 import (
 	"bytes"
 	"context"
-	"io/fs"
 	"os"
 	"os/exec"
 	"strings"
@@ -240,7 +239,7 @@ func (f *Fake) Stream(ctx context.Context, stdin string, args ...string) (*Strea
 	var out []byte
 	if name, ok := fixtureFor(plain); ok {
 		var err error
-		if out, err = fs.ReadFile(f.FS, name); err != nil {
+		if out, err = f.read(name); err != nil {
 			return nil, f.missing(args)
 		}
 	} else {

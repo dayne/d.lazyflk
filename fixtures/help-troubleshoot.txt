@@ -3,9 +3,22 @@
 Start with `flk context` (or `flk context --all`) and `flk doctor`: most
 problems show up there with the fix. Then find the symptom below.
 
+**A machine is started but the app doesn't answer**
+- `flk check` runs its `[checks]` now and says which fail and why;
+  `flk status` shows the last results. No checks yet: add one
+  (`flk help operate`), with an `interval` to have it watched.
+- A check shows "not checked since this boot": nothing has run it since
+  the machine booted. `flk check` does; a check with an `interval` needs
+  `flk-check.timer` (`flk doctor` says when it's missing). The timer
+  also runs the host's checks: `flk events --all | grep host\\.` shows
+  when one started to fail, `flk check --host` what fails now.
+- flk doesn't restart it for you: `flk logs -i ID --boot`, then
+  `flk machine restart ID` when you decide to.
+
 **A machine is stopped but should be running**
 - Why it stopped: `flk logs -i ID -n 200`. The last `[flk-init]` line has
-  the app's exit status.
+  the app's exit status. `flk logs -i ID --boot` is its whole last boot,
+  and nothing from the boots before.
 - Bring it back: `flk machine start ID` (or `flk resume` for all of them).
 - It stops right away again: the app itself is exiting. Check its command
   (`flk config show`, `[experimental] cmd`) and its env/secrets.
@@ -90,6 +103,24 @@ problems show up there with the fix. Then find the symptom below.
   couldn't fix`: the filesystem is damaged and was left at its old size.
   For a root disk, `flk deploy` makes a new one from the image.
 
+**`flk ssh mount` fails, or a mounted directory gives errors**
+- `has no SFTP server`: add the package to the image and deploy.
+  Ubuntu/Debian `apt-get install -y --no-install-recommends
+  openssh-sftp-server`, Alpine `apk add --no-cache openssh-sftp-server`,
+  Fedora `dnf install -y openssh-server` (`flk help dockerfile`).
+- `sshfs isn't installed`: `sudo apt install sshfs` (Arch `sshfs`,
+  Fedora `fuse-sshfs`).
+- `no user "X" in the machine`: `--user` takes a name from the image's
+  `/etc/passwd` or a UID; `flk exec -- cat /etc/passwd` shows them.
+- `Input/output error` on files there: the machine is stopped (`flk ssh
+  mounts` says so). `flk start`, and the mount works again by itself.
+- The directory is empty after a host reboot: mounts don't survive one.
+  `flk ssh mount` again.
+- `couldn't unmount`: a program or a shell is still in the directory.
+  Leave it, or `flk ssh unmount DIR --force`.
+- The machine is gone but the mount is listed (`machine gone`):
+  `flk ssh unmount DIR`.
+
 **Can't reach the app**
 - From the host: use the machine IP (`flk status`), `http://IP:PORT`.
 - Via a host port: `flk ports`. "blocked" says why (below 1024, or a
@@ -119,17 +150,20 @@ problems show up there with the fix. Then find the symptom below.
 
 **Can't start machines: /dev/kvm, groups**
 - `flk doctor` says `/dev/kvm` isn't accessible: `sudo /home/dayne/flk/setup-host.sh`,
-  then log out and back in.
+  then log out and back in. A tmux server of your own that was started
+  before then keeps the old groups even after a new login: restart it.
+- No sudo yourself: every root fix `flk doctor` and `flk-sanity.sh` print
+  reads "ask an admin to run: ...", with the whole path and your name.
 - "flk's tmux server started before you joined the kvm group": stop the
   machines, then `tmux -L flk kill-server`.
 
 **After a reboot nothing runs**
-- `flk doctor` "boot service": `sudo /home/dayne/flk/setup-host.sh --install-service`.
+- `flk doctor` "boot service": `sudo /home/dayne/flk/setup-host.sh`.
 - Now: `sudo /home/dayne/flk/setup-host.sh`, then `flk resume`.
 - Machines were killed at shutdown, not stopped (`flk events`: "the host
   went down with it running"): doctor's "not a flk service" warning says
   how to move them; "predates flk-tmux.service":
-  `sudo /home/dayne/flk/setup-host.sh --install-service`.
+  `sudo /home/dayne/flk/setup-host.sh`.
 
 - After restoring flk's state dir from a backup that skipped the
   machines' `rootfs.ext4` (copies of the release images): `flk resume`
@@ -140,7 +174,7 @@ problems show up there with the fix. Then find the symptom below.
 - needrestart restarted `flk-tmux.service`, which stops the machines
   gracefully first. Units installed before it learned to resume after a
   restart leave them stopped. Now: `flk resume`. For next time:
-  `sudo /home/dayne/flk/setup-host.sh --install-service` (doctor warns until then).
+  `sudo /home/dayne/flk/setup-host.sh` (doctor warns until then).
 
 **Where things are**
 - Machine files: `/home/dayne/.local/share/flk/apps/APP/machines/ID/` (console.log,

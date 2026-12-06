@@ -4,21 +4,21 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ $ df -k --output=target,size,used,avail,pcent   │
 │   ▢ world 40GB (external)  │   /home/dayne/.local/share/flk /data/enshrouded │
-│   ⇄ tcp/25565 udp/19132    │   /data/minecraft/flk /data/valheim             │
+│   ⇄ tcp/25565 udp/19132 t… │   /data/minecraft/flk /data/valheim             │
 │ ▸ mqtt-flk  1/1 ●          │   /data/vintagestory/flk                        │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ ncm  stopped             │  64% ██████░░░░ /                               │
-│ ▸ opencode-sandbox  stopp… │      51G free of 147G                           │
-│ ▸ valheim-flk  stopped     │      holds /home/dayne/.local/share/flk         │
+│ ▸ gate-flk  stopped        │  67% ██████░░░░ /                               │
+│ ▸ ncm  stopped             │      47G free of 147G                           │
+│ ▸ opencode-sandbox  stopp… │      holds /home/dayne/.local/share/flk         │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │   2% ░░░░░░░░░░ /data/enshrouded                │
+│ Host                       │      18G free of 20G                            │
+│   health ✔                 │      holds /data/enshrouded                     │
 │                            │                                                 │
-│ Host                       │   2% ░░░░░░░░░░ /data/enshrouded                │
-│   health ✔                 │      18G free of 20G                            │
-│                            │      holds /data/enshrouded                     │
-│ ▸ Storage  fullest 67%     │                                                 │
-│                            │  67% ██████░░░░ /data/minecraft                 │
-│ ▸ Podman  11 images        │ … 54 more (pgdn)                                │
+│ ▸ Storage  fullest 67%     │  67% ██████░░░░ /data/minecraft                 │
+│                            │ … 58 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

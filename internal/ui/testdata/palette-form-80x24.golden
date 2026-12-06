@@ -5,17 +5,17 @@
 │ │ · How the app is kept from writing comes from [flk.backup] in flk.toml   │ │
 │ │   (see flk help --all): by default its machine is stopped for the copy   │ │
 │ │   and started again; mode = "live" with pre/post hooks (e.g. save-off /  │ │
-│ │   save-on) copies while it runs.                                         │ │
 │ │   … (flk help volumes backup)                                            │ │
 │ │                                                                          │ │
-│ │ app         [minecraft-flk▏                                            ] │ │
-│ │             the app (-a); the selection's app by default                 │ │
-│ │ ID|NAME...  [                                                          ] │ │
-│ │ --to DIR    [                                                          ] │ │
-│ │ --keep N    [                                                          ] │ │
-│ │ --mode MODE [                                                          ] │ │
-│ │ --no-check  ‹ no ›                                                       │ │
-│ │ --no-copy   ‹ no ›                                                       │ │
+│ │ app          [minecraft-flk▏                                           ] │ │
+│ │              the app (-a); the selection's app by default                │ │
+│ │ ID|NAME...   [                                                         ] │ │
+│ │ --to DIR     [                                                         ] │ │
+│ │ --keep N     [                                                         ] │ │
+│ │ --mode MODE  [                                                         ] │ │
+│ │ --if-changed ‹ no ›                                                      │ │
+│ │ --no-check   ‹ no ›                                                      │ │
+│ │ --no-copy    ‹ no ›                                                      │ │
 │ │                                                                          │ │
 ├ │ $ flk -a minecraft-flk volumes backup                                    │─┤
 │ ├──────────────────────────────────────────────────────────────────────────┤ │

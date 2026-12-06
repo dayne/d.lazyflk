@@ -4,21 +4,21 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ $ flk doctor --json                             │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132    │ ✔ flk-net.service  active (exited)              │
-│ ▸ mqtt-flk  1/1 ●          │   enabled · since 2026-10-26 23:38Z             │
+│   ⇄ tcp/25565 udp/19132 t… │ ✔ flk-net.service  active (exited)              │
+│ ▸ mqtt-flk  1/1 ●          │   enabled · since 2026-11-25 02:34Z             │
 │ ▸ vintagestory-flk  1/1 ●  │   at boot: the bridge, NAT and port forwarding  │
-│ ▸ ncm  stopped             │                                                 │
-│ ▸ opencode-sandbox  stopp… │ ✔ flk-machines.service  active (exited)         │
-│ ▸ valheim-flk  stopped     │   enabled · since 2026-10-26 23:38Z             │
-│                            │   at boot: flk resume; at shutdown: stops       │
-│ Host                       │     machines gracefully                         │
-│   health ✔                 │                                                 │
-│                            │ ✔ flk-tmux.service  active (running)            │
-│ ▸ Storage  fullest 67%     │   enabled · since 2026-11-05 18:01Z             │
-│                            │                                                 │
-│ ▸ Podman  11 images        │ oneshot units: healthy is active (exited)       │
+│ ▸ gate-flk  stopped        │                                                 │
+│ ▸ ncm  stopped             │ ✔ flk-machines.service  active (exited)         │
+│ ▸ opencode-sandbox  stopp… │   enabled · since 2026-11-25 02:34Z             │
+│ ▸ valheim-flk  stopped     │   at boot: flk resume; at shutdown: stops       │
+│                            │     machines gracefully                         │
+│ Host                       │                                                 │
+│   health ✔                 │ ✔ flk-tmux.service  active (running)            │
+│                            │   enabled · since 2026-12-02 15:23Z             │
+│ ▸ Storage  fullest 67%     │                                                 │
+│                            │ … 8 more (pgdn)                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

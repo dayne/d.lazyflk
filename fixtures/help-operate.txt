@@ -30,6 +30,52 @@ a failed release, the last good one), as a new release with the same checks.
 The last two images are kept; `[flk] keep_releases = N` keeps more.
 Deploys and rollbacks boot the machines they update, stopped ones too.
 
+**Health while running.** `started` only means the VM is alive. To know
+whether the app still answers, give its checks an `interval`:
+
+    [checks.port]
+      type = "tcp"
+      port = 25565
+      interval = "5m"            # also try it every 5 minutes while it runs
+
+`flk check` runs an app's checks now (`--all`: every app) and keeps each
+result per machine; `flk status` shows them with how long each has been
+passing or failing (`checks` in `status --json`), and `flk context` lists
+a failing one under Next steps. With the boot units installed
+(`sudo /home/dayne/flk/setup-host.sh`), `flk-check.timer` runs
+the checks that have an interval, once a minute at most; a failing check
+is tried every minute until it passes. `flk events` gets `check.failed`
+when a check that passed stops passing and `check.recovered` when it's
+back, once each, so a follower (`flk events -f --json`) can notify.
+
+A check of `type = "disk"` watches room in the machine: with
+`path = "/data"`, `max_percent = 90` and an interval it fails, and so
+sends its event, when the volume mounted there is 90% full, while there
+is still time to grow it (`flk volumes extend`, or `flk machine extend`
+for `/`).
+
+The same timer watches the host: every 5 minutes it runs what
+`flk doctor` checks (the bridge and units, the port helper, room on the
+disks under flk's state and volumes, backups and their copies) and keeps
+each result. `flk events --all` gets `host.problem` when one starts to
+warn or fail and `host.recovered` when it passes again, once each.
+`flk check --host` runs them by hand and shows since when each has been
+failing. Two of them have a host setting (`flk config set`):
+`disk_warn_percent` (90: warn when a disk is that full) and
+`backup_warn_days` (unset: when set, warn when a volume that is being
+backed up has no backup that recent, which is how a backup job that
+silently stopped shows). A job that runs `flk volumes backup
+--if-changed` and finds nothing new keeps the check quiet without
+copying: the age counts from its last look.
+
+Checks only report: flk never restarts a machine over one. A check that
+hasn't passed yet within its `grace_period` after a boot is "starting",
+not failed, and machines that are stopped, stopping or paused for a
+backup are left alone. A `log` check is a fact of the boot (found once,
+it stays passed until the next boot); `tcp`, `http`, `udp` and `exec` are
+tried again each time. `flk doctor` warns when checks have an interval
+and the timer isn't installed or hasn't run for 5 minutes.
+
 By default volumes aren't rolled back, by a failed deploy or by `releases
 rollback`: only the image and config are. That matters when data on the
 volume must match the image (game mods or server jars kept on the
@@ -44,7 +90,13 @@ them later (after backing up what's there now).
 
 **Logs.** `flk logs` shows the last 50 lines of every machine (`-n 500`
 for more, `-i ID` for one, `-f` to follow). Logs rotate at 10MB
-(`console.log.1` keeps the previous part) and survive restarts.
+(`console.log.1` keeps the previous part) and survive restarts; an app
+that writes more than that between restarts sets its own limit with
+`[flk] log_max_mb` in flk.toml (applies at the next deploy).
+`flk logs --boot` prints everything since the machine last booted, from
+flk's `--- flk: booting` line on, so a server that has written for days
+still shows how it started: `flk logs --boot | head -n 100`, or
+`flk logs --boot | grep -m1 'Server ready'`.
 
 **Talk to the app.** `flk console ID` attaches to its serial console: what
 you type goes to the app's stdin (Minecraft: `say hi`, `stop`). Leave with
@@ -111,7 +163,7 @@ images of destroyed apps. Volumes on other disks (`--path`):
 put the disk in `/etc/fstab` (without `nofail`) and reboots mount it before
 machines start, and stop machines before unmounting it. `flk doctor` warns
 if a disk isn't covered, e.g. a `nofail` or network mount: then re-run
-`sudo /home/dayne/flk/setup-host.sh --install-service` once.
+`sudo /home/dayne/flk/setup-host.sh` once.
 
 **Backups.** Set where they go once, in `~/.config/flk/host.toml`:
 
@@ -132,7 +184,9 @@ keeps the replaced image beside it. To test a backup without stopping
 anything: `flk volumes verify NAME` (e2fsck read-only, plus the
 `[flk.backup] verify` hook if set), or `flk volumes restore NAME --as
 NEWNAME`, which copies it into a new volume and leaves everything else as
-it is.
+it is. For a full drill, restore it into a trial app and boot that: `flk
+-a TRIAL volumes restore NAME --from-app APP` makes APP's backup a volume
+of TRIAL (APP isn't touched; `flk apps destroy TRIAL` removes it again).
 
 **Copies off this disk.** A backup on the same disk as the volume doesn't
 survive that disk. Add `backup_copy_to = "/mnt/usb/flk"` (another disk) or
@@ -151,6 +205,38 @@ volume's files without mounting it or root (`VOL:PATH`, e.g.
 on backups with `--backup`; writing needs the machine stopped and ends
 with an e2fsck. Copied-in files get the target directory's owner (or
 `--owner UID:GID`), not your host user's.
+
+**A running machine's files, mounted here.** `flk ssh mount` puts a
+directory of a running machine on this host, to edit with your own tools
+as a user of the machine. Nothing listens in the guest (no sshd, keys or
+port): flk starts the image's SFTP server through flk-agent, like
+`flk exec`. Once per image, add that program to the Dockerfile and deploy:
+
+    # Ubuntu, Debian
+    RUN apt-get update \
+     && apt-get install -y --no-install-recommends openssh-sftp-server \
+     && rm -rf /var/lib/apt/lists/*
+    # Alpine:  RUN apk add --no-cache openssh-sftp-server
+    # Fedora:  RUN dnf install -y openssh-server
+
+Once per host, install sshfs (`sudo apt install sshfs`; Arch `sshfs`,
+Fedora `fuse-sshfs`). Then:
+
+    flk ssh mount /home/dev ./dev-home --user dev   # PATH in the machine, DIR here
+    ls ./dev-home                                   # its files, as yours
+    flk ssh mounts                                  # every mount, and its state
+    flk ssh unmount ./dev-home
+
+`--user` is who reads and writes in the machine (a name from its
+`/etc/passwd`, or a UID; default root); the files show as yours here.
+`--read-only` for looking only. DIR is made if missing and must be empty.
+The mount comes back by itself after a restart or deploy; while the
+machine is stopped, files there fail with I/O errors. Destroying the
+machine unmounts it, and a host reboot drops every mount (mount again).
+`flk status` lists an app's mounts. It's for editing and copying, not
+for a build or a database. A whole app to try it with:
+`/home/dayne/flk/examples/devbox`. `flk files` is the other half: a stopped
+machine's volume, without the guest.
 
 **Root disk.** A machine's `/` is a copy of the release image with
 `[flk] rootfs_extra_mb` (default 512) of free space, and it's replaced on
@@ -184,11 +270,31 @@ On a schedule, with a systemd user timer (no root;
 
     systemctl --user daemon-reload && systemctl --user enable --now flk-backup-APP.timer
 
+**Quiet days.** A backup every night of a world nobody touched pushes
+older, different backups out of `keep`. Have the job run
+`flk -a APP volumes backup --if-changed` instead: it makes no backup when
+nothing is new since the newest good one, and says so (`backup.skipped`
+in `flk events`). What "new" means:
+- no machine is running on the volume (a parked game): its image was
+  written since that backup. Nothing to set up.
+- a machine is running: flk can't tell, so it asks the app. In flk.toml,
+  `[flk.backup] changed = "bin/anyone-played"`: exit 10 for "nothing
+  new", anything else backs up (`flk help --all`, Config). Without the
+  hook a running machine is always backed up.
+A skip marks the newest backup as still current, and `flk doctor`'s
+backup-age warnings count from that, so they stay quiet through a quiet
+month and still show a job that died. If that backup's copy to
+`backup_copy_to` is missing, the skipping run makes it.
+
 Machines deployed before flk had `live` backups write their cache out
 lazily (up to 35s): redeploy them, or use `settle = 35` until then.
 
 **Updating flk.** `git -C /home/dayne/flk pull`, then `flk setup` for a newer
 firecracker or kernel. Running machines pick changes up on their next
-deploy or restart.
+deploy or restart. When `flk setup` brings another guest kernel it says
+so; `flk status` then names the machines that still run the old one,
+`flk releases` shows the kernel each release was deployed on, and the
+event of the boot that changes kernels says `guest kernel NEW (was
+OLD)`. What changed in flk itself is in `/home/dayne/flk/CHANGELOG.md`.
 
 When something's wrong: flk help troubleshoot

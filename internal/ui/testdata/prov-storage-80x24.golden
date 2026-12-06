@@ -4,21 +4,21 @@
 │ ▸ minecraft-flk  1/1 ●     │ $ df -k MOUNT_DIRS · lsblk -e7 -b --json        │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
 │ ▸ vintagestory-flk  1/1 ●  │ used      67% · 31G free of 98G                 │
-│ ▸ ncm  stopped             │ holds     /data/minecraft/flk                   │
-│ ▸ opencode-sandbox  stopp… │                                                 │
-│ ▸ valheim-flk  stopped     │ devices, from the filesystem down:              │
-│                            │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G,   │
-│ Host                       │     ext4                                        │
-│   health ✔                 │   /dev/nvme0n1p3  part, 1.8T, LVM2_member       │
-│                            │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB │
-│ ▾ Storage                  │                                                 │
-│   / 64%                    │ 1020G of /dev/nvme0n1p3 isn't in any logical    │
-│   /data/enshrouded 2%      │   volume yet: room to grow /data/minecraft      │
-│   /data/minecraft 67%      │   (e.g. sudo lvextend -r -L +10G                │
-│   /data/valheim 1%         │     /dev/mapper/ubuntu--vg-mc--data)            │
-│   /data/vintagestory 13%   │                                                 │
+│ ▸ gate-flk  stopped        │ holds     /data/minecraft/flk                   │
+│ ▸ ncm  stopped             │                                                 │
+│ ▸ opencode-sandbox  stopp… │ devices, from the filesystem down:              │
+│ ▸ valheim-flk  stopped     │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G,   │
+│                            │     ext4                                        │
+│ Host                       │   /dev/nvme0n1p3  part, 1.8T, LVM2_member       │
+│   health ✔                 │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB │
+│                            │                                                 │
+│ ▾ Storage                  │ 1020G of /dev/nvme0n1p3 isn't in any logical    │
+│   / 67%                    │   volume yet: room to grow /data/minecraft      │
+│   /data/enshrouded 2%      │   (e.g. sudo lvextend -r -L +10G                │
+│   /data/minecraft 67%      │     /dev/mapper/ubuntu--vg-mc--data)            │
+│   /data/valheim 1%         │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

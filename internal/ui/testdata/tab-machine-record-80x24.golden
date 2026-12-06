@@ -4,21 +4,21 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ $ flk -a minecraft-flk machine status           │
 │   ▢ world 40GB (external)  │   225d58f615e7e6                                │
-│   ⇄ tcp/25565 udp/19132    │                                                 │
+│   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ {                                               │
 │ ▸ vintagestory-flk  1/1 ●  │   "id": "225d58f615e7e6",                       │
-│ ▸ ncm  stopped             │   "name": "mellow-aurora-7882",                 │
-│ ▸ opencode-sandbox  stopp… │   "app": "minecraft-flk",                       │
-│ ▸ valheim-flk  stopped     │   "tap_index": 0,                               │
-│                            │   "ip": "172.30.0.10",                          │
-│ Host                       │   "mac": "06:00:ac:1e:00:0a",                   │
-│   health ✔                 │   "release": 10,                                │
-│                            │   "config": {                                   │
-│ ▸ Storage  fullest 67%     │     "cpus": 4,                                  │
-│                            │     "memory_mb": 11264,                         │
-│ ▸ Podman  11 images        │ … 85 more (pgdn)                                │
+│ ▸ gate-flk  stopped        │   "name": "mellow-aurora-7882",                 │
+│ ▸ ncm  stopped             │   "app": "minecraft-flk",                       │
+│ ▸ opencode-sandbox  stopp… │   "tap_index": 0,                               │
+│ ▸ valheim-flk  stopped     │   "ip": "172.30.0.10",                          │
+│                            │   "mac": "06:00:ac:1e:00:0a",                   │
+│ Host                       │   "release": 13,                                │
+│   health ✔                 │   "config": {                                   │
+│                            │     "cpus": 4,                                  │
+│ ▸ Storage  fullest 67%     │     "memory_mb": 11264,                         │
+│                            │ … 95 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  s stop  l logs  ? help  q quit  : commands │
 └──────────────────────────────────────────────────────────────────────────────┘

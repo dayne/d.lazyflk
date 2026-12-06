@@ -47,7 +47,7 @@
     "checks": {
       "ready": {
         "type": "log",
-        "match": "Started Geyser on UDP port 19132",
+        "match": "Run /geyser help for help",
         "grace_period": "5m"
       },
       "port": {
@@ -86,6 +86,15 @@
             "port": 19132
           }
         ]
+      },
+      {
+        "internal_port": 19132,
+        "protocol": "tcp",
+        "ports": [
+          {
+            "port": 19132
+          }
+        ]
       }
     ]
   },
@@ -119,6 +128,11 @@
         "proto": "udp",
         "port": 19132,
         "internal_port": 19132
+      },
+      {
+        "proto": "tcp",
+        "port": 19132,
+        "internal_port": 19132
       }
     ],
     "kill_timeout": 120,
@@ -134,7 +148,7 @@
         "name": "ready",
         "type": "log",
         "grace_period": 300,
-        "match": "Started Geyser on UDP port 19132"
+        "match": "Run /geyser help for help"
       },
       {
         "name": "port",
@@ -144,8 +158,11 @@
       }
     ],
     "huge_pages": null,
-    "internal_hosts": false
+    "internal_hosts": false,
+    "log_max_mb": null
   },
+  "preflight": null,
+  "before_roll": null,
   "warnings": [
 
   ],

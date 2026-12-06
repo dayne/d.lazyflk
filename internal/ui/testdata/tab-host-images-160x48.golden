@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Images                                                               │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ flk images --json                                                                                                 │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ enshrouded-flk                                                                                                      │
-│ ▾ minecraft-flk  1/1 ●                 │   v6     9.5G  running · current                                                                                    │
-│   ● mellow-aurora-7882                 │               built 2026-11-04 17:42Z · 733b1f045bdf                                                                │
-│   ▢ world 40GB (external)              │   v5     9.5G  older release                                                                                        │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │               built 2026-11-03 17:25Z · 9e743c8ec3b1                                                                │
+│   ⇄ 10.47.11.3: udp/15637              │ enshrouded-flk                                                                                                      │
+│ ▾ minecraft-flk  1/1 ●                 │   v12    9.5G  running · current                                                                                    │
+│   ● mellow-aurora-7882                 │               built 2026-12-04 21:28Z · ce887f331943                                                                │
+│   ▢ world 40GB (external)              │   v11    9.5G  older release                                                                                        │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │               built 2026-12-02 04:28Z · 2df71d41c2d5                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
 │   ● hidden-comet-2020                  │ flkt-forge-build                                                                                                    │
 │   ▢ mqttdata 1GB                       │   build    77M  older release                                                                                       │
@@ -16,33 +16,33 @@
 │   ● frosty-river-2714                  │ flkt-forge-build2                                                                                                   │
 │   ▢ vsdata 40GB (external)             │   build   8.0M  older release                                                                                       │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │               built 2026-11-11 00:38Z · 305c348fe12c                                                                │
-│ ▸ ncm  stopped                         │                                                                                                                     │
-│ ▸ opencode-sandbox  stopped            │ flkt-forge-nosp                                                                                                     │
-│ ▸ valheim-flk  stopped                 │   build   7.9M  older release                                                                                       │
+│ ▸ gate-flk  stopped                    │                                                                                                                     │
+│ ▸ ncm  stopped                         │ flkt-forge-m6                                                                                                       │
+│ ▸ opencode-sandbox  stopped            │   build    77M  older release                                                                                       │
+│ ▸ valheim-flk  stopped                 │               built 2026-11-12 07:33Z · 7c8fa5a6147e                                                                │
+│                                        │                                                                                                                     │
+│ Host                                   │ flkt-forge-nosp                                                                                                     │
+│   health ✔                             │   build   7.9M  older release                                                                                       │
 │                                        │               built 2026-11-12 02:50Z · ac5c091ab497                                                                │
-│ Host                                   │                                                                                                                     │
-│   health ✔                             │ hello                                                                                                               │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│                                        │ gate-flk                                                                                                            │
+│ ▸ Podman  36 images                    │   v5     246M  in use · current                                                                                     │
+│                                        │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
+│ ▸ Services  4 running                  │   v4     246M  older release                                                                                        │
+│                                        │               built 2026-11-18 21:18Z · 71df57ecc877                                                                │
+│                                        │   build   228M  older release                                                                                       │
+│                                        │               built 2026-11-18 21:02Z · 28d5ee2c7d27                                                                │
+│                                        │                                                                                                                     │
+│                                        │ hello                                                                                                               │
 │                                        │   build   7.9M  older release                                                                                       │
-│ ▸ Storage  fullest 67%                 │               built 2026-11-11 00:36Z · 52ee2425a677                                                                │
+│                                        │               built 2026-11-11 00:36Z · 52ee2425a677                                                                │
 │                                        │                                                                                                                     │
-│ ▸ Podman  11 images                    │ mqtt-flk                                                                                                            │
-│                                        │   v3      25M  running · current                                                                                    │
-│ ▸ Services  4 running                  │               built 2026-10-27 01:31Z · f78497fc45db                                                                │
-│                                        │                                                                                                                     │
-│                                        │ 19G in 7 images                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
+│                                        │ minecraft-flk                                                                                                       │
+│                                        │   v13    346M  running · current                                                                                    │
+│                                        │               built 2026-11-21 04:56Z · a05ae0cb8616                                                                │
+│                                        │ … 16 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

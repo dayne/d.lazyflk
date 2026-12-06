@@ -3,104 +3,193 @@
   "ok": true,
   "checks": [
     {
+      "id": "kvm",
       "label": "/dev/kvm read/write",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "bridge",
       "label": "bridge flkbr0",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "taps",
       "label": "tap pool 16/16",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "ip_forward",
       "label": "ipv4 forwarding",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "firecracker",
       "label": "firecracker /home/dayne/.local/share/flk/bin/firecracker",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "kernel",
       "label": "guest kernel /home/dayne/.local/share/flk/kernel/vmlinux",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "bin:tmux",
       "label": "tmux",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "bin:mkfs.ext4",
       "label": "mkfs.ext4",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "bin:fakeroot",
       "label": "fakeroot",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "engine",
       "label": "container engine (podman)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "short_names",
       "label": "podman resolves short image names (FROM ruby:3.3)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "port_helper",
       "label": "port helper (host ports from 1024)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "boot_service",
       "label": "boot service (machines come back after a reboot)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "exit_hook",
       "label": "exit hook (/home/dayne/flk/bin/flk)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "tmux_server",
       "label": "machines run under flk-tmux.service (stopped gracefully at shutdown)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
-      "label": "backups go to /data/flk-backups: 210.2GB now, about 214.7GB at their keep counts; 161.9GB free; full copies (ext4 has no reflinks)",
+      "id": "memory",
+      "label": "memory: 30.6G, 9.4G available; machines are set to use 23.2G",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "disk:/",
+      "label": "disk / (flk's state): 68% used, 46.9GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "disk:/data/enshrouded",
+      "label": "disk /data/enshrouded (volumes in /data/enshrouded): 6% used, 18.3GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "disk:/data/minecraft",
+      "label": "disk /data/minecraft (volumes in /data/minecraft/flk): 68% used, 31.4GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "disk:/data/valheim",
+      "label": "disk /data/valheim (volumes in /data/valheim): 6% used, 18.4GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "disk:/data/vintagestory",
+      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "backup_space",
+      "label": "backups go to /data/flk-backups: 216.1GB now, about 220.9GB at their keep counts; 155.8GB free; full copies (ext4 has no reflinks)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "backup_age",
+      "label": "every backed-up volume has a backup from the last 3 days",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "backup_copies",
       "label": "backups are copied to /data/backup/flk",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
+      "id": "address:10.47.11.3",
       "label": "10.47.11.3 (address in /home/dayne/.config/flk/host.toml) is on this host",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
     },
     {
-      "label": "10.47.11.7 ([flk] bind of enshrouded-flk) is on this host",
-      "status": "pass",
-      "hint": null
-    },
-    {
+      "id": "agent",
       "label": "flk-agent built (flk exec in releases deployed from now on)",
       "status": "pass",
-      "hint": null
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "check_runner",
+      "label": "checks with an interval run every minute (flk-check.timer)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
     }
   ],
   "services": [
@@ -111,7 +200,7 @@
       "active": "active",
       "sub": "exited",
       "result": "success",
-      "since": "2026-10-26T23:38:01Z"
+      "since": "2026-11-25T02:34:18Z"
     },
     {
       "unit": "flk-machines.service",
@@ -120,7 +209,7 @@
       "active": "active",
       "sub": "exited",
       "result": "success",
-      "since": "2026-10-26T23:38:50Z"
+      "since": "2026-11-25T02:34:38Z"
     },
     {
       "unit": "flk-tmux.service",
@@ -129,7 +218,59 @@
       "active": "active",
       "sub": "running",
       "result": "success",
-      "since": "2026-11-05T18:01:11Z"
+      "since": "2026-12-02T15:23:34Z"
+    },
+    {
+      "unit": "flk-check.timer",
+      "installed": true,
+      "enabled": true,
+      "active": "active",
+      "sub": "waiting",
+      "result": "success",
+      "since": "2026-12-06T04:57:04Z"
+    },
+    {
+      "unit": "flk-check.service",
+      "installed": true,
+      "enabled": false,
+      "active": "inactive",
+      "sub": "dead",
+      "result": "success",
+      "since": "2026-12-06T04:57:04Z"
     }
-  ]
+  ],
+  "kernel": {
+    "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+    "version": "6.18.62+",
+    "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+  },
+  "memory": {
+    "total_mb": 31364,
+    "available_mb": 9630,
+    "machines_mb": 23808,
+    "running_mb": 23808
+  },
+  "setup": {
+    "user": "dayne",
+    "at": "2026-12-06T04:54:50Z",
+    "version": "0.8.0",
+    "checks": {
+      "ufw": {
+        "status": "pass",
+        "detail": "ufw is installed but not active"
+      },
+      "firewalld": {
+        "status": "skip",
+        "detail": "firewalld is not running"
+      },
+      "docker": {
+        "status": "skip",
+        "detail": "no DOCKER-USER chain (no Docker firewall here)"
+      },
+      "sudoers": {
+        "status": "pass",
+        "detail": "dayne may run /usr/local/libexec/flk-ports without a password"
+      }
+    }
+  }
 }

@@ -1,48 +1,48 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
-│ Apps                                   │ service ssh.service ─  Overview                                                                                     │
-│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ $ systemctl show --timestamp=utc -p ... UNIT... · journalctl -u UNIT                                                │
-│   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ unit      ssh.service                                                                                               │
-│ ▸ minecraft-flk  1/1 ●                 │ what      OpenBSD Secure Shell server                                                                               │
-│ ▸ mqtt-flk  1/1 ●                      │ state     active (running)                                                                                          │
-│ ▸ vintagestory-flk  1/1 ●              │ enabled   disabled                                                                                                  │
-│ ▸ ncm  stopped                         │ since     Wed 2026-11-04 15:36:58 UTC                                                                               │
-│ ▸ opencode-sandbox  stopped            │ pid       746503                                                                                                    │
-│ ▸ valheim-flk  stopped                 │                                                                                                                     │
-│                                        │ pinned by default                                                                                                   │
-│ Host                                   │                                                                                                                     │
-│   health ✔                             │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▾ Storage                              │                                                                                                                     │
-│   / 64%                                │                                                                                                                     │
-│   /data/enshrouded 2%                  │                                                                                                                     │
-│   /data/minecraft 67%                  │                                                                                                                     │
-│   /data/valheim 1%                     │                                                                                                                     │
-│   /data/vintagestory 13%               │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▾ Podman                               │                                                                                                                     │
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│   ◇ 409edcf49243 (untagged) 7.7M       │ service ssh.service ─  Overview                                                                                     │
+│   ◇ fea3d4579aff (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 4ab2b2dd4593 (untagged) 7.7M       │ $ systemctl show --timestamp=utc -p ... UNIT... · journalctl -u UNIT                                                │
+│   ◇ 09aeda499e81 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ steamcmd/steamcmd:ubuntu-24 336M   │ unit      ssh.service                                                                                               │
+│   ◇ 59282e806fa3 (untagged) 7.7M       │ what      OpenBSD Secure Shell server                                                                               │
+│   ◇ 2bc907237930 (untagged) 7.7M       │ state     active (running)                                                                                          │
+│   ◇ 40a1a2eb9a5c (untagged) 7.7M       │ enabled   disabled                                                                                                  │
+│   ◇ 031f5968f814 (untagged) 7.7M       │ since     Fri 2026-12-04 15:03:46 UTC                                                                               │
+│   ◇ b9fa1146e5c3 (untagged) 7.7M       │ pid       1049398                                                                                                   │
+│   ◇ 52637fcb598d (untagged) 7.7M       │                                                                                                                     │
+│   ◇ d097b81db4e2 (untagged) 7.7M       │ pinned by default                                                                                                   │
+│   ◇ ab5b427119fa (untagged) 7.7M       │                                                                                                                     │
+│   ◇ f6a74b092bc6 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 6fb32f3980a1 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ d670f6fe6ddc (untagged) 7.7M       │                                                                                                                     │
+│   ◇ cb94f1435c1d (untagged) 7.9M       │                                                                                                                     │
+│   ◇ e4f495ef428a (untagged) 84M        │                                                                                                                     │
+│   ◇ fedora:latest 189M                 │                                                                                                                     │
+│   ◇ a3706711cc5d (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 34a467d38070 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ eclipse-temurin:25-jre 334M        │                                                                                                                     │
+│   ◇ python:3.12-alpine 49M             │                                                                                                                     │
 │   ◇ cc7cfa49ce1f (untagged) 8.7M       │                                                                                                                     │
-│   ◇ steamcmd/steamcmd:ubuntu-24 319M   │                                                                                                                     │
+│   ◇ debian:13 118M                     │                                                                                                                     │
+│   ◇ debian:12-slim 74M                 │                                                                                                                     │
 │   ◇ fedora:latest 188M                 │                                                                                                                     │
 │   ◇ archlinux:base 392M                │                                                                                                                     │
-│   ◇ eclipse-temurin:25-jre 334M        │                                                                                                                     │
+│   ◇ 3b0c5a2ef254 (untagged) 334M       │                                                                                                                     │
 │   ◇ dotnet/runtime:10.0 197M           │                                                                                                                     │
 │   ◇ ubuntu:24.04 77M                   │                                                                                                                     │
 │   ◇ ruby:3.3-alpine 69M                │                                                                                                                     │
 │   ◇ eclipse-mosquitto:2.1.2-alpine 25M │                                                                                                                     │
 │   ◇ alpine:3.20 7.7M                   │                                                                                                                     │
 │   ◇ distroless/static-debian12:nonroo… │                                                                                                                     │
-│   7 flk images: host Images tab        │                                                                                                                     │
+│   ◇ ubuntu:26.04 108M                  │                                                                                                                     │
+│   16 flk images: host Images tab       │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Services                             │                                                                                                                     │
 │   ● flk-net                            │                                                                                                                     │
 │   ● flk-machines                       │                                                                                                                     │
 │   ● ssh                                │                                                                                                                     │
-│   ● chrony                             │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

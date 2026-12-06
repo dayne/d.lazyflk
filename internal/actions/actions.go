@@ -976,7 +976,14 @@ var settingHelp = map[string]string{
 	"backup_copy_to":        "where each backup is copied after it's made: a directory, or HOST:DIR",
 	"backup_copy_keep":      "copies kept there per volume",
 	"backup_copy_warn_days": "flk doctor warns when the newest copy is older than this",
+	"backup_warn_days":      "flk doctor warns when a backed-up volume has no backup this recent (unset: not checked)",
+	"disk_warn_percent":     "flk doctor warns when a disk under flk's state or volumes is this full (default 90)",
+	"name":                  "this host's name among flk hosts (default: the hostname)",
 }
+
+// tableSettings are host.toml tables ([peers]): config set writes one
+// value per key, so they are left to the file.
+var tableSettings = map[string]bool{"peers": true}
 
 // SettingKeys are the keys `flk config set` takes: the ones its help
 // names ("Known keys: a, b"), so a newer flk's keys show up by themselves.
@@ -1037,7 +1044,11 @@ func HostSettings(t Target, first string) (Action, bool) {
 	var offered []string
 	for _, k := range keys {
 		f := Field{Name: k, Label: k, Help: settingHelp[k], Default: hc.Value(k),
-			Number: strings.HasSuffix(k, "_keep") || strings.HasSuffix(k, "_days")}
+			Number: strings.HasSuffix(k, "_keep") || strings.HasSuffix(k, "_days") || strings.HasSuffix(k, "_percent")}
+		if _, table := hc.Settings[k].(map[string]any); table || tableSettings[k] {
+			act.Notes = append(act.Notes, fmt.Sprintf("[%s] is a table: edit %s to change it", k, hc.File))
+			continue
+		}
 		if hc.Count(k) > 1 && !lists {
 			act.Notes = append(act.Notes, fmt.Sprintf("%s has %d values (%s): edit %s to change it", k, hc.Count(k), hc.Value(k), hc.File))
 			continue

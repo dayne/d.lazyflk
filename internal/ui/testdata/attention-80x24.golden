@@ -2,15 +2,15 @@
 │ Apps                       │ minecraft-flk                                   │
 │ ▾ minecraft-flk  0/1 ○ !   │  Overview  Logs  Events  Ports  Volumes ›       │
 │   ! mellow-aurora-7882     │                                                 │
-│   ▢ world 40GB (external)  │ release v10 (of 10) · 2026-10-17 20:46Z         │
-│   ⇄ tcp/25565 udp/19132    │                                                 │
+│   ▢ world 40GB (external)  │ release v13 (of 13) · 2026-11-21 04:56Z         │
+│   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ enshrouded-flk  1/1 ●    │ machine 225d58f615e7e6 ! stopped, should be     │
 │ ▸ mqtt-flk  1/1 ●          │   started 172.30.0.10                           │
-│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 · 4 cpus · 11264MB · v10   │
-│ ▸ ncm  stopped             │   cpu 4% · 10963MB used · up 6d 9h              │
-│ ▸ opencode-sandbox  stopp… │                                                 │
-│ ▸ valheim-flk  stopped     │ ports  tcp/25565 → 10.47.11.3:25565             │
-│                            │ … 13 more (pgdn)                                │
+│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 · 4 cpus · 11264MB · v13   │
+│ ▸ gate-flk  stopped        │   cpu 2% · 10822MB used · up 3d 13h             │
+│ ▸ ncm  stopped             │                                                 │
+│ ▸ opencode-sandbox  stopp… │ ports  tcp/25565 → 10.47.11.3:25565             │
+│ ▸ valheim-flk  stopped     │ … 14 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ … 1 above                                                                    │
 │ › minecraft-flk: machine 225d58f615e7e6 [mellow-aurora-7882] should be       │
@@ -18,7 +18,7 @@
 │   225d58f615e7e6 --no-tail; bring it back: flk resume                        │
 │   → enter: fix: flk -a minecraft-flk resume                                  │
 │ ! minecraft-flk: host port tcp/25565 is held by another machine; this one…   │
-│ ○ 3 apps stopped: ncm, opencode-sandbox, valheim-flk                         │
+│ ○ 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk               │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  enter fix  esc back                                                 │
 └──────────────────────────────────────────────────────────────────────────────┘

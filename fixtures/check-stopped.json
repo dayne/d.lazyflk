@@ -1,0 +1,42 @@
+[
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "up",
+    "type": "log",
+    "what": "log /^up$/",
+    "interval": 60,
+    "ok": null,
+    "skipped": "the machine is stopped"
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "well",
+    "type": "exec",
+    "what": "exec sh -c test\\ \\!\\ -e\\ /tmp/sick",
+    "interval": 300,
+    "ok": null,
+    "skipped": "the machine is stopped"
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "room",
+    "type": "disk",
+    "what": "disk /data under 90%",
+    "interval": 300,
+    "ok": null,
+    "skipped": "the machine is stopped"
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "once",
+    "type": "log",
+    "what": "log /^up$/",
+    "interval": null,
+    "ok": null,
+    "skipped": "the machine is stopped"
+  }
+]

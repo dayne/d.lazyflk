@@ -1,0 +1,12 @@
+[
+  {
+    "id": "vol_8bf3e5ddb2809896",
+    "name": "data",
+    "size_gb": 1,
+    "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1b/volumes/vol_8bf3e5ddb2809896.ext4",
+    "restored_from": "data-20261206T050227Z.ext4",
+    "restored_from_app": "flkt-lazyflk-s1",
+    "attached_machine": null,
+    "created_at": "2026-12-06T05:02:32Z"
+  }
+]

@@ -6,26 +6,26 @@
     "size_gb": 40,
     "source": "/data/minecraft/flk/world.ext4",
     "machine": "225d58f615e7e6",
-    "release": 10,
+    "release": 13,
     "mode": "live",
     "check": "clean",
     "journal_replayed": true,
-    "created_at": "2026-11-11T11:00:27Z",
+    "created_at": "2026-12-05T11:00:31Z",
     "seconds": 26.4,
     "verify": "clean",
-    "verified_at": "2026-11-11T11:00:28Z",
+    "verified_at": "2026-12-05T11:00:31Z",
     "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
     "copies": [
       {
         "to": "/data/backup/flk",
-        "at": "2026-11-11T11:12:58Z",
+        "at": "2026-12-05T11:13:04Z",
         "ok": true,
-        "seconds": 750.0
+        "seconds": 752.7
       }
     ],
-    "file": "world-20261111T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261111T110001Z.ext4",
-    "bytes_used": 22281822208
+    "file": "world-20261205T110004Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261205T110004Z.ext4",
+    "bytes_used": 22378246144
   },
   {
     "app": "minecraft-flk",
@@ -34,169 +34,169 @@
     "size_gb": 40,
     "source": "/data/minecraft/flk/world.ext4",
     "machine": "225d58f615e7e6",
-    "release": 10,
+    "release": 13,
     "mode": "live",
     "check": "clean",
     "journal_replayed": true,
-    "created_at": "2026-11-10T11:00:27Z",
+    "created_at": "2026-12-04T11:00:31Z",
+    "seconds": 26.8,
+    "verify": "clean",
+    "verified_at": "2026-12-04T11:00:31Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-04T11:13:04Z",
+        "ok": true,
+        "seconds": 752.8
+      }
+    ],
+    "file": "world-20261204T110004Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261204T110004Z.ext4",
+    "bytes_used": 22378246144
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 13,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-03T11:00:31Z",
+    "seconds": 26.9,
+    "verify": "clean",
+    "verified_at": "2026-12-03T11:00:31Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-03T11:13:04Z",
+        "ok": true,
+        "seconds": 753.1
+      }
+    ],
+    "file": "world-20261203T110004Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261203T110004Z.ext4",
+    "bytes_used": 22378246144
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 13,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-02T11:00:31Z",
+    "seconds": 26.6,
+    "verify": "clean",
+    "verified_at": "2026-12-02T11:00:31Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-02T11:13:05Z",
+        "ok": true,
+        "seconds": 753.5,
+        "pruned_at": "2026-12-05T11:13:04Z"
+      }
+    ],
+    "file": "world-20261202T110004Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261202T110004Z.ext4",
+    "bytes_used": 22378246144
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 13,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-01T11:00:30Z",
+    "seconds": 26.4,
+    "verify": "clean",
+    "verified_at": "2026-12-01T11:00:31Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-01T11:13:02Z",
+        "ok": true,
+        "seconds": 751.8,
+        "pruned_at": "2026-12-04T11:13:04Z"
+      }
+    ],
+    "file": "world-20261201T110004Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261201T110004Z.ext4",
+    "bytes_used": 22378246144
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 13,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-01T05:56:09Z",
+    "seconds": 26.5,
+    "verify": "clean",
+    "verified_at": "2026-12-01T05:56:09Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-01T06:08:41Z",
+        "ok": true,
+        "seconds": 751.9,
+        "pruned_at": "2026-12-03T11:13:04Z"
+      }
+    ],
+    "file": "world-20261201T055542Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261201T055542Z.ext4",
+    "bytes_used": 22378242048
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 13,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-11-30T11:00:30Z",
     "seconds": 26.1,
     "verify": "clean",
-    "verified_at": "2026-11-10T11:00:27Z",
+    "verified_at": "2026-11-30T11:00:30Z",
     "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
     "copies": [
       {
         "to": "/data/backup/flk",
-        "at": "2026-11-10T11:12:57Z",
+        "at": "2026-11-30T11:13:01Z",
         "ok": true,
-        "seconds": 749.8
+        "seconds": 751.4,
+        "pruned_at": "2026-12-02T11:13:05Z"
       }
     ],
-    "file": "world-20261110T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261110T110001Z.ext4",
-    "bytes_used": 22281822208
-  },
-  {
-    "app": "minecraft-flk",
-    "volume_id": "vol_28392490d0d4d4c7",
-    "volume": "world",
-    "size_gb": 40,
-    "source": "/data/minecraft/flk/world.ext4",
-    "machine": "225d58f615e7e6",
-    "release": 10,
-    "mode": "live",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-11-09T11:00:27Z",
-    "seconds": 26.2,
-    "verify": "clean",
-    "verified_at": "2026-11-09T11:00:27Z",
-    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-11-09T11:12:57Z",
-        "ok": true,
-        "seconds": 750.0
-      }
-    ],
-    "file": "world-20261109T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261109T110001Z.ext4",
-    "bytes_used": 22281822208
-  },
-  {
-    "app": "minecraft-flk",
-    "volume_id": "vol_28392490d0d4d4c7",
-    "volume": "world",
-    "size_gb": 40,
-    "source": "/data/minecraft/flk/world.ext4",
-    "machine": "225d58f615e7e6",
-    "release": 10,
-    "mode": "live",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-11-08T11:00:27Z",
-    "seconds": 25.9,
-    "verify": "clean",
-    "verified_at": "2026-11-08T11:12:58Z",
-    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-11-08T11:12:57Z",
-        "ok": true,
-        "seconds": 749.6,
-        "pruned_at": "2026-11-11T11:12:58Z"
-      }
-    ],
-    "file": "world-20261108T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261108T110001Z.ext4",
-    "bytes_used": 22275530752
-  },
-  {
-    "app": "minecraft-flk",
-    "volume_id": "vol_28392490d0d4d4c7",
-    "volume": "world",
-    "size_gb": 40,
-    "source": "/data/minecraft/flk/world.ext4",
-    "machine": "225d58f615e7e6",
-    "release": 10,
-    "mode": "live",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-11-07T11:00:27Z",
-    "seconds": 25.8,
-    "verify": "clean",
-    "verified_at": "2026-11-08T11:12:58Z",
-    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-11-07T11:12:57Z",
-        "ok": true,
-        "seconds": 750.0,
-        "pruned_at": "2026-11-11T11:12:58Z"
-      }
-    ],
-    "file": "world-20261107T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261107T110001Z.ext4",
-    "bytes_used": 22275530752
-  },
-  {
-    "app": "minecraft-flk",
-    "volume_id": "vol_28392490d0d4d4c7",
-    "volume": "world",
-    "size_gb": 40,
-    "source": "/data/minecraft/flk/world.ext4",
-    "machine": "225d58f615e7e6",
-    "release": 10,
-    "mode": "live",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-11-06T11:00:27Z",
-    "seconds": 25.9,
-    "verify": "clean",
-    "verified_at": "2026-11-08T11:12:58Z",
-    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-11-06T11:12:57Z",
-        "ok": true,
-        "seconds": 749.7,
-        "pruned_at": "2026-11-11T11:12:58Z"
-      }
-    ],
-    "file": "world-20261106T110001Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261106T110001Z.ext4",
-    "bytes_used": 22275530752
-  },
-  {
-    "app": "minecraft-flk",
-    "volume_id": "vol_28392490d0d4d4c7",
-    "volume": "world",
-    "size_gb": 40,
-    "source": "/data/minecraft/flk/world.ext4",
-    "machine": "225d58f615e7e6",
-    "release": 10,
-    "mode": "live",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-11-05T11:00:28Z",
-    "seconds": 25.8,
-    "verify": "clean",
-    "verified_at": "2026-11-08T11:12:58Z",
-    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-11-05T11:12:57Z",
-        "ok": true,
-        "seconds": 749.5,
-        "pruned_at": "2026-11-11T11:12:58Z"
-      }
-    ],
-    "file": "world-20261105T110002Z.ext4",
-    "path": "/data/flk-backups/minecraft-flk/world/world-20261105T110002Z.ext4",
-    "bytes_used": 22275530752
+    "file": "world-20261130T110003Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261130T110003Z.ext4",
+    "bytes_used": 22372859904
   }
 ]

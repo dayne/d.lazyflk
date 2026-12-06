@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Images                                                               │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ df -k --output=target,size,used,avail,pcent /home/dayne/.local/share/flk /data/enshrouded /data/minecraft/flk     │
 │   ▢ endata 10GB (external)             │   /data/valheim /data/vintagestory/flk                                                                              │
-│   ⇄ 10.47.11.7: udp/15637              │                                                                                                                     │
-│ ▾ minecraft-flk  1/1 ●                 │  64% ██████░░░░ /                                                                                                   │
-│   ● mellow-aurora-7882                 │      51G free of 147G                                                                                               │
+│   ⇄ 10.47.11.3: udp/15637              │                                                                                                                     │
+│ ▾ minecraft-flk  1/1 ●                 │  67% ██████░░░░ /                                                                                                   │
+│   ● mellow-aurora-7882                 │      47G free of 147G                                                                                               │
 │   ▢ world 40GB (external)              │      holds /home/dayne/.local/share/flk                                                                             │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │                                                                                                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │   2% ░░░░░░░░░░ /data/enshrouded                                                                                    │
 │   ● hidden-comet-2020                  │      18G free of 20G                                                                                                │
 │   ▢ mqttdata 1GB                       │      holds /data/enshrouded                                                                                         │
@@ -16,33 +16,33 @@
 │   ● frosty-river-2714                  │      31G free of 98G                                                                                                │
 │   ▢ vsdata 40GB (external)             │      holds /data/minecraft/flk                                                                                      │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
-│ ▸ ncm  stopped                         │   1% ░░░░░░░░░░ /data/valheim                                                                                       │
-│ ▸ opencode-sandbox  stopped            │      18G free of 20G                                                                                                │
-│ ▸ valheim-flk  stopped                 │      holds /data/valheim                                                                                            │
+│ ▸ gate-flk  stopped                    │   1% ░░░░░░░░░░ /data/valheim                                                                                       │
+│ ▸ ncm  stopped                         │      18G free of 20G                                                                                                │
+│ ▸ opencode-sandbox  stopped            │      holds /data/valheim                                                                                            │
+│ ▸ valheim-flk  stopped                 │                                                                                                                     │
+│                                        │  27% ██░░░░░░░░ /data/vintagestory                                                                                  │
+│ Host                                   │      103G free of 147G                                                                                              │
+│   health ✔                             │      holds /data/vintagestory/flk                                                                                   │
 │                                        │                                                                                                                     │
-│ Host                                   │  13% █░░░░░░░░░ /data/vintagestory                                                                                  │
-│   health ✔                             │      121G free of 147G                                                                                              │
-│                                        │      holds /data/vintagestory/flk                                                                                   │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
-│                                        │ $ flk disk --json                                                                                                   │
-│ ▸ Podman  11 images                    │ What flk uses  (allocated; sparse files count what's written)                                                       │
-│                                        │ state     51G in /home/dayne/.local/share/flk                                                                       │
-│ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │ app                images   rootfs  volumes     logs external                                                       │
-│                                        │ enshrouded-flk        19G     9.5G        -     9.1M     218M                                                       │
-│                                        │ minecraft-flk        1.1G     373M        -     4.0M      21G                                                       │
-│                                        │ mqtt-flk             139M      35M      37M     960K        -                                                       │
+│ ▸ Storage  fullest 67%                 │ $ flk disk --json                                                                                                   │
+│                                        │ What flk uses  (allocated; sparse files count what's written)                                                       │
+│ ▸ Podman  36 images                    │ state     52G in /home/dayne/.local/share/flk                                                                       │
+│                                        │                                                                                                                     │
+│ ▸ Services  4 running                  │ app                images   rootfs  volumes     logs external                                                       │
+│                                        │ enshrouded-flk        19G     9.6G        -      12M     236M                                                       │
+│                                        │ gate-flk             545M     261M      33M     148K        -                                                       │
+│                                        │ minecraft-flk        1.1G     380M        -     7.2M      21G                                                       │
+│                                        │ mqtt-flk             139M      51M      71M     5.4M        -                                                       │
 │                                        │ ncm                  2.9G     1.4G     420M      48K        -                                                       │
 │                                        │ opencode-sandbox     1.9G     1.7G     818M     300K        -                                                       │
 │                                        │ valheim-flk          6.6G     2.2G        -     316K      78M                                                       │
-│                                        │ vintagestory-flk     2.0G     687M        -      14M     8.8G                                                       │
-│                                        │ all                   34G      16G     1.2G      29M      30G                                                       │
+│                                        │ vintagestory-flk     2.0G     688M        -      19M     9.5G                                                       │
+│                                        │ all                   34G      16G     1.3G      44M      31G                                                       │
 │                                        │                                                                                                                     │
-│                                        │ backups   211G in /data/flk-backups                                                                                 │
-│                                        │           enshrouded-flk   1.4G                                                                                     │
-│                                        │ … 15 more (pgdn)                                                                                                    │
+│                                        │ backups   217G in /data/flk-backups                                                                                 │
+│                                        │ … 18 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

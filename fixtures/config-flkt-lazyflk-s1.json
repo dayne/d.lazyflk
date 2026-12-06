@@ -1,0 +1,115 @@
+{
+  "file": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s1/flk.toml",
+  "parsed": {
+    "app": "flkt-lazyflk-s1",
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "vm": [
+      {
+        "cpus": 1,
+        "memory_mb": 128
+      }
+    ],
+    "mounts": [
+      {
+        "source": "data",
+        "destination": "/data"
+      }
+    ],
+    "checks": {
+      "up": {
+        "type": "log",
+        "match": "^up$",
+        "interval": "1m"
+      },
+      "well": {
+        "type": "exec",
+        "command": "test ! -e /tmp/sick",
+        "interval": "5m"
+      },
+      "room": {
+        "type": "disk",
+        "path": "/data",
+        "max_percent": 90,
+        "interval": "5m"
+      },
+      "once": {
+        "type": "log",
+        "match": "^up$"
+      }
+    }
+  },
+  "machine_config": {
+    "cpus": 1,
+    "memory_mb": 128,
+    "env": {
+    },
+    "mount_specs": [
+      {
+        "source": "data",
+        "destination": "/data"
+      }
+    ],
+    "internal_port": null,
+    "internal_protocol": null,
+    "ports": [
+
+    ],
+    "kill_timeout": 10,
+    "kernel_args": null,
+    "stdin": "console",
+    "restart": {
+      "policy": "on-failure",
+      "retries": 10
+    },
+    "bind": null,
+    "checks": [
+      {
+        "name": "up",
+        "type": "log",
+        "grace_period": 60,
+        "interval": 60,
+        "match": "^up$"
+      },
+      {
+        "name": "well",
+        "type": "exec",
+        "grace_period": 60,
+        "interval": 300,
+        "command": [
+          "sh",
+          "-c",
+          "test ! -e /tmp/sick"
+        ],
+        "timeout": 10
+      },
+      {
+        "name": "room",
+        "type": "disk",
+        "grace_period": 60,
+        "interval": 300,
+        "path": "/data",
+        "max_percent": 90,
+        "timeout": 10
+      },
+      {
+        "name": "once",
+        "type": "log",
+        "grace_period": 60,
+        "match": "^up$"
+      }
+    ],
+    "huge_pages": null,
+    "internal_hosts": false,
+    "log_max_mb": null
+  },
+  "preflight": null,
+  "before_roll": null,
+  "warnings": [
+
+  ],
+  "image_warnings": [
+
+  ]
+}

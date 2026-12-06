@@ -1,0 +1,20 @@
+[
+  {
+    "version": 1,
+    "tag": "flk.local/flkt-lazyflk-s1:v1",
+    "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/images/v1.ext4",
+    "source": "Dockerfile",
+    "created_at": "2026-12-06T05:01:57Z",
+    "warnings": [
+
+    ],
+    "kernel": {
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    },
+    "current": true,
+    "image": true,
+    "machines": 1,
+    "build_log": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/builds/v1.log"
+  }
+]

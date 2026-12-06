@@ -3,10 +3,11 @@
 │ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ▾ minecraft-flk  1/1 ●     │ tcp/25565 → 10.47.11.3:25565                    │
 │   ● mellow-aurora-7882     │ udp/19132 → 10.47.11.3:19132                    │
-│   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132    │                                                 │
+│   ▢ world 40GB (external)  │ tcp/19132 → 10.47.11.3:19132                    │
+│   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │                                                 │
 │ ▸ opencode-sandbox  stopp… │                                                 │
 │ ▸ valheim-flk  stopped     │                                                 │
@@ -16,9 +17,8 @@
 │                            │                                                 │
 │ ▸ Storage  fullest 67%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  11 images        │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

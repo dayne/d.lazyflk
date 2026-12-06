@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ filesystem /data/minecraft ─  Overview                                                                              │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ df -k MOUNT_DIRS · lsblk -e7 -b --json                                                                            │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ used      67% · 31G free of 98G                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ used      67% · 31G free of 98G                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │ holds     /data/minecraft/flk                                                                                       │
 │   ● mellow-aurora-7882                 │                                                                                                                     │
 │   ▢ world 40GB (external)              │ devices, from the filesystem down:                                                                                  │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G, ext4                                                                  │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G, ext4                                                                  │
 │ ▾ mqtt-flk  1/1 ●                      │   /dev/nvme0n1p3  part, 1.8T, LVM2_member                                                                           │
 │   ● hidden-comet-2020                  │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
@@ -16,6 +16,7 @@
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
+│ ▸ gate-flk  stopped                    │                                                                                                                     │
 │ ▸ ncm  stopped                         │                                                                                                                     │
 │ ▸ opencode-sandbox  stopped            │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
@@ -24,13 +25,13 @@
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Storage                              │                                                                                                                     │
-│   / 64%                                │                                                                                                                     │
+│   / 67%                                │                                                                                                                     │
 │   /data/enshrouded 2%                  │                                                                                                                     │
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                     │                                                                                                                     │
-│   /data/vintagestory 13%               │                                                                                                                     │
+│   /data/vintagestory 27%               │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  11 images                    │                                                                                                                     │
+│ ▸ Podman  36 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -40,9 +41,8 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

@@ -1,9 +1,14 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.1.0",
+    "version": "0.8.0",
     "state_dir": "/home/dayne/.local/share/flk",
-    "source": "/home/dayne/flk"
+    "source": "/home/dayne/flk",
+    "kernel": {
+      "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    }
   },
   "mount_dirs": [
     "/home/dayne/.local/share/flk",
@@ -17,7 +22,7 @@
     "problems": [
 
     ],
-    "lan_ip": "10.47.11.111",
+    "lan_ip": "10.47.11.110",
     "address": "10.47.11.3",
     "boot_service": true,
     "services": [
@@ -28,7 +33,7 @@
         "active": "active",
         "sub": "exited",
         "result": "success",
-        "since": "2026-10-26T23:38:01Z"
+        "since": "2026-11-25T02:34:18Z"
       },
       {
         "unit": "flk-machines.service",
@@ -37,7 +42,7 @@
         "active": "active",
         "sub": "exited",
         "result": "success",
-        "since": "2026-10-26T23:38:50Z"
+        "since": "2026-11-25T02:34:38Z"
       },
       {
         "unit": "flk-tmux.service",
@@ -46,7 +51,25 @@
         "active": "active",
         "sub": "running",
         "result": "success",
-        "since": "2026-11-05T18:01:11Z"
+        "since": "2026-12-02T15:23:34Z"
+      },
+      {
+        "unit": "flk-check.timer",
+        "installed": true,
+        "enabled": true,
+        "active": "active",
+        "sub": "waiting",
+        "result": "success",
+        "since": "2026-12-06T04:57:04Z"
+      },
+      {
+        "unit": "flk-check.service",
+        "installed": true,
+        "enabled": false,
+        "active": "inactive",
+        "sub": "dead",
+        "result": "success",
+        "since": "2026-12-06T04:57:04Z"
       }
     ]
   },
@@ -60,11 +83,11 @@
       "home": "/home/dayne/.local/share/flk/apps/enshrouded-flk",
       "config_path": "/home/dayne/enshrouded.flk/flk.toml",
       "release": {
-        "version": 6,
-        "tag": "flk.local/enshrouded-flk:v6",
-        "path": "/home/dayne/.local/share/flk/apps/enshrouded-flk/images/v6.ext4",
+        "version": 12,
+        "tag": "flk.local/enshrouded-flk:v12",
+        "path": "/home/dayne/.local/share/flk/apps/enshrouded-flk/images/v12.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-11-04T17:42:56Z",
+        "created_at": "2026-12-04T21:29:36Z",
         "config": {
           "cpus": 4,
           "memory_mb": 6144,
@@ -93,6 +116,7 @@
             }
           ],
           "internal_port": 15637,
+          "internal_protocol": "udp",
           "ports": [
             {
               "proto": "udp",
@@ -108,7 +132,7 @@
             "retries": 1
           },
           "bind": [
-            "10.47.11.7"
+            "10.47.11.3"
           ],
           "checks": [
             {
@@ -116,21 +140,47 @@
               "type": "log",
               "grace_period": 300,
               "match": "Switching state from LoadEcsScene to Run"
+            },
+            {
+              "name": "query",
+              "type": "udp",
+              "grace_period": 60,
+              "interval": 300,
+              "port": 15637,
+              "send_hex": "ffffffff54536f7572636520456e67696e6520517565727900",
+              "timeout": 2
+            },
+            {
+              "name": "disk",
+              "type": "disk",
+              "grace_period": 60,
+              "interval": 3600,
+              "path": "/data",
+              "max_percent": 80,
+              "timeout": 10
             }
           ],
           "huge_pages": null,
-          "internal_hosts": false
+          "internal_hosts": false,
+          "log_max_mb": 25
+        },
+        "warnings": [
+
+        ],
+        "kernel": {
+          "version": "6.18.56+",
+          "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
         },
         "backups": [
           {
             "machine": "9c0506c2b04571",
             "volume": "endata",
             "volume_id": "vol_592e3379d947fd0a",
-            "file": "endata-20261104T174259Z.ext4"
+            "file": "endata-20261204T212940Z.ext4"
           }
         ]
       },
-      "releases": 6,
+      "releases": 12,
       "scale": null,
       "machines": [
         {
@@ -138,13 +188,13 @@
           "name": "polar-river-2416",
           "state": "started",
           "desired_state": "started",
-          "pid": 1120107,
+          "pid": 2234935,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 6,
+          "release": 12,
           "ip": "172.30.0.16",
           "cpus": 4,
           "memory_mb": 6144,
@@ -163,12 +213,42 @@
               "destination": "/data"
             }
           ],
-          "root_disk_mb": 12634,
+          "root_disk_mb": 12664,
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": true,
+              "at": "2026-12-04T21:30:02Z",
+              "since": "2026-12-04T21:30:02Z",
+              "detail": null
+            },
+            "query": {
+              "type": "udp",
+              "interval": 300,
+              "ok": true,
+              "at": "2026-12-06T04:56:04Z",
+              "since": "2026-12-04T21:30:02Z",
+              "detail": null
+            },
+            "disk": {
+              "type": "disk",
+              "interval": 3600,
+              "ok": true,
+              "at": "2026-12-06T04:31:04Z",
+              "since": "2026-12-04T21:30:02Z",
+              "detail": null
+            }
+          },
+          "kernel": {
+            "version": "6.18.56+",
+            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+          },
           "created_at": "2026-10-23T05:36:20Z",
-          "updated_at": "2026-11-05T18:00:22Z"
+          "updated_at": "2026-12-04T21:29:46Z"
         }
       ],
       "volumes": [
@@ -190,15 +270,161 @@
         "active": [
           {
             "key": "udp/15637",
-            "bind": "10.47.11.7",
+            "bind": "10.47.11.3",
             "proto": "udp",
             "port": 15637,
             "ip": "172.30.0.16",
             "internal_port": 15637,
             "app": "enshrouded-flk",
             "machine": "9c0506c2b04571",
-            "address": "10.47.11.7:15637"
+            "address": "10.47.11.3:15637"
           }
+        ],
+        "waiting": [
+
+        ],
+        "blocked": [
+
+        ]
+      }
+    },
+    {
+      "name": "gate-flk",
+      "registered": true,
+      "config_warnings": [
+
+      ],
+      "home": "/home/dayne/.local/share/flk/apps/gate-flk",
+      "config_path": "/home/dayne/gate.flk/flk.toml",
+      "release": {
+        "version": 5,
+        "tag": "flk.local/gate-flk:v5",
+        "path": "/home/dayne/.local/share/flk/apps/gate-flk/images/v5.ext4",
+        "source": "Dockerfile",
+        "created_at": "2026-11-18T21:28:37Z",
+        "config": {
+          "cpus": 1,
+          "memory_mb": 512,
+          "env": {
+            "TS_HOSTNAME": "gate"
+          },
+          "mount_specs": [
+            {
+              "source": "gate_tailscale",
+              "destination": "/var/lib/tailscale"
+            }
+          ],
+          "internal_port": null,
+          "internal_protocol": null,
+          "ports": [
+
+          ],
+          "kill_timeout": 10,
+          "kernel_args": null,
+          "stdin": "console",
+          "restart": {
+            "policy": "always",
+            "retries": 10
+          },
+          "bind": null,
+          "checks": [
+            {
+              "name": "tailscaled",
+              "type": "exec",
+              "grace_period": 60,
+              "command": [
+                "sh",
+                "-c",
+                "tailscale status --json"
+              ],
+              "timeout": 10
+            },
+            {
+              "name": "sshd",
+              "type": "tcp",
+              "grace_period": 60,
+              "port": 22
+            }
+          ],
+          "huge_pages": null,
+          "internal_hosts": false
+        },
+        "warnings": [
+
+        ]
+      },
+      "releases": 5,
+      "scale": null,
+      "machines": [
+        {
+          "id": "a07cd47609ae13",
+          "name": "quiet-otter-5699",
+          "state": "stopped",
+          "desired_state": "stopped",
+          "pid": null,
+          "restart": {
+            "policy": "always",
+            "retries": 10
+          },
+          "restarts": null,
+          "release": 5,
+          "ip": "172.30.0.17",
+          "cpus": 1,
+          "memory_mb": 512,
+          "huge_pages": null,
+          "internal_port": null,
+          "ports": [
+
+          ],
+          "volumes": [
+            {
+              "volume": "vol_1b1ae341433f984c",
+              "destination": "/var/lib/tailscale"
+            }
+          ],
+          "root_disk_mb": 830,
+          "internal_names": [
+
+          ],
+          "checks": {
+            "tailscaled": {
+              "type": "exec",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            },
+            "sshd": {
+              "type": "tcp",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": null,
+          "created_at": "2026-11-18T21:02:09Z",
+          "updated_at": "2026-11-18T21:37:27Z"
+        }
+      ],
+      "volumes": [
+        {
+          "id": "vol_1b1ae341433f984c",
+          "name": "gate_tailscale",
+          "size_gb": 1,
+          "path": "/home/dayne/.local/share/flk/apps/gate-flk/volumes/vol_1b1ae341433f984c.ext4",
+          "attached_machine": "a07cd47609ae13",
+          "created_at": "2026-11-18T20:56:56Z"
+        }
+      ],
+      "secrets": [
+
+      ],
+      "ports": {
+        "active": [
+
         ],
         "waiting": [
 
@@ -217,11 +443,11 @@
       "home": "/home/dayne/.local/share/flk/apps/minecraft-flk",
       "config_path": "/home/dayne/minecraft.flk/flk.toml",
       "release": {
-        "version": 10,
-        "tag": "flk.local/minecraft-flk:v10",
-        "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v10.ext4",
+        "version": 13,
+        "tag": "flk.local/minecraft-flk:v13",
+        "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v13.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-10-17T20:46:57Z",
+        "created_at": "2026-11-21T04:56:24Z",
         "config": {
           "cpus": 4,
           "memory_mb": 11264,
@@ -241,6 +467,7 @@
             }
           ],
           "internal_port": 25565,
+          "internal_protocol": "tcp",
           "ports": [
             {
               "proto": "tcp",
@@ -249,6 +476,11 @@
             },
             {
               "proto": "udp",
+              "port": 19132,
+              "internal_port": 19132
+            },
+            {
+              "proto": "tcp",
               "port": 19132,
               "internal_port": 19132
             }
@@ -266,7 +498,7 @@
               "name": "ready",
               "type": "log",
               "grace_period": 300,
-              "match": "Started Geyser on UDP port 19132"
+              "match": "Run /geyser help for help"
             },
             {
               "name": "port",
@@ -278,16 +510,19 @@
           "huge_pages": null,
           "internal_hosts": false
         },
+        "warnings": [
+
+        ],
         "backups": [
           {
             "machine": "225d58f615e7e6",
             "volume": "world",
             "volume_id": "vol_28392490d0d4d4c7",
-            "file": "world-20261017T204704Z.ext4"
+            "file": "world-20261121T045631Z.ext4"
           }
         ]
       },
-      "releases": 10,
+      "releases": 13,
       "scale": null,
       "machines": [
         {
@@ -295,13 +530,13 @@
           "name": "mellow-aurora-7882",
           "state": "started",
           "desired_state": "started",
-          "pid": 1120230,
+          "pid": 2941473,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 10,
+          "release": 13,
           "ip": "172.30.0.10",
           "cpus": 4,
           "memory_mb": 11264,
@@ -317,6 +552,11 @@
               "proto": "udp",
               "port": 19132,
               "internal_port": 19132
+            },
+            {
+              "proto": "tcp",
+              "port": 19132,
+              "internal_port": 19132
             }
           ],
           "volumes": [
@@ -325,12 +565,34 @@
               "destination": "/server"
             }
           ],
-          "root_disk_mb": 948,
+          "root_disk_mb": 954,
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            },
+            "port": {
+              "type": "tcp",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": {
+            "version": "6.18.56+",
+            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+          },
           "created_at": "2026-10-12T05:01:50Z",
-          "updated_at": "2026-11-05T18:00:52Z"
+          "updated_at": "2026-12-02T15:23:14Z"
         }
       ],
       "volumes": [
@@ -363,6 +625,17 @@
             "key": "udp/19132",
             "bind": "10.47.11.3",
             "proto": "udp",
+            "port": 19132,
+            "ip": "172.30.0.10",
+            "internal_port": 19132,
+            "app": "minecraft-flk",
+            "machine": "225d58f615e7e6",
+            "address": "10.47.11.3:19132"
+          },
+          {
+            "key": "tcp/19132",
+            "bind": "10.47.11.3",
+            "proto": "tcp",
             "port": 19132,
             "ip": "172.30.0.10",
             "internal_port": 19132,
@@ -455,7 +728,7 @@
           "name": "hidden-comet-2020",
           "state": "started",
           "desired_state": "started",
-          "pid": 1120315,
+          "pid": 2945179,
           "restart": {
             "policy": "always",
             "retries": 10
@@ -484,8 +757,30 @@
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            },
+            "port": {
+              "type": "tcp",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": {
+            "version": "6.18.56+",
+            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+          },
           "created_at": "2026-10-15T05:52:15Z",
-          "updated_at": "2026-11-05T18:01:07Z"
+          "updated_at": "2026-12-02T15:23:31Z"
         }
       ],
       "volumes": [
@@ -610,6 +905,17 @@
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": null,
           "created_at": "2026-10-19T22:20:32Z",
           "updated_at": "2026-10-19T23:12:26Z"
         }
@@ -715,6 +1021,9 @@
           "internal_names": [
 
           ],
+          "checks": {
+          },
+          "kernel": null,
           "created_at": "2026-10-13T23:49:34Z",
           "updated_at": "2026-10-20T17:03:27Z"
         }
@@ -870,6 +1179,17 @@
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": null,
           "created_at": "2026-10-20T05:11:17Z",
           "updated_at": "2026-10-23T04:57:24Z"
         }
@@ -909,11 +1229,11 @@
       "home": "/home/dayne/.local/share/flk/apps/vintagestory-flk",
       "config_path": "/home/dayne/vintagestory.flk/flk.toml",
       "release": {
-        "version": 10,
-        "tag": "flk.local/vintagestory-flk:v10",
-        "path": "/home/dayne/.local/share/flk/apps/vintagestory-flk/images/v10.ext4",
+        "version": 11,
+        "tag": "flk.local/vintagestory-flk:v11",
+        "path": "/home/dayne/.local/share/flk/apps/vintagestory-flk/images/v11.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-10-18T03:36:06Z",
+        "created_at": "2026-11-14T06:39:38Z",
         "config": {
           "cpus": 4,
           "memory_mb": 6144,
@@ -933,6 +1253,7 @@
             }
           ],
           "internal_port": 42420,
+          "internal_protocol": "tcp",
           "ports": [
             {
               "proto": "tcp",
@@ -970,16 +1291,19 @@
           "huge_pages": null,
           "internal_hosts": false
         },
+        "warnings": [
+
+        ],
         "backups": [
           {
             "machine": "f8f979ffff11cf",
             "volume": "vsdata",
             "volume_id": "vol_5a6b2f6636b00a10",
-            "file": "vsdata-20261018T033609Z.ext4"
+            "file": "vsdata-20261114T063941Z.ext4"
           }
         ]
       },
-      "releases": 10,
+      "releases": 11,
       "scale": null,
       "machines": [
         {
@@ -987,13 +1311,13 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 1892817,
+          "pid": 2945588,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 10,
+          "release": 11,
           "ip": "172.30.0.11",
           "cpus": 4,
           "memory_mb": 6144,
@@ -1017,12 +1341,34 @@
               "destination": "/data"
             }
           ],
-          "root_disk_mb": 1310,
+          "root_disk_mb": 1320,
           "internal_names": [
 
           ],
+          "checks": {
+            "ready": {
+              "type": "log",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            },
+            "port": {
+              "type": "tcp",
+              "interval": null,
+              "ok": null,
+              "at": null,
+              "since": null,
+              "detail": null
+            }
+          },
+          "kernel": {
+            "version": "6.18.56+",
+            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+          },
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-11-11T10:30:21Z"
+          "updated_at": "2026-12-02T15:23:32Z"
         }
       ],
       "volumes": [
@@ -1074,11 +1420,18 @@
     }
   ],
   "next_steps": [
+    "gate-flk: machine a07cd47609ae13 [quiet-otter-5699] is stopped; start it: flk machine start a07cd47609ae13",
     "ncm: machine 11489866771bbb [frosty-comet-7023] is stopped; start it: flk machine start 11489866771bbb",
     "opencode-sandbox: machine 476376ad8e351e [lucky-harbor-5563] is stopped; start it: flk machine start 476376ad8e351e",
     "valheim-flk: machine c99fe500e58ab8 [mellow-glacier-2878] is stopped; start it: flk machine start c99fe500e58ab8"
   ],
   "next_steps_detail": [
+    {
+      "text": "gate-flk: machine a07cd47609ae13 [quiet-otter-5699] is stopped; start it: flk machine start a07cd47609ae13",
+      "app": "gate-flk",
+      "machine": "a07cd47609ae13",
+      "kind": "stopped"
+    },
     {
       "text": "ncm: machine 11489866771bbb [frosty-comet-7023] is stopped; start it: flk machine start 11489866771bbb",
       "app": "ncm",

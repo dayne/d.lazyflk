@@ -1,0 +1,169 @@
+{
+  "app": {
+    "name": "flkt-lazyflk-s1",
+    "release": {
+      "version": 1,
+      "tag": "flk.local/flkt-lazyflk-s1:v1",
+      "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/images/v1.ext4",
+      "source": "Dockerfile",
+      "created_at": "2026-12-06T05:01:57Z",
+      "config": {
+        "cpus": 1,
+        "memory_mb": 128,
+        "env": {
+        },
+        "mount_specs": [
+          {
+            "source": "data",
+            "destination": "/data"
+          }
+        ],
+        "internal_port": null,
+        "internal_protocol": null,
+        "ports": [
+
+        ],
+        "kill_timeout": 10,
+        "kernel_args": null,
+        "stdin": "console",
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "bind": null,
+        "checks": [
+          {
+            "name": "up",
+            "type": "log",
+            "grace_period": 60,
+            "interval": 60,
+            "match": "^up$"
+          },
+          {
+            "name": "well",
+            "type": "exec",
+            "grace_period": 60,
+            "interval": 300,
+            "command": [
+              "sh",
+              "-c",
+              "test ! -e /tmp/sick"
+            ],
+            "timeout": 10
+          },
+          {
+            "name": "room",
+            "type": "disk",
+            "grace_period": 60,
+            "interval": 300,
+            "path": "/data",
+            "max_percent": 90,
+            "timeout": 10
+          },
+          {
+            "name": "once",
+            "type": "log",
+            "grace_period": 60,
+            "match": "^up$"
+          }
+        ],
+        "huge_pages": null,
+        "internal_hosts": false,
+        "log_max_mb": null
+      },
+      "warnings": [
+
+      ],
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      }
+    },
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1",
+    "config_path": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s1/flk.toml"
+  },
+  "machines": [
+    {
+      "id": "9f9dbafde59289",
+      "name": "lively-spruce-4507",
+      "state": "started",
+      "desired_state": "started",
+      "pid": 4045751,
+      "restart": {
+        "policy": "on-failure",
+        "retries": 10
+      },
+      "restarts": null,
+      "release": 1,
+      "ip": "172.30.0.18",
+      "cpus": 1,
+      "memory_mb": 128,
+      "huge_pages": null,
+      "internal_port": null,
+      "ports": [
+
+      ],
+      "volumes": [
+        {
+          "volume": "vol_79407781c84d3695",
+          "destination": "/data"
+        }
+      ],
+      "root_disk_mb": 527,
+      "internal_names": [
+
+      ],
+      "checks": {
+        "up": {
+          "type": "log",
+          "interval": 60,
+          "ok": true,
+          "at": "2026-12-06T05:01:58Z",
+          "since": "2026-12-06T05:01:58Z",
+          "detail": null
+        },
+        "well": {
+          "type": "exec",
+          "interval": 300,
+          "ok": false,
+          "at": "2026-12-06T05:02:06Z",
+          "since": "2026-12-06T05:02:06Z",
+          "detail": "exit 1"
+        },
+        "room": {
+          "type": "disk",
+          "interval": 300,
+          "ok": true,
+          "at": "2026-12-06T05:02:06Z",
+          "since": "2026-12-06T05:01:58Z",
+          "detail": null
+        },
+        "once": {
+          "type": "log",
+          "interval": null,
+          "ok": true,
+          "at": "2026-12-06T05:01:58Z",
+          "since": "2026-12-06T05:01:58Z",
+          "detail": null
+        }
+      },
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      },
+      "created_at": "2026-12-06T05:01:57Z",
+      "updated_at": "2026-12-06T05:01:57Z"
+    }
+  ],
+  "ssh_mounts": [
+    {
+      "app": "flkt-lazyflk-s1",
+      "machine": "9f9dbafde59289",
+      "user": "dev",
+      "path": "/home/dev",
+      "dir": "/tmp/claude-1000/s/144394562230/scratchpad/mnt",
+      "read_only": false,
+      "state": "ok"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-┌ Guide ─ flk help cheatsheet ─ 68% ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+┌ Guide ─ flk help cheatsheet ─ 60% ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ # flk cheat sheet                                                                                                                                            │
 │                                                                                                                                                              │
 │ What's going on?                                                                                                                                             │
@@ -16,6 +16,10 @@
 │                                                                                                                                                              │
 │ Look inside                                                                                                                                                  │
 │   flk logs [-i ID] [-n 200] [-f]     app output and boot messages                                                                                            │
+│   flk logs --boot | head -n 100      how the latest boot began, however much came after                                                                      │
+│   [flk] log_max_mb = N               MB of console.log a machine keeps before rotating (default 10)                                                          │
+│   flk check [--all]                  run the [checks] now: does the app still answer? (exit 2: one fails)                                                    │
+│   flk check --host                   the host's own checks (flk doctor's), and since when one has failed                                                     │
 │   flk console [ID]                   type to the app (server consoles); leave: Ctrl-b d                                                                      │
 │   flk console --send "say hi"        one line to the app, no attaching (--wait-log REGEX: see the answer)                                                    │
 │   flk machine status ID              everything flk knows about a machine                                                                                    │
@@ -38,11 +42,7 @@
 │   flk scale count N                  new machines need their own volumes                                                                                     │
 │   flk secrets set|unset ...          restarts machines (unless --stage)                                                                                      │
 │   flk releases rollback [vN]         back to an older release (image + config)                                                                               │
-│   [checks.NAME] type = "log"|"tcp"|"http"   deploys wait for these; failures roll back                                                                       │
-│                                                                                                                                                              │
-│ Data                                                                                                                                                         │
-│   flk volumes backup [NAME]          copy to backup_dir (~/.config/flk/host.toml) or --to DIR                                                                │
-│   flk volumes backups                list them; restore NAME [BACKUP] with the machine stopped                                                               │
+│   [checks.NAME] type = ...           log|tcp|http|exec|udp|disk: deploys wait for them; failures roll back                                                   │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ pgup/dn scroll  / search  n/N match  esc topics                                                                                                           │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

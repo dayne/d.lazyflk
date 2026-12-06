@@ -20,6 +20,10 @@ help = "server stats: uptime, memory, players (console)"
 run  = "bin/vs-cmd announce {input}"
 help = "broadcast a message to the players (console)"
 
+[actions.announce-discord]
+run  = "bin/vs-announce --send {input}"
+help = "post a notice to Vintage Story's Discord (through gamebus, so MQTT sees it too); one line; for several lines: bin/vs-announce -f FILE"
+
 [actions.save]
 # /autosavenow flushes the save; wait for the offthread save to finish
 run  = "flk -a {app} console {machine} --send /autosavenow --wait-log 'Offthread save of savegame done' --timeout 300"

@@ -611,7 +611,8 @@ func TestReleaseLines(t *testing.T) {
 func TestConfigLines(t *testing.T) {
 	raw, _ := fixtures.FS.ReadFile("config-minecraft-flk.json")
 	s := ansi.Strip(strings.Join(configLines(string(raw), 80), "\n"))
-	if !strings.HasPrefix(s, `checks    ready: log line "Started Geyser on UDP port 19132" within 300s`+"\n          port: tcp :25565 within 300s\ninternal  off: [flk] internal_hosts = true for APP.internal names\n\n{") {
+	// which log line the app waits for is the app's business, and changes
+	if !regexp.MustCompile(`^checks    ready: log line ".+" within 300s\n          port: tcp :25565 within 300s\ninternal  off: \[flk\] internal_hosts = true for APP.internal names\n\n\{`).MatchString(s) {
 		t.Errorf("fixture:\n%s", s)
 	}
 	s = ansi.Strip(strings.Join(configLines(`{"warnings": ["unknown key kill_timout; flk ignores it (did you mean kill_timeout?)"], "machine_config": {}}`, 80), "\n"))

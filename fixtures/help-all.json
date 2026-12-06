@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.0",
+  "version": "0.8.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -9,11 +9,19 @@
         "--app APP"
       ],
       "description": "Act on this app instead of the one in ./flk.toml (any command)"
+    },
+    {
+      "switches": [
+        "-H",
+        "--on-host HOST"
+      ],
+      "description": "Run the command on another flk host, over ssh (or FLK_HOST; 'local' means here). Without it, [flk] host in flk.toml decides for commands about the app: flk help remote"
     }
   ],
   "exit_codes": {
     "0": "success",
     "1": "error (message on stderr, starting with 'Error:')",
+    "2": "flk check: it ran, and a health check is failing",
     "130": "interrupted (Ctrl-C)"
   },
   "commands": [
@@ -51,7 +59,7 @@
     {
       "name": "help",
       "usage": "flk help [COMMAND|TOPIC] [SUBCOMMAND] [--all] [--json]",
-      "summary": "Show help for flk, a command, or a topic (cheatsheet, install, first-app, operate, troubleshoot, uninstall, dockerfile, host, bugs)",
+      "summary": "Show help for flk, a command, or a topic (cheatsheet, install, first-app, operate, troubleshoot, uninstall, dockerfile, host, bugs, remote)",
       "args": "[COMMAND|TOPIC] [SUBCOMMAND]",
       "options": [
         {
@@ -100,7 +108,8 @@
       ],
       "json": false,
       "notes": [
-        "Root setup (bridge, taps, NAT, port helper, boot units) is separate: sudo /home/dayne/flk/setup-host.sh --install-service",
+        "Root setup (bridge, taps, NAT, port helper, boot units) is separate: sudo /home/dayne/flk/setup-host.sh",
+        "A newer guest kernel replaces the old one, and setup says so. Running machines keep the kernel they booted until their next start; flk status names them, and each release and boot records its kernel (flk releases).",
         "--fix also creates ~/.local/bin/flk and configures podman short image names (FROM ruby:3.3) if either is missing. Safe to re-run."
       ]
     },
@@ -118,18 +127,28 @@
       ],
       "json": true,
       "notes": [
-        "--json prints {\"schema\", \"ok\", \"checks\": [{\"label\", \"status\", \"hint\"}], \"services\": [...]}; status is pass, fail or warn. warn means flk works but an optional feature (port forwarding) is off; ok is false only when a check fails.",
-        "services: flk-net.service, flk-machines.service and flk-tmux.service as systemd sees them: {\"unit\", \"installed\", \"enabled\", \"active\", \"sub\", \"result\", \"since\"}."
+        "--json prints {\"schema\", \"ok\", \"checks\": [{\"id\", \"label\", \"status\", \"hint\"}], \"services\": [...], \"kernel\", \"memory\"}; id names what is checked and stays the same while the label's wording and numbers change (a check that finds several problems repeats it); status is pass, fail or warn. warn means flk works but an optional feature (port forwarding) is off; ok is false only when a check fails.",
+        "services: flk-net.service, flk-machines.service and flk-tmux.service as systemd sees them: {\"unit\", \"installed\", \"enabled\", \"active\", \"sub\", \"result\", \"since\"}.",
+        "memory: {\"total_mb\", \"available_mb\", \"machines_mb\", \"running_mb\"}: the host's memory, what is free for more (a machine takes its memory as its guest uses it, so this already counts the running ones), the memory_mb of every machine that runs or should, and of those running now. flk only tells it: nothing warns."
       ]
     },
     {
       "name": "version",
-      "usage": "flk version",
+      "usage": "flk version [--json]",
       "summary": "Print the flk version",
       "options": [
-
+        {
+          "switches": [
+            "--json"
+          ],
+          "description": "Print JSON instead of a table"
+        }
       ],
-      "json": false
+      "json": true,
+      "notes": [
+        "--json prints {\"schema\", \"version\", \"host\", \"root\", \"subnet\"}: host is this host's name among flk hosts (name in host.toml, else the hostname), root its state dir, subnet its machines' network. It is what one flk host asks another (flk peers).",
+        "What changed in each version: /home/dayne/flk/CHANGELOG.md. Between releases the checkout can be ahead of it: git -C /home/dayne/flk describe --tags."
+      ]
     },
     {
       "name": "resume",
@@ -141,7 +160,7 @@
       "json": false,
       "notes": [
         "Should be running: started, restarted, deployed or scaled, and not stopped with `flk machine stop` since. A machine whose app exited counts too.",
-        "flk-machines.service runs it at boot (sudo /home/dayne/flk/setup-host.sh --install-service).",
+        "flk-machines.service runs it at boot (sudo /home/dayne/flk/setup-host.sh).",
         "-a APP limits it to one app."
       ]
     },
@@ -237,7 +256,7 @@
     },
     {
       "name": "deploy",
-      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup]",
+      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup] [--no-preflight] [--no-before-roll]",
       "summary": "Build the image and roll machines to a new release",
       "options": [
         {
@@ -257,14 +276,28 @@
             "--no-backup"
           ],
           "description": "Skip this deploy's [flk.backup] before_deploy backups (and so the volumes' way back)"
+        },
+        {
+          "switches": [
+            "--no-preflight"
+          ],
+          "description": "Skip the [deploy] preflight command"
+        },
+        {
+          "switches": [
+            "--no-before-roll"
+          ],
+          "description": "Skip the [deploy] before_roll command"
         }
       ],
       "json": false,
       "notes": [
         "Reads flk.toml / fly.toml in the current directory, or with -a APP the file flk recorded at the app's last launch/deploy, so it works from anywhere.",
         "Creates machines on the first deploy (count from `flk scale count`, default 1); later deploys stop, update and reboot each machine in turn.",
-        "With health checks ([checks], services tcp_checks/http_checks, http_service checks; type tcp, http, or flk's log), each machine must pass them before the next is updated. One that fails goes back to its previous release, the release is marked failed, and the deploy stops (exit 1).",
-        "Without checks it waits up to 30s per machine for a tcp internal_port to accept connections, then warns but carries on. A udp one can't be waited for: add a [checks] type = \"log\" to have the deploy wait for the app.",
+        "With health checks ([checks], services tcp_checks/http_checks, http_service checks; type tcp, http, or flk's log, exec, udp and disk), each machine must pass them before the next is updated. One that fails goes back to its previous release, the release is marked failed, and the deploy stops (exit 1).",
+        "Without checks it waits up to 30s per machine for a tcp internal_port to accept connections, then warns but carries on. A udp one can't be waited for: add a [checks] type = \"udp\" (or \"log\") to have the deploy wait for the app.",
+        "With [deploy] preflight = \"CMD\", the deploy first runs CMD on the host in the config's directory (env FLK_APP, FLK_RELEASE = the new version); a non-zero exit stops it before any backup or build, machines unchanged.",
+        "With [deploy] before_roll = \"CMD\", it runs CMD the same way once the image is built, just before the first machine is touched (also FLK_IMAGE, the new image's tag): for what a long build may have changed, such as players joining. A non-zero exit stops the deploy with machines unchanged and no release; the image is kept, so the next deploy's build comes from the cache. `flk releases rollback` runs neither command.",
         "Warns about flk.toml keys it doesn't know (typos).",
         "Volumes named in [[mounts]] must exist first: flk volumes create NAME --size 1 (one per machine).",
         "With [flk.backup] before_deploy, a backup that fails (its verify hook, say) stops the deploy and the machine starts again on its old release; --no-backup deploys without it. When the machine's release never passed its health checks, a failed verify only warns: there's nothing good on the volume to protect."
@@ -284,7 +317,9 @@
       ],
       "json": true,
       "notes": [
-        "Also tidies machines that exited on their own and hands their host ports on."
+        "Also tidies machines that exited on their own and hands their host ports on.",
+        "Checks: each running machine's [checks] as last seen by a deploy or flk check. In --json every machine has checks: { NAME: { type, interval, ok, at, since, detail } }; ok is null until the check has run since the machine booted (and for a stopped machine), since is when it began passing or failing.",
+        "In --json every machine has kernel: { version, sha256 }, the guest kernel of its latest boot (null when it last booted before flk recorded it). flk setup can replace the host's kernel while machines run: status then says which machines still run the old one; they boot the new one at their next start."
       ]
     },
     {
@@ -348,7 +383,10 @@
               "description": "Print JSON instead of a table"
             }
           ],
-          "json": true
+          "json": true,
+          "notes": [
+            "KERNEL is the guest kernel the host had when the release was deployed; in --json, kernel: { version, sha256 } (absent on releases made before flk recorded it). What a machine runs now is in flk status --json."
+          ]
         },
         {
           "name": "log",
@@ -398,6 +436,27 @@
             "Volumes aren't touched unless --with-volumes; otherwise restore data with flk volumes restore."
           ]
         }
+      ]
+    },
+    {
+      "name": "peers",
+      "usage": "flk peers [--json]",
+      "summary": "The other flk hosts this one knows, each asked over ssh: version, name, apps deployed there from here",
+      "options": [
+        {
+          "switches": [
+            "--json"
+          ],
+          "description": "Print JSON instead of a table"
+        }
+      ],
+      "json": true,
+      "notes": [
+        "Known: [peers] in /home/dayne/.config/flk/host.toml (name = \"ssh destination\"), and every host an app was deployed to from here.",
+        "A name that isn't listed is its own ssh destination, so `flk -H nexus status` needs no setup when `ssh nexus` works.",
+        "--json: [{\"name\", \"dest\", \"reachable\", \"flk_version\", \"schema\", \"host\", \"subnet\", \"same_version\", \"same_subnet\", \"apps\", \"why\"}]; host is what the peer calls itself (what [flk] host must say), apps the ones this host deployed there, why the reason when it can't be asked.",
+        "The same machine subnet on two hosts only matters once their machines must reach each other.",
+        "Exits 1 when a peer can't be reached. See: flk help remote."
       ]
     },
     {
@@ -586,9 +645,10 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, peers",
             "Examples: flk config set backup_dir=/mnt/backups   flk config set backup_keep=5   flk config set bind=10.0.0.5,10.0.0.6",
             "bind=A,B (a comma) writes a list; one address stays a string.",
+            "For flk doctor and the host checks: disk_warn_percent (default 90) warns when a disk under flk's state or volumes is that full; backup_warn_days (unset: not checked) warns when a volume that has backups has none that recent, which is how a backup job that stopped shows.",
             "Values are written to /home/dayne/.config/flk/host.toml (created if missing), and checked before the file is replaced (a bad value leaves it unchanged). Run `flk doctor` to verify."
           ]
         },
@@ -602,7 +662,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days. A key that isn't set is reported, not an error.",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, peers. A key that isn't set is reported, not an error.",
             "Checked like set before the file is replaced."
           ]
         }
@@ -821,7 +881,7 @@
     },
     {
       "name": "logs",
-      "usage": "flk logs [--instance ID] [--lines N] [--follow] [--no-tail]",
+      "usage": "flk logs [--instance ID] [--lines N] [--boot] [--follow] [--no-tail]",
       "summary": "Serial console output (app stdout/stderr and boot messages)",
       "options": [
         {
@@ -836,7 +896,13 @@
             "-n",
             "--lines N"
           ],
-          "description": "Lines of history (default 50)"
+          "description": "Lines of history (default 50; with --boot: all)"
+        },
+        {
+          "switches": [
+            "--boot"
+          ],
+          "description": "Only the latest boot, from its \"--- flk: booting\" line on"
         },
         {
           "switches": [
@@ -855,7 +921,58 @@
       "json": false,
       "notes": [
         "Follows new output only when stdout is a terminal; piped or run by an agent it prints the last lines and exits.",
-        "Each machine keeps console.log, rotated to console.log.1 past FLK_LOG_MAX_MB (default 10) MB."
+        "Each machine keeps console.log and moves it to console.log.1 when it passes a size limit: the app's [flk] log_max_mb, else the host's FLK_LOG_MAX_MB (default 10MB).",
+        "--boot prints everything since the machine last booted (a start, a restart, a deploy), however much the app has written since; -n N keeps the last N of those lines. How this boot began: flk logs --boot | head -n 100. Whether it got ready: flk logs --boot | grep -m1 'Server ready'.",
+        "--boot reads console.log.1 too when the boot began before the last rotation. A boot older than both files has lost its first lines: flk prints what's kept and says so on stderr; to keep more, raise [flk] log_max_mb in flk.toml and deploy."
+      ]
+    },
+    {
+      "name": "check",
+      "usage": "flk check [--all] [--instance ID] [--host] [--due] [--json]",
+      "summary": "Run the [checks] of running machines now and keep what they find (flk status shows it)",
+      "options": [
+        {
+          "switches": [
+            "--all"
+          ],
+          "description": "Every app's machines"
+        },
+        {
+          "switches": [
+            "-i",
+            "--instance ID"
+          ],
+          "description": "One machine (default: all of the app's)"
+        },
+        {
+          "switches": [
+            "--host"
+          ],
+          "description": "The host's own checks (what flk doctor checks), kept and followed the same way"
+        },
+        {
+          "switches": [
+            "--due"
+          ],
+          "description": "Only checks with an interval, when their time has come (what flk-check.timer runs)"
+        },
+        {
+          "switches": [
+            "--json"
+          ],
+          "description": "Print JSON instead of a table"
+        }
+      ],
+      "json": true,
+      "notes": [
+        "A deploy runs an app's [checks] once. flk check runs them again on the machines that are running, one try each (a failed try is repeated once after 2s), and stores each result per machine: flk status and status --json (checks) show it, with since when. Checks only report: nothing is restarted.",
+        "Events go out when a result changes: check.failed (it passed before), check.recovered, and check.passed for the first pass since a boot. A check that keeps failing says so once.",
+        "A check with interval = \"5m\" in flk.toml is run on its own: flk-check.timer (sudo /home/dayne/flk/setup-host.sh) runs flk check --all --due every minute. A failing check is tried every minute until it passes again. flk doctor says when checks have an interval and the timer isn't running.",
+        "Not counted as failures: a check that hasn't passed yet within its grace_period after a boot (starting), and a machine flk is stopping, restarting or has paused for a backup. Stopped machines are skipped.",
+        "A log check is a fact of the boot: once its line is found it stays passed until the next boot. It reads the whole boot's console output, like flk logs --boot.",
+        "--json prints [{ app, machine, name, type, what, interval, ok, at, since, detail?, changed?, skipped? }]: ok is null with skipped (why it wasn't run or counted); changed is failed, recovered or passed when this run changed the result. Exit code 2 when a check it ran is failing.",
+        "--host runs the host's checks, the ones flk doctor shows (bridge, units, the port helper, room on the disks, backups and their copies...), keeps each result, and sends an event when one changes: host.problem when a check starts to warn or fail, host.recovered when it passes again (the first run only takes stock). The timer's run (--all --due) includes them every 5 minutes, so a host that has the timer is watched without anyone running flk doctor. flk doctor and flk context look for themselves and send nothing.",
+        "Host rows in --json have the same fields: name is the check's id (as in flk doctor --json), type \"host\", what its label, detail the fix, status pass, warn or fail; app and machine are null. ok is false, and the exit code 2, only for a failure: a warning is an optional thing that's off, as in flk doctor."
       ]
     },
     {
@@ -947,13 +1064,112 @@
     {
       "name": "ssh",
       "usage": "flk ssh SUBCOMMAND",
-      "summary": "A shell in a running machine: flk ssh console",
+      "summary": "A shell in a running machine (flk ssh console), or its files mounted here (flk ssh mount)",
       "options": [
 
       ],
       "json": false,
       "default_subcommand": null,
       "subcommands": [
+        {
+          "name": "mount",
+          "usage": "flk ssh mount PATH DIR [--instance ID] [--user USER] [--read-only] [--option OPTS]",
+          "summary": "Mount a directory of a running machine at DIR on this host (sshfs); no sshd, keys or network needed",
+          "args": "PATH DIR",
+          "options": [
+            {
+              "switches": [
+                "-i",
+                "--instance ID"
+              ],
+              "description": "Which machine (default: the app's first running one)"
+            },
+            {
+              "switches": [
+                "--user USER"
+              ],
+              "description": "Read and write as this user in the machine: a name, UID or UID:GID (default: root)"
+            },
+            {
+              "switches": [
+                "--read-only"
+              ],
+              "description": "Nothing can be changed through the mount"
+            },
+            {
+              "switches": [
+                "-o",
+                "--option OPTS"
+              ],
+              "description": "More sshfs options, comma-separated (e.g. cache=no)"
+            }
+          ],
+          "json": false,
+          "notes": [
+            "Example: flk ssh mount /home/dev ./dev-home --user dev, then edit ./dev-home with your own tools; flk ssh unmount ./dev-home when done.",
+            "PATH is absolute in the machine: any directory, on a volume or not (what isn't on a volume is lost at the next deploy). DIR is made if missing and must be empty. Files are read and written as --user in the machine, and show here as yours.",
+            "The mount follows the machine through restarts and deploys by itself. While the machine is stopped, files there fail with I/O errors; it stays until flk ssh unmount (or the machine is destroyed, or this host reboots).",
+            "Needs sshfs on this host (sudo apt install sshfs), and the SFTP server program and sh in the image: in the Dockerfile, Ubuntu/Debian `RUN apt-get update && apt-get install -y --no-install-recommends openssh-sftp-server`, Alpine `RUN apk add --no-cache openssh-sftp-server`, Fedora `RUN dnf install -y openssh-server`; then flk deploy. No sshd: flk starts it through flk-agent, like flk exec. A whole example: /home/dayne/flk/examples/devbox.",
+            "For editing and copying; a build or a database on it would be slow. To copy without mounting: flk files (a stopped machine's volume) or flk exec.",
+            "A symlink in the machine to an absolute path outside PATH is followed on this host (it names a host file). Don't mount a machine you don't trust and then follow its links."
+          ]
+        },
+        {
+          "name": "unmount",
+          "usage": "flk ssh unmount [DIR] [--all] [--force]",
+          "summary": "Take a flk ssh mount away (the directory stays, empty)",
+          "aliases": [
+            "umount"
+          ],
+          "args": "[DIR]",
+          "options": [
+            {
+              "switches": [
+                "--all"
+              ],
+              "description": "Every flk ssh mount of this app"
+            },
+            {
+              "switches": [
+                "--force"
+              ],
+              "description": "Detach now even when something has files open there"
+            }
+          ],
+          "json": false
+        },
+        {
+          "name": "mounts",
+          "usage": "flk ssh mounts [--json]",
+          "summary": "The flk ssh mounts on this host, every app's",
+          "options": [
+            {
+              "switches": [
+                "--json"
+              ],
+              "description": "Print JSON instead of a table"
+            }
+          ],
+          "json": true,
+          "notes": [
+            "--json: [{ app, machine, user, path, dir, read_only, state }]; state is ok, \"machine stopped\" (files fail until it starts) or \"machine gone\" (unmount it). Read from the kernel's mount table: flk keeps no list."
+          ]
+        },
+        {
+          "name": "sftp-stdio",
+          "usage": "flk ssh sftp-stdio [SSH_ARGS...] [--read-only]",
+          "summary": "What sshfs runs in place of ssh for flk ssh mount: the machine's SFTP server on stdin/stdout",
+          "args": "[SSH_ARGS...]",
+          "options": [
+            {
+              "switches": [
+                "--read-only"
+              ],
+              "description": "Serve read-only"
+            }
+          ],
+          "json": false
+        },
         {
           "name": "console",
           "usage": "flk ssh console [ID] [--command CMD] [--user USER] [--send TEXT] [--wait-log REGEX] [--timeout SECONDS]",
@@ -1184,7 +1400,7 @@
       "json": true,
       "notes": [
         "--json prints one object per line: { at, app, machine, type, release?, detail? }; at is UTC with milliseconds, and --since TIME includes events at TIME (so a reconnecting reader may see one twice).",
-        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.destroyed, check.passed, check.failed, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.copied, backup.copy_failed, volume.restored, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
+        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
         "Kept in STATE/events.jsonl (rotated at 4MB to events.jsonl.1). --follow blocks by design; stop it with Ctrl-C."
       ]
     },
@@ -1449,7 +1665,7 @@
         },
         {
           "name": "backup",
-          "usage": "flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE] [--no-check] [--no-copy]",
+          "usage": "flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE] [--if-changed] [--no-check] [--no-copy]",
           "summary": "Copy volumes (default: all of the app's) to the backup dir, then prune old copies",
           "args": "[ID|NAME...]",
           "options": [
@@ -1470,6 +1686,12 @@
                 "--mode MODE"
               ],
               "description": "stop, live or pause: override [flk.backup] mode"
+            },
+            {
+              "switches": [
+                "--if-changed"
+              ],
+              "description": "For a scheduled job: make no backup when nothing is new since the newest good one"
             },
             {
               "switches": [
@@ -1551,7 +1773,7 @@
         },
         {
           "name": "restore",
-          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE]",
+          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE] [--from-app APP]",
           "summary": "Replace a volume's data with a backup (default: the latest); its machine must be stopped",
           "args": "ID|NAME [BACKUP]",
           "options": [
@@ -1572,12 +1794,19 @@
                 "--path FILE"
               ],
               "description": "With --as: create the new volume's image at FILE (flk never deletes it)"
+            },
+            {
+              "switches": [
+                "--from-app APP"
+              ],
+              "description": "Take the backup from APP's volume NAME, as a new volume of this app (named NAME, or --as NEW)"
             }
           ],
           "json": false,
           "notes": [
             "BACKUP is a file name from flk volumes backups, or part of it (e.g. its date). The current image is kept beside it as FILE.before-restore-TIME, not deleted.",
-            "--as NEW copies the backup into a new, unattached volume while everything keeps running: to test a restore, look inside (debugfs), or mount it in another app. NAME may be a volume that's gone (its backups remain). If NEW is a [[mounts]] source, the next machine that needs one may attach it."
+            "--as NEW copies the backup into a new, unattached volume while everything keeps running: to test a restore or look inside (flk files ls NEW:/). NAME may be a volume that's gone (its backups remain). If NEW is a [[mounts]] source, the next machine that needs one may attach it.",
+            "--from-app APP is how a backup gets into another app: flk -a TRIAL volumes restore NAME --from-app APP copies APP's backup of NAME into a new volume of TRIAL (named NAME unless --as), on the same host. Nothing of APP is stopped or changed, APP may be an app that's gone, and the volume is TRIAL's own: flk apps destroy TRIAL removes it. For a restore drill: a trial app whose [[mounts]] source is that name, this command, then flk deploy."
           ]
         },
         {
@@ -1661,6 +1890,1288 @@
       ]
     }
   ],
+  "config_keys": [
+    {
+      "key": "app",
+      "table": "",
+      "name": "app",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "The app's name: lowercase letters, digits, dashes. Required."
+    },
+    {
+      "key": "kill_timeout",
+      "table": "",
+      "name": "kill_timeout",
+      "type": "duration",
+      "default": 10,
+      "flk_only": false,
+      "read": true,
+      "doc": "Seconds between the stop signal and a hard kill; at most 300."
+    },
+    {
+      "key": "build",
+      "table": "",
+      "name": "build",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "How the image is made: [build]."
+    },
+    {
+      "key": "env",
+      "table": "",
+      "name": "env",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Environment variables for the app: [env]."
+    },
+    {
+      "key": "experimental",
+      "table": "",
+      "name": "experimental",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "cmd and entrypoint overrides: [experimental]."
+    },
+    {
+      "key": "deploy",
+      "table": "",
+      "name": "deploy",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "[deploy] preflight and before_roll."
+    },
+    {
+      "key": "vm",
+      "table": "",
+      "name": "vm",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "CPUs and memory of each machine: [[vm]] (the first one is used)."
+    },
+    {
+      "key": "mounts",
+      "table": "",
+      "name": "mounts",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Volumes and where they mount: [[mounts]]."
+    },
+    {
+      "key": "services",
+      "table": "",
+      "name": "services",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Ports the app listens on and host ports forwarded to them: [[services]]."
+    },
+    {
+      "key": "http_service",
+      "table": "",
+      "name": "http_service",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "The app's HTTP port: [http_service]."
+    },
+    {
+      "key": "checks",
+      "table": "",
+      "name": "checks",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Health checks a deploy waits for: [checks.NAME]."
+    },
+    {
+      "key": "restart",
+      "table": "",
+      "name": "restart",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "What happens when the app exits on its own: [[restart]]."
+    },
+    {
+      "key": "flk",
+      "table": "",
+      "name": "flk",
+      "type": "table",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Settings only flk has: [flk]."
+    },
+    {
+      "key": "build.dockerfile",
+      "table": "[build]",
+      "name": "dockerfile",
+      "type": "string",
+      "default": "Dockerfile",
+      "flk_only": false,
+      "read": true,
+      "doc": "The Dockerfile to build, relative to the config's directory."
+    },
+    {
+      "key": "build.image",
+      "table": "[build]",
+      "name": "image",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "A prebuilt image to run; skips the build."
+    },
+    {
+      "key": "build.args",
+      "table": "[build]",
+      "name": "args",
+      "type": "table",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Build arguments (ARG) for the Dockerfile."
+    },
+    {
+      "key": "env.NAME",
+      "table": "[env]",
+      "name": "NAME",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "One variable per key; names are letters, digits and underscores."
+    },
+    {
+      "key": "experimental.cmd",
+      "table": "[experimental]",
+      "name": "cmd",
+      "type": "command",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Replaces the image's CMD."
+    },
+    {
+      "key": "experimental.entrypoint",
+      "table": "[experimental]",
+      "name": "entrypoint",
+      "type": "command",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Replaces the image's ENTRYPOINT."
+    },
+    {
+      "key": "deploy.preflight",
+      "table": "[deploy]",
+      "name": "preflight",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host command a deploy runs first, in the config's directory, with FLK_APP and FLK_RELEASE; non-zero stops the deploy before any backup or build."
+    },
+    {
+      "key": "deploy.before_roll",
+      "table": "[deploy]",
+      "name": "before_roll",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host command a deploy runs once the image is built, just before it touches the first machine, with FLK_APP, FLK_RELEASE and FLK_IMAGE; non-zero stops the deploy with machines unchanged."
+    },
+    {
+      "key": "vm.cpus",
+      "table": "[[vm]]",
+      "name": "cpus",
+      "type": "integer",
+      "default": 1,
+      "flk_only": false,
+      "read": true,
+      "doc": "Virtual CPUs."
+    },
+    {
+      "key": "vm.memory",
+      "table": "[[vm]]",
+      "name": "memory",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Memory, as \"1gb\" or \"512mb\" (a bare number is MB)."
+    },
+    {
+      "key": "vm.memory_mb",
+      "table": "[[vm]]",
+      "name": "memory_mb",
+      "type": "integer",
+      "default": 256,
+      "flk_only": false,
+      "read": true,
+      "doc": "Memory in MB."
+    },
+    {
+      "key": "vm.size",
+      "table": "[[vm]]",
+      "name": "size",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "A fly preset: shared-cpu-Nx (256MB x N) or performance-cpu-Nx (2GB x N)."
+    },
+    {
+      "key": "vm.huge_pages",
+      "table": "[[vm]]",
+      "name": "huge_pages",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "\"2M\": guest memory from the host's reserved huge page pool."
+    },
+    {
+      "key": "mounts.source",
+      "table": "[[mounts]]",
+      "name": "source",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "The volume's name (flk volumes create NAME); one volume per machine."
+    },
+    {
+      "key": "mounts.destination",
+      "table": "[[mounts]]",
+      "name": "destination",
+      "type": "string",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Where the volume mounts in the machine."
+    },
+    {
+      "key": "mounts.seed",
+      "table": "[[mounts]]",
+      "name": "seed",
+      "type": "boolean",
+      "default": false,
+      "flk_only": true,
+      "read": true,
+      "doc": "Fill the volume, while it's empty, with what the image has at destination (as Docker does for a new named volume)."
+    },
+    {
+      "key": "services.internal_port",
+      "table": "[[services]]",
+      "name": "internal_port",
+      "type": "integer",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "The port the app listens on in the machine."
+    },
+    {
+      "key": "services.protocol",
+      "table": "[[services]]",
+      "name": "protocol",
+      "type": "string",
+      "default": "tcp",
+      "flk_only": false,
+      "read": true,
+      "doc": "tcp or udp."
+    },
+    {
+      "key": "services.ports",
+      "table": "[[services]]",
+      "name": "ports",
+      "type": "list",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Host ports forwarded to internal_port: [[services.ports]]."
+    },
+    {
+      "key": "services.tcp_checks",
+      "table": "[[services]]",
+      "name": "tcp_checks",
+      "type": "list",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "tcp checks on this service's internal_port (keys as [checks.NAME])."
+    },
+    {
+      "key": "services.http_checks",
+      "table": "[[services]]",
+      "name": "http_checks",
+      "type": "list",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "http checks on this service's internal_port (keys as [checks.NAME])."
+    },
+    {
+      "key": "services.ports.port",
+      "table": "[[services.ports]]",
+      "name": "port",
+      "type": "integer",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "A host port to forward; refused below 1024 or when a host process listens there."
+    },
+    {
+      "key": "restart.policy",
+      "table": "[[restart]]",
+      "name": "policy",
+      "type": "string",
+      "default": "on-failure",
+      "flk_only": false,
+      "read": true,
+      "doc": "on-failure, always or never."
+    },
+    {
+      "key": "restart.retries",
+      "table": "[[restart]]",
+      "name": "retries",
+      "type": "integer",
+      "default": 10,
+      "flk_only": false,
+      "read": true,
+      "doc": "Restarts in a row before giving up."
+    },
+    {
+      "key": "restart.max_retries",
+      "table": "[[restart]]",
+      "name": "max_retries",
+      "type": "integer",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Another name for retries."
+    },
+    {
+      "key": "http_service.internal_port",
+      "table": "[http_service]",
+      "name": "internal_port",
+      "type": "integer",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "The app's HTTP port; flk waits for it after boot."
+    },
+    {
+      "key": "http_service.checks",
+      "table": "[http_service]",
+      "name": "checks",
+      "type": "list",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "http checks on internal_port (keys as [checks.NAME])."
+    },
+    {
+      "key": "checks.NAME.type",
+      "table": "[checks.NAME]",
+      "name": "type",
+      "type": "string",
+      "default": "tcp",
+      "flk_only": false,
+      "read": true,
+      "doc": "tcp, http, or flk's log, exec, udp and disk."
+    },
+    {
+      "key": "checks.NAME.port",
+      "table": "[checks.NAME]",
+      "name": "port",
+      "type": "integer",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "tcp, http, udp: the port in the machine (default: the service's internal_port)."
+    },
+    {
+      "key": "checks.NAME.path",
+      "table": "[checks.NAME]",
+      "name": "path",
+      "type": "string",
+      "default": "/",
+      "flk_only": false,
+      "read": true,
+      "doc": "http: the path to GET; 2xx and 3xx pass. disk: a directory in the machine whose filesystem is watched."
+    },
+    {
+      "key": "checks.NAME.grace_period",
+      "table": "[checks.NAME]",
+      "name": "grace_period",
+      "type": "duration",
+      "default": 60,
+      "flk_only": false,
+      "read": true,
+      "doc": "How long after boot the check has to pass."
+    },
+    {
+      "key": "checks.NAME.timeout",
+      "table": "[checks.NAME]",
+      "name": "timeout",
+      "type": "duration",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "exec and disk (default 10) and udp (default 2): seconds per try."
+    },
+    {
+      "key": "checks.NAME.max_percent",
+      "table": "[checks.NAME]",
+      "name": "max_percent",
+      "type": "integer",
+      "default": 90,
+      "flk_only": true,
+      "read": true,
+      "doc": "disk: fails when the filesystem holding path is this full or more."
+    },
+    {
+      "key": "checks.NAME.interval",
+      "table": "[checks.NAME]",
+      "name": "interval",
+      "type": "duration",
+      "default": null,
+      "flk_only": false,
+      "read": true,
+      "doc": "Also try it this often while the machine runs (the flk-check timer, once a minute at most); results in flk status. Unset: only deploys run it."
+    },
+    {
+      "key": "checks.NAME.match",
+      "table": "[checks.NAME]",
+      "name": "match",
+      "type": "regex",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "log: a console line since boot must match."
+    },
+    {
+      "key": "checks.NAME.command",
+      "table": "[checks.NAME]",
+      "name": "command",
+      "type": "command",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "exec: run in the machine through flk-agent; exit 0 passes."
+    },
+    {
+      "key": "checks.NAME.user",
+      "table": "[checks.NAME]",
+      "name": "user",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "exec: who runs the command (default: the image's USER)."
+    },
+    {
+      "key": "checks.NAME.send",
+      "table": "[checks.NAME]",
+      "name": "send",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "udp: the datagram to send, as text."
+    },
+    {
+      "key": "checks.NAME.send_hex",
+      "table": "[checks.NAME]",
+      "name": "send_hex",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "udp: the datagram to send, as hex digits."
+    },
+    {
+      "key": "checks.NAME.expect",
+      "table": "[checks.NAME]",
+      "name": "expect",
+      "type": "regex",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "udp: the reply's bytes must match (default: any reply)."
+    },
+    {
+      "key": "flk.host",
+      "table": "[flk]",
+      "name": "host",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "The flk host this app runs on, by name (host.toml [peers] there maps a name to an ssh destination). Run from another host, every flk command about the app is sent there, and deploy sends this directory first. Unset: the app runs where flk is run."
+    },
+    {
+      "key": "flk.http_port",
+      "table": "[flk]",
+      "name": "http_port",
+      "type": "integer",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host port forwarded to [http_service] internal_port."
+    },
+    {
+      "key": "flk.bind",
+      "table": "[flk]",
+      "name": "bind",
+      "type": "list",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Forward this app's host ports only on these host addresses (one, a list, or \"all\")."
+    },
+    {
+      "key": "flk.rootfs_extra_mb",
+      "table": "[flk]",
+      "name": "rootfs_extra_mb",
+      "type": "integer",
+      "default": 512,
+      "flk_only": true,
+      "read": true,
+      "doc": "Free space on / beyond the image's files, in MB; applies at the next deploy."
+    },
+    {
+      "key": "flk.log_max_mb",
+      "table": "[flk]",
+      "name": "log_max_mb",
+      "type": "integer",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Size in MB at which each machine's console.log rotates to console.log.1 (default: the host's FLK_LOG_MAX_MB, 10); a machine keeps up to twice this. Applies at the next deploy."
+    },
+    {
+      "key": "flk.keep_releases",
+      "table": "[flk]",
+      "name": "keep_releases",
+      "type": "integer",
+      "default": 2,
+      "flk_only": true,
+      "read": true,
+      "doc": "Release images kept for flk releases rollback."
+    },
+    {
+      "key": "flk.internal_hosts",
+      "table": "[flk]",
+      "name": "internal_hosts",
+      "type": "boolean",
+      "default": false,
+      "flk_only": true,
+      "read": true,
+      "doc": "APP.internal names for this host's machines, in /etc/hosts."
+    },
+    {
+      "key": "flk.stdin",
+      "table": "[flk]",
+      "name": "stdin",
+      "type": "string",
+      "default": "console",
+      "flk_only": true,
+      "read": true,
+      "doc": "The app's stdin: console (what flk console types) or null (/dev/null)."
+    },
+    {
+      "key": "flk.kernel_args",
+      "table": "[flk]",
+      "name": "kernel_args",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Extra guest kernel command line."
+    },
+    {
+      "key": "flk.backup",
+      "table": "[flk]",
+      "name": "backup",
+      "type": "table",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "How flk volumes backup copies this app's volumes: [flk.backup]."
+    },
+    {
+      "key": "flk.backup.mode",
+      "table": "[flk.backup]",
+      "name": "mode",
+      "type": "string",
+      "default": "stop",
+      "flk_only": true,
+      "read": true,
+      "doc": "stop (stop, copy, start), live (copy while running, after the pre hooks) or pause."
+    },
+    {
+      "key": "flk.backup.pre",
+      "table": "[flk.backup]",
+      "name": "pre",
+      "type": "list",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Hooks before the copy: host commands, or { console, wait, timeout } typed to the app."
+    },
+    {
+      "key": "flk.backup.post",
+      "table": "[flk.backup]",
+      "name": "post",
+      "type": "list",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Hooks after the copy; they run even if the backup failed."
+    },
+    {
+      "key": "flk.backup.settle",
+      "table": "[flk.backup]",
+      "name": "settle",
+      "type": "integer",
+      "default": 5,
+      "flk_only": true,
+      "read": true,
+      "doc": "Seconds between the pre hooks and the copy."
+    },
+    {
+      "key": "flk.backup.keep",
+      "table": "[flk.backup]",
+      "name": "keep",
+      "type": "integer",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Backups kept per volume (default: the host's backup_keep, else 7)."
+    },
+    {
+      "key": "flk.backup.verify",
+      "table": "[flk.backup]",
+      "name": "verify",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host command that checks a backup (FLK_BACKUP is the image); exit 0 means good."
+    },
+    {
+      "key": "flk.backup.changed",
+      "table": "[flk.backup]",
+      "name": "changed",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host command asked by `volumes backup --if-changed`: exit 10 means nothing is new (skip), anything else backs up."
+    },
+    {
+      "key": "flk.backup.before_deploy",
+      "table": "[flk.backup]",
+      "name": "before_deploy",
+      "type": "boolean",
+      "default": false,
+      "flk_only": true,
+      "read": true,
+      "doc": "Back up each machine's volumes while it's stopped for a deploy or rollback."
+    },
+    {
+      "key": "primary_region",
+      "table": "",
+      "name": "primary_region",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "kill_signal",
+      "table": "",
+      "name": "kill_signal",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "swap_size_mb",
+      "table": "",
+      "name": "swap_size_mb",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "console_command",
+      "table": "",
+      "name": "console_command",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "files",
+      "table": "",
+      "name": "files",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "processes",
+      "table": "",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "statics",
+      "table": "",
+      "name": "statics",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "metrics",
+      "table": "",
+      "name": "metrics",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.build-target",
+      "table": "[build]",
+      "name": "build-target",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.build_target",
+      "table": "[build]",
+      "name": "build_target",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.ignorefile",
+      "table": "[build]",
+      "name": "ignorefile",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.builder",
+      "table": "[build]",
+      "name": "builder",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.builtin",
+      "table": "[build]",
+      "name": "builtin",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.buildpacks",
+      "table": "[build]",
+      "name": "buildpacks",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "build.settings",
+      "table": "[build]",
+      "name": "settings",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.cpu_kind",
+      "table": "[[vm]]",
+      "name": "cpu_kind",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.gpus",
+      "table": "[[vm]]",
+      "name": "gpus",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.gpu_kind",
+      "table": "[[vm]]",
+      "name": "gpu_kind",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.processes",
+      "table": "[[vm]]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.kernel_args",
+      "table": "[[vm]]",
+      "name": "kernel_args",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.host_dedication_id",
+      "table": "[[vm]]",
+      "name": "host_dedication_id",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "vm.persist_rootfs",
+      "table": "[[vm]]",
+      "name": "persist_rootfs",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.processes",
+      "table": "[[mounts]]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.initial_size",
+      "table": "[[mounts]]",
+      "name": "initial_size",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.auto_extend_size_threshold",
+      "table": "[[mounts]]",
+      "name": "auto_extend_size_threshold",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.auto_extend_size_increment",
+      "table": "[[mounts]]",
+      "name": "auto_extend_size_increment",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.auto_extend_size_limit",
+      "table": "[[mounts]]",
+      "name": "auto_extend_size_limit",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.snapshot_retention",
+      "table": "[[mounts]]",
+      "name": "snapshot_retention",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "mounts.scheduled_snapshots",
+      "table": "[[mounts]]",
+      "name": "scheduled_snapshots",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.concurrency",
+      "table": "[[services]]",
+      "name": "concurrency",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.auto_stop_machines",
+      "table": "[[services]]",
+      "name": "auto_stop_machines",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.auto_start_machines",
+      "table": "[[services]]",
+      "name": "auto_start_machines",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.min_machines_running",
+      "table": "[[services]]",
+      "name": "min_machines_running",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.processes",
+      "table": "[[services]]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.script_checks",
+      "table": "[[services]]",
+      "name": "script_checks",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.handlers",
+      "table": "[[services.ports]]",
+      "name": "handlers",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.force_https",
+      "table": "[[services.ports]]",
+      "name": "force_https",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.start_port",
+      "table": "[[services.ports]]",
+      "name": "start_port",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.end_port",
+      "table": "[[services.ports]]",
+      "name": "end_port",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.tls_options",
+      "table": "[[services.ports]]",
+      "name": "tls_options",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.http_options",
+      "table": "[[services.ports]]",
+      "name": "http_options",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "services.ports.proxy_proto_options",
+      "table": "[[services.ports]]",
+      "name": "proxy_proto_options",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "restart.processes",
+      "table": "[[restart]]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.force_https",
+      "table": "[http_service]",
+      "name": "force_https",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.auto_stop_machines",
+      "table": "[http_service]",
+      "name": "auto_stop_machines",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.auto_start_machines",
+      "table": "[http_service]",
+      "name": "auto_start_machines",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.min_machines_running",
+      "table": "[http_service]",
+      "name": "min_machines_running",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.processes",
+      "table": "[http_service]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.concurrency",
+      "table": "[http_service]",
+      "name": "concurrency",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.http_options",
+      "table": "[http_service]",
+      "name": "http_options",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "http_service.tls_options",
+      "table": "[http_service]",
+      "name": "tls_options",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.method",
+      "table": "[checks.NAME]",
+      "name": "method",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.headers",
+      "table": "[checks.NAME]",
+      "name": "headers",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.protocol",
+      "table": "[checks.NAME]",
+      "name": "protocol",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.tls_skip_verify",
+      "table": "[checks.NAME]",
+      "name": "tls_skip_verify",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.tls_server_name",
+      "table": "[checks.NAME]",
+      "name": "tls_server_name",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    },
+    {
+      "key": "checks.NAME.processes",
+      "table": "[checks.NAME]",
+      "name": "processes",
+      "type": null,
+      "default": null,
+      "flk_only": false,
+      "read": false,
+      "doc": "A fly.toml key: accepted, not used."
+    }
+  ],
   "topics": {
     "cheatsheet": "One screen: the commands you need, by task",
     "install": "Setting up a host, from nothing to `flk doctor` passing",
@@ -1670,6 +3181,7 @@
     "uninstall": "Removing apps, host setup and files",
     "dockerfile": "Writing a Dockerfile for flk: the guest is a VM, not a container",
     "host": "Looking after the host while apps run: services, upgrades, disk space",
-    "bugs": "Reporting flk bugs from an app: the BUGS.flk.md format"
+    "bugs": "Reporting flk bugs from an app: the BUGS.flk.md format",
+    "remote": "An app written on one host and run on another: [flk] host, -H, what is sent"
   }
 }

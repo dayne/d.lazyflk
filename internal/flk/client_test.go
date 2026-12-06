@@ -34,7 +34,7 @@ func TestDecodeFixtures(t *testing.T) {
 	// The fixtures are the reference host on the day they were captured:
 	// which apps it has, their order and what's stopped all change, so the
 	// checks go by the test app's name and by what must agree, not by counts.
-	if hc.Flk.Version != "0.1.0" || !hc.Host.OK || hc.Host.LanIP == "" || !hc.Host.BootService {
+	if hc.Flk.Version == "" || !hc.Host.OK || hc.Host.LanIP == "" || !hc.Host.BootService {
 		t.Errorf("host context: %+v", hc)
 	}
 	var a App
@@ -53,11 +53,11 @@ func TestDecodeFixtures(t *testing.T) {
 	if len(hc.Apps) < 3 || hc.Schema != Schema || a.Name != app || a.Release == nil || a.Release.Version != a.Machines[0].Release || a.Scale != nil || a.ConfigPath != "/home/dayne/minecraft.flk/flk.toml" {
 		t.Fatalf("apps: %+v", hc.Apps)
 	}
-	if m := a.Machines[0]; m.ID != id || !m.Started() || m.ShouldRun() || m.Parked() || m.MemoryMB != 11264 || len(m.Ports) != 2 ||
+	if m := a.Machines[0]; m.ID != id || !m.Started() || m.ShouldRun() || m.Parked() || m.MemoryMB != 11264 || len(m.Ports) < 2 ||
 		m.Restart == nil || m.Restart.Policy != "on-failure" || m.Restarts != nil || m.PID == nil || *m.PID == 0 {
 		t.Errorf("machine: %+v", m)
 	}
-	if len(a.Ports.Active) != 2 || !strings.HasSuffix(a.Ports.Active[1].Address, ":19132") || len(hc.MountDirs) == 0 || hc.MountDirs[0] != hc.Flk.StateDir {
+	if len(a.Ports.Active) < 2 || !strings.HasSuffix(a.Ports.Active[1].Address, ":19132") || len(hc.MountDirs) == 0 || hc.MountDirs[0] != hc.Flk.StateDir {
 		t.Errorf("ports %+v, mount dirs %v", a.Ports, hc.MountDirs)
 	}
 
@@ -145,7 +145,7 @@ func TestDecodeFixtures(t *testing.T) {
 		t.Errorf("machine status: %+v, %v", rec, err)
 	}
 	help, err := c.Help(ctx)
-	if err != nil || len(help.Commands) == 0 || len(help.Topics) != 9 || help.Schema != 1 {
+	if err != nil || len(help.Commands) == 0 || len(help.Topics) < 9 || help.Schema != 1 {
 		t.Fatalf("help: %v", err)
 	}
 	var console *Command
@@ -167,6 +167,7 @@ func TestDecodeFixtures(t *testing.T) {
 func TestEveryFixtureServed(t *testing.T) {
 	c, f := fakeClient()
 	ctx := context.Background()
+	help, _ := c.Help(ctx)
 	c.HostContext(ctx)
 	c.Run(ctx, "context", "--all")
 	c.Run(ctx, "context")
@@ -188,7 +189,7 @@ func TestEveryFixtureServed(t *testing.T) {
 	if rs, err := c.Releases(ctx, "minecraft-flk"); err != nil || !rs[len(rs)-1].Current || !rs[len(rs)-1].Image || rs[len(rs)-1].Machines != 1 || rs[0].Image {
 		t.Errorf("releases: %+v %v", rs, err)
 	}
-	for _, topic := range []string{"cheatsheet", "install", "first-app", "operate", "troubleshoot", "uninstall", "dockerfile", "host", "bugs"} {
+	for topic := range help.Topics { // every guide this flk has
 		if out, err := c.Run(ctx, "help", topic); err != nil || len(out) == 0 {
 			t.Errorf("help %s: %v", topic, err)
 		}
@@ -215,7 +216,7 @@ func TestEveryFixtureServed(t *testing.T) {
 			t.Errorf("files cat %s: %v", p, err)
 		}
 	}
-	if out, err := c.Run(ctx, "events", "--all", "--json", "-n", "200"); err != nil || !strings.Contains(string(out), `"type":"deploy.succeeded"`) {
+	if out, err := c.Run(ctx, "events", "--all", "--json", "-n", "200"); err != nil || !strings.Contains(string(out), `"type":"deploy.succeeded"`) || !strings.Contains(string(out), `"app":null,"machine":null,"type":"host.problem"`) {
 		t.Errorf("events: %v", err)
 	}
 	if hcfg, err := c.HostConfig(ctx); err != nil || !strings.HasSuffix(hcfg.File, "/host.toml") || hcfg.Value("backup_keep") != "7" ||
@@ -225,6 +226,10 @@ func TestEveryFixtureServed(t *testing.T) {
 	if out, err := c.Run(ctx, "-a", "minecraft-flk", "releases", "log"); err != nil || !strings.HasPrefix(string(out), "# flk: build of ") {
 		t.Errorf("releases log: %q, %v", out, err)
 	}
+	c.Run(ctx, "check", "--host", "--json")
+	c.Run(ctx, "ssh", "mounts", "--json")
+	c.Run(ctx, "-a", "minecraft-flk", "check", "--json")
+	c.Run(ctx, "-a", "minecraft-flk", "logs", "-i", "225d", "--boot", "--no-tail")
 	c.QuickContext(ctx)
 	c.Stats(ctx)
 	c.DiskUse(ctx)
@@ -243,9 +248,14 @@ func TestEveryFixtureServed(t *testing.T) {
 		// df.txt is host.DF's and the providers'; backups-sample.json is
 		// decoded below; the host tools' fixtures are the providers' (their
 		// tests check those), and so are the apps' own actions (lazyflk-APP.toml)
+		// the others are a state one test app had: decoded by the tests below
+		decodedBelow := map[string]bool{"df.txt": true, "events-host.txt": true, "events-test-app.txt": true, "backups-sample.json": true,
+			"backups-verified.json": true, "backups-pruned.json": true, "releases-warnings.json": true, "config-warnings.json": true,
+			"backups-skipped.json": true, "volumes-restored-from-app.json": true, "check-passing.json": true, "check-stopped.json": true,
+			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true}
 		hostTool := strings.HasPrefix(name, "lazyflk-") || strings.HasPrefix(name, "podman-") || strings.HasPrefix(name, "journal-") ||
 			strings.HasPrefix(name, "lsblk") || name == "systemctl-show.txt" || name == "systemctl-show-sockets.txt" || name == "id-groups.txt" || name == "buildah-version.txt"
-		if !served[name] && name != "df.txt" && name != "backups-sample.json" && name != "backups-verified.json" && name != "backups-pruned.json" && name != "releases-warnings.json" && name != "config-warnings.json" && !hostTool {
+		if !served[name] && !decodedBelow[name] && !hostTool {
 			t.Errorf("fixture %s is never served", name)
 		}
 	}
@@ -373,5 +383,150 @@ func TestInternalNames(t *testing.T) {
 	hc, _ := c.HostContext(context.Background())
 	if n := hc.Apps[0].Machines[0].InternalNames; n == nil || len(n) != 0 {
 		t.Errorf("the fixture's flk has the field, off: %#v", n)
+	}
+}
+
+func fixture[T any](t *testing.T, name string) T {
+	t.Helper()
+	var v T
+	raw, err := fixtures.FS.ReadFile(name)
+	if err == nil {
+		err = json.Unmarshal(raw, &v)
+	}
+	if err != nil {
+		t.Fatalf("%s: %v", name, err)
+	}
+	return v
+}
+
+// What flk 0.5.0 to 0.8.0 and after added, as a test app had it (see
+// fixtures/README.md): checks while running, ssh mounts, the kernel on
+// record, the root disk, the host's memory and setup record.
+func TestFieldsSinceFlk05(t *testing.T) {
+	st := fixture[Status](t, "status-flkt-lazyflk-s1.json")
+	m := st.Machines[0]
+	well, once := m.Checks["well"], m.Checks["once"]
+	if len(m.Checks) != 4 || !well.Failing() || well.Type != "exec" || well.Detail != "exit 1" || well.Since == "" || well.Interval == nil || *well.Interval != 300 ||
+		once.Failing() || once.OK == nil || !*once.OK || once.Interval != nil {
+		t.Errorf("checks: %+v", m.Checks)
+	}
+	if m.Kernel == nil || m.Kernel.Version == "" || len(m.Kernel.SHA256) != 64 || m.RootDiskMB == nil || *m.RootDiskMB == 0 {
+		t.Errorf("kernel %+v, root disk %v", m.Kernel, m.RootDiskMB)
+	}
+	if len(st.SSHMounts) != 1 || st.SSHMounts[0].Path != "/home/dev" || st.SSHMounts[0].User != "dev" || st.SSHMounts[0].State != "ok" || st.SSHMounts[0].ReadOnly || st.SSHMounts[0].Dir == "" {
+		t.Errorf("ssh mounts: %+v", st.SSHMounts)
+	}
+	if all := fixture[[]SSHMount](t, "ssh-mounts.json"); len(all) != 1 || all[0] != st.SSHMounts[0] {
+		t.Errorf("flk ssh mounts: %+v", all)
+	}
+	// a real machine whose checks only deploys run: nothing known, not failing
+	for name, c := range fixture[Status](t, "status-minecraft-flk.json").Machines[0].Checks {
+		if c.Failing() || c.Interval != nil {
+			t.Errorf("minecraft-flk check %s: %+v", name, c)
+		}
+	}
+
+	failing := fixture[[]CheckRun](t, "check-failing.json")
+	if r := failing[1]; len(failing) != 4 || r.Name != "well" || r.OK == nil || *r.OK || r.Changed != "failed" || r.What == "" || r.Machine != m.ID {
+		t.Errorf("flk check: %+v", failing)
+	}
+	if r := fixture[[]CheckRun](t, "check-passing.json")[1]; r.OK == nil || !*r.OK || r.Changed != "" {
+		t.Errorf("flk check, passing: %+v", r)
+	}
+	if r := fixture[[]CheckRun](t, "check-stopped.json")[0]; r.OK != nil || r.Skipped != "the machine is stopped" {
+		t.Errorf("flk check, stopped: %+v", r)
+	}
+	host := fixture[[]CheckRun](t, "check-host.json")
+	if r := host[0]; len(host) < 10 || r.Type != "host" || r.App != "" || r.Machine != "" || r.Name != "kvm" || r.Status != "pass" || r.Since == "" {
+		t.Errorf("flk check --host: %+v", host[0])
+	}
+	// the app's context names the failing check as a problem of that machine
+	var hc HostContext
+	raw, _ := fixtures.FS.ReadFile("context-flkt-lazyflk-s1.json")
+	if json.Unmarshal(raw, &hc); len(hc.NextStepsDetail) != 1 || hc.NextStepsDetail[0].Kind != "problem" || hc.NextStepsDetail[0].Machine != m.ID || !strings.Contains(hc.NextStepsDetail[0].Text, "check well has been failing") {
+		t.Errorf("context: %+v", hc.NextStepsDetail)
+	}
+
+	d := fixture[Doctor](t, "doctor.json")
+	ids := map[string]bool{}
+	for _, c := range d.Checks {
+		if c.ID == "" || ids[c.ID] || c.Key() != c.ID {
+			t.Errorf("doctor check without its own id: %+v", c)
+		}
+		ids[c.ID] = true
+	}
+	if !ids["boot_service"] || !ids["memory"] || (DoctorCheck{Label: "old flk"}).Key() != "old flk" {
+		t.Errorf("doctor ids: %v", ids)
+	}
+	if d.Memory == nil || d.Memory.TotalMB == 0 || d.Memory.AvailableMB == 0 || d.Kernel == nil || d.Kernel.Path == "" ||
+		d.Setup == nil || d.Setup.User == "" || d.Setup.Checks["sudoers"].Status != "pass" {
+		t.Errorf("doctor: memory %+v kernel %+v setup %+v", d.Memory, d.Kernel, d.Setup)
+	}
+	if hc := fixture[HostContext](t, "context-all.json"); hc.Flk.Kernel == nil || hc.Flk.Kernel.SHA256 != d.Kernel.SHA256 {
+		t.Errorf("context's kernel: %+v", hc.Flk.Kernel)
+	}
+
+	if b := fixture[[]Backup](t, "backups-skipped.json"); len(b) != 1 || b[0].CheckedAt == "" || !strings.Contains(b[0].CheckedDetail, "wasn't written since") {
+		t.Errorf("a backup a later --if-changed run found current: %+v", b)
+	}
+	if v := fixture[[]Volume](t, "volumes-restored-from-app.json"); len(v) != 1 || v[0].RestoredFromApp != "flkt-lazyflk-s1" || v[0].RestoredFrom == "" {
+		t.Errorf("restore --from-app: %+v", v)
+	}
+	cs := fixture[ConfigShow](t, "config-flkt-lazyflk-s1.json")
+	if ck := cs.MachineConfig.Checks; len(ck) != 4 || ck[1].Type != "exec" || ck[1].Interval == nil || *ck[1].Interval != 300 || ck[1].Command == nil ||
+		ck[2].Type != "disk" || ck[2].Path != "/data" || ck[2].MaxPercent != 90 || ck[3].Interval != nil {
+		t.Errorf("config checks: %+v", ck)
+	}
+	if r := fixture[[]Release](t, "releases-flkt-lazyflk-s1.json"); r[0].Kernel == nil || r[0].Kernel.SHA256 != m.Kernel.SHA256 || r[0].Origin != nil {
+		t.Errorf("release: %+v", r[0])
+	}
+
+	raw, _ = fixtures.FS.ReadFile("events-test-app.txt")
+	types := map[string]Event{}
+	for _, l := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		var e Event
+		if err := json.Unmarshal([]byte(l), &e); err != nil {
+			t.Fatalf("event %s: %v", l, err)
+		}
+		types[e.Type] = e
+	}
+	if types["machine.stopped"].Reason != "stop" || types["machine.created"].Kernel == "" || types["check.failed"].Machine != m.ID || types["backup.skipped"].Detail == "" {
+		t.Errorf("events: %+v", types)
+	}
+	raw, _ = fixtures.FS.ReadFile("events-host.txt")
+	var e Event
+	if json.Unmarshal([]byte(strings.SplitN(string(raw), "\n", 2)[0]), &e); !e.Host() || e.App != "" || !strings.Contains(e.Detail, ": warn: ") {
+		t.Errorf("host event: %+v", e)
+	}
+	if (Event{Type: "machine.stopped", App: "x"}).Host() {
+		t.Error("an app's event isn't the host's")
+	}
+
+	c, _ := fakeClient()
+	help, _ := c.Help(context.Background())
+	if len(help.ConfigKeys) < 100 || !help.HasOption([]string{"logs"}, "--boot") || !help.HasCommand("check") || !help.HasCommand("ssh", "mount") || !help.HasCommand("machine", "extend") {
+		t.Errorf("help: %d config keys", len(help.ConfigKeys))
+	}
+}
+
+// A feature is offered where flk's own table lists it; elsewhere the
+// reason names the flk version that brings it.
+func TestFeatures(t *testing.T) {
+	c, _ := fakeClient()
+	help, _ := c.Help(context.Background())
+	for name := range features {
+		if !help.Has(name) || help.Needs(name) != "" {
+			t.Errorf("the captured flk has %s: %q", name, help.Needs(name))
+		}
+	}
+	old := Help{Version: "0.4.0", Commands: []Command{{Name: "logs"}, {Name: "volumes", Subcommands: []Command{{Name: "restore"}}}}}
+	if got := old.Needs(FeatBootLog); got != "needs flk 0.6.0 or later (this is 0.4.0)" {
+		t.Error(got)
+	}
+	if got := old.Needs(FeatRestoreFromApp); got != "needs a flk newer than 0.8.0 (this is 0.4.0)" {
+		t.Error(got)
+	}
+	if got := (Help{}).Needs(FeatCheck); got != "needs flk 0.6.0 or later" || (Help{}).Has("no such feature") {
+		t.Error(got)
 	}
 }

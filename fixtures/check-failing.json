@@ -1,0 +1,51 @@
+[
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "up",
+    "type": "log",
+    "what": "log /^up$/",
+    "interval": 60,
+    "ok": true,
+    "at": "2026-12-06T05:01:58Z",
+    "since": "2026-12-06T05:01:58Z",
+    "changed": null
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "well",
+    "type": "exec",
+    "what": "exec sh -c test\\ \\!\\ -e\\ /tmp/sick",
+    "interval": 300,
+    "ok": false,
+    "at": "2026-12-06T05:02:06Z",
+    "since": "2026-12-06T05:02:06Z",
+    "detail": "exit 1",
+    "changed": "failed"
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "room",
+    "type": "disk",
+    "what": "disk /data under 90%",
+    "interval": 300,
+    "ok": true,
+    "at": "2026-12-06T05:02:06Z",
+    "since": "2026-12-06T05:01:58Z",
+    "changed": null
+  },
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "name": "once",
+    "type": "log",
+    "what": "log /^up$/",
+    "interval": null,
+    "ok": true,
+    "at": "2026-12-06T05:01:58Z",
+    "since": "2026-12-06T05:01:58Z",
+    "changed": null
+  }
+]

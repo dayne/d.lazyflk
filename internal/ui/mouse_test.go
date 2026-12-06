@@ -133,7 +133,8 @@ func TestMouseAttentionAndPalette(t *testing.T) {
 	}
 	press(m, "esc", ":")
 	typeText(m, "version")
-	click(t, m, "Print the flk version", 0) // no fields: runs
+	click(t, m, "Print the flk version", 0) // its form (--json)
+	press(m, "enter")
 	if m.shown == nil || m.shown.line != "flk version" {
 		t.Errorf("palette click: %+v", m.shown)
 	}

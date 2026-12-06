@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ ▸ vintagestory-flk  1/1 ●  │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
-│ ▸ ncm  stopped             │  Overview                                       │
-│ ▸ opencode-sandbox  stopp… │                                                 │
-│ ▸ valheim-flk  stopped     │ $ podman ps -a --external --format json ·       │
-│                            │   podman images --format json                   │
+│ ▸ valheim-flk  stopped     │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
+│                            │  Overview                                       │
 │ Host                       │                                                 │
-│   health ✔                 │ id        8c02737ed52e                          │
-│                            │ size      319M                                  │
-│ ▾ Storage                  │ created   2026-11-04T12:45:49Z                  │
-│   / 64%                    │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
-│   /data/enshrouded 2%      │ used      no container uses it                  │
-│   /data/minecraft 67%      │                                                 │
-│   /data/valheim 1%         │ Not one of flk's (flk.local/*). A Dockerfile's  │
-│   /data/vintagestory 13%   │   FROM image stays here as                      │
-│                            │ the build cache, so later deploys don't         │
-│ ▾ Podman                   │   download it again.                            │
-│   ◇ cc7cfa49ce1f (untagge… │                                                 │
+│   health ✔                 │ $ podman ps -a --external --format json ·       │
+│                            │   podman images --format json                   │
+│ ▾ Storage                  │                                                 │
+│   / 67%                    │ id        74168053377e                          │
+│   /data/enshrouded 2%      │ size      336M                                  │
+│   /data/minecraft 67%      │ created   2026-12-04T05:43:11Z                  │
+│   /data/valheim 1%         │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
+│   /data/vintagestory 27%   │ used      no container uses it                  │
+│                            │                                                 │
+│ ▾ Podman                   │ Not one of flk's (flk.local/*). A Dockerfile's  │
+│   ◇ 409edcf49243 (untagge… │   FROM image stays here as                      │
+│   ◇ fea3d4579aff (untagge… │ the build cache, so later deploys don't         │
+│   ◇ 4ab2b2dd4593 (untagge… │   download it again.                            │
+│   ◇ 09aeda499e81 (untagge… │                                                 │
 │   ◇ steamcmd/steamcmd:ubu… │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

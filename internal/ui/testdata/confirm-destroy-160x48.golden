@@ -1,32 +1,33 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ release v10 (of 10) · 2026-10-17 20:46Z                                                                             │
+│   ● polar-river-2416                   │ release v13 (of 13) · 2026-11-21 04:56Z                                                                             │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10                                                                        │
-│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v10                                                                       │
-│   ● mellow-aurora-7882                 │   cpu 4% · 10963MB used · up 6d 9h                                                                                  │
+│   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10                                                                        │
+│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v13                                                                       │
+│   ● mellow-aurora-7882                 │   cpu 2% · 10822MB used · up 3d 13h                                                                                 │
 │   ▢ world 40GB (external)              │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
 │ ▾ mqtt-flk  1/1 ●                      │        udp/19132 → 10.47.11.3:19132                                                                                 │
-│   ● hidden-comet-2020                  │ volume world 40GB (external)                                                                                        │
-│   ▢ mqttdata 1GB                       │   /data/minecraft/flk/world.ext4                                                                                    │
-│   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
+│   ● hidden-comet-2020                  │        tcp/19132 → 10.47.11.3:19132                                                                                 │
+│   ▢ mqttdata 1GB                       │ volume world 40GB (external)                                                                                        │
+│   ⇄ 10.47.11.3: tcp/1883               │   /data/minecraft/flk/world.ext4                                                                                    │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
-│ ▸ ncm  stopped                         │                                                                                                                     │
-│ ▸ opencode-sandbox  stopped         ┌ destroy app ─ minecraft-flk ─────────────────────────────────────────────────────┐                                     │
-│ ▸ valheim-flk  stopped              │ $ flk apps destroy minecraft-flk --yes                                           │                                     │
-│                                     │                                                                                  │                                     │
-│ Host                                │ Deletes minecraft-flk: 1 machine, 1 volume and its releases. External volume     │                                     │
-│   health ✔                          │ files are kept. Its backups are kept. This can't be undone.                      │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Storage  fullest 67%              │ Type minecraft-flk to confirm: min▏                                              │                                     │
-│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│ ▸ Podman  11 images                 │ enter run (once it matches)  esc cancel                                          │                                     │
-│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│ ▸ gate-flk  stopped                    │                                                                                                                     │
+│ ▸ ncm  stopped                      ┌ destroy app ─ minecraft-flk ─────────────────────────────────────────────────────┐                                     │
+│ ▸ opencode-sandbox  stopped         │ $ flk apps destroy minecraft-flk --yes                                           │                                     │
+│ ▸ valheim-flk  stopped              │                                                                                  │                                     │
+│                                     │ Deletes minecraft-flk: 1 machine, 1 volume and its releases. External volume     │                                     │
+│ Host                                │ files are kept. Its backups are kept. This can't be undone.                      │                                     │
+│   health ✔                          │                                                                                  │                                     │
+│                                     │ Type minecraft-flk to confirm: min▏                                              │                                     │
+│ ▸ Storage  fullest 67%              ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│                                     │ enter run (once it matches)  esc cancel                                          │                                     │
+│ ▸ Podman  36 images                 └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -40,9 +41,8 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  L cmd log  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                 │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

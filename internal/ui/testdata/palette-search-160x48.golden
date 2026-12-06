@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
-│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416        ┌ flk commands ─ from flk help --all --json ───────────────────────────────────────────────────────┐                             │
-│   ▢ endata 10GB (external)  │ : vol back▏                                                                                      │                             │
-│   ⇄ 10.47.11.7: udp/15637   │ volumes backup   Copy volumes (default: all of the app's) to the backup dir, then prune old cop… │                             │
-│ ▾ minecraft-flk  1/1 ●      │ volumes backups  List a volume's backups (default: all of the app's volumes), newest first       │                             │
+│ ▾ enshrouded-flk  1/1 ●     ┌ flk commands ─ from flk help --all --json ───────────────────────────────────────────────────────┐                             │
+│   ● polar-river-2416        │ : vol back▏                                                                                      │                             │
+│   ▢ endata 10GB (external)  │ volumes backup   Copy volumes (default: all of the app's) to the backup dir, then prune old cop… │                             │
+│   ⇄ 10.47.11.3: udp/15637   │ volumes backups  List a volume's backups (default: all of the app's volumes), newest first       │                             │
+│ ▾ minecraft-flk  1/1 ●      │                                                                                                  │                             │
 │   ● mellow-aurora-7882      │                                                                                                  │                             │
 │   ▢ world 40GB (external)   │                                                                                                  │                             │
-│   ⇄ 10.47.11.3: tcp/25565 ud│                                                                                                  │                             │
+│   ⇄ tcp/25565 udp/19132 tcp/│                                                                                                  │                             │
 │ ▾ mqtt-flk  1/1 ●           │                                                                                                  │                             │
 │   ● hidden-comet-2020       │                                                                                                  │                             │
 │   ▢ mqttdata 1GB            │                                                                                                  │                             │
@@ -16,6 +16,7 @@
 │   ● frosty-river-2714       │                                                                                                  │                             │
 │   ▢ vsdata 40GB (external)  │                                                                                                  │                             │
 │   ⇄ 10.47.11.3: tcp/42420 ud│                                                                                                  │                             │
+│ ▸ gate-flk  stopped         │                                                                                                  │                             │
 │ ▸ ncm  stopped              │                                                                                                  │                             │
 │ ▸ opencode-sandbox  stopped │                                                                                                  │                             │
 │ ▸ valheim-flk  stopped      │                                                                                                  │                             │
@@ -25,7 +26,7 @@
 │                             │                                                                                                  │                             │
 │ ▸ Storage  fullest 67%      │                                                                                                  │                             │
 │                             │                                                                                                  │                             │
-│ ▸ Podman  11 images         │                                                                                                  │                             │
+│ ▸ Podman  36 images         │                                                                                                  │                             │
 │                             │                                                                                                  │                             │
 │ ▸ Services  4 running       │                                                                                                  │                             │
 │                             │                                                                                                  │                             │
@@ -37,9 +38,8 @@
 │                             │                                                                                                  │                             │
 │                             │                                                                                                  │                             │
 │                             │                                                                                                  │                             │
-│                             │                                                                                                  │                             │
-│                             │                                                                                                  │                             │
-│                             │ flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE] [--no-check] [--no-copy]     │                             │
+│                             │ flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE] [--if-changed]               │                             │
+│                             │   [--no-check] [--no-copy]                                                                       │                             │
 │                             ├──────────────────────────────────────────────────────────────────────────────────────────────────┤                             │
 ├ Needs attention ────────────│ type to find  ↑↓ choose  enter fill in and run  esc close                                        │─────────────────────────────┤
 │ ✔ nothing needs attention · └──────────────────────────────────────────────────────────────────────────────────────────────────┘                             │

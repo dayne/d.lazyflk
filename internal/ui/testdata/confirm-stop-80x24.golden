@@ -4,7 +4,7 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ id        225d58f615e7e6                        │
 │   ▢ world 40GB (external)  │ name      mellow-aurora-7882                    │
-│   ⇄ tcp/25565 udp/19132    │ state     ● started                             │
+│   ⇄ tcp/25565 udp/19132 t… │ state     ● started                             │
 │ ┌ stop ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────┐ │
 │ │ $ flk -a minecraft-flk machine stop 225d58f615e7e6                       │ │
 │ │                                                                          │ │
@@ -15,10 +15,10 @@
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
 │ │ y run  n esc cancel                                                      │ │
 │ └──────────────────────────────────────────────────────────────────────────┘ │
-│                            │ names     none: [flk] internal_hosts = true     │
-│ ▸ Podman  11 images        │ … 5 more (pgdn)                                 │
+│ ▸ Storage  fullest 67%     │           tcp/19132 → 10.47.11.3:19132          │
+│                            │ … 6 more (pgdn)                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  s stop  l logs  ? help  q quit  : commands │
 └──────────────────────────────────────────────────────────────────────────────┘

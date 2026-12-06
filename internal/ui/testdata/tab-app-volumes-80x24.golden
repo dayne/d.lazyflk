@@ -4,21 +4,21 @@
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk volumes backups --json   │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ ncm  stopped             │ world 40GB (external)                           │
-│ ▸ opencode-sandbox  stopp… │   id        vol_28392490d0d4d4c7                │
-│ ▸ valheim-flk  stopped     │   size      40GB                                │
-│                            │   path      /data/minecraft/flk/world.ext4      │
-│ Host                       │             external: outside flk's state dir   │
-│   health ✔                 │   attached  mellow-aurora-7882 (225d58f615e7e6) │
-│                            │   created   2026-10-12 05:01Z                   │
-│ ▸ Storage  fullest 67%     │   backup    2026-11-11 11:00Z (checked clean    │
-│                            │     (journal replayed), 7 kept)                 │
-│ ▸ Podman  11 images        │             verified clean 2026-11-11 11:00Z    │
-│                            │                                                 │
-│ ▸ Services  4 running      │ enter on a volume: back up, restore, extend     │
-│                            │                                                 │
+│ ▸ gate-flk  stopped        │ world 40GB (external)                           │
+│ ▸ ncm  stopped             │   id        vol_28392490d0d4d4c7                │
+│ ▸ opencode-sandbox  stopp… │   size      40GB                                │
+│ ▸ valheim-flk  stopped     │   path      /data/minecraft/flk/world.ext4      │
+│                            │             external: outside flk's state dir   │
+│ Host                       │   attached  mellow-aurora-7882 (225d58f615e7e6) │
+│   health ✔                 │   created   2026-10-12 05:01Z                   │
+│                            │   backup    2026-12-05 11:00Z (checked clean    │
+│ ▸ Storage  fullest 67%     │     (journal replayed), 7 kept)                 │
+│                            │             verified clean 2026-12-05 11:00Z    │
+│ ▸ Podman  36 images        │                                                 │
+│                            │ enter on a volume: back up, restore, extend     │
+│ ▸ Services  4 running      │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘
