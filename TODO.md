@@ -3,6 +3,29 @@
 lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 ("For lazyflk", github.com/dayne/d.flk) and SPEC section 9; G1–G11 are done.
 
+## Open (gathered 2026-12-05)
+
+Everything below this section is done or is history, unless it is
+listed here.
+
+- [ ] `fixtures/logs-minecraft-flk.txt` is the real server log: player
+  names and client addresses. Before the repo is public (main is on
+  GitHub since 2026-12-05), capture it from a test app or have
+  capture.sh mask them.
+- [ ] flk.toml keys from `flk help --all --json` (`config_keys`): could
+  drive hints in a config view. An idea, not designed.
+- [ ] Maybe: `/` filters the tree, if a host outgrows folding.
+- [ ] A build log from an event: `l` works on a failed deploy's output
+  and `B` picks any build, but the Events tabs are lists without a
+  cursor.
+- [ ] `next_steps_detail` kinds `setup`, `info` and `ok` aren't used
+  (only `stopped` and `problem` are).
+
+Parked, by Dayne's decision:
+- Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t
+  HOST lazyflk` is the way once lazyflk is installed there.
+- flkforge ("New app…"): on hold until Dayne says.
+
 ## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
 
 flk went from 0.4.0 to 0.8.0 and on while lazyflk stood still. Four
@@ -244,7 +267,7 @@ palette and forms see the new command and options.
   (not in `runnable`'s allow-list), which is safe. Don't add them to the
   allow-list as is: the path is a placeholder. Better: Needs attention's
   fix opens the settings form with backup_dir focused.
-- [ ] **`flk setup --fix`** (new option) applies the no-root fixes: the
+- [x] (Done, sprint 4, 0.4.0.) **`flk setup --fix`** (new option) applies the no-root fixes: the
   `~/.local/bin/flk` symlink and podman short-name registries. Without
   `--fix`, `flk setup` prompts only when stdin and stdout are both
   terminals, so a lazyflk job never hangs on it; pass `--fix` if lazyflk
@@ -258,7 +281,7 @@ below are ready to integrate (recapture fixtures first). M6 isn't built
 yet (flk's TODO.md has the specs). All additive.
 
 R1 (on flk main, 7f0317f):
-- [ ] **Build logs** (half done 2026-11-11: the path shows on the
+- [x] (Done, sprint 3, 0.3.0: `B` picks a build, `l` on a failed deploy.) **Build logs** (half done 2026-11-11: the path shows on the
   Releases tab, for the current and failed releases, and on a
   deploy.failed event; opening it waits for a flk command that prints
   it, asked in flk's TODO, cf4b96f). Every build's output goes in `apps/APP/builds/vN.log`
@@ -284,7 +307,7 @@ R1 (on flk main, 7f0317f):
   the dry run first. Note for the palette: in `help --all --json`,
   `images` now has subcommands (`list`, the default, and `prune`) like
   `releases`; `flk images` and `flk images --json` are unchanged.
-- [ ] **flk-tmux.service restarts resume the VMs.** No new CLI. Events
+- [x] (Nothing to do: information only.) **flk-tmux.service restarts resume the VMs.** No new CLI. Events
   show the stop/resume pair; a restart now shows as a short blip.
 - [x] **Pruned copies** (flk 56721dc; done, backups-pruned.json): in
   `volumes backups --json`, a `copies` entry whose file was pruned at
@@ -315,18 +338,18 @@ M6 (not started; for flkforge, the new app wizard at ~/d.flkforge):
   release's; null before a deploy) and its "warnings" strings now include
   [[mounts]] sources that aren't volume names. `flk images --json` rows
   have "trial" (a flk build's image), which `images prune` removes.
-- [ ] **New check types**: `exec`, `udp`, `a2s`, and a `[deploy]
+- [x] (Done, sprint 3, 0.3.0.) **New check types**: `exec`, `udp`, `a2s`, and a `[deploy]
   preflight` hook. Check results in deploy output and events will name
   them; show the type in the release/check views.
-- [ ] **Health while running** (planned, from enshrouded.flk #3): checks
+- [x] (Done, sprint 2, 0.2.0.) **Health while running** (planned, from enshrouded.flk #3): checks
   on an interval, the last result per machine in `flk status --json`
   (`checks: {NAME: {ok, at, since}}`), `check.failed`/`check.recovered`
   events. Would give the tree a live health mark per machine.
-- [ ] **`flk logs --boot`** (planned): the log since the latest boot,
+- [x] (Done, sprint 3, 0.3.0.) **`flk logs --boot`** (planned): the log since the latest boot,
   across rotation. The log viewer could open there.
-- [ ] **flk.toml keys in `help --all --json`**: could drive config hints
+- (See Open, at the top.) **flk.toml keys in `help --all --json`**: could drive config hints
   in a config view.
-- [ ] **flkforge**: a separate tool (CLI and wizard) that writes new apps.
+- (Parked: see Open, at the top.) **flkforge**: a separate tool (CLI and wizard) that writes new apps.
   Possible later: a "new app…" action that starts it. Talk to the user
   before building anything.
 
@@ -376,7 +399,7 @@ M6 (not started; for flkforge, the new app wizard at ~/d.flkforge):
 - [x] Services: a socket-activated unit (ssh here) showed as off while
   idle; now `◌ ssh (listening)` when NAME.socket is active, and the
   section says "4 running, 1 listening" (2026-11-11).
-- [ ] Maybe: `/` filters the tree, if a host outgrows folding.
+- (See Open, at the top.) Maybe: `/` filters the tree, if a host outgrows folding.
 
 ## Stopped on purpose (2026-11-11)
 
@@ -400,7 +423,7 @@ M6 (not started; for flkforge, the new app wizard at ~/d.flkforge):
   capture doesn't have (ssh idle on its socket). All fixtures recaptured
   at flk cf4b96f: seven apps, three stopped, one doctor warning, so
   `--demo` shows stopped apps folded at the bottom.
-- [ ] `logs-minecraft-flk.txt` is the real server log: player names and
+- (See Open, at the top.) `logs-minecraft-flk.txt` is the real server log: player names and
   client addresses. Fine in a private repo; before publishing, capture it
   from a test app or have capture.sh mask them.
 
@@ -409,7 +432,7 @@ M6 (not started; for flkforge, the new app wizard at ~/d.flkforge):
 What lazyflk asked flk for the same day; on flk main since 0c37295, and
 the fixtures are captured there. Each is used only where flk has it, so
 an older flk still works.
-- [ ] From flk 7545806 (nothing asked, noted by the flk side): machines
+- [x] (Done, sprint 3, 0.3.0.) From flk 7545806 (nothing asked, noted by the flk side): machines
   have `root_disk_mb` (size of `/`, null when the disk file is missing)
   in `machine list --json`, `machine status` and `context --json`, and
   `flk machine extend ID --size GB [--restart]` grows a machine's root
@@ -438,7 +461,7 @@ an older flk still works.
 
 ## From flk ed47eab (flk ssh mount, 2026-11-17; nothing asked, noted by the flk side)
 
-- [ ] flk can mount a directory of a running machine on the host with
+- [x] (Done, sprint 3, 0.3.0: shown, and unmount; mounting stays on the command line.) flk can mount a directory of a running machine on the host with
   sshfs: `flk ssh mount PATH DIR [--user U] [--read-only]`,
   `flk ssh unmount DIR|--all [--force]`, `flk ssh mounts --json`
   (`[{ app, machine, user, path, dir, read_only, state }]`, every app's;
@@ -451,7 +474,7 @@ an older flk still works.
 
 ## From flk 2f5f00f (flk logs --boot, 2026-11-20; nothing asked, noted by the flk side)
 
-- [ ] `flk logs [-i ID] --boot [-n N] [--no-tail|-f]` prints a machine's
+- [x] (Done, sprint 3, 0.3.0.) `flk logs [-i ID] --boot [-n N] [--no-tail|-f]` prints a machine's
   log from its latest `--- flk: booting ID (release vN) at TIME ---`
   line on, across the rotation (`console.log.1` too): all of it, or the
   last N lines with `-n`. With `-f` it goes on following from where the
@@ -465,7 +488,7 @@ an older flk still works.
 
 ## From flk a4654bc (health while running, 2026-11-20; nothing asked, noted by the flk side)
 
-- [ ] This is the planned "Health while running" entry above, now in flk:
+- [x] (Done, sprint 2, 0.2.0.) This is the planned "Health while running" entry above, now in flk:
   - `flk status --json` and `flk machine list --json`: each machine has
     `checks: { NAME: { type, interval, ok, at, since, detail } }`, one
     entry per `[checks.NAME]`. `ok` is true, false or null (not run since
@@ -487,7 +510,7 @@ an older flk still works.
 
 ## From flk 53483cd ([flk] log_max_mb, 2026-11-21; nothing asked, nothing to do)
 
-- [ ] A new flk.toml key, `[flk] log_max_mb`: the app's own size limit for
+- [x] (Done, sprint 3, 0.3.0: on Config.) A new flk.toml key, `[flk] log_max_mb`: the app's own size limit for
   a machine's `console.log` (default: the host's 10MB). Additive:
   `flk config show --json` has `machine_config.log_max_mb` and
   `flk machine status ID` has `config.log_max_mb` (a number, or null for
@@ -497,7 +520,7 @@ an older flk still works.
 
 ## From flk, 2026-11-21: versions and a changelog (Dayne's ask; yours to decide for lazyflk)
 
-- [ ] flk has version numbers that change and a `CHANGELOG.md`
+- [x] (Done, 0.2.0: tags and CHANGELOG.md.) flk has version numbers that change and a `CHANGELOG.md`
   (on flk main since v0.6.0, 2026-11-22). flk said 0.1.0
   from its first commit; it is 0.6.0 now, and 0.1.0 to 0.5.0 are named
   afterwards, each with its commit. For lazyflk:
@@ -513,7 +536,7 @@ an older flk still works.
 
 ## From flk, 2026-11-24: host checks, disk checks, the guest kernel (on flk main d38257c; nothing asked, all additive)
 
-- [ ] **Host events** (flk main 8db719c). `flk events --all` (`-f --json`
+- [x] (Done, sprint 1.) **Host events** (flk main 8db719c). `flk events --all` (`-f --json`
   too) now has `host.problem` and `host.recovered`: a check of the host
   (what `flk doctor` checks) began to warn or fail, or passes again.
   Their `app` and `machine` are null, the first events without an app
@@ -530,12 +553,12 @@ an older flk still works.
   - New doctor checks: `disk:MOUNT` (warns at `disk_warn_percent`,
     default 90) and `backup_age` (only when `backup_warn_days` is set).
     Both are host settings (`flk config set`, `config show --host`).
-- [ ] **A check type, `disk`** (flk main 749544c). In `checks` and in
+- [x] (Done, sprint 3, 0.3.0.) **A check type, `disk`** (flk main 749544c). In `checks` and in
   `flk check --json` it is `type: "disk"` like any other; `what` reads
   `disk /data under 90%`, and a failing one's `detail` says how full
   (`/data is 93% full (limit 90%), 68MB free`). flk.toml: `path`,
   `max_percent` (in `flk help --all --json` `config_keys`).
-- [ ] **The guest kernel, recorded** (flk main ce7cf79). `kernel:
+- [x] (Done, sprint 3, 0.3.0.) **The guest kernel, recorded** (flk main ce7cf79). `kernel:
   { version, sha256 }` on each machine in `flk status --json` and
   `flk machine list --json` (its latest boot; null before flk recorded
   it) and on each release in `flk releases --json` (absent on older
