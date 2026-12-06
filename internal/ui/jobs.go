@@ -56,6 +56,10 @@ type jobChunkMsg struct {
 
 // runJob starts an action's command, shown in the job modal.
 func (m *Model) runJob(title string, c actions.Command) tea.Cmd {
+	if why := m.readGuard(c); why != "" {
+		m.note = why
+		return nil
+	}
 	if why := m.testGuard(c); why != "" {
 		m.note = why
 		return nil

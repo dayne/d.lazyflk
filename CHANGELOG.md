@@ -21,7 +21,14 @@ How versions work:
 
 ## Unreleased
 
-Nothing yet.
+### Changed
+
+- `--read-only` keeps what only looks. Enter opens a menu of those
+  actions alone: check now (`flk check`), logs, the build log, a
+  machine's record, health. Before, the menus were off altogether. In
+  Needs attention, "check again" and copying a root step work too.
+  Nothing that changes anything is listed, and a command that would is
+  refused where it runs as well.
 
 ## 0.4.0 (2026-12-05)
 

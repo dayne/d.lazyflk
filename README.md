@@ -15,7 +15,7 @@ Without make: `go build -o lazyflk ./cmd/lazyflk`, or
 `go install github.com/dayne/d.lazyflk/cmd/lazyflk@latest`.
 
 Flags: `--demo` (actions say what they'd run, and run nothing),
-`--read-only` (no actions), `--no-mouse` (leave the mouse to the
+`--read-only` (only look: logs, health and check now stay), `--no-mouse` (leave the mouse to the
 terminal), `--refresh 5s` (0 loads once), `--flk PATH`, `--version`,
 `--test-apps flkt-` (actions only on apps named `flkt-*`; everything else
 stays readable: for trying things out next to real apps).

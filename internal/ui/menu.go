@@ -92,15 +92,22 @@ func (m *Model) menuActions() ([]actions.Action, string) {
 	if !ok || n.key(m.apps) != m.menu.key {
 		return nil, ""
 	}
+	var acts []actions.Action
+	title := ""
 	if n.kind == kindProvider {
 		it := m.providerItem(n)
-		return m.testOnly(it.Actions, ""), it.Title
+		acts, title = m.testOnly(it.Actions, ""), it.Title
+	} else {
+		t, name, ok := m.target(n)
+		if !ok {
+			return nil, ""
+		}
+		acts, title = m.testOnly(append(actions.For(t), m.appActions(n)...), t.App.Name), name
 	}
-	t, title, ok := m.target(n)
-	if !ok {
-		return nil, ""
+	if m.opt.ReadOnly {
+		acts = lookOnly(acts)
 	}
-	return m.testOnly(append(actions.For(t), m.appActions(n)...), t.App.Name), title
+	return acts, title
 }
 
 func (m *Model) openMenu() tea.Cmd {
@@ -108,15 +115,18 @@ func (m *Model) openMenu() tea.Cmd {
 		m.fold(!n.folded)
 		return nil
 	}
-	if m.opt.ReadOnly {
-		m.note = "read-only: actions are off (started with --read-only)"
-		return nil
-	}
 	n, ok := m.selected()
 	if !ok || !n.selectable() {
 		return nil
 	}
 	m.menu = &menuView{key: n.key(m.apps)}
+	if m.opt.ReadOnly {
+		if acts, _ := m.menuActions(); len(acts) == 0 {
+			m.menu = nil
+			m.note = "read-only: actions are off (started with --read-only)"
+			return nil
+		}
+	}
 	switch n.kind {
 	case kindHost: // the settings form: this flk's keys, and what host.toml has
 		return tea.Batch(m.want(m.helpSource()), m.want(m.hostConfigSource()))
@@ -241,6 +251,10 @@ func (m *Model) choose(title string, a actions.Action) tea.Cmd {
 func (m *Model) confirmOrRun(title string, a actions.Action, c actions.Command) tea.Cmd {
 	if a.View == actions.ViewLogs { // a form picked what to read
 		return m.openCommandLogs(c, title)
+	}
+	if why := m.readGuard(c); why != "" {
+		m.note = why
+		return nil
 	}
 	if why := m.testGuard(c); why != "" {
 		m.note = why
