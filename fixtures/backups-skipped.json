@@ -1,0 +1,21 @@
+[
+  {
+    "app": "flkt-lazyflk-s1",
+    "volume_id": "vol_79407781c84d3695",
+    "volume": "data",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/volumes/vol_79407781c84d3695.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-06T05:02:27Z",
+    "seconds": 0.0,
+    "checked_at": "2026-12-06T05:02:27Z",
+    "checked_detail": "no machine running, and the volume wasn't written since",
+    "file": "data-20261206T050227Z.ext4",
+    "path": "/data/flk-backups/flkt-lazyflk-s1/data/data-20261206T050227Z.ext4",
+    "bytes_used": 888832
+  }
+]

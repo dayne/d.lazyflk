@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Images                                                               │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ flk doctor --json                                                                                                 │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ flk       0.1.0                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ flk       0.8.0                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │ state     /home/dayne/.local/share/flk                                                                              │
 │   ● mellow-aurora-7882                 │ source    /home/dayne/flk                                                                                           │
-│   ▢ world 40GB (external)              │ LAN IP    10.47.11.111                                                                                              │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │ address   10.47.11.3 (advertised; host.toml address)                                                                │
+│   ▢ world 40GB (external)              │ LAN IP    10.47.11.110                                                                                              │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ address   10.47.11.3 (advertised; host.toml address)                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │ boot      installed                                                                                                 │
 │   ● hidden-comet-2020                  │ health    ✔ ready                                                                                                   │
 │   ▢ mqttdata 1GB                       │ data dirs /home/dayne/.local/share/flk                                                                              │
@@ -16,33 +16,33 @@
 │   ● frosty-river-2714                  │           /data/valheim                                                                                             │
 │   ▢ vsdata 40GB (external)             │           /data/vintagestory/flk                                                                                    │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
-│ ▸ ncm  stopped                         │ ✔ /dev/kvm read/write                                                                                               │
-│ ▸ opencode-sandbox  stopped            │ ✔ bridge flkbr0                                                                                                     │
-│ ▸ valheim-flk  stopped                 │ ✔ tap pool 16/16                                                                                                    │
-│                                        │ ✔ ipv4 forwarding                                                                                                   │
-│ Host                                   │ ✔ firecracker /home/dayne/.local/share/flk/bin/firecracker                                                          │
-│   health ✔                             │ ✔ guest kernel /home/dayne/.local/share/flk/kernel/vmlinux                                                          │
-│                                        │ ✔ tmux                                                                                                              │
-│ ▸ Storage  fullest 67%                 │ ✔ mkfs.ext4                                                                                                         │
-│                                        │ ✔ fakeroot                                                                                                          │
-│ ▸ Podman  11 images                    │ ✔ container engine (podman)                                                                                         │
-│                                        │ ✔ podman resolves short image names (FROM ruby:3.3)                                                                 │
-│ ▸ Services  4 running                  │ ✔ port helper (host ports from 1024)                                                                                │
-│                                        │ ✔ boot service (machines come back after a reboot)                                                                  │
+│ ▸ gate-flk  stopped                    │ ✔ /dev/kvm read/write                                                                                               │
+│ ▸ ncm  stopped                         │ ✔ bridge flkbr0                                                                                                     │
+│ ▸ opencode-sandbox  stopped            │ ✔ tap pool 16/16                                                                                                    │
+│ ▸ valheim-flk  stopped                 │ ✔ ipv4 forwarding                                                                                                   │
+│                                        │ ✔ firecracker /home/dayne/.local/share/flk/bin/firecracker                                                          │
+│ Host                                   │ ✔ guest kernel /home/dayne/.local/share/flk/kernel/vmlinux                                                          │
+│   health ✔                             │ ✔ tmux                                                                                                              │
+│                                        │ ✔ mkfs.ext4                                                                                                         │
+│ ▸ Storage  fullest 67%                 │ ✔ fakeroot                                                                                                          │
+│                                        │ ✔ container engine (podman)                                                                                         │
+│ ▸ Podman  36 images                    │ ✔ podman resolves short image names (FROM ruby:3.3)                                                                 │
+│                                        │ ✔ port helper (host ports from 1024)                                                                                │
+│ ▸ Services  4 running                  │ ✔ boot service (machines come back after a reboot)                                                                  │
 │                                        │ ✔ exit hook (/home/dayne/flk/bin/flk)                                                                               │
 │                                        │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
-│                                        │ ✔ backups go to /data/flk-backups: 210.2GB now, about 214.7GB at their keep counts; 161.9GB free; full copies (ext4 │
+│                                        │ ✔ memory: 30.6G, 9.4G available; machines are set to use 23.2G                                                      │
+│                                        │ ✔ disk / (flk's state): 68% used, 46.9GB free                                                                       │
+│                                        │ ✔ disk /data/enshrouded (volumes in /data/enshrouded): 6% used, 18.3GB free                                         │
+│                                        │ ✔ disk /data/minecraft (volumes in /data/minecraft/flk): 68% used, 31.4GB free                                      │
+│                                        │ ✔ disk /data/valheim (volumes in /data/valheim): 6% used, 18.4GB free                                               │
+│                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free                               │
+│                                        │ ✔ backups go to /data/flk-backups: 216.1GB now, about 220.9GB at their keep counts; 155.8GB free; full copies (ext4 │
 │                                        │   has no reflinks)                                                                                                  │
-│                                        │ ✔ backups are copied to /data/backup/flk                                                                            │
-│                                        │ ✔ 10.47.11.3 (address in /home/dayne/.config/flk/host.toml) is on this host                                         │
-│                                        │ ✔ 10.47.11.7 ([flk] bind of enshrouded-flk) is on this host                                                         │
-│                                        │ ✔ flk-agent built (flk exec in releases deployed from now on)                                                       │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
+│                                        │ ✔ every backed-up volume has a backup from the last 3 days                                                          │
+│                                        │ … 4 more (pgdn)                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

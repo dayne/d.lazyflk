@@ -3,14 +3,21 @@
     "name": "enshrouded-flk",
     "machines": 1,
     "started": 1,
-    "release": 6,
+    "release": 12,
     "config_path": "/home/dayne/enshrouded.flk/flk.toml"
+  },
+  {
+    "name": "gate-flk",
+    "machines": 1,
+    "started": 0,
+    "release": 5,
+    "config_path": "/home/dayne/gate.flk/flk.toml"
   },
   {
     "name": "minecraft-flk",
     "machines": 1,
     "started": 1,
-    "release": 10,
+    "release": 13,
     "config_path": "/home/dayne/minecraft.flk/flk.toml"
   },
   {
@@ -45,7 +52,7 @@
     "name": "vintagestory-flk",
     "machines": 1,
     "started": 1,
-    "release": 10,
+    "release": 11,
     "config_path": "/home/dayne/vintagestory.flk/flk.toml"
   }
 ]

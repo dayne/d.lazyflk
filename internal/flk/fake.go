@@ -56,12 +56,28 @@ func (f *Fake) Run(ctx context.Context, args ...string) ([]byte, error) {
 		return nil, &Error{Args: args, Err: err}
 	}
 	if name, ok := fixtureFor(args); ok {
-		out, err := fs.ReadFile(f.FS, name)
+		out, err := f.read(name)
 		if err == nil && (name != "machine-status.json" || recordMatches(out, args[len(args)-1])) {
 			return out, nil
 		}
 	}
 	return nil, f.missing(args)
+}
+
+// read is a fixture's content. The events are events.txt and then, being
+// later, the host's own (events-host.txt: host.problem, host.recovered)
+// and a test app's (events-test-app.txt: checks, a stop's reason, a
+// skipped backup).
+func (f *Fake) read(name string) ([]byte, error) {
+	out, err := fs.ReadFile(f.FS, name)
+	if err == nil && name == "events.txt" {
+		for _, later := range []string{"events-host.txt", "events-test-app.txt"} {
+			if more, err := fs.ReadFile(f.FS, later); err == nil {
+				out = append(out, more...)
+			}
+		}
+	}
+	return out, err
 }
 
 // fixtureFor maps a command line to its fixture file name.
@@ -91,6 +107,8 @@ func fixtureFor(args []string) (string, bool) {
 			"apps list --json":               "apps-list.json",
 			"ports list --json":              "ports-list.json",
 			"config show --host":             "config-host.json",
+			"check --host --json":            "check-host.json",
+			"ssh mounts --json":              "ssh-mounts.json",
 		}[cmd]
 		return name, ok
 	}
@@ -99,6 +117,10 @@ func fixtureFor(args []string) (string, bool) {
 		return "context-" + app + ".json", true
 	case cmd == "status --json":
 		return "status-" + app + ".json", true
+	case cmd == "check --json", len(args) == 4 && args[0] == "check" && args[1] == "-i" && args[3] == "--json":
+		return "check-failing.json", true // any app's: a test app with one check failing
+	case len(args) > 0 && args[0] == "logs" && hasAny(args, "--boot") && !hasAny(args, "-f", "--follow"):
+		return "logs-boot.txt", true // any machine's: a test app's boot
 	case cmd == "releases log": // any app's: a test app's build (see fixtures/README.md)
 		return "releases-log.txt", true
 	case cmd == "releases --json":

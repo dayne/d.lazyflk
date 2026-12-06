@@ -4,36 +4,48 @@
     "id": "9c0506c2b04571",
     "name": "polar-river-2416",
     "state": "started",
-    "pid": 1120107,
+    "pid": 2234935,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 62.0,
-    "rss_mb": 2261,
-    "uptime_s": 551417
+    "cpu_percent": 50.0,
+    "rss_mb": 1469,
+    "uptime_s": 113249
+  },
+  {
+    "app": "gate-flk",
+    "id": "a07cd47609ae13",
+    "name": "quiet-otter-5699",
+    "state": "stopped",
+    "pid": null,
+    "cpus": 1,
+    "memory_mb": 512,
+    "cpu_percent": null,
+    "rss_mb": null,
+    "uptime_s": null
   },
   {
     "app": "minecraft-flk",
     "id": "225d58f615e7e6",
     "name": "mellow-aurora-7882",
     "state": "started",
-    "pid": 1120230,
+    "pid": 2941473,
     "cpus": 4,
     "memory_mb": 11264,
-    "cpu_percent": 4.0,
-    "rss_mb": 10963,
-    "uptime_s": 551387
+    "cpu_percent": 2.0,
+    "rss_mb": 10822,
+    "uptime_s": 308041
   },
   {
     "app": "mqtt-flk",
     "id": "3b94db4908c652",
     "name": "hidden-comet-2020",
     "state": "started",
-    "pid": 1120315,
+    "pid": 2945179,
     "cpus": 1,
     "memory_mb": 256,
     "cpu_percent": 0.0,
-    "rss_mb": 84,
-    "uptime_s": 551372
+    "rss_mb": 88,
+    "uptime_s": 308025
   },
   {
     "app": "ncm",
@@ -76,11 +88,11 @@
     "id": "f8f979ffff11cf",
     "name": "frosty-river-2714",
     "state": "started",
-    "pid": 1892817,
+    "pid": 2945588,
     "cpus": 4,
     "memory_mb": 6144,
     "cpu_percent": 6.0,
-    "rss_mb": 4205,
-    "uptime_s": 60018
+    "rss_mb": 5555,
+    "uptime_s": 308023
   }
 ]

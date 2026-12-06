@@ -3,6 +3,87 @@
 lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 ("For lazyflk", github.com/dayne/d.flk) and SPEC section 9; G1–G11 are done.
 
+## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
+
+flk went from 0.4.0 to 0.8.0 and on while lazyflk stood still. Four
+sprints, local features only; each ends with `make check` passing and a
+live check on `flkt-*` apps, and is a minor release (`CHANGELOG.md`).
+The "From flk ..." sections further down keep each feature's commands
+and JSON; this is the order and what lazyflk does with them.
+
+Decided: `flk check` is a read (allowed on real apps under
+`--test-apps`); ssh mounts are listed and unmounted, not made; lazyflk
+gets tags and a changelog.
+
+### Sprint 1: groundwork (done 2026-12-05)
+
+- [x] Fixtures at flk 7a0b563 (0.8.0 plus), and from a test app
+  (`flkt-lazyflk-s1`, since destroyed) the states real apps don't have:
+  a check failing while running, an ssh mount, a skipped backup, a
+  restore from another app, a boot's log. capture.sh takes the guides
+  from flk's own table.
+- [x] Types for the new fields: `checks`, `kernel`, `root_disk_mb`,
+  `ssh_mounts`, doctor `id`/`needs_root`/`memory`/`setup`, a release's
+  `origin` and `kernel`, a backup's `checked_at`, `restored_from_app`,
+  `preflight`/`before_roll`, `config_keys`, an event's `reason`, and the
+  rows of `flk check --json`. Note: a row's `changed` is a string
+  (`failed`, ...) or null, not true/false as the note below read.
+- [x] Host events (`host.problem`, `host.recovered`, no app): the host's
+  on its Events tab, on no app's; a live one asks `flk doctor` again at
+  once.
+- [x] Boot service by the doctor check's `id`. Nothing else in lazyflk
+  went by a check's label.
+- [x] Host settings: `backup_warn_days`, `disk_warn_percent`, `name`
+  described; `[peers]` left to the file (a table; told flk).
+- [x] `flk.Help.Has` / `Needs`: a feature is offered where flk's table
+  lists it, else "needs flk 0.6.0 or later (this is 0.4.0)".
+- [x] Tag `v0.1.0` (commit 637fd25, local: not pushed) and `CHANGELOG.md`.
+
+### Sprint 2: live health (lazyflk 0.2.0)
+
+- [ ] A mark per machine in the tree: failing, passing, or nothing when
+  no check has run. A check only deploys run (`interval` null) never
+  marks a machine.
+- [ ] Machine Overview: the checks (name, type, result, since when, the
+  failing one's detail, the interval).
+- [ ] "Check now" on the machine and app menus (`flk check [-i ID]
+  --json`): a read; exit 2 is "a check is failing", not a broken command.
+- [ ] Needs attention: a failing check comes as a `problem` step with
+  its machine; once, and on that machine.
+- [ ] Health: host memory (total, available, set for the machines), and
+  "check now" for the host (`flk check --host`).
+
+### Sprint 3: small wins (lazyflk 0.3.0)
+
+- [ ] Logs: "this boot" (`flk logs -i ID --boot`).
+- [ ] Machine: root disk size on the Overview, "extend root disk"
+  (`flk machine extend`); a note when a running machine boots a newer
+  kernel at its next start (the fixtures have a real case: the test app
+  booted 6.18.62+, minecraft-flk still runs the one before).
+- [ ] ssh mounts on the app Overview with their state; unmount.
+- [ ] Releases and Config: where a release was sent from, its kernel,
+  `before_roll` beside `preflight`, "skip before_roll" in deploy's form;
+  the type of each check (exec, udp, disk).
+- [ ] Backups: "current as of" for a backup a later `--if-changed` run
+  confirmed; `backup.skipped` in Events; "restore from another app" on
+  the volume menu.
+- [ ] `l` from a failed deploy's event or job opens its build log, and
+  an older release's log can be picked (left over from 2026-11-11).
+
+### Sprint 4: setup (lazyflk 0.4.0)
+
+- [ ] Health: a fix that is root's is marked (`needs_root`), shown and
+  never run; the setup record (who ran setup-host.sh, when, its firewall
+  and sudo checks).
+- [ ] Host menu: `flk setup --fix` for the fixes that need no root.
+
+### Parked
+
+- Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t
+  HOST lazyflk` is the way once lazyflk is installed there; a README
+  line when it is.
+- flkforge ("New app…"): on hold until Dayne says.
+
 ## Future
 
 - [x] **Mouse support (optional, the keys stay primary).** Done: on by
@@ -309,3 +390,113 @@ an older flk still works.
 - [x] **Detaching from the console inside tmux** (`Ctrl-b Ctrl-b d`):
   checked through a real outer tmux client (2026-10-13): back in
   lazyflk, the outer tmux stays attached, the machine keeps running.
+
+## From flk ed47eab (flk ssh mount, 2026-11-17; nothing asked, noted by the flk side)
+
+- [ ] flk can mount a directory of a running machine on the host with
+  sshfs: `flk ssh mount PATH DIR [--user U] [--read-only]`,
+  `flk ssh unmount DIR|--all [--force]`, `flk ssh mounts --json`
+  (`[{ app, machine, user, path, dir, read_only, state }]`, every app's;
+  state `ok`, `machine stopped` or `machine gone`). `flk status --json`
+  has `ssh_mounts` (the same rows, that app's; absent on an older flk).
+  A flk has it when `help --all --json` lists `ssh` with `mount`. Idea:
+  show an app's mounts on its Overview and offer unmount; mounting needs
+  a path and a directory, and the image must have `sftp-server` (flk's
+  error says what to add). Details in flk's TODO.md "For lazyflk".
+
+## From flk 2f5f00f (flk logs --boot, 2026-11-20; nothing asked, noted by the flk side)
+
+- [ ] `flk logs [-i ID] --boot [-n N] [--no-tail|-f]` prints a machine's
+  log from its latest `--- flk: booting ID (release vN) at TIME ---`
+  line on, across the rotation (`console.log.1` too): all of it, or the
+  last N lines with `-n`. With `-f` it goes on following from where the
+  printing stopped. Use `-i`: with several machines each part has tail's
+  `==> FILE <==` header. When the boot's start is older than both log
+  files, flk prints what's kept, with a note on stderr. A flk has it
+  when `help --all --json` lists `--boot` under `logs`. This is the
+  "planned" `flk logs --boot` entry above: the log viewer could open at
+  the boot, or offer "this boot" next to the last lines. Details in
+  flk's TODO.md "For lazyflk".
+
+## From flk a4654bc (health while running, 2026-11-20; nothing asked, noted by the flk side)
+
+- [ ] This is the planned "Health while running" entry above, now in flk:
+  - `flk status --json` and `flk machine list --json`: each machine has
+    `checks: { NAME: { type, interval, ok, at, since, detail } }`, one
+    entry per `[checks.NAME]`. `ok` is true, false or null (not run since
+    this boot, or the machine is stopped); `since` is when it began
+    passing or failing; `interval` is seconds, or null for a check only
+    deploys run. Absent on an older flk. A health mark per machine can
+    come from this.
+  - `flk check [-i ID] [--all] [--due] --json` runs them now (a "Check
+    now" key): `[{ app, machine, name, type, what, interval, ok, at,
+    since, detail?, changed?, skipped? }]`. Exit code 2 means a check is
+    failing, not that the command broke.
+  - Events: `check.recovered` is new; `check.failed` and `check.passed`
+    now also come from `flk check`, not only from deploys.
+  - `flk context --json`: a failing check is a next step of kind
+    `problem` with its `machine`. `flk doctor --json` warns when checks
+    have an interval and `flk-check.timer` isn't installed or running,
+    and `services` lists `flk-check.timer` and `flk-check.service`.
+  Details in flk's TODO.md "For lazyflk" and `flk help check`.
+
+## From flk 53483cd ([flk] log_max_mb, 2026-11-21; nothing asked, nothing to do)
+
+- [ ] A new flk.toml key, `[flk] log_max_mb`: the app's own size limit for
+  a machine's `console.log` (default: the host's 10MB). Additive:
+  `flk config show --json` has `machine_config.log_max_mb` and
+  `flk machine status ID` has `config.log_max_mb` (a number, or null for
+  the host's limit). `flk logs` is as before; a machine can now keep more
+  than 20MB of log, so read it through `flk logs`, not whole into memory.
+  Details in flk's TODO.md "For lazyflk".
+
+## From flk, 2026-11-21: versions and a changelog (Dayne's ask; yours to decide for lazyflk)
+
+- [ ] flk has version numbers that change and a `CHANGELOG.md`
+  (on flk main since v0.6.0, 2026-11-22). flk said 0.1.0
+  from its first commit; it is 0.6.0 now, and 0.1.0 to 0.5.0 are named
+  afterwards, each with its commit. For lazyflk:
+  - `flk version`, `flk context --json` (`flk.version`) and
+    `flk help --all --json` (`version`) say 0.6.0 and go up from
+    there. The fixtures hold 0.1.0, which is fine until a recapture.
+  - flk's `CHANGELOG.md` says which version added each command, option
+    and JSON field, so "needs flk X or later" can be said per feature.
+  - Dayne said lazyflk probably needs the same (a changelog, and
+    versions or tags that mean something). `lazyflk --version` comes
+    from Go's build info today and the repo has no tags. Whether and
+    how is the lazyflk lead's call.
+
+## From flk, 2026-11-24: host checks, disk checks, the guest kernel (on flk main d38257c; nothing asked, all additive)
+
+- [ ] **Host events** (flk main 8db719c). `flk events --all` (`-f --json`
+  too) now has `host.problem` and `host.recovered`: a check of the host
+  (what `flk doctor` checks) began to warn or fail, or passes again.
+  Their `app` and `machine` are null, the first events without an app
+  (Go decodes that to ""; don't file them under an app named ""). `detail`
+  is `ID: STATUS: label -> fix`. Good for Needs attention.
+  - `flk doctor --json` and `flk context --json` (`host.problems`): every
+    check has an `id` (`bridge`, `port_helper`, `disk:/data`,
+    `service:flk-check.timer`...) that stays the same while the label
+    changes. Key on the id, not the label.
+  - `flk check --host [--json]`: rows like a machine check's, with
+    `app: null`, `machine: null`, `type: "host"`, `name` the id, `status`
+    pass, warn or fail, `since`. `flk check --all --due --json` (the
+    timer's run) can hold such rows too.
+  - New doctor checks: `disk:MOUNT` (warns at `disk_warn_percent`,
+    default 90) and `backup_age` (only when `backup_warn_days` is set).
+    Both are host settings (`flk config set`, `config show --host`).
+- [ ] **A check type, `disk`** (flk main 749544c). In `checks` and in
+  `flk check --json` it is `type: "disk"` like any other; `what` reads
+  `disk /data under 90%`, and a failing one's `detail` says how full
+  (`/data is 93% full (limit 90%), 68MB free`). flk.toml: `path`,
+  `max_percent` (in `flk help --all --json` `config_keys`).
+- [ ] **The guest kernel, recorded** (flk main ce7cf79). `kernel:
+  { version, sha256 }` on each machine in `flk status --json` and
+  `flk machine list --json` (its latest boot; null before flk recorded
+  it) and on each release in `flk releases --json` (absent on older
+  ones); `kernel` (a name, e.g. `"6.18.56+"`) on the events of a boot;
+  `kernel: { path, version, sha256 }` in `flk doctor --json` and as
+  `flk.kernel` in `flk context --json` (the host's). A running machine
+  whose `kernel.sha256` isn't the host's boots the newer kernel at its
+  next start; `flk status` says so in text.
+  Details in flk's TODO.md "For lazyflk" and CHANGELOG.md "Unreleased".

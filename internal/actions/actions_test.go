@@ -728,8 +728,16 @@ func TestHostSettingsListsAndUnset(t *testing.T) {
 		t.Fatalf("%+v", set)
 	}
 	shown := map[string]string{} // as the form holds them: every field, prefilled
+	number := map[string]bool{}
 	for _, f := range set.Fields {
 		shown[f.Name] = f.Default
+		number[f.Name] = f.Number
+	}
+	// flk 0.7.0's keys come from its help; [peers] is a table, which config
+	// set can't write: left to the file, with a note
+	if _, ok := shown["peers"]; ok || !number["disk_warn_percent"] || !number["backup_warn_days"] || number["name"] ||
+		!strings.Contains(strings.Join(set.Notes, "\n"), "[peers] is a table: edit /h/host.toml") {
+		t.Errorf("fields %v, notes %q", shown, set.Notes)
 	}
 	if shown["bind"] != "10.0.0.1, 10.0.0.2" || set.Check(shown) != "nothing changed" {
 		t.Errorf("unchanged: %v / %q", shown, set.Check(shown))

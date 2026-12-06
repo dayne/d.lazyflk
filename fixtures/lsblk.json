@@ -29,7 +29,7 @@
                      "size": 644245094400,
                      "fstype": "ext4",
                      "fssize": 632984600576,
-                     "fsavail": 474294083584,
+                     "fsavail": 440199741440,
                      "mountpoints": [
                          "/data/backup"
                      ],
@@ -68,7 +68,7 @@
                "size": 2147483648,
                "fstype": "ext4",
                "fssize": 2040373248,
-               "fsavail": 1720819712,
+               "fsavail": 1720803328,
                "mountpoints": [
                    "/boot"
                ],
@@ -91,7 +91,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157934215168,
-                     "fsavail": 54271791104,
+                     "fsavail": 50345410560,
                      "mountpoints": [
                          "/"
                      ],
@@ -103,7 +103,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157396975616,
-                     "fsavail": 130274562048,
+                     "fsavail": 110406524928,
                      "mountpoints": [
                          "/data/vintagestory"
                      ],
@@ -115,7 +115,7 @@
                      "size": 107374182400,
                      "fstype": "ext4",
                      "fssize": 105089261568,
-                     "fsavail": 33813823488,
+                     "fsavail": 33717399552,
                      "mountpoints": [
                          "/data/minecraft"
                      ],
@@ -127,7 +127,7 @@
                      "size": 429496729600,
                      "fstype": "ext4",
                      "fssize": 421606629376,
-                     "fsavail": 173817450496,
+                     "fsavail": 167260794880,
                      "mountpoints": [
                          "/data/flk-backups"
                      ],
@@ -151,7 +151,7 @@
                      "size": 21474836480,
                      "fstype": "ext4",
                      "fssize": 20957446144,
-                     "fsavail": 19636551680,
+                     "fsavail": 19617689600,
                      "mountpoints": [
                          "/data/enshrouded"
                      ],

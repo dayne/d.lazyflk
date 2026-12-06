@@ -1,0 +1,11 @@
+{"at":"2026-12-06T05:01:57.084Z","app":"flkt-lazyflk-s1","machine":null,"type":"deploy.started","release":1,"detail":"deploy, new machines"}
+{"at":"2026-12-06T05:01:57.146Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"machine.created","release":1,"detail":"Machine 9f9dbafde59289 [lively-spruce-4507] created","kernel":"6.18.62+"}
+{"at":"2026-12-06T05:01:58.148Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"check.passed","release":1,"detail":"up (log /^up$/) in 1s"}
+{"at":"2026-12-06T05:01:58.151Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"check.passed","release":1,"detail":"well (exec sh -c test\\ \\!\\ -e\\ /tmp/sick) in 0s"}
+{"at":"2026-12-06T05:01:58.152Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"check.passed","release":1,"detail":"room (disk /data under 90%) in 0s"}
+{"at":"2026-12-06T05:01:58.153Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"check.passed","release":1,"detail":"once (log /^up$/) in 0s"}
+{"at":"2026-12-06T05:01:58.153Z","app":"flkt-lazyflk-s1","machine":null,"type":"deploy.succeeded","release":1,"detail":"deploy"}
+{"at":"2026-12-06T05:02:06.397Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"check.failed","release":1,"detail":"well (exec sh -c test\\ \\!\\ -e\\ /tmp/sick): exit 1"}
+{"at":"2026-12-06T05:02:27.054Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"machine.stopped","release":1,"reason":"stop"}
+{"at":"2026-12-06T05:02:27.382Z","app":"flkt-lazyflk-s1","machine":null,"type":"backup.succeeded","detail":"data: data-20261206T050227Z.ext4, mode offline, fsck clean, 0.0s","volume":"data","file":"data-20261206T050227Z.ext4","mode":"offline","fsck":"clean","secs":0.0,"bytes":888832,"reason":"backup"}
+{"at":"2026-12-06T05:02:27.543Z","app":"flkt-lazyflk-s1","machine":"9f9dbafde59289","type":"backup.skipped","detail":"data: nothing new since data-20261206T050227Z.ext4 (no machine running, and the volume wasn't written since)","volume":"data","file":"data-20261206T050227Z.ext4","why":"no machine running, and the volume wasn't written since"}

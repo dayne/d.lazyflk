@@ -19,6 +19,14 @@ help = "preflight only: dirs, flk, lock, status; makes no backup"
 run  = "bin/vh update check"
 help = "is there a newer Steam build than the one pinned in flk.toml?"
 
-[actions.notify]
-run  = "bin/vh notify-test {input}"
-help = "post a message to the Discord webhook"
+[actions.announce]
+run  = "bin/vh announce {input}"
+help = "post a notice to the game's Discord (through gamebus)"
+
+[actions.park]
+run  = "bin/vh park"
+help = "stop the server on purpose (saves the world) and keep it stopped; refuses with players on"
+
+[actions.unpark]
+run  = "bin/vh unpark"
+help = "start a parked server, on Steam's latest build (a deploy when the pin is behind)"

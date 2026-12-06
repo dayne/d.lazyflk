@@ -1,48 +1,48 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk / mellow-aurora-7882 ─  Overview  Logs  Events  Record                                                │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ flk -a minecraft-flk machine status 225d58f615e7e6                                                                │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ {                                                                                                                   │
+│   ⇄ 10.47.11.3: udp/15637              │ {                                                                                                                   │
 │ ▾ minecraft-flk  1/1 ●                 │   "id": "225d58f615e7e6",                                                                                           │
 │   ● mellow-aurora-7882                 │   "name": "mellow-aurora-7882",                                                                                     │
 │   ▢ world 40GB (external)              │   "app": "minecraft-flk",                                                                                           │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │   "tap_index": 0,                                                                                                   │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │   "tap_index": 0,                                                                                                   │
 │ ▾ mqtt-flk  1/1 ●                      │   "ip": "172.30.0.10",                                                                                              │
 │   ● hidden-comet-2020                  │   "mac": "06:00:ac:1e:00:0a",                                                                                       │
-│   ▢ mqttdata 1GB                       │   "release": 10,                                                                                                    │
+│   ▢ mqttdata 1GB                       │   "release": 13,                                                                                                    │
 │   ⇄ 10.47.11.3: tcp/1883               │   "config": {                                                                                                       │
 │ ▾ vintagestory-flk  1/1 ●              │     "cpus": 4,                                                                                                      │
 │   ● frosty-river-2714                  │     "memory_mb": 11264,                                                                                             │
 │   ▢ vsdata 40GB (external)             │     "env": {                                                                                                        │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │       "TZ": "America/Anchorage",                                                                                    │
-│ ▸ ncm  stopped                         │       "MC_HEAP": "8G",                                                                                              │
-│ ▸ opencode-sandbox  stopped            │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
-│ ▸ valheim-flk  stopped                 │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
-│                                        │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
-│ Host                                   │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
-│   health ✔                             │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
-│                                        │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
-│ ▸ Storage  fullest 67%                 │       "RESTART_DELAY": "10",                                                                                        │
-│                                        │       "MAX_RESTARTS": "5",                                                                                          │
-│ ▸ Podman  11 images                    │       "RESTART_WINDOW": "600",                                                                                      │
-│                                        │       "STOP_TIMEOUT": "100"                                                                                         │
-│ ▸ Services  4 running                  │     },                                                                                                              │
-│                                        │     "mount_specs": [                                                                                                │
+│ ▸ gate-flk  stopped                    │       "MC_HEAP": "8G",                                                                                              │
+│ ▸ ncm  stopped                         │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
+│ ▸ opencode-sandbox  stopped            │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
+│ ▸ valheim-flk  stopped                 │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
+│                                        │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
+│ Host                                   │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
+│   health ✔                             │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
+│                                        │       "RESTART_DELAY": "10",                                                                                        │
+│ ▸ Storage  fullest 67%                 │       "MAX_RESTARTS": "5",                                                                                          │
+│                                        │       "RESTART_WINDOW": "600",                                                                                      │
+│ ▸ Podman  36 images                    │       "STOP_TIMEOUT": "100"                                                                                         │
+│                                        │     },                                                                                                              │
+│ ▸ Services  4 running                  │     "mount_specs": [                                                                                                │
 │                                        │       {                                                                                                             │
 │                                        │         "source": "world",                                                                                          │
 │                                        │         "destination": "/server"                                                                                    │
 │                                        │       }                                                                                                             │
 │                                        │     ],                                                                                                              │
 │                                        │     "internal_port": 25565,                                                                                         │
+│                                        │     "internal_protocol": "tcp",                                                                                     │
 │                                        │     "ports": [                                                                                                      │
 │                                        │       {                                                                                                             │
 │                                        │         "proto": "tcp",                                                                                             │
 │                                        │         "port": 25565,                                                                                              │
-│                                        │         "internal_port": 25565                                                                                      │
-│                                        │ … 45 more (pgdn)                                                                                                    │
+│                                        │ … 55 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  s stop  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                              │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

@@ -102,6 +102,7 @@ func (m *Model) eventChunk(msg eventChunkMsg) tea.Cmd {
 		return nil
 	}
 	apps := map[string]bool{}
+	host := false
 	for _, l := range msg.lines {
 		var e flk.Event
 		if json.Unmarshal([]byte(l.Text), &e) != nil || e.Type == "" {
@@ -116,14 +117,29 @@ func (m *Model) eventChunk(msg eventChunkMsg) tea.Cmd {
 		f.atLast[l.Text] = true
 		f.list = append(f.list, e)
 		if t, err := time.Parse(time.RFC3339, e.At); err == nil && !t.Before(f.started.Add(-2*time.Second)) {
-			apps[e.App] = true // live, not history
+			// live, not history. A host event is about no app: it is the
+			// host's health that changed
+			if e.Host() {
+				host = true
+			} else {
+				apps[e.App] = true
+			}
 		}
 	}
 	if drop := len(f.list) - eventKeep; drop > 0 {
 		f.list = append([]flk.Event(nil), f.list[drop:]...)
 	}
 	var cmds []tea.Cmd
-	if len(apps) > 0 {
+	if host {
+		// flk's timer found a host check changed: ask the doctor again now,
+		// not at its next half minute
+		// (the report shown stays until the new one is in)
+		if f := m.cache[m.doctorSource().cmd]; f != nil && !f.at.IsZero() {
+			f.at = m.now().Add(-time.Hour)
+		}
+		cmds = append(cmds, m.want(m.doctorSource()))
+	}
+	if len(apps) > 0 || host {
 		cmds = append(cmds, m.eventsChanged(apps))
 	}
 	if msg.done {
@@ -193,7 +209,7 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 	n := 0
 	for i := len(f.list) - 1; i >= 0; i-- {
 		e := f.list[i]
-		if (app != "" && e.App != app) || (machine != "" && e.Machine != machine) {
+		if (app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) {
 			continue
 		}
 		out = append(out, m.eventLine(e, app == ""))
@@ -217,6 +233,9 @@ func (m *Model) eventLine(e flk.Event, withApp bool) string {
 	if withApp {
 		who = e.App
 	}
+	if e.Host() {
+		who = "host"
+	}
 	if e.Machine != "" {
 		name := e.Machine
 		for _, a := range m.apps {
@@ -237,6 +256,8 @@ func (m *Model) eventLine(e flk.Event, withApp bool) string {
 	}
 	if d := oneLine(e.Detail); d != "" {
 		s += "  " + d
+	} else if e.Reason != "" {
+		s += "  " + styleDim.Render("("+e.Reason+")") // a stop says why (flk after 0.8.0)
 	}
 	if e.Log != "" {
 		s += styleDim.Render("  build log: " + e.Log)
@@ -264,9 +285,9 @@ func eventStyle(t string) string {
 	switch {
 	case strings.HasSuffix(t, "failed"), t == "machine.gave_up":
 		return styleBad.Render(t)
-	case t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped":
+	case t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped", t == "host.problem":
 		return styleWarn.Render(t)
-	case strings.HasSuffix(t, "succeeded"), strings.HasSuffix(t, "passed"),
+	case strings.HasSuffix(t, "succeeded"), strings.HasSuffix(t, "passed"), strings.HasSuffix(t, "recovered"),
 		t == "machine.started", t == "machine.created", t == "machine.updated":
 		return styleOK.Render(t)
 	}

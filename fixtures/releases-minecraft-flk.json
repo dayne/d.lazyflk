@@ -83,7 +83,7 @@
     "source": "Dockerfile",
     "created_at": "2026-10-12T07:08:34Z",
     "current": false,
-    "image": true,
+    "image": false,
     "machines": 0,
     "build_log": null
   },
@@ -94,7 +94,7 @@
     "source": "Dockerfile",
     "created_at": "2026-10-13T08:31:22Z",
     "current": false,
-    "image": true,
+    "image": false,
     "machines": 0,
     "build_log": null
   },
@@ -112,9 +112,75 @@
         "file": "world-20261017T204704Z.ext4"
       }
     ],
+    "current": false,
+    "image": false,
+    "machines": 0,
+    "build_log": null
+  },
+  {
+    "version": 11,
+    "tag": "flk.local/minecraft-flk:v11",
+    "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v11.ext4",
+    "source": "Dockerfile",
+    "created_at": "2026-11-20T17:23:39Z",
+    "warnings": [
+
+    ],
+    "backups": [
+      {
+        "machine": "225d58f615e7e6",
+        "volume": "world",
+        "volume_id": "vol_28392490d0d4d4c7",
+        "file": "world-20261120T172345Z.ext4"
+      }
+    ],
+    "current": false,
+    "image": true,
+    "machines": 0,
+    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v11.log"
+  },
+  {
+    "version": 12,
+    "tag": "flk.local/minecraft-flk:v12",
+    "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v12.ext4",
+    "source": "Dockerfile",
+    "created_at": "2026-11-20T17:50:33Z",
+    "warnings": [
+
+    ],
+    "backups": [
+      {
+        "machine": "225d58f615e7e6",
+        "volume": "world",
+        "volume_id": "vol_28392490d0d4d4c7",
+        "file": "world-20261120T175039Z.ext4"
+      }
+    ],
+    "current": false,
+    "image": true,
+    "machines": 0,
+    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v12.log"
+  },
+  {
+    "version": 13,
+    "tag": "flk.local/minecraft-flk:v13",
+    "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v13.ext4",
+    "source": "Dockerfile",
+    "created_at": "2026-11-21T04:56:24Z",
+    "warnings": [
+
+    ],
+    "backups": [
+      {
+        "machine": "225d58f615e7e6",
+        "volume": "world",
+        "volume_id": "vol_28392490d0d4d4c7",
+        "file": "world-20261121T045631Z.ext4"
+      }
+    ],
     "current": true,
     "image": true,
     "machines": 1,
-    "build_log": null
+    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log"
   }
 ]

@@ -1,4 +1,4 @@
-┌ Guide ─ flk help cheatsheet ─ 31% ───────────────────────────────────────────┐
+┌ Guide ─ flk help cheatsheet ─ 27% ───────────────────────────────────────────┐
 │ # flk cheat sheet                                                            │
 │                                                                              │
 │ What's going on?                                                             │
@@ -16,9 +16,9 @@
 │                                                                              │
 │ Look inside                                                                  │
 │   flk logs [-i ID] [-n 200] [-f]     app output and boot messages            │
-│   flk console [ID]                   type to the app (server consoles); lea… │
-│   flk console --send "say hi"        one line to the app, no attaching (--w… │
-│   flk machine status ID              everything flk knows about a machine    │
+│   flk logs --boot | head -n 100      how the latest boot began, however muc… │
+│   [flk] log_max_mb = N               MB of console.log a machine keeps befo… │
+│   flk check [--all]                  run the [checks] now: does the app sti… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ pgup/dn scroll  / search  n/N match  esc topics                           │
 └──────────────────────────────────────────────────────────────────────────────┘

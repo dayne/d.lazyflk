@@ -2,9 +2,9 @@
 │ Apps                       │ minecraft-flk                                   │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Logs  Events  Ports  Volumes ›       │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ release v10 (of 10) · 2026-10-17 20:46Z         │
+│   ● mellow-aurora-7882     │ release v13 (of 13) · 2026-11-21 04:56Z         │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132    │ machine 225d58f615e7e6 ● started 172.30.0.10    │
+│   ⇄ tcp/25565 udp/19132 t… │ machine 225d58f615e7e6 ● started 172.30.0.10    │
 │ ┌ destroy app ─ minecraft-flk ─────────────────────────────────────────────┐ │
 │ │ $ flk apps destroy minecraft-flk --yes                                   │ │
 │ │                                                                          │ │
@@ -15,10 +15,10 @@
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
 │ │ enter run (once it matches)  esc cancel                                  │ │
 │ └──────────────────────────────────────────────────────────────────────────┘ │
+│ ▸ Storage  fullest 67%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  11 images        │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  L cmd log  ? help        │
 └──────────────────────────────────────────────────────────────────────────────┘

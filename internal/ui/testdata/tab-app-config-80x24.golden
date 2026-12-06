@@ -4,21 +4,21 @@
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk config show --json       │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ ncm  stopped             │ E edits flk.toml in your editor; d deploys it   │
-│ ▸ opencode-sandbox  stopp… │                                                 │
-│ ▸ valheim-flk  stopped     │ checks    ready: log line "Started Geyser on    │
-│                            │           UDP port 19132" within 300s           │
-│ Host                       │           port: tcp :25565 within 300s          │
-│   health ✔                 │ internal  off: [flk] internal_hosts = true for  │
-│                            │           APP.internal names                    │
-│ ▸ Storage  fullest 67%     │                                                 │
-│                            │ {                                               │
-│ ▸ Podman  11 images        │   "file": "/home/dayne/minecraft.flk/flk.toml", │
-│                            │   "parsed": {                                   │
-│ ▸ Services  4 running      │     "app": "minecraft-flk",                     │
-│                            │ … 189 more (pgdn)                               │
+│ ▸ gate-flk  stopped        │ E edits flk.toml in your editor; d deploys it   │
+│ ▸ ncm  stopped             │                                                 │
+│ ▸ opencode-sandbox  stopp… │ checks    ready: log line "Run /geyser help for │
+│ ▸ valheim-flk  stopped     │           help" within 300s                     │
+│                            │           port: tcp :25565 within 300s          │
+│ Host                       │ internal  off: [flk] internal_hosts = true for  │
+│   health ✔                 │           APP.internal names                    │
+│                            │                                                 │
+│ ▸ Storage  fullest 67%     │ {                                               │
+│                            │   "file": "/home/dayne/minecraft.flk/flk.toml", │
+│ ▸ Podman  36 images        │   "parsed": {                                   │
+│                            │     "app": "minecraft-flk",                     │
+│ ▸ Services  4 running      │ … 204 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘

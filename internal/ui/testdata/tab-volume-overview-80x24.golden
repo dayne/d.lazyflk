@@ -4,11 +4,12 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ name      world                                 │
 │   ▢ world 40GB (external)  │ id        vol_28392490d0d4d4c7                  │
-│   ⇄ tcp/25565 udp/19132    │ size      40GB                                  │
+│   ⇄ tcp/25565 udp/19132 t… │ size      40GB                                  │
 │ ▸ mqtt-flk  1/1 ●          │ path      /data/minecraft/flk/world.ext4        │
 │ ▸ vintagestory-flk  1/1 ●  │           external: outside flk's state dir     │
-│ ▸ ncm  stopped             │ attached  mellow-aurora-7882 (225d58f615e7e6)   │
-│ ▸ opencode-sandbox  stopp… │ created   2026-10-12 05:01Z                     │
+│ ▸ gate-flk  stopped        │ attached  mellow-aurora-7882 (225d58f615e7e6)   │
+│ ▸ ncm  stopped             │ created   2026-10-12 05:01Z                     │
+│ ▸ opencode-sandbox  stopp… │                                                 │
 │ ▸ valheim-flk  stopped     │                                                 │
 │                            │                                                 │
 │ Host                       │                                                 │
@@ -16,9 +17,8 @@
 │                            │                                                 │
 │ ▸ Storage  fullest 67%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  11 images        │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

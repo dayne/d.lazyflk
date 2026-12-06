@@ -21,9 +21,13 @@ help = "write the world to disk now and wait until it's saved"
 run  = "bin/mc-backup"
 help = "the nightly backup, now: live (no restart, ~25s), checked, newest 7 kept"
 
+[actions.preflight]
+run  = "bin/mc-preflight"
+help = "can the tools do their job? tools, flk, mounts, space, RCON, cron, gamebus (read-only)"
+
 [actions.backup-check]
 run  = "bin/mc-backup --check"
-help = "preflight only: mounts, flk, lock, status; makes no backup"
+help = "what the backup needs (mc-preflight --for backup); makes no backup"
 
 [actions.whitelist]
 run  = "bin/mc-cmd whitelist add {input}"

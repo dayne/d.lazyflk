@@ -1,6 +1,6 @@
 # flk context
 
-flk 0.1.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
+flk 0.8.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
 
 ## Host
 ready
@@ -12,6 +12,7 @@ app: none (pass -a APP or cd to a directory with flk.toml)
 
 ## Other apps
 - enshrouded-flk: 1/1 machines started
+- gate-flk: 0/1 machines started
 - minecraft-flk: 1/1 machines started
 - mqtt-flk: 1/1 machines started
 - ncm: 0/1 machines started

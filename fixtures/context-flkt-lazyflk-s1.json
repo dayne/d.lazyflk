@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "flk": {
+    "version": "0.8.0",
+    "state_dir": "/home/dayne/.local/share/flk",
+    "source": "/home/dayne/flk",
+    "reference": "flk help --all",
+    "kernel": {
+      "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    }
+  },
+  "host": {
+    "ok": true,
+    "problems": [
+
+    ]
+  },
+  "cwd": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s1",
+  "config": {
+    "file": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s1/flk.toml",
+    "app": "flkt-lazyflk-s1",
+    "machine_config": {
+      "cpus": 1,
+      "memory_mb": 128,
+      "env": {
+      },
+      "mount_specs": [
+        {
+          "source": "data",
+          "destination": "/data"
+        }
+      ],
+      "internal_port": null,
+      "internal_protocol": null,
+      "ports": [
+
+      ],
+      "kill_timeout": 10,
+      "kernel_args": null,
+      "stdin": "console",
+      "restart": {
+        "policy": "on-failure",
+        "retries": 10
+      },
+      "bind": null,
+      "checks": [
+        {
+          "name": "up",
+          "type": "log",
+          "grace_period": 60,
+          "interval": 60,
+          "match": "^up$"
+        },
+        {
+          "name": "well",
+          "type": "exec",
+          "grace_period": 60,
+          "interval": 300,
+          "command": [
+            "sh",
+            "-c",
+            "test ! -e /tmp/sick"
+          ],
+          "timeout": 10
+        },
+        {
+          "name": "room",
+          "type": "disk",
+          "grace_period": 60,
+          "interval": 300,
+          "path": "/data",
+          "max_percent": 90,
+          "timeout": 10
+        },
+        {
+          "name": "once",
+          "type": "log",
+          "grace_period": 60,
+          "match": "^up$"
+        }
+      ],
+      "huge_pages": null,
+      "internal_hosts": false,
+      "log_max_mb": null
+    }
+  },
+  "app": {
+    "name": "flkt-lazyflk-s1",
+    "registered": true,
+    "config_warnings": [
+
+    ],
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1",
+    "config_path": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s1/flk.toml",
+    "release": {
+      "version": 1,
+      "tag": "flk.local/flkt-lazyflk-s1:v1",
+      "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/images/v1.ext4",
+      "source": "Dockerfile",
+      "created_at": "2026-12-06T05:01:57Z",
+      "config": {
+        "cpus": 1,
+        "memory_mb": 128,
+        "env": {
+        },
+        "mount_specs": [
+          {
+            "source": "data",
+            "destination": "/data"
+          }
+        ],
+        "internal_port": null,
+        "internal_protocol": null,
+        "ports": [
+
+        ],
+        "kill_timeout": 10,
+        "kernel_args": null,
+        "stdin": "console",
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "bind": null,
+        "checks": [
+          {
+            "name": "up",
+            "type": "log",
+            "grace_period": 60,
+            "interval": 60,
+            "match": "^up$"
+          },
+          {
+            "name": "well",
+            "type": "exec",
+            "grace_period": 60,
+            "interval": 300,
+            "command": [
+              "sh",
+              "-c",
+              "test ! -e /tmp/sick"
+            ],
+            "timeout": 10
+          },
+          {
+            "name": "room",
+            "type": "disk",
+            "grace_period": 60,
+            "interval": 300,
+            "path": "/data",
+            "max_percent": 90,
+            "timeout": 10
+          },
+          {
+            "name": "once",
+            "type": "log",
+            "grace_period": 60,
+            "match": "^up$"
+          }
+        ],
+        "huge_pages": null,
+        "internal_hosts": false,
+        "log_max_mb": null
+      },
+      "warnings": [
+
+      ],
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      }
+    },
+    "releases": 1,
+    "scale": null,
+    "machines": [
+      {
+        "id": "9f9dbafde59289",
+        "name": "lively-spruce-4507",
+        "state": "started",
+        "desired_state": "started",
+        "pid": 4045751,
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "restarts": null,
+        "release": 1,
+        "ip": "172.30.0.18",
+        "cpus": 1,
+        "memory_mb": 128,
+        "huge_pages": null,
+        "internal_port": null,
+        "ports": [
+
+        ],
+        "volumes": [
+          {
+            "volume": "vol_79407781c84d3695",
+            "destination": "/data"
+          }
+        ],
+        "root_disk_mb": 527,
+        "internal_names": [
+
+        ],
+        "checks": {
+          "up": {
+            "type": "log",
+            "interval": 60,
+            "ok": true,
+            "at": "2026-12-06T05:01:58Z",
+            "since": "2026-12-06T05:01:58Z",
+            "detail": null
+          },
+          "well": {
+            "type": "exec",
+            "interval": 300,
+            "ok": false,
+            "at": "2026-12-06T05:02:06Z",
+            "since": "2026-12-06T05:02:06Z",
+            "detail": "exit 1"
+          },
+          "room": {
+            "type": "disk",
+            "interval": 300,
+            "ok": true,
+            "at": "2026-12-06T05:02:06Z",
+            "since": "2026-12-06T05:01:58Z",
+            "detail": null
+          },
+          "once": {
+            "type": "log",
+            "interval": null,
+            "ok": true,
+            "at": "2026-12-06T05:01:58Z",
+            "since": "2026-12-06T05:01:58Z",
+            "detail": null
+          }
+        },
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+        },
+        "created_at": "2026-12-06T05:01:57Z",
+        "updated_at": "2026-12-06T05:01:57Z"
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol_79407781c84d3695",
+        "name": "data",
+        "size_gb": 1,
+        "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s1/volumes/vol_79407781c84d3695.ext4",
+        "owner_from_image": true,
+        "attached_machine": "9f9dbafde59289",
+        "created_at": "2026-12-06T05:01:55Z"
+      }
+    ],
+    "secrets": [
+
+    ],
+    "ports": {
+      "active": [
+
+      ],
+      "waiting": [
+
+      ],
+      "blocked": [
+
+      ]
+    }
+  },
+  "other_apps": [
+    {
+      "name": "enshrouded-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 12,
+      "config_path": "/home/dayne/enshrouded.flk/flk.toml"
+    },
+    {
+      "name": "gate-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 5,
+      "config_path": "/home/dayne/gate.flk/flk.toml"
+    },
+    {
+      "name": "minecraft-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 13,
+      "config_path": "/home/dayne/minecraft.flk/flk.toml"
+    },
+    {
+      "name": "mqtt-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 3,
+      "config_path": "/home/dayne/mqtt.flk/flk.toml"
+    },
+    {
+      "name": "ncm",
+      "machines": 1,
+      "started": 0,
+      "release": 2,
+      "config_path": "/home/dayne/ncm.flk/flk.toml"
+    },
+    {
+      "name": "opencode-sandbox",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/opencode.flk/flk.toml"
+    },
+    {
+      "name": "valheim-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/valheim.flk/flk.toml"
+    },
+    {
+      "name": "vintagestory-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 11,
+      "config_path": "/home/dayne/vintagestory.flk/flk.toml"
+    }
+  ],
+  "next_steps": [
+    "machine 9f9dbafde59289 [lively-spruce-4507]: check well has been failing for 2s (exit 1); see flk logs -i 9f9dbafde59289 --no-tail, then check again: flk check"
+  ],
+  "next_steps_detail": [
+    {
+      "text": "machine 9f9dbafde59289 [lively-spruce-4507]: check well has been failing for 2s (exit 1); see flk logs -i 9f9dbafde59289 --no-tail, then check again: flk check",
+      "app": "flkt-lazyflk-s1",
+      "machine": "9f9dbafde59289",
+      "kind": "problem"
+    }
+  ]
+}

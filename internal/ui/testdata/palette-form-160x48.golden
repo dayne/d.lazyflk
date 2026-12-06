@@ -1,13 +1,13 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416                   │ release v10 (of 10) · 2026-10-17 20:46Z                                                                             │
+│   ● polar-river-2416                   │ release v13 (of 13) · 2026-11-21 04:56Z                                                                             │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10                                                                        │
-│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v10                                                                       │
-│   ● mellow-aurora-7882                 │   cpu 4% · 10963MB used · up 6d 9h                                                                                  │
+│   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10                                                                        │
+│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v13                                                                       │
+│   ● mellow-aurora-7882                 │   cpu 2% · 10822MB used · up 3d 13h                                                                                 │
 │   ▢ world 40GB (external)              │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
 │ ▾ mqtt-flk  1/1 ●                   ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────────────┐                                     │
 │   ● hidden-comet-2020               │ Copy volumes (default: all of the app's) to the backup dir, then prune old       │                                     │
 │   ▢ mqttdata 1GB                    │ copies                                                                           │                                     │
@@ -16,20 +16,21 @@
 │   ● frosty-river-2714               │   mode = "live" with pre/post hooks (e.g. save-off / save-on) copies while it    │                                     │
 │   ▢ vsdata 40GB (external)          │   runs.                                                                          │                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ · Copies are sparse, and instant on XFS/btrfs when the backup dir shares the     │                                     │
-│ ▸ ncm  stopped                      │   volume's filesystem. The copy is checked with e2fsck (a copy of a running      │                                     │
-│ ▸ opencode-sandbox  stopped         │   machine gets its journal replayed).                                            │                                     │
-│ ▸ valheim-flk  stopped              │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
-│                                     │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
-│ Host                                │   the backup is kept.                                                            │                                     │
-│   health ✔                          │                                                                                  │                                     │
-│                                     │ app         [minecraft-flk▏                                                    ] │                                     │
-│ ▸ Storage  fullest 67%              │             the app (-a); the selection's app by default                         │                                     │
-│                                     │ ID|NAME...  [                                                                  ] │                                     │
-│ ▸ Podman  11 images                 │ --to DIR    [                                                                  ] │                                     │
-│                                     │ --keep N    [                                                                  ] │                                     │
-│ ▸ Services  4 running               │ --mode MODE [                                                                  ] │                                     │
-│                                     │ --no-check  ‹ no ›                                                               │                                     │
-│                                     │ --no-copy   ‹ no ›                                                               │                                     │
+│ ▸ gate-flk  stopped                 │   volume's filesystem. The copy is checked with e2fsck (a copy of a running      │                                     │
+│ ▸ ncm  stopped                      │   machine gets its journal replayed).                                            │                                     │
+│ ▸ opencode-sandbox  stopped         │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
+│ ▸ valheim-flk  stopped              │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
+│                                     │   the backup is kept.                                                            │                                     │
+│ Host                                │                                                                                  │                                     │
+│   health ✔                          │ app          [minecraft-flk▏                                                   ] │                                     │
+│                                     │              the app (-a); the selection's app by default                        │                                     │
+│ ▸ Storage  fullest 67%              │ ID|NAME...   [                                                                 ] │                                     │
+│                                     │ --to DIR     [                                                                 ] │                                     │
+│ ▸ Podman  36 images                 │ --keep N     [                                                                 ] │                                     │
+│                                     │ --mode MODE  [                                                                 ] │                                     │
+│ ▸ Services  4 running               │ --if-changed ‹ no ›                                                              │                                     │
+│                                     │ --no-check   ‹ no ›                                                              │                                     │
+│                                     │ --no-copy    ‹ no ›                                                              │                                     │
 │                                     │                                                                                  │                                     │
 │                                     │ $ flk -a minecraft-flk volumes backup                                            │                                     │
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
@@ -40,9 +41,8 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

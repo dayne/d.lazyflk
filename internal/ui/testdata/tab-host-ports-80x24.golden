@@ -4,21 +4,21 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ $ flk ports list --json                         │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132    │ helper    installed                             │
+│   ⇄ tcp/25565 udp/19132 t… │ helper    installed                             │
 │ ▸ mqtt-flk  1/1 ●          │ host      10.47.11.3 · ports from 1024          │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ ncm  stopped             │ udp/15637 → 10.47.11.7:15637                    │
-│ ▸ opencode-sandbox  stopp… │   enshrouded-flk / polar-river-2416             │
-│ ▸ valheim-flk  stopped     │     172.30.0.16:15637                           │
-│                            │ tcp/25565 → 10.47.11.3:25565                    │
-│ Host                       │   minecraft-flk / mellow-aurora-7882            │
-│   health ✔                 │     172.30.0.10:25565                           │
-│                            │ udp/19132 → 10.47.11.3:19132                    │
-│ ▸ Storage  fullest 67%     │   minecraft-flk / mellow-aurora-7882            │
-│                            │     172.30.0.10:19132                           │
-│ ▸ Podman  11 images        │ … 8 more (pgdn)                                 │
+│ ▸ gate-flk  stopped        │ udp/15637 → 10.47.11.3:15637                    │
+│ ▸ ncm  stopped             │   enshrouded-flk / polar-river-2416             │
+│ ▸ opencode-sandbox  stopp… │     172.30.0.16:15637                           │
+│ ▸ valheim-flk  stopped     │ tcp/25565 → 10.47.11.3:25565                    │
+│                            │   minecraft-flk / mellow-aurora-7882            │
+│ Host                       │     172.30.0.10:25565                           │
+│   health ✔                 │ udp/19132 → 10.47.11.3:19132                    │
+│                            │   minecraft-flk / mellow-aurora-7882            │
+│ ▸ Storage  fullest 67%     │     172.30.0.10:19132                           │
+│                            │ … 11 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

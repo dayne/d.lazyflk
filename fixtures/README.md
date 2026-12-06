@@ -1,13 +1,13 @@
 # Fixtures
 
-Real output from the reference host (flk 0.1.0, commit fe20255, 2026-11-11:
-seven apps, three of them stopped on purpose, no doctor warnings),
+Real output from the reference host (flk 0.8.0 plus, commit 7a0b563, 2026-12-05:
+eight apps, four of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
 their machines show in the lists and in doctor; then review the diff). The tests
 find `minecraft-flk` by name and don't count on the host's other apps,
-their order or what's stopped, so a recapture on any day should pass
-after `make snapshots`. Never edit them by hand. No secret values: `secrets list --json` has names and
+their order, what's stopped, the day's ports or the flk version, so a
+recapture on any day should pass after `make snapshots`. Never edit them by hand. No secret values: `secrets list --json` has names and
 digests only.
 
 | File | Command |
@@ -17,7 +17,7 @@ digests only.
 | context-minecraft-flk.json | `flk -a minecraft-flk context --json` |
 | context.txt | `flk context` (in ~, outside any app dir) |
 | help-all.json | `flk help --all --json` |
-| help-TOPIC.txt | `flk help TOPIC` for cheatsheet, install, first-app, operate, troubleshoot, uninstall, dockerfile, host, bugs |
+| help-TOPIC.txt | `flk help TOPIC` for every topic help-all.json lists |
 | doctor.json | `flk doctor --json` |
 | apps-list.json | `flk apps list --json` |
 | ports-list.json | `flk ports list --json` |
@@ -37,6 +37,14 @@ digests only.
 | backups-verified.json | `flk -a flkt-lazyflk-bk volumes backups --json` at flk a04fcc6: a test app (since destroyed) after a backup, `volumes verify` and `volumes copy --dest` to a scratch dir |
 | files-ls-PATH.json, files-cat-PATH.txt | `flk -a flkt-lazyflk-fs files ls data:/PATH --json` and `files cat data:/PATH` at flk ef6f865 (PATH's / as -, root for /): a test app (since destroyed) whose volume has a small tree. The fake serves them for any app and volume |
 | events.txt | `flk events --all --json -n 60` at flk c0a98f4 (JSON lines; mostly the flk session's test apps). The fake serves it for any `events` command |
+| events-host.txt | `flk events --all --json -n 100000 \| grep '"type":"host\.'` at flk 7a0b563: the host's own events (their `app` is null). The fake serves them after events.txt |
+| status-, context-, config-, releases-flkt-lazyflk-s1.json, check-failing.json, ssh-mounts.json | `flk -a flkt-lazyflk-s1 status --json`, `context --json`, `config show --json`, `releases --json`, `check --json` (exit 2) and `flk ssh mounts --json` at flk 7a0b563: a test app (tests/apps/sftp with a volume and four checks, since destroyed) with its exec check failing (`flk exec -- touch /tmp/sick`) and /home/dev mounted. The fake serves check-failing.json for any app's `check --json` |
+| check-passing.json, check-stopped.json | the same app's `check --json` before the check failed, and with its machine stopped (every row skipped) |
+| check-host.json | `flk check --host --json`: the host's checks as rows (it keeps what it finds, like the timer's run every 5 minutes, so capture.sh leaves it out) |
+| logs-boot.txt | `flk -a flkt-lazyflk-s1 logs -i ID --boot --no-tail`: the machine's log from its boot line on. The fake serves it for any `logs --boot` |
+| backups-skipped.json | `flk -a flkt-lazyflk-s1 volumes backups --json` after `volumes backup data --no-copy` and then `volumes backup data --if-changed --no-copy` (machine stopped): the backup has `checked_at` |
+| volumes-restored-from-app.json | `flk -a flkt-lazyflk-s1b volumes list --json` after `volumes restore data --from-app flkt-lazyflk-s1`: a second test app (since destroyed) |
+| events-test-app.txt | `flk -a flkt-lazyflk-s1 events --json -n 100`, then flkt-lazyflk-s1b's: checks, a stop with its reason, a skipped backup. The fake serves them last |
 | lazyflk-APP.toml | each app's `.lazyflk.toml` (next to its flk.toml), copied as is: its own actions for lazyflk's menu. --demo and the tests read these, never the host's |
 | df.txt | `df -k --output=target,size,used,avail,pcent MOUNT_DIRS...` (the `mount_dirs` of context-all.json, which start with the state dir) |
 | machine-stats.json | `flk machine stats --all --json` |

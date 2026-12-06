@@ -4,21 +4,21 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882     │ $ flk doctor --json                             │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132    │ flk       0.1.0                                 │
+│   ⇄ tcp/25565 udp/19132 t… │ flk       0.8.0                                 │
 │ ▸ mqtt-flk  1/1 ●          │ state     /home/dayne/.local/share/flk          │
 │ ▸ vintagestory-flk  1/1 ●  │ source    /home/dayne/flk                       │
-│ ▸ ncm  stopped             │ LAN IP    10.47.11.111                          │
-│ ▸ opencode-sandbox  stopp… │ address   10.47.11.3 (advertised; host.toml     │
-│ ▸ valheim-flk  stopped     │           address)                              │
-│                            │ boot      installed                             │
-│ Host                       │ health    ✔ ready                               │
-│   health ✔                 │ data dirs /home/dayne/.local/share/flk          │
-│                            │           /data/enshrouded                      │
-│ ▸ Storage  fullest 67%     │           /data/minecraft/flk                   │
-│                            │           /data/valheim                         │
-│ ▸ Podman  11 images        │ … 33 more (pgdn)                                │
+│ ▸ gate-flk  stopped        │ LAN IP    10.47.11.110                          │
+│ ▸ ncm  stopped             │ address   10.47.11.3 (advertised; host.toml     │
+│ ▸ opencode-sandbox  stopp… │           address)                              │
+│ ▸ valheim-flk  stopped     │ boot      installed                             │
+│                            │ health    ✔ ready                               │
+│ Host                       │ data dirs /home/dayne/.local/share/flk          │
+│   health ✔                 │           /data/enshrouded                      │
+│                            │           /data/minecraft/flk                   │
+│ ▸ Storage  fullest 67%     │           /data/valheim                         │
+│                            │ … 47 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

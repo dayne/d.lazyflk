@@ -1,21 +1,22 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ flk -a minecraft-flk volumes backups --json                                                                       │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ world 40GB (external)                                                                                               │
+│   ⇄ 10.47.11.3: udp/15637              │ world 40GB (external)                                                                                               │
 │ ▾ minecraft-flk  1/1 ●                 │   id        vol_28392490d0d4d4c7                                                                                    │
 │   ● mellow-aurora-7882                 │   size      40GB                                                                                                    │
 │   ▢ world 40GB (external)              │   path      /data/minecraft/flk/world.ext4                                                                          │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │             external: outside flk's state dir                                                                       │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │             external: outside flk's state dir                                                                       │
 │ ▾ mqtt-flk  1/1 ●                      │   attached  mellow-aurora-7882 (225d58f615e7e6)                                                                     │
 │   ● hidden-comet-2020                  │   created   2026-10-12 05:01Z                                                                                       │
-│   ▢ mqttdata 1GB                       │   backup    2026-11-11 11:00Z (checked clean (journal replayed), 7 kept)                                            │
-│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-11-11 11:00Z                                                                        │
+│   ▢ mqttdata 1GB                       │   backup    2026-12-05 11:00Z (checked clean (journal replayed), 7 kept)                                            │
+│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-05 11:00Z                                                                        │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │ enter on a volume: back up, restore, extend                                                                         │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
+│ ▸ gate-flk  stopped                    │                                                                                                                     │
 │ ▸ ncm  stopped                         │                                                                                                                     │
 │ ▸ opencode-sandbox  stopped            │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
@@ -25,7 +26,7 @@
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  11 images                    │                                                                                                                     │
+│ ▸ Podman  36 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -40,9 +41,8 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

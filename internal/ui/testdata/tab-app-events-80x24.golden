@@ -4,6 +4,7 @@
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ starting flk events…                            │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │                                                 │
 │ ▸ opencode-sandbox  stopp… │                                                 │
 │ ▸ valheim-flk  stopped     │                                                 │
@@ -13,12 +14,11 @@
 │                            │                                                 │
 │ ▸ Storage  fullest 67%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  11 images        │                                                 │
+│ ▸ Podman  36 images        │                                                 │
 │                            │                                                 │
 │ ▸ Services  4 running      │                                                 │
-│                            │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-… │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘

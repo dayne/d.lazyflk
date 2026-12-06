@@ -25,7 +25,7 @@ func TestEventsFeed(t *testing.T) {
 	m.now = func() time.Time { return now }
 	send(m, runCmd(m.startEvents())...)
 	f := m.ev
-	if f == nil || len(f.list) != 60 || !f.alive || f.last == "" {
+	if f == nil || len(f.list) < 60 || !f.alive || f.last == "" {
 		t.Fatalf("history: %+v", f)
 	}
 	if calls := fmt.Sprint(m.opt.Client.Runner.(*flk.Fake).Calls()); !strings.Contains(calls, "[events --all --json --follow -n 200]") {
@@ -34,7 +34,7 @@ func TestEventsFeed(t *testing.T) {
 	goTo(m, kindHost)
 	press(m, "2")
 	s := screen(m)
-	if !strings.Contains(s, "flk events --all --json --follow  (live)") || !strings.Contains(s, "deploy.succeeded") {
+	if !strings.Contains(s, "flk events --all --json --follow  (live)") || !strings.Contains(strings.Join(m.eventLines("", "", 150), "\n"), "deploy.succeeded") {
 		t.Errorf("host events:\n%s", s)
 	}
 
@@ -131,5 +131,40 @@ func TestBuildLogShown(t *testing.T) {
 	s := ansi.Strip(strings.Join(m.releaseLines(a, rels, 100), "\n"))
 	if !strings.Contains(s, "build log: /s/builds/cur.log") || strings.Contains(s, "old.log") {
 		t.Errorf("releases:\n%s", s)
+	}
+}
+
+// A host event (flk 0.7.0: host.problem, host.recovered) is about no app:
+// it shows on the host's Events tab as the host's, on no app's, and a live
+// one asks flk doctor again at once.
+func TestHostEvents(t *testing.T) {
+	m := demoModel(t, 160, 48)
+	now := time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC)
+	m.now = func() time.Time { return now }
+	send(m, runCmd(m.startEvents())...)
+	goTo(m, kindHost)
+	press(m, "2")
+	if s := screen(m); !strings.Contains(s, "host.problem  host  backup_age: warn: no backup in 3 days") || !strings.Contains(s, "host.recovered  host  boot_service: ") {
+		t.Errorf("host events:\n%s", s)
+	}
+	if s := strings.Join(m.eventLines("minecraft-flk", "", 150), "\n"); strings.Contains(s, "host.") {
+		t.Errorf("an app's events have the host's:\n%s", s)
+	}
+
+	doctor := m.doctorSource().cmd
+	m.cache[doctor] = &fetched{val: flk.Doctor{OK: true}, at: now}
+	calls := len(m.opt.Client.Runner.(*flk.Fake).Calls())
+	line := flk.Line{Text: fmt.Sprintf(`{"at":%q,"app":null,"machine":null,"type":"host.problem","detail":"disk:/: warn: disk / is 93%% full -> flk images prune"}`,
+		now.UTC().Format("2006-01-02T15:04:05.000Z"))}
+	send(m, runCmd(m.eventChunk(eventChunkMsg{gen: m.ev.gen, lines: []flk.Line{line}}))...)
+	asked := false
+	for _, c := range m.opt.Client.Runner.(*flk.Fake).Calls()[calls:] {
+		asked = asked || strings.Join(c, " ") == "doctor --json"
+	}
+	if !asked {
+		t.Error("a live host event asks flk doctor again")
+	}
+	if _, ok := m.cache[doctor].val.(flk.Doctor); !ok {
+		t.Error("the doctor report shown stays until the new one is in")
 	}
 }

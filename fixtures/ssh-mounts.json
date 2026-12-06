@@ -1,0 +1,11 @@
+[
+  {
+    "app": "flkt-lazyflk-s1",
+    "machine": "9f9dbafde59289",
+    "user": "dev",
+    "path": "/home/dev",
+    "dir": "/tmp/claude-1000/s/144394562230/scratchpad/mnt",
+    "read_only": false,
+    "state": "ok"
+  }
+]

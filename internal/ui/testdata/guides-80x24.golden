@@ -8,10 +8,10 @@
 │ bugs            Reporting flk bugs from an app: the BUGS.flk.md format       │
 │ dockerfile      Writing a Dockerfile for flk: the guest is a VM, not a cont… │
 │ host            Looking after the host while apps run: services, upgrades, … │
+│ remote          An app written on one host and run on another: [flk] host, … │
 │                                                                              │
 │ Each is `flk help TOPIC`, from the flk you have. flk help --all is the full… │
 │ the command palette (:) has every command.                                   │
-│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

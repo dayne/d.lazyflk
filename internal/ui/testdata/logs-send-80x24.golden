@@ -1,24 +1,24 @@
 ┌ Logs ─ minecraft-flk / mellow-aurora-7882 ──────────────────────── following ┐
 │ $ flk -a minecraft-flk logs -i 225d58f615e7e6 -n 1000 -f                     │
-│ [02:13:03] [RCON Client /172.30.0.1 #7/INFO]: Thread RCON Client /172.30.0.… │
-│ [03:05:15] [Server thread/INFO]: inHAbITORs6279 (/45.153.34.119:52658) lost… │
-│ [03:22:58] [WebSocketConnectReadThread-9286/ERROR]: Unable to resolve the s… │
-│ [03:23:21] [WebSocketConnectReadThread-9288/ERROR]: Unable to resolve the s… │
-│ [03:23:46] [WebSocketConnectReadThread-9289/ERROR]: Unable to resolve the s… │
-│ [08:54:38] [User Authenticator #1/INFO]: UUID of player CicaSlice is 04d7ad… │
-│ [08:54:40] [Server thread/INFO]: CicaSlice[/50.53.210.210:57418] logged in … │
-│ [08:54:40] [Server thread/INFO]: CicaSlice joined the game                   │
-│ [gamebus] {"v":1,"type":"player.join","msg":"CicaSlice joined the game","pl… │
-│ [08:58:40] [Server thread/WARN]: Can't keep up! Is the server overloaded? R… │
-│ [08:58:57] [Server thread/WARN]: Mismatch in destroy block pos: BlockPos{x=… │
-│ [09:18:30] [Server thread/INFO]: CicaSlice has made the advancement [A Terr… │
-│ [09:20:55] [Server thread/INFO]: CicaSlice lost connection: Disconnected     │
-│ [09:20:55] [Server thread/INFO]: CicaSlice left the game                     │
-│ [gamebus] {"v":1,"type":"player.leave","msg":"CicaSlice left the game","pla… │
-│ [09:21:55] [Server thread/INFO]: Server empty for 60 seconds, pausing        │
-│ [09:24:18] [Server thread/INFO]: /198.46.182.214:61896 lost connection: Int… │
-│ [10:58:54] [Server thread/INFO]: /198.46.182.214:61896 lost connection: Int… │
-│ [11:38:24] [Server thread/INFO]: storm_fan (/95.165.3.78:36582) lost connec… │
+│     at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoE… │
+│     at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEve… │
+│     at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(Singl… │
+│     at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorM… │
+│     at java.base/java.lang.Thread.run(Unknown Source)                        │
+│ [11:55:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [11:55:07] [RCON Client /172.30.0.1 #50/INFO]: Thread RCON Client /172.30.0… │
+│ [11:55:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [11:55:07] [RCON Client /172.30.0.1 #51/INFO]: Thread RCON Client /172.30.0… │
+│ [11:55:09] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [11:55:09] [RCON Client /172.30.0.1 #52/INFO]: Thread RCON Client /172.30.0… │
+│ [18:00:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [18:00:07] [RCON Client /172.30.0.1 #53/INFO]: Thread RCON Client /172.30.0… │
+│ [18:00:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [18:00:07] [RCON Client /172.30.0.1 #54/INFO]: Thread RCON Client /172.30.0… │
+│ [18:00:09] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [18:00:09] [RCON Client /172.30.0.1 #55/INFO]: Thread RCON Client /172.30.0… │
+│ [19:10:27] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [19:10:27] [RCON Client /172.30.0.1 #56/INFO]: Thread RCON Client /172.30.0… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ > say hi█   enter: type it into mellow-aurora-7882's console · esc cancel    │
 └──────────────────────────────────────────────────────────────────────────────┘

@@ -44,6 +44,17 @@ type FlkInfo struct {
 	StateDir  string `json:"state_dir"`
 	Source    string `json:"source"`
 	Reference string `json:"reference"`
+	// Kernel is the guest kernel machines boot from now on (flk 0.7.0);
+	// nil from an older flk.
+	Kernel *Kernel `json:"kernel"`
+}
+
+// Kernel is a guest kernel: the host's (with Path), or the one a machine
+// last booted or a release was made with (flk 0.7.0).
+type Kernel struct {
+	Path    string `json:"path"`
+	Version string `json:"version"` // "6.18.56+"
+	SHA256  string `json:"sha256"`
 }
 
 type Host struct {
@@ -105,6 +116,20 @@ type Release struct {
 	// Warnings are what flk saw in the release's image that would go wrong
 	// only once it runs (flk 8947c87); nil from an older flk.
 	Warnings []ImageWarning `json:"warnings"`
+	// Kernel is the guest kernel at the deploy (flk 0.7.0); nil on older
+	// releases.
+	Kernel *Kernel `json:"kernel"`
+	// Origin is where another host sent the release from (flk 0.8.0); nil
+	// for one built here.
+	Origin *Origin `json:"origin"`
+}
+
+// Origin is the host and directory a release was sent from.
+type Origin struct {
+	Host   string `json:"host"`
+	Path   string `json:"path"`
+	Commit string `json:"commit"`
+	Dirty  bool   `json:"dirty"`
 }
 
 // ImageWarning is one of flk's findings about an image, with its fix.
@@ -146,6 +171,63 @@ type Machine struct {
 	// /etc/hosts line ([flk] internal_hosts, flk 0227eac): [] when off,
 	// nil from an older flk.
 	InternalNames []string `json:"internal_names"`
+	// RootDiskMB is the size of / (flk 7545806): nil from an older flk, or
+	// when the disk file is missing.
+	RootDiskMB *int `json:"root_disk_mb"`
+	// Checks are the [checks.NAME] results since this boot (flk 0.6.0);
+	// nil from an older flk.
+	Checks map[string]CheckResult `json:"checks"`
+	// Kernel is what its latest boot ran (flk 0.7.0); nil before flk
+	// recorded it.
+	Kernel *Kernel `json:"kernel"`
+}
+
+// CheckResult is a machine's last result for one check. OK is nil when it
+// hasn't run since this boot (or the machine is stopped); Interval is
+// seconds, nil for a check only deploys run.
+type CheckResult struct {
+	Type     string   `json:"type"` // tcp, http, log, exec, udp, disk
+	Interval *float64 `json:"interval"`
+	OK       *bool    `json:"ok"`
+	At       string   `json:"at"`
+	Since    string   `json:"since"` // when it began passing or failing
+	Detail   string   `json:"detail"`
+}
+
+// Failing reports a check whose last run failed.
+func (c CheckResult) Failing() bool { return c.OK != nil && !*c.OK }
+
+// CheckRun is a row of `flk check --json` (flk 0.6.0): a check just run.
+// A host check's row (flk check --host, flk 0.7.0) has no App or Machine,
+// Type "host", Name the doctor check's id and Status pass, warn or fail.
+// flk check exits 2 when one fails: that isn't the command breaking.
+type CheckRun struct {
+	App      string   `json:"app"`
+	Machine  string   `json:"machine"`
+	Name     string   `json:"name"`
+	Type     string   `json:"type"`
+	What     string   `json:"what"` // "disk /data under 90%"
+	Interval *float64 `json:"interval"`
+	OK       *bool    `json:"ok"`
+	Status   string   `json:"status"`
+	At       string   `json:"at"`
+	Since    string   `json:"since"`
+	Detail   string   `json:"detail"`
+	Changed  string   `json:"changed"` // failed, recovered, passed; "" when it's as before
+	Skipped  string   `json:"skipped"` // why it wasn't run ("the machine is stopped")
+}
+
+// SSHMount is a directory of a running machine mounted on the host with
+// sshfs (flk 0.5.0): a row of `flk ssh mounts --json`, and of status's
+// ssh_mounts. State is ok, "machine stopped" or "machine gone".
+type SSHMount struct {
+	App      string `json:"app"`
+	Machine  string `json:"machine"`
+	User     string `json:"user"`
+	Path     string `json:"path"` // in the machine
+	Dir      string `json:"dir"`  // on the host
+	ReadOnly bool   `json:"read_only"`
+	State    string `json:"state"`
 }
 
 // Restart is a machine's restart policy ([[restart]] in flk.toml).
@@ -194,6 +276,9 @@ type Volume struct {
 	AttachedMachine string `json:"attached_machine"`
 	CreatedAt       string `json:"created_at"`
 	RestoredFrom    string `json:"restored_from"` // the backup file it was made from (restore --as)
+	// RestoredFromApp is the other app whose backup that was (restore
+	// --from-app, flk after 0.8.0); "" for its own.
+	RestoredFromApp string `json:"restored_from_app"`
 	// OwnerFromImage: its root takes the owner of the mount point in the
 	// image when a machine first uses it (flk a6c6975, G14).
 	OwnerFromImage bool `json:"owner_from_image"`
@@ -245,12 +330,56 @@ type Doctor struct {
 	OK       bool          `json:"ok"`
 	Checks   []DoctorCheck `json:"checks"`
 	Services []Service     `json:"services"`
+	// Kernel (flk 0.7.0), Memory and Setup (after 0.8.0) are nil from an
+	// older flk; Setup also before the first setup-host.sh that records.
+	Kernel *Kernel      `json:"kernel"`
+	Memory *HostMemory  `json:"memory"`
+	Setup  *SetupRecord `json:"setup"`
 }
 
+// DoctorCheck is one host check. ID stays the same while Label changes
+// with what the check found (flk 0.7.0; "" from an older flk): tell
+// checks apart by it. NeedsRoot: its fix is root's (an admin's, for a
+// user without sudo).
 type DoctorCheck struct {
-	Label  string `json:"label"`
-	Status string `json:"status"` // pass, warn, fail
-	Hint   string `json:"hint"`
+	ID        string `json:"id"` // bridge, boot_service, disk:/data, …
+	Label     string `json:"label"`
+	Status    string `json:"status"` // pass, warn, fail
+	Hint      string `json:"hint"`
+	NeedsRoot bool   `json:"needs_root"`
+}
+
+// Key identifies a check across reports: its id, or its label on a flk
+// without ids.
+func (c DoctorCheck) Key() string {
+	if c.ID != "" {
+		return c.ID
+	}
+	return c.Label
+}
+
+// HostMemory is the host's memory: MachinesMB is what every machine is
+// set to use, RunningMB what the running ones are.
+type HostMemory struct {
+	TotalMB     int `json:"total_mb"`
+	AvailableMB int `json:"available_mb"`
+	MachinesMB  int `json:"machines_mb"`
+	RunningMB   int `json:"running_mb"`
+}
+
+// SetupRecord is what root's setup-host.sh found when it checked its own
+// work (/etc/flk/setup.json): who it set flk up for, when, and a result
+// per part (ufw, firewalld, docker, sudoers).
+type SetupRecord struct {
+	User    string                `json:"user"`
+	At      string                `json:"at"`
+	Version string                `json:"version"`
+	Checks  map[string]SetupCheck `json:"checks"`
+}
+
+type SetupCheck struct {
+	Status string `json:"status"` // pass, warn, fail, skip
+	Detail string `json:"detail"`
 }
 
 // PortsList is `flk ports list --json`.
@@ -271,6 +400,9 @@ type Status struct {
 		ConfigPath string   `json:"config_path"`
 	} `json:"app"`
 	Machines []Machine `json:"machines"`
+	// SSHMounts are this app's mounted directories (flk 0.5.0); nil from an
+	// older flk.
+	SSHMounts []SSHMount `json:"ssh_mounts"`
 }
 
 // Secret is a row of `flk -a APP secrets list --json` (never the value).
@@ -313,16 +445,24 @@ type MachineConfig struct {
 	HugePages    string            `json:"huge_pages"`
 	// InternalHosts is [flk] internal_hosts (flk ad960ec); nil from an older flk.
 	InternalHosts *bool `json:"internal_hosts"`
+	// LogMaxMB is [flk] log_max_mb (flk 0.6.0): nil for the host's limit.
+	LogMaxMB *float64 `json:"log_max_mb"`
 }
 
-// Check is a health check a machine must pass on deploy (flk 1d428f4).
+// Check is a health check a machine must pass on deploy (flk 1d428f4),
+// and again while it runs when it has an interval (flk 0.6.0).
 type Check struct {
 	Name        string `json:"name"`
-	Type        string `json:"type"` // tcp, http, log
+	Type        string `json:"type"` // tcp, http, log, exec, udp, disk
 	GracePeriod int    `json:"grace_period"`
 	Port        int    `json:"port"`
-	Path        string `json:"path"`
+	Path        string `json:"path"`  // http: what to GET; disk: the directory
 	Match       string `json:"match"` // log: the line to wait for
+	// Interval is seconds between tries while the machine runs; nil for a
+	// check only deploys run.
+	Interval   *float64 `json:"interval"`
+	Command    any      `json:"command"`     // exec: a line, or its words
+	MaxPercent int      `json:"max_percent"` // disk: fails this full
 }
 
 // ConfigShow is `flk config show`: what flk understood of the app's config.
@@ -333,6 +473,10 @@ type ConfigShow struct {
 	// ImageWarnings are the current release's (flk 8947c87): empty when
 	// there are none, nil before a deploy or from an older flk.
 	ImageWarnings []ImageWarning `json:"image_warnings"`
+	// Preflight and BeforeRoll are [deploy]'s host commands: before the
+	// build, and after it just before the first machine (flk after 0.8.0).
+	Preflight  any `json:"preflight"`
+	BeforeRoll any `json:"before_roll"`
 }
 
 // Help is `flk help --all --json`: the command table.
@@ -344,6 +488,19 @@ type Help struct {
 	ExitCodes     map[string]string `json:"exit_codes"`
 	Commands      []Command         `json:"commands"`
 	Topics        map[string]string `json:"topics"`
+	// ConfigKeys are the flk.toml keys this flk reads; nil from an older one.
+	ConfigKeys []ConfigKey `json:"config_keys"`
+}
+
+// ConfigKey is one flk.toml key: Key is its whole path
+// ("checks.NAME.interval"), Type flk's word for the value.
+type ConfigKey struct {
+	Key     string `json:"key"`
+	Table   string `json:"table"`
+	Name    string `json:"name"`
+	Type    string `json:"type"`
+	Default any    `json:"default"`
+	Doc     string `json:"doc"`
 }
 
 type Command struct {
@@ -490,6 +647,10 @@ type Backup struct {
 	ForRelease int    `json:"for_release"`
 	// copies elsewhere (flk a04fcc6): one per destination, latest attempt
 	Copies []BackupCopy `json:"copies"`
+	// CheckedAt is when a later `volumes backup --if-changed` found nothing
+	// new since this backup (flk after 0.8.0): it is current as of then.
+	CheckedAt     string `json:"checked_at"`
+	CheckedDetail string `json:"checked_detail"`
 }
 
 // BackupCopy is a backup's copy at one destination (backup_copy_to or
@@ -507,7 +668,9 @@ type BackupCopy struct {
 
 // Event is a line of `flk events --json` (flk c0a98f4, G7): something
 // that happened to an app or machine. Machine is "" for app events
-// (deploy.*, backup.copied); Release and Detail when there's one.
+// (deploy.*, backup.copied); Release and Detail when there's one. A host
+// event (host.problem, host.recovered; flk 0.7.0) has no App either, and
+// its Detail is "ID: STATUS: label -> fix".
 type Event struct {
 	At      string `json:"at"` // UTC, milliseconds
 	App     string `json:"app"`
@@ -516,7 +679,14 @@ type Event struct {
 	Release int    `json:"release"`
 	Detail  string `json:"detail"`
 	Log     string `json:"log"` // deploy.failed: the build's log file (flk R1)
+	// Reason is why a machine stopped or started (stop, deploy, backup,
+	// host, policy, …; flk after 0.8.0), Kernel what a boot ran (flk 0.7.0).
+	Reason string `json:"reason"`
+	Kernel string `json:"kernel"`
 }
+
+// Host reports an event about the host itself, not an app.
+func (e Event) Host() bool { return e.App == "" && strings.HasPrefix(e.Type, "host.") }
 
 // FileEntry is a row of `flk files ls VOL:PATH --json` (flk ef6f865).
 type FileEntry struct {

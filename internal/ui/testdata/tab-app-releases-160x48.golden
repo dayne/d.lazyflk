@@ -1,31 +1,32 @@
-┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.111) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416                   │ $ flk -a minecraft-flk releases --json                                                                              │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.7: udp/15637              │ v10  2026-10-17 20:46Z  Dockerfile  current                                                                         │
-│ ▾ minecraft-flk  1/1 ●                 │      on mellow-aurora-7882                                                                                          │
-│   ● mellow-aurora-7882                 │      backed up first: world (before_deploy)                                                                         │
-│   ▢ world 40GB (external)              │ v9   2026-10-13 08:31Z  Dockerfile  kept                                                                            │
-│   ⇄ 10.47.11.3: tcp/25565 udp/19132    │ v8   2026-10-12 07:08Z  Dockerfile  kept                                                                            │
-│ ▾ mqtt-flk  1/1 ●                      │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
-│   ● hidden-comet-2020                  │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
-│   ▢ mqttdata 1GB                       │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
-│   ⇄ 10.47.11.3: tcp/1883               │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
-│ ▾ vintagestory-flk  1/1 ●              │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
-│   ● frosty-river-2714                  │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
-│   ▢ vsdata 40GB (external)             │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
-│ ▸ ncm  stopped                         │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
-│ ▸ opencode-sandbox  stopped            │                                                                                                                     │
-│ ▸ valheim-flk  stopped                 │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ Host                                   │                                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ v13  2026-11-21 04:56Z  Dockerfile  current                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │      build log: /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log                                      │
+│   ● mellow-aurora-7882                 │      on mellow-aurora-7882                                                                                          │
+│   ▢ world 40GB (external)              │      backed up first: world (before_deploy)                                                                         │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ v12  2026-11-20 17:50Z  Dockerfile  kept                                                                            │
+│ ▾ mqtt-flk  1/1 ●                      │      backed up first: world (before_deploy)                                                                         │
+│   ● hidden-comet-2020                  │ v11  2026-11-20 17:23Z  Dockerfile  kept                                                                            │
+│   ▢ mqttdata 1GB                       │      backed up first: world (before_deploy)                                                                         │
+│   ⇄ 10.47.11.3: tcp/1883               │ v10  2026-10-17 20:46Z  Dockerfile  pruned                                                                          │
+│ ▾ vintagestory-flk  1/1 ●              │      backed up first: world (before_deploy)                                                                         │
+│   ● frosty-river-2714                  │ v9   2026-10-13 08:31Z  Dockerfile  pruned                                                                          │
+│   ▢ vsdata 40GB (external)             │ v8   2026-10-12 07:08Z  Dockerfile  pruned                                                                          │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
+│ ▸ gate-flk  stopped                    │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
+│ ▸ ncm  stopped                         │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
+│ ▸ opencode-sandbox  stopped            │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
+│ ▸ valheim-flk  stopped                 │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
+│                                        │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
+│ Host                                   │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
 │   health ✔                             │                                                                                                                     │
-│                                        │                                                                                                                     │
+│                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  11 images                    │                                                                                                                     │
+│ ▸ Podman  36 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -40,9 +41,8 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 3 apps stopped: ncm, opencode-sandbox, valheim-flk                                                                               │
+│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

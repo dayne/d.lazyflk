@@ -123,7 +123,7 @@ func TestPaletteNotHere(t *testing.T) {
 	}
 	press(ro, "ctrl+u")
 	typeText(ro, "version")
-	press(ro, "enter")
+	press(ro, "enter", "enter") // its form (--json), then run
 	if ro.shown == nil {
 		t.Error("read-only can still look")
 	}
@@ -202,7 +202,8 @@ func TestSendLine(t *testing.T) {
 func TestGuides(t *testing.T) {
 	m := demoModel(t, 80, 24)
 	press(m, "H")
-	if got := m.topics(); strings.Join(got, " ") != "cheatsheet install first-app operate troubleshoot uninstall bugs dockerfile host" {
+	// the order lazyflk knows first, then whatever else this flk has
+	if got := m.topics(); !strings.HasPrefix(strings.Join(got, " "), "cheatsheet install first-app operate troubleshoot uninstall ") || len(got) < 10 {
 		t.Errorf("topics %v", got)
 	}
 	press(m, "down", "down", "down", "enter") // operate

@@ -1,0 +1,69 @@
+package flk
+
+import "fmt"
+
+// Feature is something flk added after lazyflk's first version: a command
+// (by path) or one of its options. lazyflk offers it only where this
+// flk's own table (help --all --json) lists it, and otherwise says which
+// flk brings it. Since is from flk's CHANGELOG.md.
+type Feature struct {
+	Path   []string
+	Option string // its long switch, or "" for the command itself
+	Since  string // the flk version it came with; "" while it is unreleased
+}
+
+const (
+	FeatExtend         = "machine extend"
+	FeatSSHMount       = "ssh mount"
+	FeatCheck          = "check"
+	FeatBootLog        = "logs --boot"
+	FeatHostCheck      = "check --host"
+	FeatRestoreFromApp = "volumes restore --from-app"
+	FeatBackupIfNew    = "volumes backup --if-changed"
+	FeatNoBeforeRoll   = "deploy --no-before-roll"
+)
+
+var features = map[string]Feature{
+	FeatExtend:         {Path: []string{"machine", "extend"}, Since: "0.4.0"},
+	FeatSSHMount:       {Path: []string{"ssh", "mount"}, Since: "0.5.0"},
+	FeatCheck:          {Path: []string{"check"}, Since: "0.6.0"},
+	FeatBootLog:        {Path: []string{"logs"}, Option: "--boot", Since: "0.6.0"},
+	FeatHostCheck:      {Path: []string{"check"}, Option: "--host", Since: "0.7.0"},
+	FeatRestoreFromApp: {Path: []string{"volumes", "restore"}, Option: "--from-app"},
+	FeatBackupIfNew:    {Path: []string{"volumes", "backup"}, Option: "--if-changed"},
+	FeatNoBeforeRoll:   {Path: []string{"deploy"}, Option: "--no-before-roll"},
+}
+
+// lastRelease is the newest flk release when the features above were
+// listed: one without a Since came after it.
+const lastRelease = "0.8.0"
+
+// Has reports whether this flk has a feature (one of the Feat names).
+func (h Help) Has(name string) bool {
+	f, ok := features[name]
+	if !ok {
+		return false
+	}
+	if f.Option == "" {
+		return h.HasCommand(f.Path...)
+	}
+	return h.HasOption(f.Path, f.Option)
+}
+
+// Needs is "" when this flk has the feature, and otherwise the reason to
+// show where lazyflk would have offered it: "needs flk 0.6.0 or later
+// (this is 0.4.0)".
+func (h Help) Needs(name string) string {
+	if h.Has(name) {
+		return ""
+	}
+	f := features[name]
+	need := "needs a flk newer than " + lastRelease
+	if f.Since != "" {
+		need = "needs flk " + f.Since + " or later"
+	}
+	if h.Version == "" {
+		return need
+	}
+	return fmt.Sprintf("%s (this is %s)", need, h.Version)
+}
