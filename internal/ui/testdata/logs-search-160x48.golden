@@ -1,23 +1,5 @@
-┌ Logs ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────────────────────────────────────────────────────────────────── paused · /RCON 10/10 ┐
+┌ Logs ─ minecraft-flk / mellow-aurora-7882 ─────────────────────────────────────────────────────────────────────────────────────────────── paused · /RCON 8/8 ┐
 │ $ flk -a minecraft-flk logs -i 225d58f615e7e6 -n 1000 -f                                                                                                     │
-│ [21:02:50] [Server thread/INFO]: Loading 25 persistent chunks...                                                                                             │
-│ [21:02:51] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:51] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:51] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:52] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:52] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:53] [Server thread/INFO]: Preparing spawn area: 28%                                                                                                   │
-│ [21:02:54] [Server thread/INFO]: Preparing spawn area: 80%                                                                                                   │
-│ [21:02:54] [Server thread/INFO]: Time elapsed: 3151 ms                                                                                                       │
-│ [21:02:54] [Server thread/INFO]: Done (4.738s)! For help, type "help"                                                                                        │
-│ [gamebus] {"v":1,"type":"server.online","msg":"server is online"}                                                                                            │
-│ [21:02:54] [Server thread/INFO]: Starting remote control listener                                                                                            │
-│ [21:02:54] [Server thread/INFO]: Thread RCON Listener started                                                                                                │
-│ [21:02:54] [Server thread/INFO]: RCON running on 0.0.0.0:25576                                                                                               │
-│ [21:02:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world2-201803]'/minecraft:overworld                                                    │
-│ [21:02:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world2-201803]'/minecraft:the_end                                                      │
-│ [21:02:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world2-201803]'/minecraft:the_nether                                                   │
-│ [21:02:54] [Server thread/INFO]: Took 34ms to boot Floodgate                                                                                                 │
 │ [21:02:55] [Server thread/INFO]: ******************************************                                                                                  │
 │ [21:02:55] [Server thread/INFO]:                                                                                                                             │
 │ [21:02:55] [Server thread/INFO]: Loading Geyser version 2.12.1-b1318 (git-master-dad26db)                                                                    │
@@ -39,7 +21,25 @@
 │ [21:03:34] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                                                                   │
 │ [21:03:34] [RCON Client /172.30.0.1 #5/INFO]: Thread RCON Client /172.30.0.1 shutting down                                                                   │
 │ [21:04:00] [Server thread/INFO]: Server empty for 60 seconds, pausing                                                                                        │
-│ [21:27:18] [Server thread/INFO]: /198.46.182.214:61450 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: P… │
+│ [21:27:18] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Pack… │
+│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101                                                          │
+│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101                                                          │
+│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101                                                          │
+│ [21:34:18] [NetherNet Built-in Signaling-4-2/INFO]: Player connected with username player1 (2225)                                                            │
+│ [21:34:18] [localSession-7-1/INFO]: player1 (logged in as: player1) has connected to the Java server                                                         │
+│ [21:34:19] [pool-4-thread-1/INFO]: Floodgate player who is logged in as player1 00000000-0000-0000-0000-000000000000 joined                                  │
+│ [21:34:20] [WebSocketConnectReadThread-167/INFO]: Got disconnected from the skin uploader: failed to find the given code in combination with the verify code │
+│ [21:34:21] [Server thread/INFO]: player1[/203.0.113.1:0] logged in with entity id 268 at (299889.53, 0.0, 299771.47)                                         │
+│ [21:34:21] [Server thread/INFO]: Floodgate player logged in as player1 joined (UUID: 00000000-0000-0000-0000-000000000000)                                   │
+│ [21:34:21] [Server thread/INFO]: System chat: player1 joined the game                                                                                        │
+│ [gamebus] {"v":1,"type":"player.join","msg":"player1 joined the game","player":"player1","edition":"bedrock"}                                                │
+│ [21:34:25] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2002ms or 40 ticks behind                                                  │
+│ [21:34:31] [Geyser Fabric connection thread-6-2/INFO]: Floodgate player logged in as player1 disconnected                                                    │
+│ [21:34:31] [NetherNet Built-in Signaling-4-2/INFO]: player1 has disconnected from the Java server because of §rBedrock client disconnected                   │
+│ [21:34:31] [Server thread/INFO]: player1 lost connection: Disconnected                                                                                       │
+│ [21:34:31] [Server thread/INFO]: System chat: player1 left the game                                                                                          │
+│ [gamebus] {"v":1,"type":"player.leave","msg":"player1 left the game","player":"player1","reason":"Disconnected","edition":"bedrock"}                         │
+│ [21:35:31] [Server thread/INFO]: Server empty for 60 seconds, pausing                                                                                        │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
 │                                                                                                                                                              │

@@ -8,10 +8,11 @@ lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 Everything below this section is done or is history, unless it is
 listed here.
 
-- [ ] `fixtures/logs-minecraft-flk.txt` is the real server log: player
-  names and client addresses. Before the repo is public (main is on
-  GitHub since 2026-12-05), capture it from a test app or have
-  capture.sh mask them.
+- [x] `fixtures/logs-minecraft-flk.txt` is the real server log:
+  capture.sh masks it since 2026-12-05 (`mask_log`: player names, chat,
+  commands, UUIDs, outside addresses). Names are learned from the lines
+  that introduce a player, so read the diff after a recapture. The
+  commits before this one still have the unmasked captures.
 - [ ] flk.toml keys from `flk help --all --json` (`config_keys`): could
   drive hints in a config view. An idea, not designed.
 - [ ] Maybe: `/` filters the tree, if a host outgrows folding.
