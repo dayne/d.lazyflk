@@ -4,18 +4,18 @@
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk logs -n 200 --no-tail    │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │ [11:55:07] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ ncm  stopped             │ [11:55:07] [RCON Client /172.30.0.1 #51/INFO]:… │
-│ ▸ opencode-sandbox  stopp… │ [11:55:09] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ valheim-flk  stopped     │ [11:55:09] [RCON Client /172.30.0.1 #52/INFO]:… │
-│                            │ [18:00:07] [RCON Listener #1/INFO]: Thread RCO… │
-│ Host                       │ [18:00:07] [RCON Client /172.30.0.1 #53/INFO]:… │
-│   health ✔                 │ [18:00:07] [RCON Listener #1/INFO]: Thread RCO… │
-│                            │ [18:00:07] [RCON Client /172.30.0.1 #54/INFO]:… │
-│ ▸ Storage  fullest 67%     │ [18:00:09] [RCON Listener #1/INFO]: Thread RCO… │
-│                            │ [18:00:09] [RCON Client /172.30.0.1 #55/INFO]:… │
-│ ▸ Podman  36 images        │ [19:10:27] [RCON Listener #1/INFO]: Thread RCO… │
-│                            │ [19:10:27] [RCON Client /172.30.0.1 #56/INFO]:… │
+│ ▸ gate-flk  stopped        │ [21:03:00] [Server thread/INFO]: Built-in sign… │
+│ ▸ ncm  stopped             │ [21:03:00] [Server thread/INFO]: Done (5.357s)… │
+│ ▸ opencode-sandbox  stopp… │ [21:03:00] [Server thread/WARN]: Can't keep up… │
+│ ▸ valheim-flk  stopped     │ [21:03:00] [RCON Client /172.30.0.1 #2/INFO]: … │
+│                            │ [21:03:31] [RCON Listener #1/INFO]: Thread RCO… │
+│ Host                       │ [21:03:31] [RCON Client /172.30.0.1 #3/INFO]: … │
+│   health ✔                 │ [21:03:32] [RCON Listener #1/INFO]: Thread RCO… │
+│                            │ [21:03:32] [RCON Client /172.30.0.1 #4/INFO]: … │
+│ ▸ Storage  fullest 67%     │ [21:03:34] [RCON Listener #1/INFO]: Thread RCO… │
+│                            │ [21:03:34] [RCON Client /172.30.0.1 #5/INFO]: … │
+│ ▸ Podman  36 images        │ [21:04:00] [Server thread/INFO]: Server empty … │
+│                            │ [21:27:18] [Server thread/INFO]: /198.46.182.2… │
 │ ▸ Services  4 running      │ l: follow, search, wrap (full screen)           │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │

@@ -4,24 +4,24 @@
 │   ● polar-river-2416 ✔                 │ id        225d58f615e7e6                                                                                            │
 │   ▢ endata 10GB (external)             │ name      mellow-aurora-7882                                                                                        │
 │   ⇄ 10.47.11.3: udp/15637              │ state     ● started                                                                                                 │
-│ ▾ minecraft-flk  1/1 ●                 │ release   v13                                                                                                       │
-│   ● mellow-aurora-7882                 │ ip        172.30.0.10:25565                                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │ release   v14                                                                                                       │
+│   ● mellow-aurora-7882 ✔               │ ip        172.30.0.10:25565                                                                                         │
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
-│ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.56+ · the host has 6.18.62+ now: it boots that at its next start                                     │
+│ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
 │   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    10822MB used of 11264MB                                                                                   │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        3d 13h                                                                                                    │
-│ ▾ vintagestory-flk  1/1 ●              │ pid       2941473 (firecracker)                                                                                     │
+│   ▢ mqttdata 1GB                       │ memory    9477MB used of 11264MB                                                                                    │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        27m                                                                                                       │
+│ ▾ vintagestory-flk  1/1 ●              │ pid       3579216 (firecracker)                                                                                     │
 │   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ vsdata 40GB (external)             │ checks    – port   not run since this boot · tcp · at deploys and check now (C)                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           – ready  not run since this boot · log · at deploys and check now (C)                                     │
-│ ▸ gate-flk  stopped                    │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
+│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 0s · tcp · every 5m, last 0s ago                                                   │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 0s · disk · every 1h, last 0s ago                                                  │
+│ ▸ gate-flk  stopped                    │           ✔ port     passing for 0s · tcp · every 5m, last 0s ago                                                   │
 │ ▸ ncm  stopped                      ┌ stop ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────────────┐                                     │
 │ ▸ opencode-sandbox  stopped         │ $ flk -a minecraft-flk machine stop 225d58f615e7e6                               │                                     │
-│ ▸ valheim-flk  stopped              │                                                                                  │r-machine names                      │
+│ ▸ valheim-flk  stopped              │                                                                                  │                                     │
 │                                     │ 225d58f615e7e6 [mellow-aurora-7882] stops (SIGTERM to the app, killed after its  │                                     │
-│ Host                                │ kill_timeout).                                                                   │                                     │
+│ Host                                │ kill_timeout).                                                                   │r-machine names                      │
 │   health ✔                          │                                                                                  │                                     │
 │                                     │ Run it?                                                                          │                                     │
 │ ▸ Storage  fullest 67%              ├──────────────────────────────────────────────────────────────────────────────────┤                                     │

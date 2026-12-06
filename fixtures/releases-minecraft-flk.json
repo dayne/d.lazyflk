@@ -135,9 +135,9 @@
       }
     ],
     "current": false,
-    "image": true,
+    "image": false,
     "machines": 0,
-    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v11.log"
+    "build_log": null
   },
   {
     "version": 12,
@@ -178,9 +178,35 @@
         "file": "world-20261121T045631Z.ext4"
       }
     ],
+    "current": false,
+    "image": true,
+    "machines": 0,
+    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log"
+  },
+  {
+    "version": 14,
+    "tag": "flk.local/minecraft-flk:v14",
+    "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v14.ext4",
+    "source": "Dockerfile",
+    "created_at": "2026-12-06T05:22:49Z",
+    "warnings": [
+
+    ],
+    "kernel": {
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    },
+    "backups": [
+      {
+        "machine": "225d58f615e7e6",
+        "volume": "world",
+        "volume_id": "vol_28392490d0d4d4c7",
+        "file": "world-20261206T052255Z.ext4"
+      }
+    ],
     "current": true,
     "image": true,
     "machines": 1,
-    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log"
+    "build_log": "/home/dayne/.local/share/flk/apps/minecraft-flk/builds/v14.log"
   }
 ]

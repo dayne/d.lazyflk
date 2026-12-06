@@ -8,15 +8,15 @@
 │ ▸ ncm  stopped             │                                                 │
 │ ▸ opencode-sandbox  stopp… │ checks    ready: log line "Run /geyser help for │
 │ ▸ valheim-flk  stopped     │           help" within 300s                     │
-│                            │           port: tcp :25565 within 300s          │
-│ Host                       │ internal  off: [flk] internal_hosts = true for  │
-│   health ✔                 │           APP.internal names                    │
-│                            │                                                 │
-│ ▸ Storage  fullest 67%     │ {                                               │
-│                            │   "file": "/home/dayne/minecraft.flk/flk.toml", │
-│ ▸ Podman  36 images        │   "parsed": {                                   │
-│                            │     "app": "minecraft-flk",                     │
-│ ▸ Services  4 running      │ … 204 more (pgdn)                               │
+│                            │           port: tcp :25565 within 300s, then    │
+│ Host                       │             every 5m                            │
+│   health ✔                 │           bedrock: tcp :19132 within 300s, then │
+│                            │             every 5m                            │
+│ ▸ Storage  fullest 67%     │           disk: disk /server under 85% within   │
+│                            │             300s, then every 1h                 │
+│ ▸ Podman  36 images        │ internal  off: [flk] internal_hosts = true for  │
+│                            │           APP.internal names                    │
+│ ▸ Services  4 running      │ … 243 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

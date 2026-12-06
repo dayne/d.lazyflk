@@ -60,7 +60,7 @@
         "active": "active",
         "sub": "waiting",
         "result": "success",
-        "since": "2026-12-06T04:57:04Z"
+        "since": "2026-12-06T06:29:04Z"
       },
       {
         "unit": "flk-check.service",
@@ -69,7 +69,7 @@
         "active": "inactive",
         "sub": "dead",
         "result": "success",
-        "since": "2026-12-06T04:57:04Z"
+        "since": "2026-12-06T06:29:04Z"
       }
     ]
   },
@@ -230,7 +230,7 @@
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-06T04:56:04Z",
+              "at": "2026-12-06T06:26:02Z",
               "since": "2026-12-04T21:30:02Z",
               "detail": null
             },
@@ -238,7 +238,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-06T04:31:04Z",
+              "at": "2026-12-06T05:31:04Z",
               "since": "2026-12-04T21:30:02Z",
               "detail": null
             }
@@ -443,11 +443,11 @@
       "home": "/home/dayne/.local/share/flk/apps/minecraft-flk",
       "config_path": "/home/dayne/minecraft.flk/flk.toml",
       "release": {
-        "version": 13,
-        "tag": "flk.local/minecraft-flk:v13",
-        "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v13.ext4",
+        "version": 14,
+        "tag": "flk.local/minecraft-flk:v14",
+        "path": "/home/dayne/.local/share/flk/apps/minecraft-flk/images/v14.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-11-21T04:56:24Z",
+        "created_at": "2026-12-06T05:22:49Z",
         "config": {
           "cpus": 4,
           "memory_mb": 11264,
@@ -504,25 +504,47 @@
               "name": "port",
               "type": "tcp",
               "grace_period": 300,
+              "interval": 300,
               "port": 25565
+            },
+            {
+              "name": "bedrock",
+              "type": "tcp",
+              "grace_period": 300,
+              "interval": 300,
+              "port": 19132
+            },
+            {
+              "name": "disk",
+              "type": "disk",
+              "grace_period": 300,
+              "interval": 3600,
+              "path": "/server",
+              "max_percent": 85,
+              "timeout": 10
             }
           ],
           "huge_pages": null,
-          "internal_hosts": false
+          "internal_hosts": false,
+          "log_max_mb": null
         },
         "warnings": [
 
         ],
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+        },
         "backups": [
           {
             "machine": "225d58f615e7e6",
             "volume": "world",
             "volume_id": "vol_28392490d0d4d4c7",
-            "file": "world-20261121T045631Z.ext4"
+            "file": "world-20261206T052255Z.ext4"
           }
         ]
       },
-      "releases": 13,
+      "releases": 14,
       "scale": null,
       "machines": [
         {
@@ -530,13 +552,13 @@
           "name": "mellow-aurora-7882",
           "state": "started",
           "desired_state": "started",
-          "pid": 2941473,
+          "pid": 3579216,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 13,
+          "release": 14,
           "ip": "172.30.0.10",
           "cpus": 4,
           "memory_mb": 11264,
@@ -573,26 +595,42 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-06T06:03:28Z",
+              "since": "2026-12-06T06:03:28Z",
               "detail": null
             },
             "port": {
               "type": "tcp",
-              "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "interval": 300,
+              "ok": true,
+              "at": "2026-12-06T06:29:04Z",
+              "since": "2026-12-06T06:03:28Z",
+              "detail": null
+            },
+            "bedrock": {
+              "type": "tcp",
+              "interval": 300,
+              "ok": true,
+              "at": "2026-12-06T06:29:04Z",
+              "since": "2026-12-06T06:03:28Z",
+              "detail": null
+            },
+            "disk": {
+              "type": "disk",
+              "interval": 3600,
+              "ok": true,
+              "at": "2026-12-06T06:03:28Z",
+              "since": "2026-12-06T06:03:28Z",
               "detail": null
             }
           },
           "kernel": {
-            "version": "6.18.56+",
-            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+            "version": "6.18.62+",
+            "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
           "created_at": "2026-10-12T05:01:50Z",
-          "updated_at": "2026-12-02T15:23:14Z"
+          "updated_at": "2026-12-06T06:02:20Z"
         }
       ],
       "volumes": [
@@ -1311,7 +1349,7 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 2945588,
+          "pid": 261367,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -1364,11 +1402,11 @@
             }
           },
           "kernel": {
-            "version": "6.18.56+",
-            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+            "version": "6.18.62+",
+            "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-02T15:23:32Z"
+          "updated_at": "2026-12-06T05:25:24Z"
         }
       ],
       "volumes": [

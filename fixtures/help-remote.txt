@@ -60,6 +60,14 @@ At a terminal flk says where a command went (`flk: on nexus`, on stderr).
 Output, exit codes and `--json` are the peer's own. A command cut off here
 (Ctrl-C on `flk logs -f`, a closed connection) is stopped there too.
 
+**Your own ssh options.** `FLK_SSH` is the ssh command flk uses, split
+as a shell would: `FLK_SSH="ssh -o ControlMaster=auto -o
+ControlPersist=120 -o ControlPath=$XDG_RUNTIME_DIR/flk-ssh/%C"` makes
+many flk commands share one connection instead of logging in each time
+(a tool that follows logs and events, say). flk's own options come after
+yours; the directory sent before a deploy goes through the same command.
+Options for one host are better in `~/.ssh/config`.
+
 **When the other host goes away.** flk's ssh asks the peer every 15
 seconds whether it is still there. If the host loses power or its
 network, a command that only reads (`flk -H PEER logs -f`, `events -f`)
@@ -82,7 +90,10 @@ holds `flk.toml` to the peer, into `src/APP/` in its flk state dir
   pattern per line, as in `.gitignore`). Hooks run on the peer
   (`[deploy] preflight` and `before_roll`, `[flk.backup] verify` and
   `pre`/`post`), in that
-  copy, so they need the repo's scripts and settings. A gitignored
+  copy, so they need the repo's scripts and settings. Two run on this
+  host instead, around the deploy: `[deploy] local_before` and
+  `local_after` (`flk help --all`, Config), for what only this host can
+  do, such as telling a service here that a stop is planned. A gitignored
   `site.env` is sent; add it to `.flkignore` if it must not leave this
   host;
 - a file that is gone here is removed there; one that `.flkignore` names

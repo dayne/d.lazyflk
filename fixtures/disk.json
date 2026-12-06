@@ -1,8 +1,8 @@
 {
   "state_dir": {
     "path": "/home/dayne/.local/share/flk",
-    "bytes": 55694794752,
-    "apparent": 169110899904
+    "bytes": 55681208320,
+    "apparent": 169111342118
   },
   "apps": [
     {
@@ -20,16 +20,16 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 12210176,
-        "apparent": 12195636
+        "bytes": 12214272,
+        "apparent": 12198976
       },
       "external_volumes": {
         "bytes": 247115776,
         "apparent": 10737418240
       },
       "total": {
-        "bytes": 30815027200,
-        "apparent": 39858083636
+        "bytes": 30815031296,
+        "apparent": 39858086976
       }
     },
     {
@@ -66,7 +66,7 @@
         "apparent": 3001024512
       },
       "rootfs": {
-        "bytes": 398835712,
+        "bytes": 384778240,
         "apparent": 1008730112
       },
       "volumes": {
@@ -74,16 +74,16 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 7536640,
-        "apparent": 7528314
+        "bytes": 7651328,
+        "apparent": 7641015
       },
       "external_volumes": {
         "bytes": 22378315776,
         "apparent": 42949672960
       },
       "total": {
-        "bytes": 1575636992,
-        "apparent": 4017282938
+        "bytes": 1561694208,
+        "apparent": 4017395639
       }
     },
     {
@@ -101,16 +101,16 @@
         "apparent": 1073741824
       },
       "logs": {
-        "bytes": 5713920,
-        "apparent": 5708383
+        "bytes": 5787648,
+        "apparent": 5779289
       },
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
       },
       "total": {
-        "bytes": 278855680,
-        "apparent": 3386317407
+        "bytes": 278929408,
+        "apparent": 3386388313
       }
     },
     {
@@ -201,7 +201,7 @@
         "apparent": 4131389440
       },
       "rootfs": {
-        "bytes": 721539072,
+        "bytes": 721559552,
         "apparent": 1392508928
       },
       "volumes": {
@@ -209,16 +209,16 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 20361216,
-        "apparent": 20344115
+        "bytes": 20459520,
+        "apparent": 20443551
       },
       "external_volumes": {
         "bytes": 10238283776,
         "apparent": 42949672960
       },
       "total": {
-        "bytes": 2889818112,
-        "apparent": 5544242483
+        "bytes": 2889936896,
+        "apparent": 5544341919
       }
     }
   ],
@@ -228,7 +228,7 @@
       "apparent": 63003688960
     },
     "rootfs": {
-      "bytes": 17392619520,
+      "bytes": 17378582528,
       "apparent": 28712108032
     },
     "volumes": {
@@ -236,8 +236,8 @@
       "apparent": 77309411328
     },
     "logs": {
-      "bytes": 46653440,
-      "apparent": 46586075
+      "bytes": 46944256,
+      "apparent": 46872458
     },
     "external_volumes": {
       "bytes": 32945012736,
@@ -270,12 +270,12 @@
         }
       },
       "minecraft-flk": {
-        "bytes": 157477183488,
-        "apparent": 301482325000,
+        "bytes": 157571870720,
+        "apparent": 301571605524,
         "volumes": {
           "world": {
-            "bytes": 156642361344,
-            "apparent": 300647715687,
+            "bytes": 156647751680,
+            "apparent": 300647715930,
             "count": 7
           }
         }
@@ -325,18 +325,18 @@
         }
       },
       "vintagestory-flk": {
-        "bytes": 69369839616,
+        "bytes": 69747671040,
         "apparent": 300647715681,
         "volumes": {
           "vsdata": {
-            "bytes": 69369839616,
+            "bytes": 69747671040,
             "apparent": 300647715681,
             "count": 7
           }
         }
       }
     },
-    "bytes": 232851898368,
-    "apparent": 985455889190
+    "bytes": 233324417024,
+    "apparent": 985545169714
   }
 }

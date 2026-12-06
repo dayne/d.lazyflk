@@ -413,10 +413,34 @@ func (m *Model) shortcut(k string) tea.Cmd {
 	t, title, _ := m.target(n)
 	for _, a := range actions.For(t) {
 		if a.Label == label {
-			return m.choose(title, a)
+			cmd := m.choose(title, a)
+			if label == "deploy" { // its confirm names the app's local hooks
+				cmd = tea.Batch(cmd, m.want(m.configSource(t.App.Name)), m.want(m.helpSource()))
+			}
+			return cmd
 		}
 	}
 	return nil
+}
+
+// freshDeploy is the deploy action of the app a deploy form is open on,
+// as what's loaded by now makes it: the form may have opened before the
+// app's config was in, and the confirm names its local hooks.
+func (m *Model) freshDeploy(old actions.Action) actions.Action {
+	n, ok := m.selected()
+	if !ok || old.Label != "deploy" || n.kind < kindApp || n.kind > kindPorts {
+		return old
+	}
+	t, _, ok := m.target(node{kind: kindApp, app: n.app})
+	if !ok {
+		return old
+	}
+	for _, a := range actions.For(t) {
+		if a.Label == old.Label && a.Key == old.Key {
+			return a
+		}
+	}
+	return old
 }
 
 // openLogs follows the logs of the selected machine, or of every machine

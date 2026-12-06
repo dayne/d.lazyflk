@@ -63,6 +63,7 @@ func (m *Model) target(n node) (actions.Target, string, bool) {
 	case kindApp:
 		t.Kind = actions.App
 		t.Mounts = m.mounts(t.App.Name, "")
+		t.Hooks = m.localHooks(t.App.Name)
 		t.Releases = m.releases(t.App.Name)
 		t.Backups, t.BackupsErr = m.backups(t.App.Name)
 	case kindMachine:
@@ -136,7 +137,7 @@ func (m *Model) openMenu() tea.Cmd {
 		a := m.apps[n.app]
 		cmds := []tea.Cmd{m.want(m.helpSource())} // options this flk has (volumes create --owner)
 		if n.kind == kindApp {
-			cmds = append(cmds, m.want(m.releasesSource(a.Name)), m.want(m.mountsSource()))
+			cmds = append(cmds, m.want(m.releasesSource(a.Name)), m.want(m.mountsSource()), m.want(m.configSource(a.Name)))
 			if len(a.Volumes) > 0 { // roll back --with-volumes needs them
 				cmds = append(cmds, m.want(m.backupSource(a.Name)))
 			}
@@ -366,6 +367,7 @@ func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		}
 		m.form = nil
+		f.act = m.freshDeploy(f.act)
 		return m.confirmOrRun(f.title, f.act, f.act.Command(f.vals))
 	case "left", "right", "space":
 		if len(cur.Choices) > 0 {

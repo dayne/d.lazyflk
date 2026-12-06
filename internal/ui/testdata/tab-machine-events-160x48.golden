@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │                                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │                                                                                                                     │
-│   ● mellow-aurora-7882                 │                                                                                                                     │
+│   ● mellow-aurora-7882 ✔               │                                                                                                                     │
 │   ▢ world 40GB (external)              │                                                                                                                     │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │

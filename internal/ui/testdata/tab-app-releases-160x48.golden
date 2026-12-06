@@ -3,30 +3,30 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk -a minecraft-flk releases --json                                                                              │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ v13  2026-11-21 04:56Z  Dockerfile  current                                                                         │
-│ ▾ minecraft-flk  1/1 ●                 │      build log: /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log                                      │
-│   ● mellow-aurora-7882                 │      on mellow-aurora-7882                                                                                          │
-│   ▢ world 40GB (external)              │      backed up first: world (before_deploy)                                                                         │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │ v12  2026-11-20 17:50Z  Dockerfile  kept                                                                            │
-│ ▾ mqtt-flk  1/1 ●                      │      backed up first: world (before_deploy)                                                                         │
-│   ● hidden-comet-2020                  │ v11  2026-11-20 17:23Z  Dockerfile  kept                                                                            │
-│   ▢ mqttdata 1GB                       │      backed up first: world (before_deploy)                                                                         │
-│   ⇄ 10.47.11.3: tcp/1883               │ v10  2026-10-17 20:46Z  Dockerfile  pruned                                                                          │
-│ ▾ vintagestory-flk  1/1 ●              │      backed up first: world (before_deploy)                                                                         │
-│   ● frosty-river-2714                  │ v9   2026-10-13 08:31Z  Dockerfile  pruned                                                                          │
-│   ▢ vsdata 40GB (external)             │ v8   2026-10-12 07:08Z  Dockerfile  pruned                                                                          │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
-│ ▸ gate-flk  stopped                    │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
-│ ▸ ncm  stopped                         │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
-│ ▸ opencode-sandbox  stopped            │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
-│ ▸ valheim-flk  stopped                 │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
+│   ⇄ 10.47.11.3: udp/15637              │ v14  2026-12-06 05:22Z  Dockerfile  current                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │      build log: /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v14.log                                      │
+│   ● mellow-aurora-7882 ✔               │      kernel 6.18.62+                                                                                                │
+│   ▢ world 40GB (external)              │      on mellow-aurora-7882                                                                                          │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │      backed up first: world (before_deploy)                                                                         │
+│ ▾ mqtt-flk  1/1 ●                      │ v13  2026-11-21 04:56Z  Dockerfile  kept                                                                            │
+│   ● hidden-comet-2020                  │      backed up first: world (before_deploy)                                                                         │
+│   ▢ mqttdata 1GB                       │ v12  2026-11-20 17:50Z  Dockerfile  kept                                                                            │
+│   ⇄ 10.47.11.3: tcp/1883               │      backed up first: world (before_deploy)                                                                         │
+│ ▾ vintagestory-flk  1/1 ●              │ v11  2026-11-20 17:23Z  Dockerfile  pruned                                                                          │
+│   ● frosty-river-2714                  │      backed up first: world (before_deploy)                                                                         │
+│   ▢ vsdata 40GB (external)             │ v10  2026-10-17 20:46Z  Dockerfile  pruned                                                                          │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │      backed up first: world (before_deploy)                                                                         │
+│ ▸ gate-flk  stopped                    │ v9   2026-10-13 08:31Z  Dockerfile  pruned                                                                          │
+│ ▸ ncm  stopped                         │ v8   2026-10-12 07:08Z  Dockerfile  pruned                                                                          │
+│ ▸ opencode-sandbox  stopped            │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
+│ ▸ valheim-flk  stopped                 │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
+│                                        │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
+│ Host                                   │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
+│   health ✔                             │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
 │                                        │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
-│ Host                                   │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
-│   health ✔                             │                                                                                                                     │
-│                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  36 images                    │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

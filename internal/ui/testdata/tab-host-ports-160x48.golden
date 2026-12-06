@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ helper    installed                                                                                                 │
 │ ▾ minecraft-flk  1/1 ●                 │ host      10.47.11.3 · ports from 1024                                                                              │
-│   ● mellow-aurora-7882                 │                                                                                                                     │
+│   ● mellow-aurora-7882 ✔               │                                                                                                                     │
 │   ▢ world 40GB (external)              │ udp/15637 → 10.47.11.3:15637                                                                                        │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │   enshrouded-flk / polar-river-2416 172.30.0.16:15637                                                               │
 │ ▾ mqtt-flk  1/1 ●                      │ tcp/25565 → 10.47.11.3:25565                                                                                        │

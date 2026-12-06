@@ -435,7 +435,7 @@ func isRead(argv []string) bool {
 			return true
 		}
 	}
-	return strings.HasSuffix(line, " releases --json") || strings.HasSuffix(line, " volumes backups --json")
+	return strings.HasSuffix(line, " releases --json") || strings.HasSuffix(line, " config show --json") || strings.HasSuffix(line, " volumes backups --json")
 }
 
 // The host menu's settings form (flk config set): prefilled from host.toml,

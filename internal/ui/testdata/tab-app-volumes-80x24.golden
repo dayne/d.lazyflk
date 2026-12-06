@@ -11,9 +11,9 @@
 │                            │             external: outside flk's state dir   │
 │ Host                       │   attached  mellow-aurora-7882 (225d58f615e7e6) │
 │   health ✔                 │   created   2026-10-12 05:01Z                   │
-│                            │   backup    2026-12-05 11:00Z (checked clean    │
+│                            │   backup    2026-12-06 05:49Z (checked clean    │
 │ ▸ Storage  fullest 67%     │     (journal replayed), 7 kept)                 │
-│                            │             verified clean 2026-12-05 11:00Z    │
+│                            │             verified clean 2026-12-06 05:49Z    │
 │ ▸ Podman  36 images        │                                                 │
 │                            │ enter on a volume: back up, restore, extend     │
 │ ▸ Services  4 running      │                                                 │

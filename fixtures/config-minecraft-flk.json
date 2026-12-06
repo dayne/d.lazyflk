@@ -40,6 +40,7 @@
           }
         ],
         "verify": "bin/mc-verify-backup",
+        "changed": "bin/mc-changed",
         "before_deploy": true
       },
       "keep_releases": 3
@@ -53,7 +54,21 @@
       "port": {
         "type": "tcp",
         "port": 25565,
-        "grace_period": "5m"
+        "grace_period": "5m",
+        "interval": "5m"
+      },
+      "bedrock": {
+        "type": "tcp",
+        "port": 19132,
+        "grace_period": "5m",
+        "interval": "5m"
+      },
+      "disk": {
+        "type": "disk",
+        "path": "/server",
+        "max_percent": 85,
+        "grace_period": "5m",
+        "interval": "1h"
       }
     },
     "vm": [
@@ -154,7 +169,24 @@
         "name": "port",
         "type": "tcp",
         "grace_period": 300,
+        "interval": 300,
         "port": 25565
+      },
+      {
+        "name": "bedrock",
+        "type": "tcp",
+        "grace_period": 300,
+        "interval": 300,
+        "port": 19132
+      },
+      {
+        "name": "disk",
+        "type": "disk",
+        "grace_period": 300,
+        "interval": 3600,
+        "path": "/server",
+        "max_percent": 85,
+        "timeout": 10
       }
     ],
     "huge_pages": null,
@@ -163,6 +195,8 @@
   },
   "preflight": null,
   "before_roll": null,
+  "local_before": null,
+  "local_after": null,
   "warnings": [
 
   ],

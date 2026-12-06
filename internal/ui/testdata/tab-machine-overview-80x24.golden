@@ -2,21 +2,21 @@
 │ Apps                       │ minecraft-flk / mellow-aurora-7882              │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Logs  Events  Record                 │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ id        225d58f615e7e6                        │
+│   ● mellow-aurora-7882 ✔   │ id        225d58f615e7e6                        │
 │   ▢ world 40GB (external)  │ name      mellow-aurora-7882                    │
 │   ⇄ tcp/25565 udp/19132 t… │ state     ● started                             │
-│ ▸ mqtt-flk  1/1 ●          │ release   v13                                   │
+│ ▸ mqtt-flk  1/1 ●          │ release   v14                                   │
 │ ▸ vintagestory-flk  1/1 ●  │ ip        172.30.0.10:25565                     │
 │ ▸ gate-flk  stopped        │ size      4 cpus · 11264MB                      │
 │ ▸ ncm  stopped             │ root disk 954MB (g in its menu grows it, until  │
 │ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
-│ ▸ valheim-flk  stopped     │ kernel    6.18.56+ · the host has 6.18.62+ now: │
-│                            │           it boots that at its next start       │
-│ Host                       │ cpu       2% (100% = one host CPU; it has 4)    │
-│   health ✔                 │ memory    10822MB used of 11264MB               │
-│                            │ up        3d 13h                                │
-│ ▸ Storage  fullest 67%     │ pid       2941473 (firecracker)                 │
-│                            │ … 14 more (pgdn)                                │
+│ ▸ valheim-flk  stopped     │ kernel    6.18.62+                              │
+│                            │ cpu       2% (100% = one host CPU; it has 4)    │
+│ Host                       │ memory    9477MB used of 11264MB                │
+│   health ✔                 │ up        27m                                   │
+│                            │ pid       3579216 (firecracker)                 │
+│ ▸ Storage  fullest 67%     │ restart   on-failure · 1 retry                  │
+│                            │ … 17 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

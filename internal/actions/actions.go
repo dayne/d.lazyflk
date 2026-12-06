@@ -41,7 +41,13 @@ type Target struct {
 	Help       *flk.Help       // flk's command table, for options newer flks have; nil until loaded
 	HostConfig *flk.HostConfig // Host: host.toml's settings (flk config show --host); nil until loaded
 	Mounts     []flk.SSHMount  // App, Machine: its directories mounted on the host (flk ssh mounts)
+	Hooks      *LocalHooks     // App: its [deploy] local_before / local_after (flk config show); nil until loaded
 }
+
+// LocalHooks are an app's [deploy] local_before and local_after: commands
+// flk deploy runs on the host it is typed at, so a deploy from lazyflk
+// runs them here, as the user lazyflk runs as. "" is none.
+type LocalHooks struct{ Before, After string }
 
 // has reports whether the flk in use takes an option (see flk.Help.HasOption).
 func (t Target) has(long string, path ...string) bool {
@@ -463,6 +469,24 @@ func appActions(t Target) []Action {
 				args = append(args, "--no-before-roll")
 				warn += " The app's [deploy] before_roll command isn't run (--no-before-roll)."
 			}
+			h := t.Hooks
+			switch {
+			case v["local_hooks"] == "skip them":
+				args = append(args, "--no-local-hooks")
+				if h == nil || h.Before != "" || h.After != "" {
+					warn += " The app's [deploy] local_before and local_after commands aren't run (--no-local-hooks)."
+				}
+			case h == nil && t.has("--no-local-hooks", "deploy"):
+				warn += " If its flk.toml has [deploy] local_before or local_after, those commands run on this host (its Config tab shows them)."
+			case h != nil && (h.Before != "" || h.After != ""):
+				warn += " Runs on this host, as you:"
+				if h.Before != "" {
+					warn += " local_before: " + h.Before + " (first; if it fails, nothing is deployed)."
+				}
+				if h.After != "" {
+					warn += " local_after: " + h.After + " (once the deploy is over, however it ended)."
+				}
+			}
 			return withChecks(Command{Args: args, Warn: warn}, v)
 		}}
 	if t.has("--no-backup", "deploy") { // flk R1
@@ -472,6 +496,10 @@ func appActions(t Target) []Action {
 	if t.has("--no-before-roll", "deploy") { // flk after 0.8.0
 		deploy.Fields = append(deploy.Fields, Field{Name: "before_roll", Label: "before_roll", Choices: []string{"as configured", "skip it"},
 			Help: "with [deploy] before_roll, that command runs once the image is built and can stop the deploy before a machine is touched; skip it: --no-before-roll"})
+	}
+	if t.has("--no-local-hooks", "deploy") && (t.Hooks == nil || t.Hooks.Before != "" || t.Hooks.After != "") { // flk 14d3109
+		deploy.Fields = append(deploy.Fields, Field{Name: "local_hooks", Label: "local hooks", Choices: []string{"as configured", "skip them"},
+			Help: "[deploy] local_before and local_after run on this host, around the whole deploy; skip them: --no-local-hooks"})
 	}
 	// flk c4afa65: a build's whole output, failed or not (what to read
 	// after a failed deploy). It opens in the log viewer: the newest
@@ -1205,8 +1233,10 @@ var settingHelp = map[string]string{
 // value per key, so they are left to the file.
 var tableSettings = map[string]bool{"peers": true}
 
-// SettingKeys are the keys `flk config set` takes: the ones its help
-// names ("Known keys: a, b"), so a newer flk's keys show up by themselves.
+// SettingKeys are host.toml's keys: flk's own list with their types
+// (host_keys, flk 5e9745d), tables included; before that, the ones config
+// set's help names ("Known keys: a, b"), so a newer flk's keys show up by
+// themselves.
 func SettingKeys(h *flk.Help) []string {
 	if h == nil {
 		return nil
@@ -1214,6 +1244,13 @@ func SettingKeys(h *flk.Help) []string {
 	c := h.Find("config", "set")
 	if c == nil {
 		return nil
+	}
+	if len(h.HostKeys) > 0 {
+		keys := make([]string, 0, len(h.HostKeys))
+		for _, k := range h.HostKeys {
+			keys = append(keys, k.Name)
+		}
+		return keys
 	}
 	for _, n := range c.Notes {
 		if rest, ok := strings.CutPrefix(n, "Known keys: "); ok {
@@ -1261,11 +1298,29 @@ func HostSettings(t Target, first string) (Action, bool) {
 		}
 		return strings.Join(parts, ",")
 	}
+	// what flk says of each key (host_keys); without it, what lazyflk
+	// knew of flk 0.8.0's: numbers by their endings, [peers] a table
+	typed := map[string]flk.HostKey{}
+	for _, k := range t.Help.HostKeys {
+		typed[k.Name] = k
+	}
+	limits := map[string]flk.HostKey{}
 	var offered []string
 	for _, k := range keys {
 		f := Field{Name: k, Label: k, Help: settingHelp[k], Default: hc.Value(k),
 			Number: strings.HasSuffix(k, "_keep") || strings.HasSuffix(k, "_days") || strings.HasSuffix(k, "_percent")}
-		if _, table := hc.Settings[k].(map[string]any); table || tableSettings[k] {
+		_, table := hc.Settings[k].(map[string]any)
+		table = table || tableSettings[k]
+		list := k == "bind"
+		if hk, ok := typed[k]; ok {
+			f.Number, list = hk.Type == "number", hk.Type == "list"
+			table = hk.Type == "table" || !hk.Settable
+			if hk.Min != nil || hk.Max != nil {
+				limits[k] = hk
+				f.Help = strings.TrimSpace(f.Help + " (" + rangeText(hk) + ")")
+			}
+		}
+		if table {
 			act.Notes = append(act.Notes, fmt.Sprintf("[%s] is a table: edit %s to change it", k, hc.File))
 			continue
 		}
@@ -1276,7 +1331,7 @@ func HostSettings(t Target, first string) (Action, bool) {
 		if lists && f.Default != "" {
 			f.Help = strings.TrimSpace(f.Help + " (emptied: unset, flk's default applies)")
 		}
-		if lists && k == "bind" {
+		if lists && list {
 			f.Help += "; several: A,B"
 		}
 		offered = append(offered, k)
@@ -1296,6 +1351,14 @@ func HostSettings(t Target, first string) (Action, bool) {
 	}
 	act.check = func(vals map[string]string) string {
 		set, unset := changed(vals)
+		for _, c := range set { // flk's own limits, said before it refuses
+			k, v, _ := strings.Cut(c, "=")
+			hk, ok := limits[k]
+			n, err := strconv.ParseFloat(v, 64)
+			if ok && err == nil && (hk.Min != nil && n < *hk.Min || hk.Max != nil && n > *hk.Max) {
+				return k + ": " + rangeText(hk)
+			}
+		}
 		switch {
 		case len(set) == 0 && len(unset) == 0:
 			return "nothing changed"
@@ -1320,6 +1383,18 @@ func HostSettings(t Target, first string) (Action, bool) {
 		return Command{Args: append([]string{"config", "set"}, set...), Warn: "Writes " + hc.File + "." + check + ports}
 	}
 	return act, true
+}
+
+// rangeText is a host key's limits in words: "1 to 100".
+func rangeText(k flk.HostKey) string {
+	num := func(f float64) string { return strconv.FormatFloat(f, 'f', -1, 64) }
+	switch {
+	case k.Min != nil && k.Max != nil:
+		return num(*k.Min) + " to " + num(*k.Max)
+	case k.Min != nil:
+		return num(*k.Min) + " or more"
+	}
+	return num(*k.Max) + " or less"
 }
 
 // restoreFromApp copies another app's backup into a new volume of this

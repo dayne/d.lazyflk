@@ -2,21 +2,21 @@
 │ Apps                       │ minecraft-flk / volume world                    │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Backups                              │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ $ flk -a minecraft-flk volumes backups --json   │
+│   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk volumes backups --json   │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132 t… │ world-20261205T110004Z.ext4                     │
-│ ▸ mqtt-flk  1/1 ●          │   2026-12-05 11:00Z · 21G used · checked clean  │
+│   ⇄ tcp/25565 udp/19132 t… │ world-20261206T054911Z.ext4                     │
+│ ▸ mqtt-flk  1/1 ●          │   2026-12-06 05:49Z · 21G used · checked clean  │
 │ ▸ vintagestory-flk  1/1 ●  │     (journal replayed)                          │
-│ ▸ gate-flk  stopped        │   mode live · release v13 · took 26s            │
-│ ▸ ncm  stopped             │   verified clean 2026-12-05 11:00Z              │
-│ ▸ opencode-sandbox  stopp… │   copied to /data/backup/flk 2026-12-05 11:13Z  │
+│ ▸ gate-flk  stopped        │   mode live · release v14 · took 36s            │
+│ ▸ ncm  stopped             │   verified clean 2026-12-06 05:49Z              │
+│ ▸ opencode-sandbox  stopp… │   copied to /data/backup/flk 2026-12-06 06:02Z  │
 │ ▸ valheim-flk  stopped     │                                                 │
-│                            │ world-20261204T110004Z.ext4                     │
-│ Host                       │   2026-12-04 11:00Z · 21G used · checked clean  │
-│   health ✔                 │     (journal replayed)                          │
-│                            │   mode live · release v13 · took 27s            │
-│ ▸ Storage  fullest 67%     │   verified clean 2026-12-04 11:00Z              │
-│                            │ … 43 more (pgdn)                                │
+│                            │ world-20261206T052255Z.ext4                     │
+│ Host                       │   2026-12-06 05:23Z · 21G used · checked clean  │
+│   health ✔                 │   mode offline · before deploying v14, from v13 │
+│                            │     · took 22s                                  │
+│ ▸ Storage  fullest 67%     │   verified clean 2026-12-06 05:23Z              │
+│                            │ … 48 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

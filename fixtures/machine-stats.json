@@ -7,9 +7,9 @@
     "pid": 2234935,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 50.0,
-    "rss_mb": 1469,
-    "uptime_s": 113249
+    "cpu_percent": 44.0,
+    "rss_mb": 1472,
+    "uptime_s": 118825
   },
   {
     "app": "gate-flk",
@@ -28,12 +28,12 @@
     "id": "225d58f615e7e6",
     "name": "mellow-aurora-7882",
     "state": "started",
-    "pid": 2941473,
+    "pid": 3579216,
     "cpus": 4,
     "memory_mb": 11264,
     "cpu_percent": 2.0,
-    "rss_mb": 10822,
-    "uptime_s": 308041
+    "rss_mb": 9477,
+    "uptime_s": 1672
   },
   {
     "app": "mqtt-flk",
@@ -44,8 +44,8 @@
     "cpus": 1,
     "memory_mb": 256,
     "cpu_percent": 0.0,
-    "rss_mb": 88,
-    "uptime_s": 308025
+    "rss_mb": 89,
+    "uptime_s": 313601
   },
   {
     "app": "ncm",
@@ -88,11 +88,11 @@
     "id": "f8f979ffff11cf",
     "name": "frosty-river-2714",
     "state": "started",
-    "pid": 2945588,
+    "pid": 261367,
     "cpus": 4,
     "memory_mb": 6144,
     "cpu_percent": 6.0,
-    "rss_mb": 5555,
-    "uptime_s": 308023
+    "rss_mb": 3385,
+    "uptime_s": 3888
   }
 ]

@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)  │ context             What flk sees right now: host health, the current app, machines, ports, nex… │                             │
 │   ⇄ 10.47.11.3: udp/15637   │ help                Show help for flk, a command, or a topic (cheatsheet, install, first-app, o… │                             │
 │ ▾ minecraft-flk  1/1 ●      │ completion          Print a tab-completion script (bash; zsh via bashcompinit)                   │                             │
-│   ● mellow-aurora-7882      │ setup               Download firecracker + guest kernel (no root), then run doctor               │                             │
+│   ● mellow-aurora-7882 ✔    │ setup               Download firecracker + guest kernel (no root), then run doctor               │                             │
 │   ▢ world 40GB (external)   │ doctor              Check host readiness                                                         │                             │
 │   ⇄ tcp/25565 udp/19132 tcp/│ version             Print the flk version                                                        │                             │
 │ ▾ mqtt-flk  1/1 ●           │ resume              Start every machine that should be running (after a reboot, or after stop-a… │                             │

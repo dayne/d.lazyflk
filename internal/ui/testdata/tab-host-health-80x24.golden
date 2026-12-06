@@ -2,7 +2,7 @@
 │ Apps                       │ Host                                            │
 │ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882     │ $ flk doctor --json                             │
+│   ● mellow-aurora-7882 ✔   │ $ flk doctor --json                             │
 │   ▢ world 40GB (external)  │                                                 │
 │   ⇄ tcp/25565 udp/19132 t… │ flk       0.8.0                                 │
 │ ▸ mqtt-flk  1/1 ●          │ state     /home/dayne/.local/share/flk          │
@@ -12,7 +12,7 @@
 │ ▸ opencode-sandbox  stopp… │           address)                              │
 │ ▸ valheim-flk  stopped     │ boot      installed                             │
 │                            │ health    ✔ ready                               │
-│ Host                       │ memory    9.4G available of 30.6G · machines    │
+│ Host                       │ memory    12.5G available of 30.6G · machines   │
 │   health ✔                 │           are set to use 23.2G                  │
 │                            │ data dirs /home/dayne/.local/share/flk          │
 │ ▸ Storage  fullest 67%     │           /data/enshrouded                      │
