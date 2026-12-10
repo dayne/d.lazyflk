@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.8.0",
+    "version": "0.11.0",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "kernel": {
@@ -136,7 +136,7 @@
           "name": "polar-river-2416",
           "state": "started",
           "desired_state": "started",
-          "pid": 2234935,
+          "pid": 1365750,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -169,34 +169,36 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": true,
-              "at": "2026-12-04T21:30:02Z",
-              "since": "2026-12-04T21:30:02Z",
+              "ok": null,
+              "at": null,
+              "since": null,
               "detail": null
             },
             "query": {
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-06T06:26:02Z",
-              "since": "2026-12-04T21:30:02Z",
+              "at": "2026-12-10T04:32:04Z",
+              "since": "2026-12-06T20:37:04Z",
               "detail": null
             },
             "disk": {
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-06T05:31:04Z",
-              "since": "2026-12-04T21:30:02Z",
+              "at": "2026-12-10T03:37:04Z",
+              "since": "2026-12-06T20:37:04Z",
               "detail": null
             }
           },
           "kernel": {
-            "version": "6.18.56+",
-            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+            "version": "6.18.62+",
+            "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-23T05:36:20Z",
-          "updated_at": "2026-12-04T21:29:46Z"
+          "updated_at": "2026-12-06T20:36:04Z"
         }
       ],
       "volumes": [
@@ -353,6 +355,8 @@
             }
           },
           "kernel": null,
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-11-18T21:02:09Z",
           "updated_at": "2026-11-18T21:37:27Z"
         }
@@ -500,7 +504,7 @@
           "name": "mellow-aurora-7882",
           "state": "started",
           "desired_state": "started",
-          "pid": 3579216,
+          "pid": 1366542,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -543,33 +547,33 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": true,
-              "at": "2026-12-06T06:03:28Z",
-              "since": "2026-12-06T06:03:28Z",
+              "ok": null,
+              "at": null,
+              "since": null,
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-06T06:29:04Z",
-              "since": "2026-12-06T06:03:28Z",
+              "at": "2026-12-10T04:32:04Z",
+              "since": "2026-12-06T20:42:04Z",
               "detail": null
             },
             "bedrock": {
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-06T06:29:04Z",
-              "since": "2026-12-06T06:03:28Z",
+              "at": "2026-12-10T04:32:04Z",
+              "since": "2026-12-06T20:42:04Z",
               "detail": null
             },
             "disk": {
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-06T06:03:28Z",
-              "since": "2026-12-06T06:03:28Z",
+              "at": "2026-12-10T03:42:03Z",
+              "since": "2026-12-06T20:42:04Z",
               "detail": null
             }
           },
@@ -577,8 +581,10 @@
             "version": "6.18.62+",
             "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-12T05:01:50Z",
-          "updated_at": "2026-12-06T06:02:20Z"
+          "updated_at": "2026-12-06T20:36:04Z"
         }
       ],
       "volumes": [
@@ -714,7 +720,7 @@
           "name": "hidden-comet-2020",
           "state": "started",
           "desired_state": "started",
-          "pid": 2945179,
+          "pid": 1466081,
           "restart": {
             "policy": "always",
             "retries": 10
@@ -762,11 +768,13 @@
             }
           },
           "kernel": {
-            "version": "6.18.56+",
-            "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+            "version": "6.18.62+",
+            "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-15T05:52:15Z",
-          "updated_at": "2026-12-02T15:23:31Z"
+          "updated_at": "2026-12-06T20:36:34Z"
         }
       ],
       "volumes": [
@@ -902,6 +910,8 @@
             }
           },
           "kernel": null,
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-19T22:20:32Z",
           "updated_at": "2026-10-19T23:12:26Z"
         }
@@ -1010,6 +1020,8 @@
           "checks": {
           },
           "kernel": null,
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-13T23:49:34Z",
           "updated_at": "2026-10-20T17:03:27Z"
         }
@@ -1026,6 +1038,144 @@
       ],
       "secrets": [
         "GEMINI_API_KEY"
+      ],
+      "ports": {
+        "active": [
+
+        ],
+        "waiting": [
+
+        ],
+        "blocked": [
+
+        ]
+      }
+    },
+    {
+      "name": "redditp",
+      "registered": true,
+      "config_warnings": [
+
+      ],
+      "home": "/home/dayne/.local/share/flk/apps/redditp",
+      "config_path": "/home/dayne/redditp.flk/flk.toml",
+      "release": {
+        "version": 1,
+        "tag": "flk.local/redditp:v1",
+        "path": "/home/dayne/.local/share/flk/apps/redditp/images/v1.ext4",
+        "source": "Dockerfile",
+        "created_at": "2026-12-08T23:08:52Z",
+        "config": {
+          "cpus": 1,
+          "memory_mb": 1024,
+          "env": {
+          },
+          "mount_specs": [
+            {
+              "source": "home",
+              "destination": "/home/dev",
+              "seed": true
+            }
+          ],
+          "internal_port": 8080,
+          "internal_protocol": "tcp",
+          "ports": [
+
+          ],
+          "kill_timeout": 10,
+          "kernel_args": null,
+          "stdin": "console",
+          "restart": {
+            "policy": "always",
+            "retries": 10
+          },
+          "bind": null,
+          "checks": [
+            {
+              "name": "sshd",
+              "type": "tcp",
+              "grace_period": 60,
+              "port": 22
+            }
+          ],
+          "huge_pages": null,
+          "internal_hosts": false,
+          "log_max_mb": null
+        },
+        "warnings": [
+
+        ],
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+        }
+      },
+      "releases": 1,
+      "scale": null,
+      "machines": [
+        {
+          "id": "e7fa01cdb36175",
+          "name": "silent-lynx-8599",
+          "state": "started",
+          "desired_state": "started",
+          "pid": 4078519,
+          "restart": {
+            "policy": "always",
+            "retries": 10
+          },
+          "restarts": null,
+          "release": 1,
+          "ip": "172.30.0.18",
+          "cpus": 1,
+          "memory_mb": 1024,
+          "huge_pages": null,
+          "internal_port": 8080,
+          "ports": [
+
+          ],
+          "volumes": [
+            {
+              "volume": "vol_7c039a571556ba64",
+              "destination": "/home/dev",
+              "seed": true
+            }
+          ],
+          "root_disk_mb": 3731,
+          "internal_names": [
+
+          ],
+          "checks": {
+            "sshd": {
+              "type": "tcp",
+              "interval": null,
+              "ok": true,
+              "at": "2026-12-08T23:08:53Z",
+              "since": "2026-12-08T23:08:53Z",
+              "detail": null
+            }
+          },
+          "kernel": {
+            "version": "6.18.62+",
+            "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+          },
+          "snapshot": null,
+          "resumed_at": null,
+          "created_at": "2026-12-08T23:08:52Z",
+          "updated_at": "2026-12-08T23:08:52Z"
+        }
+      ],
+      "volumes": [
+        {
+          "id": "vol_7c039a571556ba64",
+          "name": "home",
+          "size_gb": 4,
+          "path": "/home/dayne/.local/share/flk/apps/redditp/volumes/vol_7c039a571556ba64.ext4",
+          "attached_machine": "e7fa01cdb36175",
+          "created_at": "2026-12-08T23:08:43Z"
+        }
+      ],
+      "secrets": [
+
       ],
       "ports": {
         "active": [
@@ -1176,6 +1326,8 @@
             }
           },
           "kernel": null,
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-20T05:11:17Z",
           "updated_at": "2026-10-23T04:57:24Z"
         }
@@ -1297,7 +1449,7 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 261367,
+          "pid": 867592,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -1353,8 +1505,10 @@
             "version": "6.18.62+",
             "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
           },
+          "snapshot": null,
+          "resumed_at": null,
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-06T05:25:24Z"
+          "updated_at": "2026-12-10T01:35:20Z"
         }
       ],
       "volumes": [

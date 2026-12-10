@@ -390,13 +390,24 @@ func diskUseLines(du flk.DiskUse) []string {
 	out := []string{styleTitle.Render("What flk uses") + styleDim.Render("  (allocated; sparse files count what's written)"),
 		field("state", fmt.Sprintf("%s in %s", human(du.StateDir.Bytes), du.StateDir.Path)),
 		"",
-		styleDim.Render(row("app", "images", "rootfs", "volumes", "logs", "external")),
-	}
-	for _, a := range du.Apps {
-		out = append(out, row(a.App, sz(a.Images), sz(a.Rootfs), sz(a.Volumes), sz(a.Logs), sz(a.ExternalVolumes)))
 	}
 	t := du.Totals
-	out = append(out, styleDim.Render(row("all", sz(t.Images), sz(t.Rootfs), sz(t.Volumes), sz(t.Logs), sz(t.ExternalVolumes))))
+	// suspended machines' memory (flk 0.11.0): a column while there is any
+	cols := func(snap flk.Size, rest ...string) []string {
+		if t.Snapshots.Bytes > 0 {
+			return append(rest[:len(rest)-1:len(rest)-1], sz(snap), rest[len(rest)-1])
+		}
+		return rest
+	}
+	head := []string{"images", "rootfs", "volumes", "logs", "external"}
+	if t.Snapshots.Bytes > 0 {
+		head = []string{"images", "rootfs", "volumes", "logs", "snapshot", "external"}
+	}
+	out = append(out, styleDim.Render(row("app", head...)))
+	for _, a := range du.Apps {
+		out = append(out, row(a.App, cols(a.Snapshots, sz(a.Images), sz(a.Rootfs), sz(a.Volumes), sz(a.Logs), sz(a.ExternalVolumes))...))
+	}
+	out = append(out, styleDim.Render(row("all", cols(t.Snapshots, sz(t.Images), sz(t.Rootfs), sz(t.Volumes), sz(t.Logs), sz(t.ExternalVolumes))...)))
 	if b := du.Backups; b != nil {
 		out = append(out, "", field("backups", fmt.Sprintf("%s in %s", human(b.Bytes), b.Dir)))
 		var names []string

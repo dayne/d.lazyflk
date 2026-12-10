@@ -23,6 +23,39 @@ How versions work:
 
 Nothing yet.
 
+## 0.6.0 (2026-12-09)
+
+Machine snapshots (flk 0.11.0) and backups kept by day and week (flk
+0.10.0). TODO.md, sprint 6.
+
+### Added
+
+- A suspended machine has its own mark (`◐`) in the tree, counts as down
+  on purpose like a stopped one (no entry in Needs attention; an app
+  with every machine suspended folds as "suspended"), and its Overview
+  says what start goes on from: the snapshot's size, since when, and a
+  warning when it can't be loaded any more. A running machine that came
+  back from a snapshot says so.
+- Machine menu `z` suspend (`flk machine suspend`). Start (`s`) on a
+  suspended machine asks: from its snapshot, or cold (`--cold`, the
+  snapshot dropped), and the confirm says which. Stop, deploy and
+  destroy app say that flk resumes a suspended machine first.
+- Host menu fix setup is off while a machine is suspended, with the
+  machine named: flk setup refuses then.
+- Backups say why each one stays (`kept as last, daily`), or that it
+  goes at the next backup. Back up's form has "keep by day" and "keep
+  by week" for one run (`--keep-daily`, `--keep-weekly`); the host
+  settings form has help for the four new `backup_keep_*` keys.
+- Storage: a snapshot column in what flk uses, while there is one.
+
+### Fixed
+
+- flk 0.10.0's mark between history and live in the events it follows
+  (`follow.live`) showed as an odd event at every start. It is skipped.
+- A menu longer than the screen (a machine with many actions of its own,
+  at 80x24) ran off the bottom, footer included. It shows the part
+  around the selection and counts what's above and below.
+
 ## 0.5.0 (2026-12-05)
 
 Two things flk added after 0.8.0 (TODO.md, sprint 5).

@@ -3,42 +3,42 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk doctor --json                                                                                                 │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ flk       0.8.0                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ flk       0.11.0                                                                                                    │
 │ ▾ minecraft-flk  1/1 ●                 │ state     /home/dayne/.local/share/flk                                                                              │
 │   ● mellow-aurora-7882 ✔               │ source    /home/dayne/flk                                                                                           │
 │   ▢ world 40GB (external)              │ LAN IP    10.47.11.110                                                                                              │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ address   10.47.11.3 (advertised; host.toml address)                                                                │
 │ ▾ mqtt-flk  1/1 ●                      │ boot      installed                                                                                                 │
 │   ● hidden-comet-2020                  │ health    ✔ ready                                                                                                   │
-│   ▢ mqttdata 1GB                       │ memory    12.5G available of 30.6G · machines are set to use 23.2G                                                  │
+│   ▢ mqttdata 1GB                       │ memory    14.4G available of 30.6G · machines are set to use 24.2G                                                  │
 │   ⇄ 10.47.11.3: tcp/1883               │ data dirs /home/dayne/.local/share/flk                                                                              │
-│ ▾ vintagestory-flk  1/1 ●              │           /data/enshrouded                                                                                          │
-│   ● frosty-river-2714               ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
-│   ▢ vsdata 40GB (external)          │ u  resume all     nothing to resume                                              │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ S  stop all       stop every running machine, remembering to resume them         │                                     │
-│ ▸ gate-flk  stopped                 │ p  sync ports     rewrite the host's port map from the running machines          │                                     │
-│ ▸ ncm  stopped                      │ P  prune images   remove container images of apps that no longer exist           │                                     │
-│ ▸ opencode-sandbox  stopped         │ B  prune backups  delete the backups of apps that no longer exist                │                                     │
-│ ▸ valheim-flk  stopped              │ h  health         flk doctor: every host check                                   │                                     │
-│                                     │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
-│ Host                                │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
-│   health ✔                          │ f  fix setup      the fixes that need no root: firecracker and the guest kernel… │                                     │
+│ ▾ redditp  1/1 ●                       │           /data/enshrouded                                                                                          │
+│   ● silent-lynx-8599                ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
+│   ▢ home 4GB                        │ u  resume all     nothing to resume                                              │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ S  stop all       stop every running machine, remembering to resume them         │                                     │
+│   ● frosty-river-2714               │ p  sync ports     rewrite the host's port map from the running machines          │                                     │
+│   ▢ vsdata 40GB (external)          │ P  prune images   remove container images of apps that no longer exist           │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ B  prune backups  delete the backups of apps that no longer exist                │                                     │
+│ ▸ gate-flk  stopped                 │ h  health         flk doctor: every host check                                   │                                     │
+│ ▸ ncm  stopped                      │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
+│ ▸ opencode-sandbox  stopped         │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
+│ ▸ valheim-flk  stopped              │ f  fix setup      the fixes that need no root: firecracker and the guest kernel… │                                     │
 │                                     │ C  check now      run the host's own checks now (what Health shows; flk check -… │                                     │
-│ ▸ Storage  fullest 67%              │                                                                                  │                                     │
-│                                     │ start every machine that should be running                                       │                                     │
-│ ▸ Podman  36 images                 │ not now: nothing to resume                                                       │                                     │
-│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│ ▸ Services  4 running               │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
-│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│ Host                                │                                                                                  │                                     │
+│   health ✔                          │ start every machine that should be running                                       │                                     │
+│                                     │ not now: nothing to resume                                                       │                                     │
+│ ▸ Storage  fullest 72%              ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
+│ ▸ Podman  41 images                 └──────────────────────────────────────────────────────────────────────────────────┘                                     │
 │                                        │ ✔ exit hook (/home/dayne/flk/bin/flk)                                                                               │
-│                                        │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
-│                                        │ ✔ memory: 30.6G, 12.5G available; machines are set to use 23.2G                                                     │
-│                                        │ ✔ disk / (flk's state): 68% used, 46.6GB free                                                                       │
+│ ▸ Services  4 running                  │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
+│                                        │ ✔ memory: 30.6G, 14.4G available; machines are set to use 24.2G                                                     │
+│                                        │ ✔ disk / (flk's state): 73% used, 39.8GB free                                                                       │
 │                                        │ ✔ disk /data/enshrouded (volumes in /data/enshrouded): 6% used, 18.3GB free                                         │
 │                                        │ ✔ disk /data/minecraft (volumes in /data/minecraft/flk): 68% used, 31.4GB free                                      │
 │                                        │ ✔ disk /data/valheim (volumes in /data/valheim): 6% used, 18.4GB free                                               │
-│                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free                               │
-│                                        │ ✔ backups go to /data/flk-backups: 216.4GB now, about 220.9GB at their keep counts; 155.3GB free; full copies (ext4 │
+│                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 44% used, 82.1GB free                                │
+│                                        │ ✔ backups go to /data/flk-backups: 217.4GB now, about 285.5GB at their keep counts; 154.5GB free; full copies (ext4 │
 │                                        │   has no reflinks)                                                                                                  │
 │                                        │ … 11 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

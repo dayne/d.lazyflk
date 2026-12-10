@@ -208,7 +208,7 @@ func machineName(m flk.Machine) string {
 func For(t Target) []Action {
 	switch t.Kind {
 	case Machine:
-		return append(append(machineActions(t.App, t.Machine), extendRoot(t)...), checkNow(t)...)
+		return append(append(machineActions(t), extendRoot(t)...), checkNow(t)...)
 	case App:
 		return append(append(appActions(t), unmount(t)...), checkNow(t)...)
 	case Volume:
@@ -373,15 +373,41 @@ func checkNow(t Target) []Action {
 	return []Action{act}
 }
 
-func machineActions(a flk.App, m flk.Machine) []Action {
+func machineActions(t Target) []Action {
+	a, m := t.App, t.Machine
 	id := machineRef(m)
 	start := Action{Key: "s", Label: "start", Help: "boot it",
 		build: fixed(app(a, "machine", "start", id)...)}
+	if m.Suspended() { // flk 0.11.0: start goes on from the snapshot
+		start = resumeAction(t)
+	}
 	stop := Action{Key: "S", Label: "stop", Help: "stop gracefully; it stays stopped, also after reboots",
 		Confirm: Ask, build: func(map[string]string) Command {
-			return Command{Args: app(a, "machine", "stop", id),
-				Warn: fmt.Sprintf("%s stops (SIGTERM to the app, killed after its kill_timeout).", machineName(m))}
+			warn := fmt.Sprintf("%s stops (SIGTERM to the app, killed after its kill_timeout).", machineName(m))
+			if m.Suspended() {
+				warn = fmt.Sprintf("%s is suspended: flk goes on from its snapshot first, then stops it gracefully (SIGTERM to the app, killed after its kill_timeout). The snapshot is used up.", machineName(m))
+			}
+			return Command{Args: app(a, "machine", "stop", id), Warn: warn}
 		}}
+	// flk 0.11.0: its memory to disk and its process gone; start goes on
+	// from there in under a second
+	suspend := Action{Key: "z", Label: "suspend", Help: "write its memory to disk and end its process: no RAM or CPU used, and start goes on where it was, in under a second (flk machine suspend)",
+		Confirm: Ask, Long: true, build: func(map[string]string) Command {
+			return Command{Args: app(a, "machine", "suspend", id),
+				Warn: fmt.Sprintf("%s is paused and its memory (up to %dMB) written to disk; its process ends, so it is unreachable until started. It stays suspended, also after reboots. Not a backup: the snapshot only works with the disks it was taken with.", machineName(m), m.MemoryMB)}
+		}}
+	switch {
+	case t.Help == nil:
+		suspend.Disabled = "flk's command table isn't in yet"
+	case t.Help.Needs(flk.FeatSuspend) != "":
+		suspend.Disabled = t.Help.Needs(flk.FeatSuspend)
+	case m.Suspended():
+		suspend.Disabled = "already suspended"
+	case !m.Started():
+		suspend.Disabled = "not running"
+	case m.HugePages != "":
+		suspend.Disabled = "not for machines with huge_pages"
+	}
 	restart := Action{Key: "r", Label: "restart", Help: "stop, then boot",
 		Confirm: Ask, build: func(map[string]string) Command {
 			return Command{Args: app(a, "machine", "restart", id),
@@ -393,6 +419,9 @@ func machineActions(a flk.App, m flk.Machine) []Action {
 	case m.ShouldRun():
 		stop.Help = "it isn't running, but should be: this records it as stopped, so resume leaves it alone"
 		restart.Disabled = "not running: start it"
+	case m.Suspended():
+		stop.Help = "go on from its snapshot, then stop it gracefully; it stays stopped"
+		restart.Disabled = "suspended: start it"
 	default:
 		stop.Disabled = "already stopped"
 		restart.Disabled = "not running: start it"
@@ -430,11 +459,42 @@ func machineActions(a flk.App, m flk.Machine) []Action {
 	if !m.Started() {
 		console.Disabled, send.Disabled, shell.Disabled, run.Disabled = "not running", "not running", "not running", "not running"
 	}
-	return []Action{start, stop, restart, run, shell,
-		{Key: "l", Label: "logs", Help: "follow its console output", View: ViewLogs},
-		console, send,
-		{Key: "R", Label: "record", Help: "flk machine status: its record and state", View: ViewRecord},
+	acts := []Action{start, stop, restart}
+	if t.Help == nil || t.Help.Has(flk.FeatSuspend) || m.Suspended() {
+		acts = append(acts, suspend)
 	}
+	return append(acts, run, shell,
+		Action{Key: "l", Label: "logs", Help: "follow its console output", View: ViewLogs},
+		console, send,
+		Action{Key: "R", Label: "record", Help: "flk machine status: its record and state", View: ViewRecord},
+	)
+}
+
+// resumeAction is start for a suspended machine (flk 0.11.0): it goes on
+// from its snapshot, or, cold, drops the snapshot and boots. A snapshot
+// that can't be loaded any more leaves only the cold start.
+func resumeAction(t Target) Action {
+	a, m := t.App, t.Machine
+	id := machineRef(m)
+	const warm, cold = "from its snapshot", "cold: drop the snapshot and boot"
+	lost := m.Snapshot != nil && !m.Snapshot.Fits
+	act := Action{Key: "s", Label: "start", Help: "go on from its snapshot, where it was paused, in under a second",
+		Confirm: Ask, build: func(v map[string]string) Command {
+			if v["how"] == cold || (lost && t.has("--cold", "machine", "start")) {
+				return Command{Args: app(a, "machine", "start", id, "--cold"),
+					Warn: fmt.Sprintf("Drops the snapshot of %s and boots it: what was only in its memory is lost (what the app hadn't written to disk).", machineName(m))}
+			}
+			return Command{Args: app(a, "machine", "start", id),
+				Warn: fmt.Sprintf("%s goes on from its snapshot, where it was paused, with its clock set. No boot; the snapshot is used up by it.", machineName(m))}
+		}}
+	switch {
+	case lost:
+		act.Help = "its snapshot can't be loaded (" + or(m.Snapshot.Why, "flk doesn't say why") + "): boot it cold, without what was in memory"
+	case t.has("--cold", "machine", "start"):
+		act.Fields = []Field{{Name: "how", Label: "start", Choices: []string{warm, cold},
+			Help: "cold: what was only in memory is lost; for a snapshot you don't want back"}}
+	}
+	return act
 }
 
 func appActions(t Target) []Action {
@@ -460,6 +520,9 @@ func appActions(t Target) []Action {
 			warn := "Builds from " + a.ConfigPath + ", then replaces each machine with one on the new release."
 			if running > 0 {
 				warn += fmt.Sprintf(" Restarts %s.", plural(running, "running machine"))
+			}
+			if n := suspended(a); n > 0 {
+				warn += fmt.Sprintf(" %s: flk goes on from the snapshot first and stops it gracefully, then replaces it.", plural(n, "suspended machine"))
 			}
 			if v["backup"] == "skip it" {
 				args = append(args, "--no-backup")
@@ -571,6 +634,9 @@ func appActions(t Target) []Action {
 		build: func(v map[string]string) Command {
 			warn := fmt.Sprintf("Deletes %s: %s, %s and its releases.", a.Name,
 				plural(len(a.Machines), "machine"), plural(len(a.Volumes), "volume"))
+			if n := suspended(a); n > 0 {
+				warn += fmt.Sprintf(" %s: resumed from the snapshot and stopped gracefully first.", plural(n, "suspended machine"))
+			}
 			for _, v := range a.Volumes {
 				if External(v, t.StateDir) {
 					warn += " External volume files are kept."
@@ -853,11 +919,23 @@ func backup(t Target, v *flk.Volume) Action {
 		what = v.Name
 	}
 	act := Action{Key: "b", Label: "back up", Help: "copy " + what + " to the backup dir, then prune old copies",
-		Confirm: Ask, Long: true, build: func(map[string]string) Command {
+		Confirm: Ask, Long: true, build: func(v map[string]string) Command {
 			warn := "Copies " + what + ". In stop mode (the default) the machine using a volume stops for the copy and starts again; [flk.backup] mode in flk.toml can make it live or pause." +
 				" If the backup dir is short on space, the oldest backups beyond keep go first; if it still won't fit, nothing is copied."
+			args := append([]string(nil), args...)
+			for _, k := range []struct{ field, opt, word string }{{"daily", "--keep-daily", "days"}, {"weekly", "--keep-weekly", "weeks"}} {
+				if n := strings.TrimSpace(v[k.field]); n != "" {
+					args = append(args, k.opt, n)
+					warn += fmt.Sprintf(" For this run, the newest good backup of each of the last %s %s that have one is kept (%s).", n, k.word, k.opt)
+				}
+			}
 			return Command{Args: args, Warn: warn}
 		}}
+	if t.Help != nil && t.Help.Has(flk.FeatKeepDaily) { // flk 0.10.0
+		act.Fields = []Field{
+			{Name: "daily", Label: "keep by day", Number: true, Help: "beside the newest ones: the newest good backup of each of this many days (empty: as flk.toml or host.toml say)"},
+			{Name: "weekly", Label: "keep by week", Number: true, Help: "the same for weeks (empty: as configured)"}}
+	}
 	if len(a.Volumes) == 0 {
 		act.Disabled = "no volumes"
 	}
@@ -1171,6 +1249,15 @@ func hostActions(t Target) []Action {
 		acts = append(acts, set)
 	}
 	if fix, ok := SetupFix(t.Help); ok {
+		// flk 0.11.0 refuses while a machine is suspended: a new
+		// Firecracker couldn't load its snapshot
+		for _, a := range t.Apps {
+			for _, m := range a.Machines {
+				if m.Suspended() && fix.Disabled == "" {
+					fix.Disabled = fmt.Sprintf("%s of %s is suspended: flk setup refuses, since a new Firecracker couldn't load its snapshot. Start it first", machineName(m), a.Name)
+				}
+			}
+		}
 		acts = append(acts, fix)
 	}
 	keys := "123456789"
@@ -1217,16 +1304,20 @@ func SetupFix(h *flk.Help) (Action, bool) {
 // settingHelp says what each host setting is for; a key flk adds later
 // shows without one.
 var settingHelp = map[string]string{
-	"backup_dir":            "where volume backups go (a directory this user can write)",
-	"backup_keep":           "backups kept per volume",
-	"address":               "the host address apps are reached at",
-	"bind":                  "the host address ports are forwarded on (or all)",
-	"backup_copy_to":        "where each backup is copied after it's made: a directory, or HOST:DIR",
-	"backup_copy_keep":      "copies kept there per volume",
-	"backup_copy_warn_days": "flk doctor warns when the newest copy is older than this",
-	"backup_warn_days":      "flk doctor warns when a backed-up volume has no backup this recent (unset: not checked)",
-	"disk_warn_percent":     "flk doctor warns when a disk under flk's state or volumes is this full (default 90)",
-	"name":                  "this host's name among flk hosts (default: the hostname)",
+	"backup_dir":              "where volume backups go (a directory this user can write)",
+	"backup_keep":             "backups kept per volume",
+	"address":                 "the host address apps are reached at",
+	"bind":                    "the host address ports are forwarded on (or all)",
+	"backup_copy_to":          "where each backup is copied after it's made: a directory, or HOST:DIR",
+	"backup_copy_keep":        "copies kept there per volume",
+	"backup_copy_warn_days":   "flk doctor warns when the newest copy is older than this",
+	"backup_warn_days":        "flk doctor warns when a backed-up volume has no backup this recent (unset: not checked)",
+	"disk_warn_percent":       "flk doctor warns when a disk under flk's state or volumes is this full (default 90)",
+	"name":                    "this host's name among flk hosts (default: the hostname)",
+	"backup_keep_daily":       "beside the newest backup_keep: the newest good backup of each of this many days (0 or unset: none)",
+	"backup_keep_weekly":      "the same for weeks",
+	"backup_copy_keep_daily":  "copies kept by day at backup_copy_to (default: backup_keep_daily)",
+	"backup_copy_keep_weekly": "copies kept by week there (default: backup_keep_weekly)",
 }
 
 // tableSettings are host.toml tables ([peers]): config set writes one
@@ -1383,6 +1474,17 @@ func HostSettings(t Target, first string) (Action, bool) {
 		return Command{Args: append([]string{"config", "set"}, set...), Warn: "Writes " + hc.File + "." + check + ports}
 	}
 	return act, true
+}
+
+// suspended counts an app's suspended machines.
+func suspended(a flk.App) int {
+	n := 0
+	for _, m := range a.Machines {
+		if m.Suspended() {
+			n++
+		}
+	}
+	return n
 }
 
 // rangeText is a host key's limits in words: "1 to 100".

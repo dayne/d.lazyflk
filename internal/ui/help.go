@@ -12,7 +12,7 @@ var mainHelp = struct {
 	keys  []helpKey
 }{
 	about: "Everything flk runs on this host. Left: apps, with their machines (● running, " +
-		"○ stopped, ! should run but doesn't; ✘ NAME a health check that fails, ✔ flk " +
+		"○ stopped, ◐ suspended (its memory on disk: start goes on from there), ! should run but doesn't; ✘ NAME a health check that fails, ✔ flk " +
 		"keeps checking and all is well), volumes (▢) and forwarded ports (⇄), " +
 		"then the host. Right: tabs for the selection. Bottom: what needs attention, " +
 		"from flk context --all. Below Host: Storage, Podman and Services, the rest of " +

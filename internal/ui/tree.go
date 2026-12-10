@@ -137,6 +137,17 @@ func appParked(a flk.App) bool {
 	return len(a.Machines) > 0
 }
 
+// parkedWord is how an app stopped on purpose is down: "suspended" when
+// every machine's memory is on disk (flk 0.11.0), else "stopped".
+func parkedWord(a flk.App) string {
+	for _, m := range a.Machines {
+		if !m.Suspended() {
+			return "stopped"
+		}
+	}
+	return "suspended"
+}
+
 // stoppedSummary is one line for everything stopped on purpose: "3 apps
 // stopped: a, b, c", and machines stopped in apps that still run. Empty
 // when nothing is.
@@ -145,7 +156,11 @@ func stoppedSummary(apps []flk.App) string {
 	machines := 0
 	for _, a := range apps {
 		if appParked(a) {
-			names = append(names, a.Name)
+			name := a.Name
+			if parkedWord(a) == "suspended" {
+				name += " (suspended)"
+			}
+			names = append(names, name)
 			continue
 		}
 		for _, m := range a.Machines {
@@ -297,7 +312,7 @@ func (m *Model) treeLine(n node) string {
 		case len(appProblems(a, m.hc.NextSteps)) > 0:
 			s += " " + styleBad.Render("!")
 		case appParked(a):
-			s = styleDim.Render(fmt.Sprintf("%s %s  stopped", arrow, a.Name))
+			s = styleDim.Render(fmt.Sprintf("%s %s  %s", arrow, a.Name, parkedWord(a)))
 		}
 		return s
 	case kindMachine:
@@ -329,6 +344,10 @@ func machineIcon(mc flk.Machine) string {
 		return styleBad.Render("!")
 	case mc.Started():
 		return styleOK.Render("●")
+	case mc.Suspended() && mc.Snapshot != nil && !mc.Snapshot.Fits:
+		return styleWarn.Render("◐") // its snapshot can't be loaded: only a cold start is left
+	case mc.Suspended():
+		return styleDim.Render("◐") // memory on disk: start goes on from there
 	}
 	return styleDim.Render("○")
 }

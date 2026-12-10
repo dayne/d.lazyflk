@@ -71,7 +71,7 @@ func (f *Fake) Run(ctx context.Context, args ...string) ([]byte, error) {
 func (f *Fake) read(name string) ([]byte, error) {
 	out, err := fs.ReadFile(f.FS, name)
 	if err == nil && name == "events.txt" {
-		for _, later := range []string{"events-host.txt", "events-test-app.txt"} {
+		for _, later := range []string{"events-host.txt", "events-test-app.txt", "events-suspend.txt", "events-follow-live.txt"} {
 			if more, err := fs.ReadFile(f.FS, later); err == nil {
 				out = append(out, more...)
 			}

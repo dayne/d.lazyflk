@@ -108,6 +108,9 @@ func (m *Model) eventChunk(msg eventChunkMsg) tea.Cmd {
 		if json.Unmarshal([]byte(l.Text), &e) != nil || e.Type == "" {
 			continue // flk's stderr, or a line it may add later
 		}
+		if strings.HasPrefix(e.Type, "follow.") {
+			continue // no event: flk's mark between the history and live (follow.live, flk 0.10.0)
+		}
 		if e.At == f.last && f.atLast[l.Text] {
 			continue // seen before a reconnect (--since is >=)
 		}
@@ -295,7 +298,7 @@ func eventStyle(t string) string {
 	case t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped", t == "host.problem":
 		return styleWarn.Render(t)
 	case strings.HasSuffix(t, "succeeded"), strings.HasSuffix(t, "passed"), strings.HasSuffix(t, "recovered"),
-		t == "machine.started", t == "machine.created", t == "machine.updated":
+		t == "machine.started", t == "machine.created", t == "machine.updated", t == "machine.resumed":
 		return styleOK.Render(t)
 	}
 	return t

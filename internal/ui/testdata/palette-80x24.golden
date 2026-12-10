@@ -14,7 +14,7 @@
 │ │ build               Build the image and rootfs as a deploy would, and s… │ │
 │ │ deploy              Build the image and roll machines to a new release   │ │
 │ │ status              App and machine overview                             │ │
-│ │ start               Boot every stopped machine of the app                │ │
+│ │ start               Boot every stopped machine of the app (suspended on… │ │
 │ │                                                                          │ │
 │ │ flk context [--all] [--json] [--no-host]                                 │ │
 ├ ├──────────────────────────────────────────────────────────────────────────┤─┤

@@ -3,6 +3,7 @@
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Logs  Events  Ports  Volumes ›       │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ starting flk events…                            │
+│ ▸ redditp  1/1 ●           │                                                 │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
 │ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │                                                 │
@@ -12,11 +13,10 @@
 │ Host                       │                                                 │
 │   health ✔                 │                                                 │
 │                            │                                                 │
-│ ▸ Storage  fullest 67%     │                                                 │
+│ ▸ Storage  fullest 72%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  36 images        │                                                 │
+│ ▸ Podman  41 images        │                                                 │
 │                            │                                                 │
-│ ▸ Services  4 running      │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

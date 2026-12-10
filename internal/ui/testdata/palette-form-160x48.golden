@@ -5,38 +5,38 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10 ✔                                                                      │
 │ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v14                                                                       │
-│   ● mellow-aurora-7882 ✔               │   cpu 2% · 9477MB used · up 27m                                                                                     │
+│   ● mellow-aurora-7882 ✔               │   cpu 2% · 7101MB used · up 3d 7h                                                                                   │
 │   ▢ world 40GB (external)              │                                                                                                                     │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
-│ ▾ mqtt-flk  1/1 ●                   ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────────────┐                                     │
-│   ● hidden-comet-2020               │ Copy volumes (default: all of the app's) to the backup dir, then prune old       │                                     │
-│   ▢ mqttdata 1GB                    │ copies                                                                           │                                     │
-│   ⇄ 10.47.11.3: tcp/1883            │ · How the app is kept from writing comes from [flk.backup] in flk.toml (see flk  │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │   help --all): by default its machine is stopped for the copy and started again; │                                     │
-│   ● frosty-river-2714               │   mode = "live" with pre/post hooks (e.g. save-off / save-on) copies while it    │                                     │
-│   ▢ vsdata 40GB (external)          │   runs.                                                                          │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ · Copies are sparse, and instant on XFS/btrfs when the backup dir shares the     │                                     │
-│ ▸ gate-flk  stopped                 │   volume's filesystem. The copy is checked with e2fsck (a copy of a running      │                                     │
-│ ▸ ncm  stopped                      │   machine gets its journal replayed).                                            │                                     │
-│ ▸ opencode-sandbox  stopped         │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
-│ ▸ valheim-flk  stopped              │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
-│                                     │   the backup is kept.                                                            │                                     │
-│ Host                                │                                                                                  │                                     │
-│   health ✔                          │ app          [minecraft-flk▏                                                   ] │                                     │
-│                                     │              the app (-a); the selection's app by default                        │                                     │
-│ ▸ Storage  fullest 67%              │ ID|NAME...   [                                                                 ] │                                     │
-│                                     │ --to DIR     [                                                                 ] │                                     │
-│ ▸ Podman  36 images                 │ --keep N     [                                                                 ] │                                     │
-│                                     │ --mode MODE  [                                                                 ] │                                     │
-│ ▸ Services  4 running               │ --if-changed ‹ no ›                                                              │                                     │
-│                                     │ --no-check   ‹ no ›                                                              │                                     │
-│                                     │ --no-copy    ‹ no ›                                                              │                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132   ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────────────┐                                     │
+│ ▾ mqtt-flk  1/1 ●                   │ Copy volumes (default: all of the app's) to the backup dir, then prune old       │                                     │
+│   ● hidden-comet-2020               │ copies                                                                           │                                     │
+│   ▢ mqttdata 1GB                    │ · How the app is kept from writing comes from [flk.backup] in flk.toml (see flk  │                                     │
+│   ⇄ 10.47.11.3: tcp/1883            │   help --all): by default its machine is stopped for the copy and started again; │                                     │
+│ ▾ redditp  1/1 ●                    │   mode = "live" with pre/post hooks (e.g. save-off / save-on) copies while it    │                                     │
+│   ● silent-lynx-8599                │   runs.                                                                          │                                     │
+│   ▢ home 4GB                        │ · Copies are sparse, and instant on XFS/btrfs when the backup dir shares the     │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │   volume's filesystem. The copy is checked with e2fsck (a copy of a running      │                                     │
+│   ● frosty-river-2714               │   machine gets its journal replayed).                                            │                                     │
+│   ▢ vsdata 40GB (external)          │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
+│ ▸ gate-flk  stopped                 │   the backup is kept.                                                            │                                     │
+│ ▸ ncm  stopped                      │                                                                                  │                                     │
+│ ▸ opencode-sandbox  stopped         │ app             [minecraft-flk▏                                                ] │                                     │
+│ ▸ valheim-flk  stopped              │                 the app (-a); the selection's app by default                     │                                     │
+│                                     │ ID|NAME...      [                                                              ] │                                     │
+│ Host                                │ --to DIR        [                                                              ] │                                     │
+│   health ✔                          │ --keep N        [                                                              ] │                                     │
+│                                     │ --keep-daily N  [                                                              ] │                                     │
+│ ▸ Storage  fullest 72%              │ --keep-weekly N [                                                              ] │                                     │
+│                                     │ --mode MODE     [                                                              ] │                                     │
+│ ▸ Podman  41 images                 │ --if-changed    ‹ no ›                                                           │                                     │
+│                                     │ --no-check      ‹ no ›                                                           │                                     │
+│ ▸ Services  4 running               │ --no-copy       ‹ no ›                                                           │                                     │
 │                                     │                                                                                  │                                     │
 │                                     │ $ flk -a minecraft-flk volumes backup                                            │                                     │
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ tab ↑↓ field  ←→ choose  enter next step  esc cancel                             │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

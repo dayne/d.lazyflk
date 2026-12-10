@@ -7,8 +7,8 @@
 │   ◇ 59282e806fa3 (untagged) 7.7M       │ what      OpenBSD Secure Shell server                                                                               │
 │   ◇ 2bc907237930 (untagged) 7.7M       │ state     active (running)                                                                                          │
 │   ◇ 40a1a2eb9a5c (untagged) 7.7M       │ enabled   disabled                                                                                                  │
-│   ◇ 031f5968f814 (untagged) 7.7M       │ since     Fri 2026-12-04 15:03:46 UTC                                                                               │
-│   ◇ b9fa1146e5c3 (untagged) 7.7M       │ pid       1049398                                                                                                   │
+│   ◇ 031f5968f814 (untagged) 7.7M       │ since     Tue 2026-12-08 15:21:09 UTC                                                                               │
+│   ◇ b9fa1146e5c3 (untagged) 7.7M       │ pid       943280                                                                                                    │
 │   ◇ 52637fcb598d (untagged) 7.7M       │                                                                                                                     │
 │   ◇ d097b81db4e2 (untagged) 7.7M       │ pinned by default                                                                                                   │
 │   ◇ ab5b427119fa (untagged) 7.7M       │                                                                                                                     │
@@ -35,7 +35,7 @@
 │   ◇ alpine:3.20 7.7M                   │                                                                                                                     │
 │   ◇ distroless/static-debian12:nonroo… │                                                                                                                     │
 │   ◇ ubuntu:26.04 108M                  │                                                                                                                     │
-│   16 flk images: host Images tab       │                                                                                                                     │
+│   18 flk images: host Images tab       │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Services                             │                                                                                                                     │
 │   ● flk-net                            │                                                                                                                     │

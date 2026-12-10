@@ -1,5 +1,3 @@
-2026-11-13T06:25:52-09:00 mud systemd[1]: Starting chrony.service - chrony, an NTP client/server...
-2026-11-13T06:25:52-09:00 mud chronyd[3336453]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
 2026-11-13T06:25:52-09:00 mud chronyd[3336453]: Loaded 0 symmetric keys
 2026-11-13T06:25:52-09:00 mud chronyd[3336453]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
 2026-11-13T06:25:52-09:00 mud chronyd[3336453]: Frequency 10.072 +/- 0.198 ppm read from /var/lib/chrony/chrony.drift
@@ -39,3 +37,5 @@
 2026-11-28T08:32:16-09:00 mud chronyd[1558]: Selected source 91.189.91.112 (3.ntp.ubuntu.com)
 2026-11-29T06:18:42-09:00 mud chronyd[1558]: Selected source 91.189.91.113 (4.ntp.ubuntu.com)
 2026-12-05T03:52:06-09:00 mud chronyd[1558]: Selected source 91.189.91.112 (3.ntp.ubuntu.com)
+2026-12-05T22:32:44-09:00 mud chronyd[1558]: Selected source 91.189.91.113 (4.ntp.ubuntu.com)
+2026-12-08T21:26:58-09:00 mud chronyd[1558]: Selected source 91.189.91.112 (3.ntp.ubuntu.com)

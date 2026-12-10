@@ -3,20 +3,20 @@
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk config show --json       │
-│ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │ E edits flk.toml in your editor; d deploys it   │
-│ ▸ ncm  stopped             │                                                 │
-│ ▸ opencode-sandbox  stopp… │ checks    ready: log line "Run /geyser help for │
-│ ▸ valheim-flk  stopped     │           help" within 300s                     │
-│                            │           port: tcp :25565 within 300s, then    │
-│ Host                       │             every 5m                            │
-│   health ✔                 │           bedrock: tcp :19132 within 300s, then │
+│ ▸ redditp  1/1 ●           │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ E edits flk.toml in your editor; d deploys it   │
+│ ▸ gate-flk  stopped        │                                                 │
+│ ▸ ncm  stopped             │ checks    ready: log line "Run /geyser help for │
+│ ▸ opencode-sandbox  stopp… │           help" within 300s                     │
+│ ▸ valheim-flk  stopped     │           port: tcp :25565 within 300s, then    │
 │                            │             every 5m                            │
-│ ▸ Storage  fullest 67%     │           disk: disk /server under 85% within   │
-│                            │             300s, then every 1h                 │
-│ ▸ Podman  36 images        │ internal  off: [flk] internal_hosts = true for  │
-│                            │           APP.internal names                    │
-│ ▸ Services  4 running      │ … 243 more (pgdn)                               │
+│ Host                       │           bedrock: tcp :19132 within 300s, then │
+│   health ✔                 │             every 5m                            │
+│                            │           disk: disk /server under 85% within   │
+│ ▸ Storage  fullest 72%     │             300s, then every 1h                 │
+│                            │ deploy    before_roll: bin/mc-preflight --for   │
+│ ▸ Podman  41 images        │           deploy --players-fail (after the      │
+│                            │ … 255 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

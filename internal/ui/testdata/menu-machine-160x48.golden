@@ -12,29 +12,29 @@
 │   ● hidden-comet-2020               ┌ minecraft-flk / mellow-aurora-7882 ─ actions ────────────────────────────────────┐                                     │
 │   ▢ mqttdata 1GB                    │ s  start             already running                                             │                                     │
 │   ⇄ 10.47.11.3: tcp/1883            │ S  stop              stop gracefully; it stays stopped, also after reboots       │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ r  restart           stop, then boot                                             │                                     │
-│   ● frosty-river-2714               │ e  run a command     run one command inside it and show its output (flk exec)    │                                     │
-│   ▢ vsdata 40GB (external)          │ h  shell             a shell inside it (bash, else sh), through flk's agent (fl… │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ l  logs              follow its console output                                   │                                     │
-│ ▸ gate-flk  stopped                 │ c  console           attach to its serial console (detach: Ctrl-b d)             │                                     │
-│ ▸ ncm  stopped                      │ >  send a line       type one line into the app's stdin and watch the log answe… │                                     │
-│ ▸ opencode-sandbox  stopped         │ R  record            flk machine status: its record and state                    │                                     │
-│ ▸ valheim-flk  stopped              │ g  extend root disk  grow its / (grow only): for a root disk that filled up; la… │                                     │
-│                                     │ C  check now         run its [checks] now and show what they find (flk check); … │                                     │
-│ Host                                │ 1  who               who's online (RCON)                                         │r-machine names                      │
-│   health ✔                          │ 2  say               broadcast a message to the players (RCON)                   │                                     │
-│                                     │ 3  save              write the world to disk now and wait until it's saved       │                                     │
-│ ▸ Storage  fullest 67%              │ 4  backup            the nightly backup, now: live (no restart, ~25s), checked,… │                                     │
+│ ▾ redditp  1/1 ●                    │ r  restart           stop, then boot                                             │                                     │
+│   ● silent-lynx-8599                │ z  suspend           write its memory to disk and end its process: no RAM or CP… │                                     │
+│   ▢ home 4GB                        │ e  run a command     run one command inside it and show its output (flk exec)    │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ h  shell             a shell inside it (bash, else sh), through flk's agent (fl… │                                     │
+│   ● frosty-river-2714               │ l  logs              follow its console output                                   │                                     │
+│   ▢ vsdata 40GB (external)          │ c  console           attach to its serial console (detach: Ctrl-b d)             │C)                                   │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ >  send a line       type one line into the app's stdin and watch the log answe… │                                     │
+│ ▸ gate-flk  stopped                 │ R  record            flk machine status: its record and state                    │                                     │
+│ ▸ ncm  stopped                      │ g  extend root disk  grow its / (grow only): for a root disk that filled up; la… │                                     │
+│ ▸ opencode-sandbox  stopped         │ C  check now         run its [checks] now and show what they find (flk check); … │r-machine names                      │
+│ ▸ valheim-flk  stopped              │ 1  who               who's online (RCON)                                         │                                     │
+│                                     │ 2  say               broadcast a message to the players (RCON)                   │                                     │
+│ Host                                │ 3  save              write the world to disk now and wait until it's saved       │                                     │
+│   health ✔                          │ 4  backup            the nightly backup, now: live (no restart, ~25s), checked,… │                                     │
 │                                     │ 5  preflight         can the tools do their job? tools, flk, mounts, space, RCO… │                                     │
-│ ▸ Podman  36 images                 │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
+│ ▸ Storage  fullest 72%              │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
 │                                     │ 7  whitelist         let a player in: type their name (RCON)                     │                                     │
-│ ▸ Services  4 running               │                                                                                  │                                     │
+│ ▸ Podman  41 images                 │                                                                                  │                                     │
 │                                     │ boot it                                                                          │                                     │
-│                                     │ not now: already running                                                         │                                     │
+│ ▸ Services  4 running               │ not now: already running                                                         │                                     │
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

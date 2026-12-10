@@ -4,19 +4,19 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882 ✔   │ $ flk doctor --json                             │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132 t… │ flk       0.8.0                                 │
+│   ⇄ tcp/25565 udp/19132 t… │ flk       0.11.0                                │
 │ ▸ mqtt-flk  1/1 ●          │ state     /home/dayne/.local/share/flk          │
-│ ▸ vintagestory-flk  1/1 ●  │ source    /home/dayne/flk                       │
-│ ▸ gate-flk  stopped        │ LAN IP    10.47.11.110                          │
-│ ▸ ncm  stopped             │ address   10.47.11.3 (advertised; host.toml     │
-│ ▸ opencode-sandbox  stopp… │           address)                              │
-│ ▸ valheim-flk  stopped     │ boot      installed                             │
-│                            │ health    ✔ ready                               │
-│ Host                       │ memory    12.5G available of 30.6G · machines   │
-│   health ✔                 │           are set to use 23.2G                  │
-│                            │ data dirs /home/dayne/.local/share/flk          │
-│ ▸ Storage  fullest 67%     │           /data/enshrouded                      │
-│                            │ … 59 more (pgdn)                                │
+│ ▸ redditp  1/1 ●           │ source    /home/dayne/flk                       │
+│ ▸ vintagestory-flk  1/1 ●  │ LAN IP    10.47.11.110                          │
+│ ▸ gate-flk  stopped        │ address   10.47.11.3 (advertised; host.toml     │
+│ ▸ ncm  stopped             │           address)                              │
+│ ▸ opencode-sandbox  stopp… │ boot      installed                             │
+│ ▸ valheim-flk  stopped     │ health    ✔ ready                               │
+│                            │ memory    14.4G available of 30.6G · machines   │
+│ Host                       │           are set to use 24.2G                  │
+│   health ✔                 │ data dirs /home/dayne/.local/share/flk          │
+│                            │           /data/enshrouded                      │
+│ ▸ Storage  fullest 72%     │ … 59 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

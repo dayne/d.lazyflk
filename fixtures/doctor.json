@@ -109,14 +109,14 @@
     },
     {
       "id": "memory",
-      "label": "memory: 30.6G, 12.5G available; machines are set to use 23.2G",
+      "label": "memory: 30.6G, 14.4G available; machines are set to use 24.2G",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "disk:/",
-      "label": "disk / (flk's state): 68% used, 46.6GB free",
+      "label": "disk / (flk's state): 73% used, 39.8GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -144,14 +144,14 @@
     },
     {
       "id": "disk:/data/vintagestory",
-      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 30% used, 102.8GB free",
+      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 44% used, 82.1GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "backup_space",
-      "label": "backups go to /data/flk-backups: 216.4GB now, about 220.9GB at their keep counts; 155.3GB free; full copies (ext4 has no reflinks)",
+      "label": "backups go to /data/flk-backups: 217.4GB now, about 285.5GB at their keep counts; 154.5GB free; full copies (ext4 has no reflinks)",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -179,7 +179,7 @@
     },
     {
       "id": "agent",
-      "label": "flk-agent built (flk exec in releases deployed from now on)",
+      "label": "flk-agent is older than its source (built at the next deploy)",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -218,25 +218,25 @@
       "active": "active",
       "sub": "running",
       "result": "success",
-      "since": "2026-12-02T15:23:34Z"
+      "since": "2026-12-06T20:36:40Z"
     },
     {
       "unit": "flk-check.timer",
       "installed": true,
       "enabled": true,
       "active": "active",
-      "sub": "waiting",
+      "sub": "running",
       "result": "success",
-      "since": "2026-12-06T06:30:00Z"
+      "since": "2026-12-10T04:34:01Z"
     },
     {
       "unit": "flk-check.service",
       "installed": true,
       "enabled": false,
-      "active": "inactive",
-      "sub": "dead",
+      "active": "activating",
+      "sub": "start",
       "result": "success",
-      "since": "2026-12-06T06:30:00Z"
+      "since": "2026-12-10T04:34:01Z"
     }
   ],
   "kernel": {
@@ -246,14 +246,14 @@
   },
   "memory": {
     "total_mb": 31364,
-    "available_mb": 12764,
-    "machines_mb": 23808,
-    "running_mb": 23808
+    "available_mb": 14704,
+    "machines_mb": 24832,
+    "running_mb": 24832
   },
   "setup": {
     "user": "dayne",
-    "at": "2026-12-06T04:54:50Z",
-    "version": "0.8.0",
+    "at": "2026-12-06T07:42:47Z",
+    "version": "0.9.0",
     "checks": {
       "ufw": {
         "status": "pass",

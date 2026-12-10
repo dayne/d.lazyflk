@@ -3,20 +3,20 @@
 │ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ▸ minecraft-flk  1/1 ●     │ $ df -k MOUNT_DIRS · lsblk -e7 -b --json        │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
-│ ▸ vintagestory-flk  1/1 ●  │ used      67% · 31G free of 98G                 │
-│ ▸ gate-flk  stopped        │ holds     /data/minecraft/flk                   │
-│ ▸ ncm  stopped             │                                                 │
-│ ▸ opencode-sandbox  stopp… │ devices, from the filesystem down:              │
-│ ▸ valheim-flk  stopped     │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G,   │
-│                            │     ext4                                        │
-│ Host                       │   /dev/nvme0n1p3  part, 1.8T, LVM2_member       │
-│   health ✔                 │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB │
-│                            │                                                 │
-│ ▾ Storage                  │ 1020G of /dev/nvme0n1p3 isn't in any logical    │
-│   / 67%                    │   volume yet: room to grow /data/minecraft      │
-│   /data/enshrouded 2%      │   (e.g. sudo lvextend -r -L +10G                │
-│   /data/minecraft 67%      │     /dev/mapper/ubuntu--vg-mc--data)            │
-│   /data/valheim 1%         │                                                 │
+│ ▸ redditp  1/1 ●           │ used      67% · 31G free of 98G                 │
+│ ▸ vintagestory-flk  1/1 ●  │ holds     /data/minecraft/flk                   │
+│ ▸ gate-flk  stopped        │                                                 │
+│ ▸ ncm  stopped             │ devices, from the filesystem down:              │
+│ ▸ opencode-sandbox  stopp… │   /dev/mapper/ubuntu--vg-mc--data  lvm, 100G,   │
+│ ▸ valheim-flk  stopped     │     ext4                                        │
+│                            │   /dev/nvme0n1p3  part, 1.8T, LVM2_member       │
+│ Host                       │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB │
+│   health ✔                 │                                                 │
+│                            │ 1020G of /dev/nvme0n1p3 isn't in any logical    │
+│ ▾ Storage                  │   volume yet: room to grow /data/minecraft      │
+│   / 72%                    │   (e.g. sudo lvextend -r -L +10G                │
+│   /data/enshrouded 2%      │     /dev/mapper/ubuntu--vg-mc--data)            │
+│   /data/minecraft 67%      │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

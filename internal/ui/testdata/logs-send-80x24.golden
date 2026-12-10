@@ -1,24 +1,24 @@
 ┌ Logs ─ minecraft-flk / mellow-aurora-7882 ──────────────────────── following ┐
 │ $ flk -a minecraft-flk logs -i 225d58f615e7e6 -n 1000 -f                     │
-│ [21:27:18] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Intern… │
-│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice… │
-│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice… │
-│ [21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice… │
-│ [21:34:18] [NetherNet Built-in Signaling-4-2/INFO]: Player connected with u… │
-│ [21:34:18] [localSession-7-1/INFO]: player1 (logged in as: player1) has con… │
-│ [21:34:19] [pool-4-thread-1/INFO]: Floodgate player who is logged in as pla… │
-│ [21:34:20] [WebSocketConnectReadThread-167/INFO]: Got disconnected from the… │
-│ [21:34:21] [Server thread/INFO]: player1[/203.0.113.1:0] logged in with ent… │
-│ [21:34:21] [Server thread/INFO]: Floodgate player logged in as player1 join… │
-│ [21:34:21] [Server thread/INFO]: System chat: player1 joined the game        │
-│ [gamebus] {"v":1,"type":"player.join","msg":"player1 joined the game","play… │
-│ [21:34:25] [Server thread/WARN]: Can't keep up! Is the server overloaded? R… │
-│ [21:34:31] [Geyser Fabric connection thread-6-2/INFO]: Floodgate player log… │
-│ [21:34:31] [NetherNet Built-in Signaling-4-2/INFO]: player1 has disconnecte… │
-│ [21:34:31] [Server thread/INFO]: player1 lost connection: Disconnected       │
-│ [21:34:31] [Server thread/INFO]: System chat: player1 left the game          │
-│ [gamebus] {"v":1,"type":"player.leave","msg":"player1 left the game","playe… │
-│ [21:35:31] [Server thread/INFO]: Server empty for 60 seconds, pausing        │
+│     at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoE… │
+│     at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEve… │
+│     at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(Singl… │
+│     at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorM… │
+│     at java.base/java.lang.Thread.run(Unknown Source)                        │
+│ [12:53:54] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Intern… │
+│ [13:15:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [13:15:06] [RCON Client /172.30.0.1 #526/INFO]: Thread RCON Client /172.30.… │
+│ [13:15:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [13:15:07] [RCON Client /172.30.0.1 #527/INFO]: Thread RCON Client /172.30.… │
+│ [13:15:08] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [13:15:08] [RCON Client /172.30.0.1 #528/INFO]: Thread RCON Client /172.30.… │
+│ [18:43:13] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Intern… │
+│ [19:20:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [19:20:06] [RCON Client /172.30.0.1 #529/INFO]: Thread RCON Client /172.30.… │
+│ [19:20:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [19:20:07] [RCON Client /172.30.0.1 #530/INFO]: Thread RCON Client /172.30.… │
+│ [19:20:08] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started   │
+│ [19:20:08] [RCON Client /172.30.0.1 #531/INFO]: Thread RCON Client /172.30.… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ > say hi█   enter: type it into mellow-aurora-7882's console · esc cancel    │
 └──────────────────────────────────────────────────────────────────────────────┘

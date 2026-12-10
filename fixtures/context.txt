@@ -1,6 +1,6 @@
 # flk context
 
-flk 0.8.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
+flk 0.11.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
 
 ## Host
 ready
@@ -17,6 +17,7 @@ app: none (pass -a APP or cd to a directory with flk.toml)
 - mqtt-flk: 1/1 machines started
 - ncm: 0/1 machines started
 - opencode-sandbox: 0/1 machines started
+- redditp: 1/1 machines started
 - valheim-flk: 0/1 machines started
 - vintagestory-flk: 1/1 machines started
 

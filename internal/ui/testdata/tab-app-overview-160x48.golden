@@ -5,13 +5,16 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10 ✔                                                                      │
 │ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v14                                                                       │
-│   ● mellow-aurora-7882 ✔               │   cpu 2% · 9477MB used · up 27m                                                                                     │
+│   ● mellow-aurora-7882 ✔               │   cpu 2% · 7101MB used · up 3d 7h                                                                                   │
 │   ▢ world 40GB (external)              │                                                                                                                     │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
 │ ▾ mqtt-flk  1/1 ●                      │        udp/19132 → 10.47.11.3:19132                                                                                 │
 │   ● hidden-comet-2020                  │        tcp/19132 → 10.47.11.3:19132                                                                                 │
 │   ▢ mqttdata 1GB                       │ volume world 40GB (external)                                                                                        │
 │   ⇄ 10.47.11.3: tcp/1883               │   /data/minecraft/flk/world.ext4                                                                                    │
+│ ▾ redditp  1/1 ●                       │                                                                                                                     │
+│   ● silent-lynx-8599                   │                                                                                                                     │
+│   ▢ home 4GB                           │                                                                                                                     │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
@@ -24,14 +27,11 @@
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│ ▸ Storage  fullest 72%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

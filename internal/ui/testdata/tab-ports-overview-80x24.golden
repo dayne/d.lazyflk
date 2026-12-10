@@ -6,6 +6,7 @@
 │   ▢ world 40GB (external)  │ tcp/19132 → 10.47.11.3:19132                    │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
+│ ▸ redditp  1/1 ●           │                                                 │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
 │ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │                                                 │
@@ -15,8 +16,7 @@
 │ Host                       │                                                 │
 │   health ✔                 │                                                 │
 │                            │                                                 │
-│ ▸ Storage  fullest 67%     │                                                 │
-│                            │                                                 │
+│ ▸ Storage  fullest 72%     │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

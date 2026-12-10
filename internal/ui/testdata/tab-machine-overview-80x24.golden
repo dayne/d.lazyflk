@@ -6,17 +6,17 @@
 │   ▢ world 40GB (external)  │ name      mellow-aurora-7882                    │
 │   ⇄ tcp/25565 udp/19132 t… │ state     ● started                             │
 │ ▸ mqtt-flk  1/1 ●          │ release   v14                                   │
-│ ▸ vintagestory-flk  1/1 ●  │ ip        172.30.0.10:25565                     │
-│ ▸ gate-flk  stopped        │ size      4 cpus · 11264MB                      │
-│ ▸ ncm  stopped             │ root disk 954MB (g in its menu grows it, until  │
-│ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
-│ ▸ valheim-flk  stopped     │ kernel    6.18.62+                              │
-│                            │ cpu       2% (100% = one host CPU; it has 4)    │
-│ Host                       │ memory    9477MB used of 11264MB                │
-│   health ✔                 │ up        27m                                   │
-│                            │ pid       3579216 (firecracker)                 │
-│ ▸ Storage  fullest 67%     │ restart   on-failure · 1 retry                  │
-│                            │ … 17 more (pgdn)                                │
+│ ▸ redditp  1/1 ●           │ ip        172.30.0.10:25565                     │
+│ ▸ vintagestory-flk  1/1 ●  │ size      4 cpus · 11264MB                      │
+│ ▸ gate-flk  stopped        │ root disk 954MB (g in its menu grows it, until  │
+│ ▸ ncm  stopped             │   the next deploy)                              │
+│ ▸ opencode-sandbox  stopp… │ kernel    6.18.62+                              │
+│ ▸ valheim-flk  stopped     │ cpu       2% (100% = one host CPU; it has 4)    │
+│                            │ memory    7101MB used of 11264MB                │
+│ Host                       │ up        3d 7h                                 │
+│   health ✔                 │ pid       1366542 (firecracker)                 │
+│                            │ restart   on-failure · 1 retry                  │
+│ ▸ Storage  fullest 72%     │ … 17 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

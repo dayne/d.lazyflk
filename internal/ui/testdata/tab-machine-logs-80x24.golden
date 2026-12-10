@@ -5,18 +5,18 @@
 │   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk logs -i 225d58f615e7e6   │
 │   ▢ world 40GB (external)  │   -n 200 --no-tail                              │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │ [21:34:21] [Server thread/INFO]: player1[/203.… │
-│ ▸ vintagestory-flk  1/1 ●  │ [21:34:21] [Server thread/INFO]: Floodgate pla… │
-│ ▸ gate-flk  stopped        │ [21:34:21] [Server thread/INFO]: System chat: … │
-│ ▸ ncm  stopped             │ [gamebus] {"v":1,"type":"player.join","msg":"p… │
-│ ▸ opencode-sandbox  stopp… │ [21:34:25] [Server thread/WARN]: Can't keep up… │
-│ ▸ valheim-flk  stopped     │ [21:34:31] [Geyser Fabric connection thread-6-… │
-│                            │ [21:34:31] [NetherNet Built-in Signaling-4-2/I… │
-│ Host                       │ [21:34:31] [Server thread/INFO]: player1 lost … │
-│   health ✔                 │ [21:34:31] [Server thread/INFO]: System chat: … │
-│                            │ [gamebus] {"v":1,"type":"player.leave","msg":"… │
-│ ▸ Storage  fullest 67%     │ [21:35:31] [Server thread/INFO]: Server empty … │
-│                            │ l: follow, search, wrap (full screen)           │
+│ ▸ mqtt-flk  1/1 ●          │ [13:15:07] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ redditp  1/1 ●           │ [13:15:07] [RCON Client /172.30.0.1 #527/INFO]… │
+│ ▸ vintagestory-flk  1/1 ●  │ [13:15:08] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ gate-flk  stopped        │ [13:15:08] [RCON Client /172.30.0.1 #528/INFO]… │
+│ ▸ ncm  stopped             │ [18:43:13] [Server thread/INFO]: /203.0.113.1:… │
+│ ▸ opencode-sandbox  stopp… │ [19:20:06] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ valheim-flk  stopped     │ [19:20:06] [RCON Client /172.30.0.1 #529/INFO]… │
+│                            │ [19:20:07] [RCON Listener #1/INFO]: Thread RCO… │
+│ Host                       │ [19:20:07] [RCON Client /172.30.0.1 #530/INFO]… │
+│   health ✔                 │ [19:20:08] [RCON Listener #1/INFO]: Thread RCO… │
+│                            │ [19:20:08] [RCON Client /172.30.0.1 #531/INFO]… │
+│ ▸ Storage  fullest 72%     │ l: follow, search, wrap (full screen)           │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

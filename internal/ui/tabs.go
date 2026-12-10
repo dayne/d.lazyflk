@@ -504,6 +504,13 @@ func backupLines(v flk.Volume, all []flk.Backup) []string {
 		out = append(out, styleTitle.Render(b.File),
 			fmt.Sprintf("  %s · %s used · %s", when(b.CreatedAt), host.Human(b.BytesUsed/1024), checkText(b)),
 			styleDim.Render(fmt.Sprintf("  %s · took %.0fs", how, b.Seconds)))
+		switch { // flk 0.10.0: why it stays
+		case b.KeptAs == nil:
+		case len(b.KeptAs) == 0:
+			out = append(out, "  "+styleWarn.Render("not kept: it goes at the next backup")+styleDim.Render(" (beyond keep, and no day or week holds it)"))
+		default:
+			out = append(out, styleDim.Render("  kept as "+strings.Join(b.KeptAs, ", ")))
+		}
 		if b.CheckedAt != "" { // a later backup --if-changed found nothing new since
 			s := "  " + styleOK.Render("current as of "+when(b.CheckedAt))
 			if b.CheckedDetail != "" {

@@ -1,8 +1,8 @@
 {
   "state_dir": {
     "path": "/home/dayne/.local/share/flk",
-    "bytes": 55681208320,
-    "apparent": 169111342118
+    "bytes": 58835226624,
+    "apparent": 181233901567
   },
   "apps": [
     {
@@ -12,7 +12,7 @@
         "apparent": 26558332928
       },
       "rootfs": {
-        "bytes": 10274172928,
+        "bytes": 10277429248,
         "apparent": 13287555072
       },
       "volumes": {
@@ -20,16 +20,20 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 12214272,
-        "apparent": 12198976
+        "bytes": 12513280,
+        "apparent": 12499912
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
       },
       "external_volumes": {
-        "bytes": 247115776,
+        "bytes": 247185408,
         "apparent": 10737418240
       },
       "total": {
-        "bytes": 30815031296,
-        "apparent": 39858086976
+        "bytes": 30818586624,
+        "apparent": 39858387912
       }
     },
     {
@@ -50,6 +54,10 @@
         "bytes": 151552,
         "apparent": 146112
       },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
@@ -66,7 +74,7 @@
         "apparent": 3001024512
       },
       "rootfs": {
-        "bytes": 384778240,
+        "bytes": 389459968,
         "apparent": 1008730112
       },
       "volumes": {
@@ -74,16 +82,20 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 7651328,
-        "apparent": 7641015
+        "bytes": 7864320,
+        "apparent": 7857490
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
       },
       "external_volumes": {
         "bytes": 22378315776,
         "apparent": 42949672960
       },
       "total": {
-        "bytes": 1561694208,
-        "apparent": 4017395639
+        "bytes": 1566588928,
+        "apparent": 4017612114
       }
     },
     {
@@ -97,20 +109,24 @@
         "apparent": 583008256
       },
       "volumes": {
-        "bytes": 74207232,
+        "bytes": 74444800,
         "apparent": 1073741824
       },
       "logs": {
-        "bytes": 5787648,
-        "apparent": 5779289
+        "bytes": 7454720,
+        "apparent": 7447540
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
       },
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
       },
       "total": {
-        "bytes": 278929408,
-        "apparent": 3386388313
+        "bytes": 280834048,
+        "apparent": 3388056564
       }
     },
     {
@@ -130,6 +146,10 @@
       "logs": {
         "bytes": 49152,
         "apparent": 45463
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
       },
       "external_volumes": {
         "bytes": 0,
@@ -158,6 +178,10 @@
         "bytes": 307200,
         "apparent": 300345
       },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
@@ -165,6 +189,37 @@
       "total": {
         "bytes": 4713963520,
         "apparent": 48871281977
+      }
+    },
+    {
+      "app": "redditp",
+      "images": {
+        "bytes": 1479430144,
+        "apparent": 3912237056
+      },
+      "rootfs": {
+        "bytes": 1500172288,
+        "apparent": 3920625664
+      },
+      "volumes": {
+        "bytes": 171307008,
+        "apparent": 4294967296
+      },
+      "logs": {
+        "bytes": 28672,
+        "apparent": 22674
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "total": {
+        "bytes": 3150938112,
+        "apparent": 12127852690
       }
     },
     {
@@ -185,6 +240,10 @@
         "bytes": 323584,
         "apparent": 317707
       },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
       "external_volumes": {
         "bytes": 81297408,
         "apparent": 10737418240
@@ -201,7 +260,7 @@
         "apparent": 4131389440
       },
       "rootfs": {
-        "bytes": 721559552,
+        "bytes": 721731584,
         "apparent": 1392508928
       },
       "volumes": {
@@ -209,38 +268,46 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 20459520,
-        "apparent": 20443551
+        "bytes": 12029952,
+        "apparent": 12011646
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
       },
       "external_volumes": {
-        "bytes": 10238283776,
+        "bytes": 10249854976,
         "apparent": 42949672960
       },
       "total": {
-        "bytes": 2889936896,
-        "apparent": 5544341919
+        "bytes": 2881679360,
+        "apparent": 5535910014
       }
     }
   ],
   "totals": {
     "images": {
-      "bytes": 36808822784,
-      "apparent": 63003688960
+      "bytes": 38288252928,
+      "apparent": 66915926016
     },
     "rootfs": {
-      "bytes": 17378582528,
-      "apparent": 28712108032
+      "bytes": 18886864896,
+      "apparent": 32632733696
     },
     "volumes": {
-      "bytes": 1407377408,
-      "apparent": 77309411328
+      "bytes": 1578921984,
+      "apparent": 81604378624
     },
     "logs": {
-      "bytes": 46944256,
-      "apparent": 46872458
+      "bytes": 40722432,
+      "apparent": 40648889
+    },
+    "snapshots": {
+      "bytes": 0,
+      "apparent": 0
     },
     "external_volumes": {
-      "bytes": 32945012736,
+      "bytes": 32956653568,
       "apparent": 107374182400
     }
   },
@@ -248,12 +315,12 @@
     "dir": "/data/flk-backups",
     "apps": {
       "enshrouded-flk": {
-        "bytes": 1727922176,
-        "apparent": 75161932619,
+        "bytes": 1728557056,
+        "apparent": 75161932761,
         "volumes": {
           "endata": {
-            "bytes": 1727922176,
-            "apparent": 75161932619,
+            "bytes": 1728557056,
+            "apparent": 75161932761,
             "count": 7
           }
         }
@@ -270,22 +337,22 @@
         }
       },
       "minecraft-flk": {
-        "bytes": 157571870720,
-        "apparent": 301571605524,
+        "bytes": 157482483712,
+        "apparent": 301482226136,
         "volumes": {
           "world": {
             "bytes": 156647751680,
-            "apparent": 300647715930,
+            "apparent": 300647716130,
             "count": 7
           }
         }
       },
       "mqtt-flk": {
-        "bytes": 507674624,
+        "bytes": 519696384,
         "apparent": 7516196475,
         "volumes": {
           "mqttdata": {
-            "bytes": 507674624,
+            "bytes": 519696384,
             "apparent": 7516196475,
             "count": 7
           }
@@ -313,6 +380,17 @@
           }
         }
       },
+      "redditp": {
+        "bytes": 0,
+        "apparent": 0,
+        "volumes": {
+          "home": {
+            "bytes": 0,
+            "apparent": 0,
+            "count": 0
+          }
+        }
+      },
       "valheim-flk": {
         "bytes": 292454400,
         "apparent": 75161932542,
@@ -325,18 +403,18 @@
         }
       },
       "vintagestory-flk": {
-        "bytes": 69747671040,
-        "apparent": 300647715681,
+        "bytes": 70772887552,
+        "apparent": 300647716143,
         "volumes": {
           "vsdata": {
-            "bytes": 69747671040,
-            "apparent": 300647715681,
+            "bytes": 70772887552,
+            "apparent": 300647716143,
             "count": 7
           }
         }
       }
     },
-    "bytes": 233324417024,
-    "apparent": 985545169714
+    "bytes": 234272903168,
+    "apparent": 985455790930
   }
 }

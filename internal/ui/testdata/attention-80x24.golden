@@ -6,11 +6,11 @@
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ enshrouded-flk  1/1 ●    │ machine 225d58f615e7e6 ! stopped, should be     │
 │ ▸ mqtt-flk  1/1 ●          │   started 172.30.0.10                           │
-│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 · 4 cpus · 11264MB · v14   │
-│ ▸ gate-flk  stopped        │   cpu 2% · 9477MB used · up 27m                 │
-│ ▸ ncm  stopped             │                                                 │
-│ ▸ opencode-sandbox  stopp… │ ports  tcp/25565 → 10.47.11.3:25565             │
-│ ▸ valheim-flk  stopped     │ … 14 more (pgdn)                                │
+│ ▸ redditp  1/1 ●           │   mellow-aurora-7882 · 4 cpus · 11264MB · v14   │
+│ ▸ vintagestory-flk  1/1 ●  │   cpu 2% · 7101MB used · up 3d 7h               │
+│ ▸ gate-flk  stopped        │                                                 │
+│ ▸ ncm  stopped             │ ports  tcp/25565 → 10.47.11.3:25565             │
+│ ▸ opencode-sandbox  stopp… │ … 14 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ … 1 above                                                                    │
 │ › minecraft-flk: machine 225d58f615e7e6 [mellow-aurora-7882] should be       │
