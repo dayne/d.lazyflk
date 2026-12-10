@@ -1,5 +1,33 @@
 [
   {
+    "repo": "flk.local/redditp",
+    "tag": "v1",
+    "id": "0460f7fc5a71",
+    "size_bytes": 1377962496,
+    "created_at": "2026-12-08T23:08:43Z",
+    "app": "redditp",
+    "release": 1,
+    "orphan": false,
+    "trial": false,
+    "current": true,
+    "in_use": true,
+    "running": true
+  },
+  {
+    "repo": "flk.local/redditp",
+    "tag": "build",
+    "id": "fa39e03d2934",
+    "size_bytes": 1377962492,
+    "created_at": "2026-12-08T23:08:30Z",
+    "app": "redditp",
+    "release": null,
+    "orphan": false,
+    "trial": true,
+    "current": false,
+    "in_use": false,
+    "running": false
+  },
+  {
     "repo": "flk.local/minecraft-flk",
     "tag": "v14",
     "id": "7eccffb8a66a",

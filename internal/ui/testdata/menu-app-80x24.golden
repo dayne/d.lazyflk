@@ -1,4 +1,5 @@
-┌ ┌ minecraft-flk ─ actions ─────────────────────────────────────────────────┐ ┐
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ ┌ minecraft-flk ─ actions ─────────────────────────────────────────────────┐ │
 │ │ d  deploy                    build the image and roll machines to a new… │ │
 │ │ r  roll back                 back to an older release's image and confi… │ │
 │ │ B  build log                 a build's output, failed or not: the newes… │ │
@@ -12,13 +13,12 @@
 │ │ e  set secret                set a secret; the value goes to flk on std… │ │
 │ │ U  unset secret              no secrets                                  │ │
 │ │ n  new volume                create a volume for [[mounts]] source = NA… │ │
-│ │ i  import volume             register an existing ext4 image; flk never… │ │
-│ │ b  back up                   copy all of minecraft-flk's volumes to the… │ │
-│ │ F  restore from another app  copy another app's backup into a new volum… │ │
-│ │ l  logs                      follow all its machines' console output     │ │
-│ │ E  edit flk.toml             open it in your editor; then Config shows … │ │
-├ │ A  edit app actions          this menu's own commands for the app: .laz… │─┤
-│ │ D  destroy app               delete the app, its machines, releases and… │ │
-├─│ C  check now                 run the [checks] of its running machines n… │─┤
-│ │ 1  who                       who's online (RCON)                         │ │
-└─│ 2  say                       broadcast a message to the players (RCON)   │─┘
+│ │    ↓ 15 more (their keys work too)                                       │ │
+│ │                                                                          │ │
+│ │ build the image and roll machines to a new release                       │ │
+│ │ $ flk -a minecraft-flk deploy                                            │ │
+├ ├──────────────────────────────────────────────────────────────────────────┤─┤
+│ │ ↑↓ enter choose (or press its key)  esc close                            │ │
+├─└──────────────────────────────────────────────────────────────────────────┘─┤
+│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
+└──────────────────────────────────────────────────────────────────────────────┘

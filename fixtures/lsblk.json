@@ -29,7 +29,7 @@
                      "size": 644245094400,
                      "fstype": "ext4",
                      "fssize": 632984600576,
-                     "fsavail": 439856050176,
+                     "fsavail": 444724064256,
                      "mountpoints": [
                          "/data/backup"
                      ],
@@ -68,7 +68,7 @@
                "size": 2147483648,
                "fstype": "ext4",
                "fssize": 2040373248,
-               "fsavail": 1720803328,
+               "fsavail": 1720606720,
                "mountpoints": [
                    "/boot"
                ],
@@ -91,7 +91,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157934215168,
-                     "fsavail": 50006618112,
+                     "fsavail": 42757722112,
                      "mountpoints": [
                          "/"
                      ],
@@ -103,7 +103,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157396975616,
-                     "fsavail": 110406524928,
+                     "fsavail": 88118677504,
                      "mountpoints": [
                          "/data/vintagestory"
                      ],
@@ -127,7 +127,7 @@
                      "size": 429496729600,
                      "fstype": "ext4",
                      "fssize": 421606629376,
-                     "fsavail": 166788263936,
+                     "fsavail": 165839785984,
                      "mountpoints": [
                          "/data/flk-backups"
                      ],
@@ -151,7 +151,7 @@
                      "size": 21474836480,
                      "fstype": "ext4",
                      "fssize": 20957446144,
-                     "fsavail": 19617689600,
+                     "fsavail": 19617619968,
                      "mountpoints": [
                          "/data/enshrouded"
                      ],

@@ -146,6 +146,27 @@ since: it has four checks now, two on a timer, and the host's kernel).
   looked at in --demo only: `--test-apps` refuses it, and nothing was
   set on the reference host.
 
+### Sprint 6: flk 0.10.0 and 0.11.0 (lazyflk 0.6.0; done 2026-12-09)
+
+Fixtures recaptured at flk 0.11.0 (d166c1d), with a suspended test
+machine (`flkt-lazyflk-s6`, since destroyed).
+- [x] `follow.live` skipped in the events follower.
+- [x] Suspended machines: `◐`, Parked like a stopped one, the snapshot
+  on the Overview, `z` suspend, start from the snapshot or `--cold`,
+  the words for stop / deploy / destroy app, fix setup off meanwhile.
+- [x] Backups: `kept_as`, keep by day and week on back up's form, help
+  for the new host keys (they arrive through `host_keys`).
+- [x] Snapshots in the Storage figures.
+- [x] Found on the way: a menu longer than the screen is windowed.
+- Checked live on the test app with `--test-apps flkt-`: suspended with
+  `z`, shown as above, resumed with `s`; Events had no follow.live row.
+  Not live: a cold start, and a snapshot that can't be loaded (tests
+  only).
+- Not done, by choice: `flk stop-all --suspend` in the host menu (it
+  acts on every app; the palette has it); `[flk] on_host_stop` isn't
+  called out on Config (it is in the JSON below the summary); `secrets
+  set` on a suspended machine isn't worded (flk resumes it first).
+
 ### Parked
 
 - Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t

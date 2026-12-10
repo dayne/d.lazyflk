@@ -3,20 +3,20 @@
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Logs  Events  Ports  Volumes  Releases ›      │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ tcp/25565 → 10.47.11.3:25565                    │
-│ ▸ vintagestory-flk  1/1 ●  │   mellow-aurora-7882 172.30.0.10:25565          │
-│ ▸ gate-flk  stopped        │ udp/19132 → 10.47.11.3:19132                    │
-│ ▸ ncm  stopped             │   mellow-aurora-7882 172.30.0.10:19132          │
-│ ▸ opencode-sandbox  stopp… │ tcp/19132 → 10.47.11.3:19132                    │
-│ ▸ valheim-flk  stopped     │   mellow-aurora-7882 172.30.0.10:19132          │
-│                            │                                                 │
-│ Host                       │ from this host: 172.30.0.10:25565               │
+│ ▸ redditp  1/1 ●           │   mellow-aurora-7882 172.30.0.10:25565          │
+│ ▸ vintagestory-flk  1/1 ●  │ udp/19132 → 10.47.11.3:19132                    │
+│ ▸ gate-flk  stopped        │   mellow-aurora-7882 172.30.0.10:19132          │
+│ ▸ ncm  stopped             │ tcp/19132 → 10.47.11.3:19132                    │
+│ ▸ opencode-sandbox  stopp… │   mellow-aurora-7882 172.30.0.10:19132          │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │ from this host: 172.30.0.10:25565               │
+│ Host                       │                                                 │
 │   health ✔                 │                                                 │
 │                            │                                                 │
-│ ▸ Storage  fullest 67%     │                                                 │
+│ ▸ Storage  fullest 72%     │                                                 │
 │                            │                                                 │
-│ ▸ Podman  36 images        │                                                 │
+│ ▸ Podman  41 images        │                                                 │
 │                            │                                                 │
-│ ▸ Services  4 running      │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

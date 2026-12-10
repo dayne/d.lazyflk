@@ -15,8 +15,8 @@
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
 │ │ y run  n esc cancel                                                      │ │
 │ └──────────────────────────────────────────────────────────────────────────┘ │
-│ ▸ Storage  fullest 67%     │ restart   on-failure · 1 retry                  │
-│                            │ … 17 more (pgdn)                                │
+│                            │ restart   on-failure · 1 retry                  │
+│ ▸ Storage  fullest 72%     │ … 17 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

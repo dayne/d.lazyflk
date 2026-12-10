@@ -6,17 +6,17 @@
 │   ▢ world 40GB (external)  │                                                 │
 │   ⇄ tcp/25565 udp/19132 t… │ helper    installed                             │
 │ ▸ mqtt-flk  1/1 ●          │ host      10.47.11.3 · ports from 1024          │
-│ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │ udp/15637 → 10.47.11.3:15637                    │
-│ ▸ ncm  stopped             │   enshrouded-flk / polar-river-2416             │
-│ ▸ opencode-sandbox  stopp… │     172.30.0.16:15637                           │
-│ ▸ valheim-flk  stopped     │ tcp/25565 → 10.47.11.3:25565                    │
-│                            │   minecraft-flk / mellow-aurora-7882            │
-│ Host                       │     172.30.0.10:25565                           │
-│   health ✔                 │ udp/19132 → 10.47.11.3:19132                    │
-│                            │   minecraft-flk / mellow-aurora-7882            │
-│ ▸ Storage  fullest 67%     │     172.30.0.10:19132                           │
-│                            │ … 11 more (pgdn)                                │
+│ ▸ redditp  1/1 ●           │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ udp/15637 → 10.47.11.3:15637                    │
+│ ▸ gate-flk  stopped        │   enshrouded-flk / polar-river-2416             │
+│ ▸ ncm  stopped             │     172.30.0.16:15637                           │
+│ ▸ opencode-sandbox  stopp… │ tcp/25565 → 10.47.11.3:25565                    │
+│ ▸ valheim-flk  stopped     │   minecraft-flk / mellow-aurora-7882            │
+│                            │     172.30.0.10:25565                           │
+│ Host                       │ udp/19132 → 10.47.11.3:19132                    │
+│   health ✔                 │   minecraft-flk / mellow-aurora-7882            │
+│                            │     172.30.0.10:19132                           │
+│ ▸ Storage  fullest 72%     │ … 11 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

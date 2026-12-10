@@ -117,6 +117,7 @@ func (m *Model) machineOverview(a flk.App, mc flk.Machine) []string {
 	if k := m.kernelText(mc); k != "" {
 		out = append(out, field("kernel", k))
 	}
+	out = append(out, m.snapshotLines(mc)...)
 	out = append(out, m.liveLines(mc)...)
 	if r := mc.Restart; r != nil {
 		out = append(out, field("restart", restartText(*r, mc.Restarts)))
@@ -330,6 +331,32 @@ func activePort(p flk.Port) string {
 
 func field(label, value string) string {
 	return styleLabel.Render(fmt.Sprintf("%-9s", label)) + " " + value
+}
+
+// snapshotLines say what a suspended machine goes on from (flk 0.11.0):
+// its memory on disk, since when, and whether it can still be loaded; and
+// for a running one, that its latest start was from a snapshot, not a boot.
+func (m *Model) snapshotLines(mc flk.Machine) []string {
+	switch s := mc.Snapshot; {
+	case s != nil && mc.Suspended():
+		text := fmt.Sprintf("%s on disk (of %s memory) · suspended %s", human(s.Bytes), human(s.ApparentBytes), m.ago(s.At))
+		if !s.Fits {
+			return []string{field("snapshot", text),
+				field("", styleWarn.Render("can't be loaded: "+or(s.Why, "flk doesn't say why")+". Only a cold start is left (s): what was in memory is lost"))}
+		}
+		return []string{field("snapshot", text+styleDim.Render(" · s goes on from it, in under a second"))}
+	case mc.Started() && mc.ResumedAt != "":
+		return []string{field("resumed", when(mc.ResumedAt)+styleDim.Render(" from a snapshot, without a boot"))}
+	}
+	return nil
+}
+
+// ago is "5m ago" for a time flk gave, or the time itself.
+func (m *Model) ago(ts string) string {
+	if d := m.since(ts); d != "" {
+		return d + " ago"
+	}
+	return when(ts)
 }
 
 func stateText(mc flk.Machine) string {

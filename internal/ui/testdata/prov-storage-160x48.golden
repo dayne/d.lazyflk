@@ -12,7 +12,10 @@
 │   ● hidden-comet-2020                  │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │ 1020G of /dev/nvme0n1p3 isn't in any logical volume yet: room to grow /data/minecraft                               │
-│ ▾ vintagestory-flk  1/1 ●              │   (e.g. sudo lvextend -r -L +10G /dev/mapper/ubuntu--vg-mc--data)                                                   │
+│ ▾ redditp  1/1 ●                       │   (e.g. sudo lvextend -r -L +10G /dev/mapper/ubuntu--vg-mc--data)                                                   │
+│   ● silent-lynx-8599                   │                                                                                                                     │
+│   ▢ home 4GB                           │                                                                                                                     │
+│ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
@@ -25,18 +28,15 @@
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Storage                              │                                                                                                                     │
-│   / 67%                                │                                                                                                                     │
+│   / 72%                                │                                                                                                                     │
 │   /data/enshrouded 2%                  │                                                                                                                     │
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                     │                                                                                                                     │
-│   /data/vintagestory 27%               │                                                                                                                     │
+│   /data/vintagestory 41%               │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

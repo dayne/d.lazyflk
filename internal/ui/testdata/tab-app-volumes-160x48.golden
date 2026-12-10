@@ -10,10 +10,13 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │             external: outside flk's state dir                                                                       │
 │ ▾ mqtt-flk  1/1 ●                      │   attached  mellow-aurora-7882 (225d58f615e7e6)                                                                     │
 │   ● hidden-comet-2020                  │   created   2026-10-12 05:01Z                                                                                       │
-│   ▢ mqttdata 1GB                       │   backup    2026-12-06 05:49Z (checked clean (journal replayed), 7 kept)                                            │
-│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-06 05:49Z                                                                        │
+│   ▢ mqttdata 1GB                       │   backup    2026-12-07 11:00Z (checked clean (journal replayed), 7 kept)                                            │
+│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-07 11:00Z                                                                        │
+│ ▾ redditp  1/1 ●                       │                                                                                                                     │
+│   ● silent-lynx-8599                   │ enter on a volume: back up, restore, extend                                                                         │
+│   ▢ home 4GB                           │                                                                                                                     │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
-│   ● frosty-river-2714                  │ enter on a volume: back up, restore, extend                                                                         │
+│   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
@@ -24,14 +27,11 @@
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│ ▸ Storage  fullest 72%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

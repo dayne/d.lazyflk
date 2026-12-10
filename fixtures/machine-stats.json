@@ -4,12 +4,12 @@
     "id": "9c0506c2b04571",
     "name": "polar-river-2416",
     "state": "started",
-    "pid": 2234935,
+    "pid": 1365750,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 44.0,
-    "rss_mb": 1472,
-    "uptime_s": 118825
+    "cpu_percent": 48.0,
+    "rss_mb": 645,
+    "uptime_s": 287879
   },
   {
     "app": "gate-flk",
@@ -28,24 +28,24 @@
     "id": "225d58f615e7e6",
     "name": "mellow-aurora-7882",
     "state": "started",
-    "pid": 3579216,
+    "pid": 1366542,
     "cpus": 4,
     "memory_mb": 11264,
     "cpu_percent": 2.0,
-    "rss_mb": 9477,
-    "uptime_s": 1672
+    "rss_mb": 7101,
+    "uptime_s": 287879
   },
   {
     "app": "mqtt-flk",
     "id": "3b94db4908c652",
     "name": "hidden-comet-2020",
     "state": "started",
-    "pid": 2945179,
+    "pid": 1466081,
     "cpus": 1,
     "memory_mb": 256,
     "cpu_percent": 0.0,
-    "rss_mb": 89,
-    "uptime_s": 313601
+    "rss_mb": 60,
+    "uptime_s": 287849
   },
   {
     "app": "ncm",
@@ -72,6 +72,18 @@
     "uptime_s": null
   },
   {
+    "app": "redditp",
+    "id": "e7fa01cdb36175",
+    "name": "silent-lynx-8599",
+    "state": "started",
+    "pid": 4078519,
+    "cpus": 1,
+    "memory_mb": 1024,
+    "cpu_percent": 0.0,
+    "rss_mb": 586,
+    "uptime_s": 105911
+  },
+  {
     "app": "valheim-flk",
     "id": "c99fe500e58ab8",
     "name": "mellow-glacier-2878",
@@ -88,11 +100,11 @@
     "id": "f8f979ffff11cf",
     "name": "frosty-river-2714",
     "state": "started",
-    "pid": 261367,
+    "pid": 867592,
     "cpus": 4,
     "memory_mb": 6144,
     "cpu_percent": 6.0,
-    "rss_mb": 3385,
-    "uptime_s": 3888
+    "rss_mb": 3394,
+    "uptime_s": 10723
   }
 ]

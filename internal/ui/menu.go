@@ -301,8 +301,36 @@ func (m *Model) menuBox() []string {
 		labelW = max(labelW, ansi.StringWidth(a.Label))
 	}
 	labelW = min(labelW, inner/2)
+	// what the selected action says below the list, which the list leaves room for
+	cur := acts[m.menu.cursor]
+	var detail []string
+	switch {
+	case cur.Disabled != "":
+		detail = wrap("not now: "+cur.Disabled, inner)
+	case cur.View == actions.ViewCopy:
+		detail = wrap("copies: "+cur.Copy, inner)
+	case cur.View != "":
+		detail = []string{"opens in lazyflk"}
+	default:
+		detail = wrap("$ "+cur.Command(nil).Line(), inner)
+	}
+	help := wrap(cur.Help, inner)
+	// a menu longer than the screen shows the part around the selection
+	// (an app's own actions make a machine's menu 20 lines and more)
+	first, last := 0, len(acts)
+	if room := m.height - 6 - 1 - len(help) - len(detail); len(acts) > room {
+		rows := max(room-2, 3) // two lines say what's above and below
+		first = max(min(m.menu.cursor-rows/2, len(acts)-rows), 0)
+		last = min(first+rows, len(acts))
+	}
 	var body []string
+	if first > 0 {
+		body = append(body, styleDim.Render(fmt.Sprintf("   ↑ %d more", first)))
+	}
 	for i, a := range acts {
+		if i < first || i >= last {
+			continue
+		}
 		key := styleKey.Render(fmt.Sprintf("%-2s", a.Key))
 		desc := a.Help
 		label := fit(a.Label, labelW)
@@ -320,20 +348,11 @@ func (m *Model) menuBox() []string {
 		}
 		body = append(body, line)
 	}
-	body = append(body, "")
-	cur := acts[m.menu.cursor]
-	body = append(body, wrap(cur.Help, inner)...)
-	var detail []string
-	switch {
-	case cur.Disabled != "":
-		detail = wrap("not now: "+cur.Disabled, inner)
-	case cur.View == actions.ViewCopy:
-		detail = wrap("copies: "+cur.Copy, inner)
-	case cur.View != "":
-		detail = []string{"opens in lazyflk"}
-	default:
-		detail = wrap("$ "+cur.Command(nil).Line(), inner)
+	if last < len(acts) {
+		body = append(body, styleDim.Render(fmt.Sprintf("   ↓ %d more (their keys work too)", len(acts)-last)))
 	}
+	body = append(body, "")
+	body = append(body, help...)
 	for i, l := range detail {
 		if i > 0 {
 			l = "  " + l

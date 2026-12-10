@@ -12,26 +12,26 @@
 │   ● hidden-comet-2020                  │                                                                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
-│ ▾ vintagestory-flk  1/1 ●           ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────────────┐                                     │
-│   ● frosty-river-2714               │ f  browse files              look inside it, or a backup of it: list, read, cop… │                                     │
-│   ▢ vsdata 40GB (external)          │ b  back up                   copy world to the backup dir, then prune old copies │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ v  verify                    check backups without changing them: e2fsck -n, th… │                                     │
-│ ▸ gate-flk  stopped                 │ c  copy                      copy a backup off this disk or host (rsync), then … │                                     │
-│ ▸ ncm  stopped                      │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ ▸ opencode-sandbox  stopped         │ a  restore as new            copy a backup into a new volume, to test it or loo… │                                     │
-│ ▸ valheim-flk  stopped              │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│                                     │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ Host                                │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
-│   health ✔                          │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▾ redditp  1/1 ●                    ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────────────┐                                     │
+│   ● silent-lynx-8599                │ f  browse files              look inside it, or a backup of it: list, read, cop… │                                     │
+│   ▢ home 4GB                        │ b  back up                   copy world to the backup dir, then prune old copies │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ v  verify                    check backups without changing them: e2fsck -n, th… │                                     │
+│   ● frosty-river-2714               │ c  copy                      copy a backup off this disk or host (rsync), then … │                                     │
+│   ▢ vsdata 40GB (external)          │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ a  restore as new            copy a backup into a new volume, to test it or loo… │                                     │
+│ ▸ gate-flk  stopped                 │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ ncm  stopped                      │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ opencode-sandbox  stopped         │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
+│ ▸ valheim-flk  stopped              │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
 │                                     │ D  unregister                attached to machine 225d58f615e7e6: destroy that m… │                                     │
-│ ▸ Storage  fullest 67%              │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
-│                                     │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
-│ ▸ Podman  36 images                 │                                                                                  │                                     │
-│                                     │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
-│ ▸ Services  4 running               │ opens in lazyflk                                                                 │                                     │
-│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│ Host                                │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
+│   health ✔                          │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
+│                                     │                                                                                  │                                     │
+│ ▸ Storage  fullest 72%              │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
+│                                     │ opens in lazyflk                                                                 │                                     │
+│ ▸ Podman  41 images                 ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
-│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│ ▸ Services  4 running               └──────────────────────────────────────────────────────────────────────────────────┘                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

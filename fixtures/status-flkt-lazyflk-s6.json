@@ -1,0 +1,119 @@
+{
+  "app": {
+    "name": "flkt-lazyflk-s6",
+    "release": {
+      "version": 1,
+      "tag": "flk.local/flkt-lazyflk-s6:v1",
+      "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s6/images/v1.ext4",
+      "source": "Dockerfile",
+      "created_at": "2026-12-10T04:34:31Z",
+      "config": {
+        "cpus": 1,
+        "memory_mb": 128,
+        "env": {
+        },
+        "mount_specs": [
+          {
+            "source": "data",
+            "destination": "/data"
+          }
+        ],
+        "internal_port": null,
+        "internal_protocol": null,
+        "ports": [
+
+        ],
+        "kill_timeout": 10,
+        "kernel_args": null,
+        "stdin": "console",
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "bind": null,
+        "checks": [
+          {
+            "name": "up",
+            "type": "log",
+            "grace_period": 60,
+            "interval": 60,
+            "match": "^up$"
+          }
+        ],
+        "huge_pages": null,
+        "internal_hosts": false,
+        "log_max_mb": null,
+        "on_host_stop": "stop"
+      },
+      "warnings": [
+
+      ],
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      }
+    },
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s6",
+    "config_path": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s6/flk.toml"
+  },
+  "machines": [
+    {
+      "id": "c4d243d79db045",
+      "name": "sunny-meadow-3041",
+      "state": "suspended",
+      "desired_state": "suspended",
+      "pid": null,
+      "restart": {
+        "policy": "on-failure",
+        "retries": 10
+      },
+      "restarts": null,
+      "release": 1,
+      "ip": "172.30.0.19",
+      "cpus": 1,
+      "memory_mb": 128,
+      "huge_pages": null,
+      "internal_port": null,
+      "ports": [
+
+      ],
+      "volumes": [
+        {
+          "volume": "vol_83398af243108aa1",
+          "destination": "/data"
+        }
+      ],
+      "root_disk_mb": 527,
+      "internal_names": [
+
+      ],
+      "checks": {
+        "up": {
+          "type": "log",
+          "interval": 60,
+          "ok": null,
+          "at": null,
+          "since": null,
+          "detail": null
+        }
+      },
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      },
+      "snapshot": {
+        "at": "2026-12-10T04:34:32Z",
+        "bytes": 45146112,
+        "apparent_bytes": 134217728,
+        "fits": true,
+        "why": null
+      },
+      "resumed_at": null,
+      "created_at": "2026-12-10T04:34:31Z",
+      "updated_at": "2026-12-10T04:34:32Z"
+    }
+  ],
+  "ssh_mounts": [
+
+  ]
+}

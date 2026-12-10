@@ -10,28 +10,28 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
 │   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    9477MB used of 11264MB                                                                                    │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        27m                                                                                                       │
-│ ▾ vintagestory-flk  1/1 ●              │ pid       3579216 (firecracker)                                                                                     │
-│   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 26m · tcp · every 5m, last 1m ago                                                  │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 26m · disk · every 1h, last 26m ago                                                │
-│ ▸ gate-flk  stopped                 ┌ console ─ minecraft-flk / mellow-aurora-7882 ────────────────────────────────────┐                                     │
-│ ▸ ncm  stopped                      │ $ flk -a minecraft-flk console 225d58f615e7e6                                    │                                     │
-│ ▸ opencode-sandbox  stopped         │                                                                                  │                                     │
-│ ▸ valheim-flk  stopped              │ This hands the terminal to the machine's serial console: you see the app's       │                                     │
-│                                     │ output, and what you type goes to its stdin. It isn't a shell (h opens one), and │                                     │
-│ Host                                │ Ctrl-C there doesn't stop the app (use stop).                                    │r-machine names                      │
-│   health ✔                          │                                                                                  │                                     │
+│   ▢ mqttdata 1GB                       │ memory    7101MB used of 11264MB                                                                                    │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        3d 7h                                                                                                     │
+│ ▾ redditp  1/1 ●                       │ pid       1366542 (firecracker)                                                                                     │
+│   ● silent-lynx-8599                   │ restart   on-failure · 1 retry                                                                                      │
+│   ▢ home 4GB                           │ checks    ✔ bedrock  passing for 3d 7h · tcp · every 5m, last 1m ago                                                │
+│ ▾ vintagestory-flk  1/1 ●              │           ✔ disk     passing for 3d 7h · disk · every 1h, last 51m ago                                              │
+│   ● frosty-river-2714               ┌ console ─ minecraft-flk / mellow-aurora-7882 ────────────────────────────────────┐                                     │
+│   ▢ vsdata 40GB (external)          │ $ flk -a minecraft-flk console 225d58f615e7e6                                    │C)                                   │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │                                                                                  │                                     │
+│ ▸ gate-flk  stopped                 │ This hands the terminal to the machine's serial console: you see the app's       │                                     │
+│ ▸ ncm  stopped                      │ output, and what you type goes to its stdin. It isn't a shell (h opens one), and │                                     │
+│ ▸ opencode-sandbox  stopped         │ Ctrl-C there doesn't stop the app (use stop).                                    │r-machine names                      │
+│ ▸ valheim-flk  stopped              │                                                                                  │                                     │
 │                                     │ To come back to lazyflk, detach: Ctrl-b d.                                       │                                     │
-│ ▸ Storage  fullest 67%              ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│                                     │ enter attach  esc cancel                                                         │                                     │
-│ ▸ Podman  36 images                 └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│ Host                                ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│   health ✔                          │ enter attach  esc cancel                                                         │                                     │
+│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│ ▸ Storage  fullest 72%                 │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

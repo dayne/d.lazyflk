@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.0",
+  "version": "0.11.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -166,14 +166,20 @@
     },
     {
       "name": "stop-all",
-      "usage": "flk stop-all",
+      "usage": "flk stop-all [--suspend]",
       "summary": "Gracefully stop every running machine, remembering to resume them",
       "options": [
-
+        {
+          "switches": [
+            "--suspend"
+          ],
+          "description": "Suspend every machine that can be, whatever its app's on_host_stop says"
+        }
       ],
       "json": false,
       "notes": [
         "What the host does at shutdown (flk-machines.service): all machines stop in parallel, each with its kill_timeout, and `flk resume` brings them back.",
+        "Machines of an app with [flk] on_host_stop = \"suspend\" are suspended instead (flk machine suspend): their memory goes to disk and flk resume goes on from it, so the app doesn't start again. One that can't be suspended (its release is from before flk 0.11, no room on disk) is stopped the usual way, and the output says why. --suspend does that for every machine this once: before host maintenance, say.",
         "To stop a machine for good, use `flk machine stop`.",
         "-a APP limits it to one app."
       ]
@@ -332,7 +338,7 @@
     {
       "name": "start",
       "usage": "flk start",
-      "summary": "Boot every stopped machine of the app",
+      "summary": "Boot every stopped machine of the app (suspended ones go on from their snapshots)",
       "options": [
 
       ],
@@ -652,7 +658,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
             "Examples: flk config set backup_dir=/mnt/backups   flk config set backup_keep=5   flk config set bind=10.0.0.5,10.0.0.6",
             "bind=A,B (a comma) writes a list; one address stays a string.",
             "For flk doctor and the host checks: disk_warn_percent (default 90) warns when a disk under flk's state or volumes is that full; backup_warn_days (unset: not checked) warns when a volume that has backups has none that recent, which is how a backup job that stopped shows.",
@@ -669,7 +675,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name. A key that isn't set is reported, not an error.",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. A key that isn't set is reported, not an error.",
             "Checked like set before the file is replaced."
           ]
         }
@@ -708,13 +714,43 @@
         },
         {
           "name": "start",
-          "usage": "flk machine start [ID...]",
-          "summary": "Boot machines",
+          "usage": "flk machine start [ID...] [--cold]",
+          "summary": "Boot machines; a suspended one goes on from its snapshot",
           "args": "[ID...]",
           "options": [
-
+            {
+              "switches": [
+                "--cold"
+              ],
+              "description": "A suspended machine: drop its snapshot and boot (what was only in memory is lost)"
+            }
           ],
-          "json": false
+          "json": false,
+          "notes": [
+            "A suspended machine's snapshot is loaded and it runs on from where it was paused, with its clock set; the snapshot is used up by that. If it can't be used any more (flk setup replaced Firecracker, a disk of the machine was written meanwhile), start refuses and says why: flk never drops a snapshot quietly. --cold drops it and boots from the disks, which are then as a power cut would have left them."
+          ]
+        },
+        {
+          "name": "suspend",
+          "usage": "flk machine suspend [ID...] [--json]",
+          "summary": "Write a running machine's memory to disk and end its process; flk machine start goes on from there",
+          "args": "[ID...]",
+          "options": [
+            {
+              "switches": [
+                "--json"
+              ],
+              "description": "Print JSON instead of a table"
+            }
+          ],
+          "json": true,
+          "notes": [
+            "The guest is paused, its memory and device state go to machines/ID/snapshot/ (as large as memory_mb, less what was never used), and Firecracker exits: no RAM or CPU is used while suspended, and the start takes well under a second whatever the app's own start-up takes. The app sees a freeze and then a clock that jumped: connections it held are gone on the other side, so clients reconnect, and the app must reconnect what it holds itself.",
+            "It stays suspended across reboots until started. flk machine stop on it resumes it and stops it gracefully; so do deploy, secrets set and machine destroy, before they do their work. Its volumes can't be written meanwhile (restore, files cp): the snapshot holds their filesystems' state.",
+            "Refused, with the machine left running, for: huge_pages, a release built before flk 0.11 (its agent can't set the clock afterwards: deploy once more), a backup in progress, or no room for the memory file.",
+            "Not a backup and not a checkpoint: a snapshot is useless without the exact disks it was taken with.",
+            "--json: the machine as machine list --json shows it (state suspended, snapshot { at, bytes, apparent_bytes, fits, why })."
+          ]
         },
         {
           "name": "stop",
@@ -1407,7 +1443,8 @@
       "json": true,
       "notes": [
         "--json prints one object per line: { at, app, machine, type, release?, detail? }; at is UTC with milliseconds, and --since TIME includes events at TIME (so a reconnecting reader may see one twice).",
-        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
+        "--follow --json prints one line that is no event, { at, type: \"follow.live\" }, after the history it starts with (--since, -n) and before the first new event, also when there is no history: what comes before it already happened, what comes after is happening now.",
+        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.suspended, machine.resume_failed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
         "Kept in STATE/events.jsonl (rotated at 4MB to events.jsonl.1). --follow blocks by design; stop it with Ctrl-C."
       ]
     },
@@ -1672,7 +1709,7 @@
         },
         {
           "name": "backup",
-          "usage": "flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE] [--if-changed] [--no-check] [--no-copy]",
+          "usage": "flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--keep-daily N] [--keep-weekly N] [--mode MODE] [--if-changed] [--no-check] [--no-copy]",
           "summary": "Copy volumes (default: all of the app's) to the backup dir, then prune old copies",
           "args": "[ID|NAME...]",
           "options": [
@@ -1687,6 +1724,18 @@
                 "--keep N"
               ],
               "description": "Keep this many backups per volume (default: [flk.backup] keep, host backup_keep, 7)"
+            },
+            {
+              "switches": [
+                "--keep-daily N"
+              ],
+              "description": "Beside those, the newest good one of each of N days that have a backup (default: keep_daily, host backup_keep_daily, 0)"
+            },
+            {
+              "switches": [
+                "--keep-weekly N"
+              ],
+              "description": "The same for N weeks (default: keep_weekly, host backup_keep_weekly, 0)"
             },
             {
               "switches": [
@@ -1722,7 +1771,7 @@
         },
         {
           "name": "copy",
-          "usage": "flk volumes copy [ID|NAME...] [--to DIR] [--dest DEST] [--backup BACKUP] [--keep N]",
+          "usage": "flk volumes copy [ID|NAME...] [--to DIR] [--dest DEST] [--backup BACKUP] [--keep N] [--keep-daily N] [--keep-weekly N]",
           "summary": "Copy backups to another disk or host (off this machine), then prune old copies there",
           "args": "[ID|NAME...]",
           "options": [
@@ -1749,6 +1798,18 @@
                 "--keep N"
               ],
               "description": "Copies kept at DEST per volume (default: backup_copy_keep, else backup_keep, 7)"
+            },
+            {
+              "switches": [
+                "--keep-daily N"
+              ],
+              "description": "Beside those, one of each of N days (default: backup_copy_keep_daily, else backup_keep_daily, 0)"
+            },
+            {
+              "switches": [
+                "--keep-weekly N"
+              ],
+              "description": "The same for N weeks (default: backup_copy_keep_weekly, else backup_keep_weekly, 0)"
             }
           ],
           "json": false,
@@ -2499,6 +2560,16 @@
       "doc": "Size in MB at which each machine's console.log rotates to console.log.1 (default: the host's FLK_LOG_MAX_MB, 10); a machine keeps up to twice this. Applies at the next deploy."
     },
     {
+      "key": "flk.on_host_stop",
+      "table": "[flk]",
+      "name": "on_host_stop",
+      "type": "string",
+      "default": "stop",
+      "flk_only": true,
+      "read": true,
+      "doc": "What flk stop-all does to the app's machines when the host goes down or flk's units restart: \"stop\" (graceful stop, a boot at flk resume) or \"suspend\" (memory to disk; flk resume goes on where it was, in under a second). Not with huge_pages. Applies at the next deploy."
+    },
+    {
       "key": "flk.keep_releases",
       "table": "[flk]",
       "name": "keep_releases",
@@ -2597,6 +2668,26 @@
       "flk_only": true,
       "read": true,
       "doc": "Backups kept per volume (default: the host's backup_keep, else 7)."
+    },
+    {
+      "key": "flk.backup.keep_daily",
+      "table": "[flk.backup]",
+      "name": "keep_daily",
+      "type": "integer",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Beside keep: the newest good backup of each of this many days that have one (default: the host's backup_keep_daily, else 0)."
+    },
+    {
+      "key": "flk.backup.keep_weekly",
+      "table": "[flk.backup]",
+      "name": "keep_weekly",
+      "type": "integer",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Beside keep: the newest good backup of each of this many weeks that have one (default: the host's backup_keep_weekly, else 0)."
     },
     {
       "key": "flk.backup.verify",
@@ -3258,6 +3349,34 @@
       "name": "peers",
       "type": "table",
       "settable": false
+    },
+    {
+      "name": "backup_keep_daily",
+      "type": "number",
+      "settable": true,
+      "min": 0,
+      "max": 3650
+    },
+    {
+      "name": "backup_keep_weekly",
+      "type": "number",
+      "settable": true,
+      "min": 0,
+      "max": 3650
+    },
+    {
+      "name": "backup_copy_keep_daily",
+      "type": "number",
+      "settable": true,
+      "min": 0,
+      "max": 3650
+    },
+    {
+      "name": "backup_copy_keep_weekly",
+      "type": "number",
+      "settable": true,
+      "min": 0,
+      "max": 3650
     }
   ],
   "topics": {

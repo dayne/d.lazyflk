@@ -1,7 +1,7 @@
 # Fixtures
 
-Real output from the reference host (flk 0.8.0 plus, commit 9420297, 2026-12-05:
-eight apps, four of them stopped on purpose, no doctor warnings),
+Real output from the reference host (flk 0.11.0, commit d166c1d, 2026-12-09:
+nine apps, some of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
 their machines show in the lists and in doctor; then review the diff). The tests
@@ -40,6 +40,11 @@ digests only.
 | events-host.txt | `flk events --all --json -n 100000 \| grep '"type":"host\.'` at flk 7a0b563: the host's own events (their `app` is null). The fake serves them after events.txt |
 | status-, context-, config-, releases-flkt-lazyflk-s1.json, check-failing.json, ssh-mounts.json | `flk -a flkt-lazyflk-s1 status --json`, `context --json`, `config show --json`, `releases --json`, `check --json` (exit 2) and `flk ssh mounts --json` at flk 7a0b563: a test app (tests/apps/sftp with a volume and four checks, since destroyed) with its exec check failing (`flk exec -- touch /tmp/sick`) and /home/dev mounted. The fake serves check-failing.json for any app's `check --json` |
 | config-flkt-lazyflk-s5.json | `flk -a flkt-lazyflk-s5 config show --json` at flk 9420297: a test app (tests/apps/hello, since destroyed) whose flk.toml has `[deploy] preflight`, `local_before` and `local_after`. The fake serves it for that name |
+| status-flkt-lazyflk-s6.json, context-flkt-lazyflk-s6.json, check-suspended.json, disk-suspended.json | `flk -a flkt-lazyflk-s6 status --json`, `context --json`, `check --json` and `flk disk --json` at flk d166c1d while the machine of a test app (tests/apps/sftp with a volume; since destroyed) was suspended (`flk machine suspend`): state `suspended`, its `snapshot`, the check skipped, snapshots in the disk figures |
+| status-flkt-lazyflk-s6-resumed.json | the same app's `status --json` after `flk machine start`: `resumed_at` |
+| backups-kept-as.json | the same app's `volumes backups --json` (`[flk.backup] keep = 2, keep_daily = 3`) after a backup while suspended and one after the resume, both `--no-copy`: `kept_as`, mode `suspended` |
+| events-suspend.txt | `flk -a flkt-lazyflk-s6 events --json -n 100`: `machine.suspended`, `machine.resumed` from a snapshot. The fake serves them after events-test-app.txt |
+| events-follow-live.txt | the `follow.live` line of `flk events --all --json --follow -n 2` (flk 0.10.0: its mark between history and live, no event). The fake serves it last |
 | check-passing.json, check-stopped.json | the same app's `check --json` before the check failed, and with its machine stopped (every row skipped) |
 | check-host.json | `flk check --host --json`: the host's checks as rows (it keeps what it finds, like the timer's run every 5 minutes, so capture.sh leaves it out) |
 | logs-boot.txt | `flk -a flkt-lazyflk-s1 logs -i ID --boot --no-tail`: the machine's log from its boot line on. The fake serves it for any `logs --boot` |

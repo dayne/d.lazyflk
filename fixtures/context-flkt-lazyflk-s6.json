@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "flk": {
+    "version": "0.11.0",
+    "state_dir": "/home/dayne/.local/share/flk",
+    "source": "/home/dayne/flk",
+    "reference": "flk help --all",
+    "kernel": {
+      "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    }
+  },
+  "host": {
+    "ok": true,
+    "problems": [
+
+    ]
+  },
+  "cwd": "/home/dayne/d.lazyflk/fixtures",
+  "config": null,
+  "app": {
+    "name": "flkt-lazyflk-s6",
+    "registered": true,
+    "config_warnings": [
+
+    ],
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s6",
+    "config_path": "/tmp/claude-1000/s/144394562230/scratchpad/flkt-lazyflk-s6/flk.toml",
+    "release": {
+      "version": 1,
+      "tag": "flk.local/flkt-lazyflk-s6:v1",
+      "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s6/images/v1.ext4",
+      "source": "Dockerfile",
+      "created_at": "2026-12-10T04:34:31Z",
+      "config": {
+        "cpus": 1,
+        "memory_mb": 128,
+        "env": {
+        },
+        "mount_specs": [
+          {
+            "source": "data",
+            "destination": "/data"
+          }
+        ],
+        "internal_port": null,
+        "internal_protocol": null,
+        "ports": [
+
+        ],
+        "kill_timeout": 10,
+        "kernel_args": null,
+        "stdin": "console",
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "bind": null,
+        "checks": [
+          {
+            "name": "up",
+            "type": "log",
+            "grace_period": 60,
+            "interval": 60,
+            "match": "^up$"
+          }
+        ],
+        "huge_pages": null,
+        "internal_hosts": false,
+        "log_max_mb": null,
+        "on_host_stop": "stop"
+      },
+      "warnings": [
+
+      ],
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      }
+    },
+    "releases": 1,
+    "scale": null,
+    "machines": [
+      {
+        "id": "c4d243d79db045",
+        "name": "sunny-meadow-3041",
+        "state": "suspended",
+        "desired_state": "suspended",
+        "pid": null,
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "restarts": null,
+        "release": 1,
+        "ip": "172.30.0.19",
+        "cpus": 1,
+        "memory_mb": 128,
+        "huge_pages": null,
+        "internal_port": null,
+        "ports": [
+
+        ],
+        "volumes": [
+          {
+            "volume": "vol_83398af243108aa1",
+            "destination": "/data"
+          }
+        ],
+        "root_disk_mb": 527,
+        "internal_names": [
+
+        ],
+        "checks": {
+          "up": {
+            "type": "log",
+            "interval": 60,
+            "ok": null,
+            "at": null,
+            "since": null,
+            "detail": null
+          }
+        },
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+        },
+        "snapshot": {
+          "at": "2026-12-10T04:34:32Z",
+          "bytes": 45146112,
+          "apparent_bytes": 134217728,
+          "fits": true,
+          "why": null
+        },
+        "resumed_at": null,
+        "created_at": "2026-12-10T04:34:31Z",
+        "updated_at": "2026-12-10T04:34:32Z"
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol_83398af243108aa1",
+        "name": "data",
+        "size_gb": 1,
+        "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s6/volumes/vol_83398af243108aa1.ext4",
+        "owner_from_image": true,
+        "attached_machine": "c4d243d79db045",
+        "created_at": "2026-12-10T04:34:28Z"
+      }
+    ],
+    "secrets": [
+
+    ],
+    "ports": {
+      "active": [
+
+      ],
+      "waiting": [
+
+      ],
+      "blocked": [
+
+      ]
+    }
+  },
+  "other_apps": [
+    {
+      "name": "enshrouded-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 12,
+      "config_path": "/home/dayne/enshrouded.flk/flk.toml"
+    },
+    {
+      "name": "gate-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 5,
+      "config_path": "/home/dayne/gate.flk/flk.toml"
+    },
+    {
+      "name": "minecraft-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 14,
+      "config_path": "/home/dayne/minecraft.flk/flk.toml"
+    },
+    {
+      "name": "mqtt-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 3,
+      "config_path": "/home/dayne/mqtt.flk/flk.toml"
+    },
+    {
+      "name": "ncm",
+      "machines": 1,
+      "started": 0,
+      "release": 2,
+      "config_path": "/home/dayne/ncm.flk/flk.toml"
+    },
+    {
+      "name": "opencode-sandbox",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/opencode.flk/flk.toml"
+    },
+    {
+      "name": "redditp",
+      "machines": 1,
+      "started": 1,
+      "release": 1,
+      "config_path": "/home/dayne/redditp.flk/flk.toml"
+    },
+    {
+      "name": "valheim-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/valheim.flk/flk.toml"
+    },
+    {
+      "name": "vintagestory-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 11,
+      "config_path": "/home/dayne/vintagestory.flk/flk.toml"
+    }
+  ],
+  "next_steps": [
+    "machine c4d243d79db045 [sunny-meadow-3041] is suspended; go on from its snapshot: flk machine start c4d243d79db045"
+  ],
+  "next_steps_detail": [
+    {
+      "text": "machine c4d243d79db045 [sunny-meadow-3041] is suspended; go on from its snapshot: flk machine start c4d243d79db045",
+      "app": "flkt-lazyflk-s6",
+      "machine": "c4d243d79db045",
+      "kind": "stopped"
+    }
+  ]
+}

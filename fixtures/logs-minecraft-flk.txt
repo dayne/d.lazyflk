@@ -1,40 +1,40 @@
-[21:02:55] [Server thread/INFO]: ******************************************
-[21:02:55] [Server thread/INFO]: 
-[21:02:55] [Server thread/INFO]: Loading Geyser version 2.12.1-b1318 (git-master-dad26db)
-[21:02:55] [Server thread/INFO]: 
-[21:02:55] [Server thread/INFO]: ******************************************
-[21:02:55] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
-[21:02:56] [Server thread/INFO]: Registered 199 custom block overrides.
-[21:02:56] [Server thread/INFO]: Registered 2 custom block item overrides.
-[21:02:56] [Server thread/INFO]: Registered 7 custom blocks.
-[21:02:59] [Server thread/INFO]: Registered 1 custom items
-[21:03:00] [Server thread/INFO]: Built-in signaling started on http://0.0.0.0:19132
-[21:03:00] [Server thread/INFO]: Done (5.357s)! Run /geyser help for help!
-[21:03:00] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6038ms or 120 ticks behind
-[21:03:00] [RCON Client /172.30.0.1 #2/INFO]: Thread RCON Client /172.30.0.1 shutting down
-[21:03:31] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
-[21:03:31] [RCON Client /172.30.0.1 #3/INFO]: Thread RCON Client /172.30.0.1 shutting down
-[21:03:32] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
-[21:03:32] [RCON Client /172.30.0.1 #4/INFO]: Thread RCON Client /172.30.0.1 shutting down
-[21:03:34] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
-[21:03:34] [RCON Client /172.30.0.1 #5/INFO]: Thread RCON Client /172.30.0.1 shutting down
-[21:04:00] [Server thread/INFO]: Server empty for 60 seconds, pausing
-[21:27:18] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
-[21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101
-[21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101
-[21:34:16] [Thread-5/WARN]: rtc::impl::IceTransport::LogCallback@406: juice: Send failed, errno=101
-[21:34:18] [NetherNet Built-in Signaling-4-2/INFO]: Player connected with username player1 (2225)
-[21:34:18] [localSession-7-1/INFO]: player1 (logged in as: player1) has connected to the Java server
-[21:34:19] [pool-4-thread-1/INFO]: Floodgate player who is logged in as player1 00000000-0000-0000-0000-000000000000 joined
-[21:34:20] [WebSocketConnectReadThread-167/INFO]: Got disconnected from the skin uploader: failed to find the given code in combination with the verify code
-[21:34:21] [Server thread/INFO]: player1[/203.0.113.1:0] logged in with entity id 268 at (299889.53, 0.0, 299771.47)
-[21:34:21] [Server thread/INFO]: Floodgate player logged in as player1 joined (UUID: 00000000-0000-0000-0000-000000000000)
-[21:34:21] [Server thread/INFO]: System chat: player1 joined the game
-[gamebus] {"v":1,"type":"player.join","msg":"player1 joined the game","player":"player1","edition":"bedrock"}
-[21:34:25] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2002ms or 40 ticks behind
-[21:34:31] [Geyser Fabric connection thread-6-2/INFO]: Floodgate player logged in as player1 disconnected
-[21:34:31] [NetherNet Built-in Signaling-4-2/INFO]: player1 has disconnected from the Java server because of §rBedrock client disconnected
-[21:34:31] [Server thread/INFO]: player1 lost connection: Disconnected
-[21:34:31] [Server thread/INFO]: System chat: player1 left the game
-[gamebus] {"v":1,"type":"player.leave","msg":"player1 left the game","player":"player1","reason":"Disconnected","edition":"bedrock"}
-[21:35:31] [Server thread/INFO]: Server empty for 60 seconds, pausing
+	at knot//net.minecraft.network.Connection$2.write(Connection.java:487)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:776)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:859)
+	at knot//io.netty.channel.DefaultChannelPipeline.writeAndFlush(DefaultChannelPipeline.java:1046)
+	at knot//io.netty.channel.Channel.writeAndFlush(Channel.java:257)
+	at knot//net.minecraft.network.Connection.doSendPacket(Connection.java:323)
+	at knot//net.minecraft.network.Connection.sendPacket(Connection.java:315)
+	at knot//net.minecraft.network.Connection.send(Connection.java:297)
+	at knot//net.minecraft.network.Connection.send(Connection.java:291)
+	at knot//net.minecraft.network.Connection.exceptionCaught(Connection.java:142)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:290)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:272)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1396)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:890)
+	at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.handleReadException(AbstractEpollStreamChannel.java:732)
+	at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:830)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:487)
+	at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)
+	at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)
+	at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[12:53:54] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
+[13:15:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[13:15:06] [RCON Client /172.30.0.1 #526/INFO]: Thread RCON Client /172.30.0.1 shutting down
+[13:15:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[13:15:07] [RCON Client /172.30.0.1 #527/INFO]: Thread RCON Client /172.30.0.1 shutting down
+[13:15:08] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[13:15:08] [RCON Client /172.30.0.1 #528/INFO]: Thread RCON Client /172.30.0.1 shutting down
+[18:43:13] [Server thread/INFO]: /203.0.113.1:61450 lost connection: Internal Exception: io.netty.handler.codec.DecoderException: java.io.IOException: Packet login/serverbound/minecraft:hello (ServerboundHelloPacket) was larger than I expected, found 1 bytes extra whilst reading packet serverbound/minecraft:hello
+[19:20:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[19:20:06] [RCON Client /172.30.0.1 #529/INFO]: Thread RCON Client /172.30.0.1 shutting down
+[19:20:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[19:20:07] [RCON Client /172.30.0.1 #530/INFO]: Thread RCON Client /172.30.0.1 shutting down
+[19:20:08] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started
+[19:20:08] [RCON Client /172.30.0.1 #531/INFO]: Thread RCON Client /172.30.0.1 shutting down

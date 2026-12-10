@@ -1066,6 +1066,8 @@ func (m *Model) footerKeys() []string {
 			switch {
 			case n.kind == kindMachine && m.apps[n.app].Machines[n.machine].Started():
 				keys = append(keys, "s", "stop")
+			case n.kind == kindMachine && m.apps[n.app].Machines[n.machine].Suspended():
+				keys = append(keys, "s", "resume")
 			case n.kind == kindMachine:
 				keys = append(keys, "s", "start")
 			case n.kind == kindApp:

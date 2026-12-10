@@ -175,6 +175,10 @@ type Machine struct {
 	// RootDiskMB is the size of / (flk 7545806): nil from an older flk, or
 	// when the disk file is missing.
 	RootDiskMB *int `json:"root_disk_mb"`
+	// Snapshot is a suspended machine's memory on disk (flk 0.11.0): what
+	// flk machine start goes on from. ResumedAt is when it last did.
+	Snapshot  *Snapshot `json:"snapshot"`
+	ResumedAt string    `json:"resumed_at"`
 	// Checks are the [checks.NAME] results since this boot (flk 0.6.0);
 	// nil from an older flk.
 	Checks map[string]CheckResult `json:"checks"`
@@ -286,13 +290,30 @@ type Restarts struct {
 	GaveUpAt string `json:"gave_up_at"`
 }
 
+// Snapshot is the memory of a suspended machine: Bytes on disk, of
+// ApparentBytes (its memory_mb). Fits is false, with Why, when it can't
+// be loaded any more (flk setup replaced Firecracker, a file is gone):
+// only a cold start is left.
+type Snapshot struct {
+	At            string `json:"at"`
+	Bytes         int64  `json:"bytes"`
+	ApparentBytes int64  `json:"apparent_bytes"`
+	Fits          bool   `json:"fits"`
+	Why           string `json:"why"`
+}
+
 // Started reports whether the machine is running.
 func (m Machine) Started() bool { return m.State == "started" }
 
-// Parked reports a machine the admin stopped and left stopped: not a
-// problem, however long it lasts.
+// Suspended reports a machine whose memory is on disk and whose process
+// is gone (flk machine suspend, flk 0.11.0): start goes on from there.
+func (m Machine) Suspended() bool { return m.State == "suspended" }
+
+// Parked reports a machine the admin stopped, or suspended, and left so:
+// not a problem, however long it lasts.
 func (m Machine) Parked() bool {
-	return m.DesiredState == "stopped" && !m.Started() && (m.Restarts == nil || m.Restarts.GaveUpAt == "")
+	return (m.DesiredState == "stopped" || m.DesiredState == "suspended" && m.Suspended()) && !m.Started() &&
+		(m.Restarts == nil || m.Restarts.GaveUpAt == "")
 }
 
 // ShouldRun reports a machine that is meant to run but doesn't.
@@ -711,6 +732,9 @@ type Backup struct {
 	// new since this backup (flk after 0.8.0): it is current as of then.
 	CheckedAt     string `json:"checked_at"`
 	CheckedDetail string `json:"checked_detail"`
+	// KeptAs is why the backup stays (flk 0.10.0): last, daily, weekly.
+	// Empty (not nil): it goes at the next backup. Nil from an older flk.
+	KeptAs []string `json:"kept_as"`
 }
 
 // BackupCopy is a backup's copy at one destination (backup_copy_to or
@@ -803,6 +827,7 @@ type DiskUse struct {
 		Rootfs          Size `json:"rootfs"`
 		Volumes         Size `json:"volumes"`
 		Logs            Size `json:"logs"`
+		Snapshots       Size `json:"snapshots"` // suspended machines' memory (flk 0.11.0)
 		ExternalVolumes Size `json:"external_volumes"`
 	} `json:"totals"`
 	Backups *struct {
@@ -829,6 +854,7 @@ type AppDisk struct {
 	Rootfs          Size   `json:"rootfs"`
 	Volumes         Size   `json:"volumes"`
 	Logs            Size   `json:"logs"`
+	Snapshots       Size   `json:"snapshots"`
 	ExternalVolumes Size   `json:"external_volumes"`
 	Total           Size   `json:"total"`
 }

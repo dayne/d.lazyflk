@@ -1,0 +1,10 @@
+{"at":"2026-12-10T04:34:31.229Z","app":"flkt-lazyflk-s6","machine":null,"type":"deploy.started","release":1,"detail":"deploy, new machines"}
+{"at":"2026-12-10T04:34:31.280Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"machine.created","release":1,"detail":"Machine c4d243d79db045 [sunny-meadow-3041] created","kernel":"6.18.62+"}
+{"at":"2026-12-10T04:34:32.282Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"check.passed","release":1,"detail":"up (log /^up$/) in 1s"}
+{"at":"2026-12-10T04:34:32.283Z","app":"flkt-lazyflk-s6","machine":null,"type":"deploy.succeeded","release":1,"detail":"deploy"}
+{"at":"2026-12-10T04:34:32.850Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"machine.suspended","release":1,"detail":"0.0GB of memory written in 0.2s","reason":"suspend","secs":0.2,"bytes":45146112}
+{"at":"2026-12-10T04:34:50.459Z","app":"flkt-lazyflk-s6","machine":null,"type":"backup.succeeded","detail":"data: data-20261210T043450Z.ext4, mode suspended, fsck clean, 0.0s","volume":"data","file":"data-20261210T043450Z.ext4","mode":"suspended","fsck":"clean","secs":0.0,"bytes":888832,"reason":"backup"}
+{"at":"2026-12-10T04:34:50.674Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"machine.resumed","release":1,"detail":"from its snapshot, suspended for 19s","reason":"start","from":"snapshot","away_secs":19}
+{"at":"2026-12-10T04:34:53.176Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"machine.stopped","release":1,"detail":"to be started again (stop-all, or a backup)","reason":"backup"}
+{"at":"2026-12-10T04:34:53.227Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"machine.started","release":1,"detail":"Machine c4d243d79db045 [sunny-meadow-3041] started again after the backup","kernel":"6.18.62+","reason":"backup"}
+{"at":"2026-12-10T04:34:53.240Z","app":"flkt-lazyflk-s6","machine":"c4d243d79db045","type":"backup.succeeded","release":1,"detail":"data: data-20261210T043451Z.ext4, mode stop, fsck clean, 1.3s","volume":"data","file":"data-20261210T043451Z.ext4","mode":"stop","fsck":"clean","secs":1.3,"bytes":888832,"reason":"backup"}

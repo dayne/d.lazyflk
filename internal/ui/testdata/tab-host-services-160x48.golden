@@ -12,26 +12,26 @@
 │   ● hidden-comet-2020                  │   at boot: flk resume; at shutdown: stops machines gracefully                                                       │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │ ✔ flk-tmux.service  active (running)                                                                                │
-│ ▾ vintagestory-flk  1/1 ●              │   enabled · since 2026-12-02 15:23Z                                                                                 │
+│ ▾ redditp  1/1 ●                       │   enabled · since 2026-12-06 20:36Z                                                                                 │
+│   ● silent-lynx-8599                   │                                                                                                                     │
+│   ▢ home 4GB                           │ ✔ flk-check.timer  active (running)                                                                                 │
+│ ▾ vintagestory-flk  1/1 ●              │   enabled · since 2026-12-10 04:34Z                                                                                 │
 │   ● frosty-river-2714                  │                                                                                                                     │
-│   ▢ vsdata 40GB (external)             │ ✔ flk-check.timer  active (waiting)                                                                                 │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   enabled · since 2026-12-06 06:30Z                                                                                 │
+│   ▢ vsdata 40GB (external)             │ ! flk-check.service  activating (start)                                                                             │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   disabled (won't run at boot) · since 2026-12-10 04:34Z                                                            │
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
-│ ▸ ncm  stopped                         │ ! flk-check.service  inactive (dead)                                                                                │
-│ ▸ opencode-sandbox  stopped            │   disabled (won't run at boot) · since 2026-12-06 06:30Z                                                            │
+│ ▸ ncm  stopped                         │ oneshot units: healthy is active (exited)                                                                           │
+│ ▸ opencode-sandbox  stopped            │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
-│                                        │ oneshot units: healthy is active (exited)                                                                           │
+│                                        │                                                                                                                     │
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│ ▸ Storage  fullest 72%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

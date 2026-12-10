@@ -1,6 +1,6 @@
 # flk host overview
 
-flk 0.8.0  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
+flk 0.11.0  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
 host: ready, address 10.47.11.3, boot service installed
 
 ## enshrouded-flk  (v12, 1/1 started)
@@ -31,6 +31,10 @@ host: ready, address 10.47.11.3, boot service installed
 ## opencode-sandbox  (v4, 0/1 started)
   476376ad8e351e [lucky-harbor-5563] stopped 172.30.0.12
   volumes: code_workspace 30GB
+
+## redditp  (v1, 1/1 started)
+  e7fa01cdb36175 [silent-lynx-8599] started 172.30.0.18:8080
+  volumes: home 4GB
 
 ## valheim-flk  (v4, 0/1 started)
   c99fe500e58ab8 [mellow-glacier-2878] stopped 172.30.0.14:2456

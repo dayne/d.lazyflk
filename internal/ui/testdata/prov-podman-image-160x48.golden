@@ -3,23 +3,29 @@
 │ ▸ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │ ▸ minecraft-flk  1/1 ●                 │ $ podman ps -a --external --format json · podman images --format json                                               │
 │ ▸ mqtt-flk  1/1 ●                      │                                                                                                                     │
-│ ▸ vintagestory-flk  1/1 ●              │ id        74168053377e                                                                                              │
-│ ▸ gate-flk  stopped                    │ size      336M                                                                                                      │
-│ ▸ ncm  stopped                         │ created   2026-12-04T05:43:11Z                                                                                      │
-│ ▸ opencode-sandbox  stopped            │ names     docker.io/steamcmd/steamcmd:ubuntu-24                                                                     │
-│ ▸ valheim-flk  stopped                 │ used      no container uses it                                                                                      │
-│                                        │                                                                                                                     │
-│ Host                                   │ Not one of flk's (flk.local/*). A Dockerfile's FROM image stays here as                                             │
-│   health ✔                             │ the build cache, so later deploys don't download it again.                                                          │
+│ ▸ redditp  1/1 ●                       │ id        74168053377e                                                                                              │
+│ ▸ vintagestory-flk  1/1 ●              │ size      336M                                                                                                      │
+│ ▸ gate-flk  stopped                    │ created   2026-12-04T05:43:11Z                                                                                      │
+│ ▸ ncm  stopped                         │ names     docker.io/steamcmd/steamcmd:ubuntu-24                                                                     │
+│ ▸ opencode-sandbox  stopped            │ used      no container uses it                                                                                      │
+│ ▸ valheim-flk  stopped                 │                                                                                                                     │
+│                                        │ Not one of flk's (flk.local/*). A Dockerfile's FROM image stays here as                                             │
+│ Host                                   │ the build cache, so later deploys don't download it again.                                                          │
+│   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Storage                              │                                                                                                                     │
-│   / 67%                                │                                                                                                                     │
+│   / 72%                                │                                                                                                                     │
 │   /data/enshrouded 2%                  │                                                                                                                     │
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                     │                                                                                                                     │
-│   /data/vintagestory 27%               │                                                                                                                     │
+│   /data/vintagestory 41%               │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Podman                               │                                                                                                                     │
+│   ◇ 19d6ff218a94 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ fdf66cad6422 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 0b75a780a757 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 62d4a8bca1b9 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 4e0f366f0252 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 409edcf49243 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ fea3d4579aff (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 4ab2b2dd4593 (untagged) 7.7M       │                                                                                                                     │
@@ -35,12 +41,6 @@
 │   ◇ ab5b427119fa (untagged) 7.7M       │                                                                                                                     │
 │   ◇ f6a74b092bc6 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 6fb32f3980a1 (untagged) 7.7M       │                                                                                                                     │
-│   ◇ d670f6fe6ddc (untagged) 7.7M       │                                                                                                                     │
-│   ◇ cb94f1435c1d (untagged) 7.9M       │                                                                                                                     │
-│   ◇ e4f495ef428a (untagged) 84M        │                                                                                                                     │
-│   ◇ fedora:latest 189M                 │                                                                                                                     │
-│   ◇ a3706711cc5d (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 34a467d38070 (untagged) 7.7M       │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

@@ -12,6 +12,9 @@
 │   ● hidden-comet-2020                  │                                                                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
+│ ▾ redditp  1/1 ●                       │                                                                                                                     │
+│   ● silent-lynx-8599                   │                                                                                                                     │
+│   ▢ home 4GB                           │                                                                                                                     │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
@@ -24,14 +27,11 @@
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│ ▸ Storage  fullest 72%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  36 images                    │                                                                                                                     │
+│ ▸ Podman  41 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

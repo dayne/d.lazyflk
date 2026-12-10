@@ -3,20 +3,20 @@
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Events  Ports  Volumes  Releases  Secrets ›   │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk volumes backups --json   │
-│ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │ world 40GB (external)                           │
-│ ▸ ncm  stopped             │   id        vol_28392490d0d4d4c7                │
-│ ▸ opencode-sandbox  stopp… │   size      40GB                                │
-│ ▸ valheim-flk  stopped     │   path      /data/minecraft/flk/world.ext4      │
-│                            │             external: outside flk's state dir   │
-│ Host                       │   attached  mellow-aurora-7882 (225d58f615e7e6) │
-│   health ✔                 │   created   2026-10-12 05:01Z                   │
-│                            │   backup    2026-12-06 05:49Z (checked clean    │
-│ ▸ Storage  fullest 67%     │     (journal replayed), 7 kept)                 │
-│                            │             verified clean 2026-12-06 05:49Z    │
-│ ▸ Podman  36 images        │                                                 │
-│                            │ enter on a volume: back up, restore, extend     │
-│ ▸ Services  4 running      │                                                 │
+│ ▸ redditp  1/1 ●           │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ world 40GB (external)                           │
+│ ▸ gate-flk  stopped        │   id        vol_28392490d0d4d4c7                │
+│ ▸ ncm  stopped             │   size      40GB                                │
+│ ▸ opencode-sandbox  stopp… │   path      /data/minecraft/flk/world.ext4      │
+│ ▸ valheim-flk  stopped     │             external: outside flk's state dir   │
+│                            │   attached  mellow-aurora-7882 (225d58f615e7e6) │
+│ Host                       │   created   2026-10-12 05:01Z                   │
+│   health ✔                 │   backup    2026-12-07 11:00Z (checked clean    │
+│                            │     (journal replayed), 7 kept)                 │
+│ ▸ Storage  fullest 72%     │             verified clean 2026-12-07 11:00Z    │
+│                            │                                                 │
+│ ▸ Podman  41 images        │ enter on a volume: back up, restore, extend     │
+│                            │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

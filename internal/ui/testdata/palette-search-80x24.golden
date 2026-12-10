@@ -14,11 +14,11 @@
 │ │                                                                          │ │
 │ │                                                                          │ │
 │ │                                                                          │ │
-│ │ flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--mode MODE]      │ │
-│ │   [--if-changed] [--no-check] [--no-copy]                                │ │
-│ ├──────────────────────────────────────────────────────────────────────────┤ │
-├ │ type to find  ↑↓ choose  enter fill in and run  esc close                │─┤
-│ └──────────────────────────────────────────────────────────────────────────┘ │
-├──────────────────────────────────────────────────────────────────────────────┤
+│ │ flk volumes backup [ID|NAME...] [--to DIR] [--keep N] [--keep-daily N]   │ │
+│ │   [--keep-weekly N] [--mode MODE] [--if-changed] [--no-check]            │ │
+│ │   [--no-copy]                                                            │ │
+├ ├──────────────────────────────────────────────────────────────────────────┤─┤
+│ │ type to find  ↑↓ choose  enter fill in and run  esc close                │ │
+├─└──────────────────────────────────────────────────────────────────────────┘─┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘

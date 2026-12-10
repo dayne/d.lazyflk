@@ -9,27 +9,29 @@
 │   ▢ world 40GB (external)              │           port: tcp :25565 within 300s, then every 5m                                                               │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │           bedrock: tcp :19132 within 300s, then every 5m                                                            │
 │ ▾ mqtt-flk  1/1 ●                      │           disk: disk /server under 85% within 300s, then every 1h                                                   │
-│   ● hidden-comet-2020                  │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
-│   ▢ mqttdata 1GB                       │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/1883               │ {                                                                                                                   │
-│ ▾ vintagestory-flk  1/1 ●              │   "file": "/home/dayne/minecraft.flk/flk.toml",                                                                     │
-│   ● frosty-river-2714                  │   "parsed": {                                                                                                       │
-│   ▢ vsdata 40GB (external)             │     "app": "minecraft-flk",                                                                                         │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     "kill_timeout": 120,                                                                                            │
-│ ▸ gate-flk  stopped                    │     "build": {                                                                                                      │
-│ ▸ ncm  stopped                         │       "dockerfile": "Dockerfile"                                                                                    │
-│ ▸ opencode-sandbox  stopped            │     },                                                                                                              │
-│ ▸ valheim-flk  stopped                 │     "env": {                                                                                                        │
-│                                        │       "TZ": "America/Anchorage",                                                                                    │
-│ Host                                   │       "MC_HEAP": "8G",                                                                                              │
-│   health ✔                             │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
-│                                        │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
-│ ▸ Storage  fullest 67%                 │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
-│                                        │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
-│ ▸ Podman  36 images                    │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
-│                                        │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
-│ ▸ Services  4 running                  │       "RESTART_DELAY": "10",                                                                                        │
-│                                        │       "MAX_RESTARTS": "5",                                                                                          │
+│   ● hidden-comet-2020                  │ deploy    before_roll: bin/mc-preflight --for deploy --players-fail (after the build, before the first machine; a   │
+│   ▢ mqttdata 1GB                       │           failure stops the deploy)                                                                                 │
+│   ⇄ 10.47.11.3: tcp/1883               │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
+│ ▾ redditp  1/1 ●                       │                                                                                                                     │
+│   ● silent-lynx-8599                   │ {                                                                                                                   │
+│   ▢ home 4GB                           │   "file": "/home/dayne/minecraft.flk/flk.toml",                                                                     │
+│ ▾ vintagestory-flk  1/1 ●              │   "parsed": {                                                                                                       │
+│   ● frosty-river-2714                  │     "app": "minecraft-flk",                                                                                         │
+│   ▢ vsdata 40GB (external)             │     "kill_timeout": 120,                                                                                            │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     "build": {                                                                                                      │
+│ ▸ gate-flk  stopped                    │       "dockerfile": "Dockerfile"                                                                                    │
+│ ▸ ncm  stopped                         │     },                                                                                                              │
+│ ▸ opencode-sandbox  stopped            │     "env": {                                                                                                        │
+│ ▸ valheim-flk  stopped                 │       "TZ": "America/Anchorage",                                                                                    │
+│                                        │       "MC_HEAP": "8G",                                                                                              │
+│ Host                                   │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
+│   health ✔                             │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
+│                                        │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
+│ ▸ Storage  fullest 72%                 │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
+│                                        │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
+│ ▸ Podman  41 images                    │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
+│                                        │       "RESTART_DELAY": "10",                                                                                        │
+│ ▸ Services  4 running                  │       "MAX_RESTARTS": "5",                                                                                          │
 │                                        │       "RESTART_WINDOW": "600",                                                                                      │
 │                                        │       "STOP_TIMEOUT": "100"                                                                                         │
 │                                        │     },                                                                                                              │
@@ -38,9 +40,7 @@
 │                                        │         "policy": "on-failure",                                                                                     │
 │                                        │         "retries": 1                                                                                                │
 │                                        │       }                                                                                                             │
-│                                        │     ],                                                                                                              │
-│                                        │     "flk": {                                                                                                        │
-│                                        │ … 187 more (pgdn)                                                                                                   │
+│                                        │ … 195 more (pgdn)                                                                                                   │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

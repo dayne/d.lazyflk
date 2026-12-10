@@ -12,26 +12,26 @@
 │   ● hidden-comet-2020               │ s  start                     all running                                         │                                     │
 │   ▢ mqttdata 1GB                    │ S  stop                      stop every machine gracefully; they stay stopped, … │                                     │
 │   ⇄ 10.47.11.3: tcp/1883            │ R  restart                   stop and boot every machine, one at a time          │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ c  scale                     set the number of machines                          │                                     │
-│   ● frosty-river-2714               │ u  resume                    nothing to resume                                   │                                     │
-│   ▢ vsdata 40GB (external)          │ p  stop all                  stop its running machines for now: they stay meant… │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ e  set secret                set a secret; the value goes to flk on stdin, neve… │                                     │
-│ ▸ gate-flk  stopped                 │ U  unset secret              no secrets                                          │                                     │
-│ ▸ ncm  stopped                      │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
-│ ▸ opencode-sandbox  stopped         │ i  import volume             register an existing ext4 image; flk never deletes… │                                     │
-│ ▸ valheim-flk  stopped              │ b  back up                   copy all of minecraft-flk's volumes to the backup … │                                     │
-│                                     │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
-│ Host                                │ l  logs                      follow all its machines' console output             │                                     │
-│   health ✔                          │ E  edit flk.toml             open it in your editor; then Config shows how flk … │                                     │
+│ ▾ redditp  1/1 ●                    │ c  scale                     set the number of machines                          │                                     │
+│   ● silent-lynx-8599                │ u  resume                    nothing to resume                                   │                                     │
+│   ▢ home 4GB                        │ p  stop all                  stop its running machines for now: they stay meant… │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ e  set secret                set a secret; the value goes to flk on stdin, neve… │                                     │
+│   ● frosty-river-2714               │ U  unset secret              no secrets                                          │                                     │
+│   ▢ vsdata 40GB (external)          │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ i  import volume             register an existing ext4 image; flk never deletes… │                                     │
+│ ▸ gate-flk  stopped                 │ b  back up                   copy all of minecraft-flk's volumes to the backup … │                                     │
+│ ▸ ncm  stopped                      │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
+│ ▸ opencode-sandbox  stopped         │ l  logs                      follow all its machines' console output             │                                     │
+│ ▸ valheim-flk  stopped              │ E  edit flk.toml             open it in your editor; then Config shows how flk … │                                     │
 │                                     │ A  edit app actions          this menu's own commands for the app: .lazyflk.tom… │                                     │
-│ ▸ Storage  fullest 67%              │ D  destroy app               delete the app, its machines, releases and volumes  │                                     │
-│                                     │ C  check now                 run the [checks] of its running machines now and s… │                                     │
-│ ▸ Podman  36 images                 │ 1  who                       who's online (RCON)                                 │                                     │
-│                                     │ 2  say                       broadcast a message to the players (RCON)           │                                     │
-│ ▸ Services  4 running               │ 3  save                      write the world to disk now and wait until it's sa… │                                     │
-│                                     │ 4  backup                    the nightly backup, now: live (no restart, ~25s), … │                                     │
+│ Host                                │ D  destroy app               delete the app, its machines, releases and volumes  │                                     │
+│   health ✔                          │ C  check now                 run the [checks] of its running machines now and s… │                                     │
+│                                     │ 1  who                       who's online (RCON)                                 │                                     │
+│ ▸ Storage  fullest 72%              │ 2  say                       broadcast a message to the players (RCON)           │                                     │
+│                                     │ 3  save                      write the world to disk now and wait until it's sa… │                                     │
+│ ▸ Podman  41 images                 │ 4  backup                    the nightly backup, now: live (no restart, ~25s), … │                                     │
 │                                     │ 5  preflight                 can the tools do their job? tools, flk, mounts, sp… │                                     │
-│                                     │ 6  backup-check              what the backup needs (mc-preflight --for backup);… │                                     │
+│ ▸ Services  4 running               │ 6  backup-check              what the backup needs (mc-preflight --for backup);… │                                     │
 │                                     │ 7  whitelist                 let a player in: type their name (RCON)             │                                     │
 │                                     │                                                                                  │                                     │
 │                                     │ build the image and roll machines to a new release                               │                                     │

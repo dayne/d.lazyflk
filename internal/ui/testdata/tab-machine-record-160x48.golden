@@ -12,26 +12,26 @@
 │   ● hidden-comet-2020                  │   "mac": "06:00:ac:1e:00:0a",                                                                                       │
 │   ▢ mqttdata 1GB                       │   "release": 14,                                                                                                    │
 │   ⇄ 10.47.11.3: tcp/1883               │   "config": {                                                                                                       │
-│ ▾ vintagestory-flk  1/1 ●              │     "cpus": 4,                                                                                                      │
-│   ● frosty-river-2714                  │     "memory_mb": 11264,                                                                                             │
-│   ▢ vsdata 40GB (external)             │     "env": {                                                                                                        │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │       "TZ": "America/Anchorage",                                                                                    │
-│ ▸ gate-flk  stopped                    │       "MC_HEAP": "8G",                                                                                              │
-│ ▸ ncm  stopped                         │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
-│ ▸ opencode-sandbox  stopped            │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
-│ ▸ valheim-flk  stopped                 │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
-│                                        │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
-│ Host                                   │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
-│   health ✔                             │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
+│ ▾ redditp  1/1 ●                       │     "cpus": 4,                                                                                                      │
+│   ● silent-lynx-8599                   │     "memory_mb": 11264,                                                                                             │
+│   ▢ home 4GB                           │     "env": {                                                                                                        │
+│ ▾ vintagestory-flk  1/1 ●              │       "TZ": "America/Anchorage",                                                                                    │
+│   ● frosty-river-2714                  │       "MC_HEAP": "8G",                                                                                              │
+│   ▢ vsdata 40GB (external)             │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
+│ ▸ gate-flk  stopped                    │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
+│ ▸ ncm  stopped                         │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
+│ ▸ opencode-sandbox  stopped            │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
+│ ▸ valheim-flk  stopped                 │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
 │                                        │       "RESTART_DELAY": "10",                                                                                        │
-│ ▸ Storage  fullest 67%                 │       "MAX_RESTARTS": "5",                                                                                          │
-│                                        │       "RESTART_WINDOW": "600",                                                                                      │
-│ ▸ Podman  36 images                    │       "STOP_TIMEOUT": "100"                                                                                         │
-│                                        │     },                                                                                                              │
-│ ▸ Services  4 running                  │     "mount_specs": [                                                                                                │
-│                                        │       {                                                                                                             │
+│ Host                                   │       "MAX_RESTARTS": "5",                                                                                          │
+│   health ✔                             │       "RESTART_WINDOW": "600",                                                                                      │
+│                                        │       "STOP_TIMEOUT": "100"                                                                                         │
+│ ▸ Storage  fullest 72%                 │     },                                                                                                              │
+│                                        │     "mount_specs": [                                                                                                │
+│ ▸ Podman  41 images                    │       {                                                                                                             │
 │                                        │         "source": "world",                                                                                          │
-│                                        │         "destination": "/server"                                                                                    │
+│ ▸ Services  4 running                  │         "destination": "/server"                                                                                    │
 │                                        │       }                                                                                                             │
 │                                        │     ],                                                                                                              │
 │                                        │     "internal_port": 25565,                                                                                         │

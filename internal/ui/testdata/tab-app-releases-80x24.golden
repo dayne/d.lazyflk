@@ -3,20 +3,20 @@
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk releases --json          │
-│ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │ v14  2026-12-06 05:22Z  Dockerfile  current     │
-│ ▸ ncm  stopped             │      build log: /home/dayne/.local/share/flk/ap │
-│ ▸ opencode-sandbox  stopp… │        ps/minecraft-flk/builds/v14.log          │
-│ ▸ valheim-flk  stopped     │      kernel 6.18.62+                            │
-│                            │      on mellow-aurora-7882                      │
-│ Host                       │      backed up first: world (before_deploy)     │
-│   health ✔                 │ v13  2026-11-21 04:56Z  Dockerfile  kept        │
+│ ▸ redditp  1/1 ●           │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ v14  2026-12-06 05:22Z  Dockerfile  current     │
+│ ▸ gate-flk  stopped        │      build log: /home/dayne/.local/share/flk/ap │
+│ ▸ ncm  stopped             │        ps/minecraft-flk/builds/v14.log          │
+│ ▸ opencode-sandbox  stopp… │      kernel 6.18.62+                            │
+│ ▸ valheim-flk  stopped     │      on mellow-aurora-7882                      │
 │                            │      backed up first: world (before_deploy)     │
-│ ▸ Storage  fullest 67%     │ v12  2026-11-20 17:50Z  Dockerfile  kept        │
-│                            │      backed up first: world (before_deploy)     │
-│ ▸ Podman  36 images        │ v11  2026-11-20 17:23Z  Dockerfile  pruned      │
-│                            │      backed up first: world (before_deploy)     │
-│ ▸ Services  4 running      │ … 14 more (pgdn)                                │
+│ Host                       │ v13  2026-11-21 04:56Z  Dockerfile  kept        │
+│   health ✔                 │      backed up first: world (before_deploy)     │
+│                            │ v12  2026-11-20 17:50Z  Dockerfile  kept        │
+│ ▸ Storage  fullest 72%     │      backed up first: world (before_deploy)     │
+│                            │ v11  2026-11-20 17:23Z  Dockerfile  pruned      │
+│ ▸ Podman  41 images        │      backed up first: world (before_deploy)     │
+│                            │ … 14 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

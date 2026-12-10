@@ -1,0 +1,12 @@
+[
+  {
+    "app": "flkt-lazyflk-s6",
+    "machine": "c4d243d79db045",
+    "name": "up",
+    "type": "log",
+    "what": "log /^up$/",
+    "interval": 60,
+    "ok": null,
+    "skipped": "the machine is suspended"
+  }
+]

@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 
@@ -15,8 +16,11 @@ import (
 func TestHealthRootFixesAndSetupRecord(t *testing.T) {
 	d := fixtureJSON[flk.Doctor](t, "doctor.json")
 	s := ansi.Strip(strings.Join(doctorLines(d, 120), "\n"))
-	for _, want := range []string{"Host setup  set up for dayne by root's setup-host.sh, 2026-12-06 04:54Z (flk 0.8.0)",
-		"– docker: no DOCKER-USER chain", "– firewalld: firewalld is not running",
+	// when, and with which flk, is the day's
+	if !regexp.MustCompile(`Host setup  set up for dayne by root's setup-host.sh, 20\d\d-\d\d-\d\d \d\d:\d\dZ \(flk [0-9.]+\)`).MatchString(s) {
+		t.Errorf("no setup line in:\n%s", s)
+	}
+	for _, want := range []string{"– docker: no DOCKER-USER chain", "– firewalld: firewalld is not running",
 		"✔ sudoers: dayne may run /usr/local/libexec/flk-ports without a password", "✔ ufw: ufw is installed but not active"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("no %q in:\n%s", want, s)

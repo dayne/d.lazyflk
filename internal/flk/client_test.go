@@ -253,7 +253,9 @@ func TestEveryFixtureServed(t *testing.T) {
 			"backups-verified.json": true, "backups-pruned.json": true, "releases-warnings.json": true, "config-warnings.json": true,
 			"backups-skipped.json": true, "volumes-restored-from-app.json": true, "check-passing.json": true, "check-stopped.json": true,
 			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true,
-			"config-flkt-lazyflk-s5.json": true}
+			"config-flkt-lazyflk-s5.json": true, "status-flkt-lazyflk-s6.json": true, "status-flkt-lazyflk-s6-resumed.json": true,
+			"context-flkt-lazyflk-s6.json": true, "backups-kept-as.json": true, "check-suspended.json": true, "disk-suspended.json": true,
+			"events-suspend.txt": true, "events-follow-live.txt": true}
 		hostTool := strings.HasPrefix(name, "lazyflk-") || strings.HasPrefix(name, "podman-") || strings.HasPrefix(name, "journal-") ||
 			strings.HasPrefix(name, "lsblk") || name == "systemctl-show.txt" || name == "systemctl-show-sockets.txt" || name == "id-groups.txt" || name == "buildah-version.txt"
 		if !served[name] && !decodedBelow[name] && !hostTool {
@@ -539,10 +541,72 @@ func TestFeatures(t *testing.T) {
 	if got := old.Needs(FeatBootLog); got != "needs flk 0.6.0 or later (this is 0.4.0)" {
 		t.Error(got)
 	}
-	if got := old.Needs(FeatRestoreFromApp); got != "needs a flk newer than 0.8.0 (this is 0.4.0)" {
+	if got := old.Needs(FeatRestoreFromApp); got != "needs flk 0.9.0 or later (this is 0.4.0)" {
 		t.Error(got)
 	}
 	if got := (Help{}).Needs(FeatCheck); got != "needs flk 0.6.0 or later" || (Help{}).Has("no such feature") {
 		t.Error(got)
+	}
+}
+
+// flk 0.10.0 and 0.11.0: a suspended machine and its snapshot, why a
+// backup is kept, snapshots in flk disk, the mark between history and
+// live in a followed events stream.
+func TestFieldsSinceFlk010(t *testing.T) {
+	m := fixture[Status](t, "status-flkt-lazyflk-s6.json").Machines[0]
+	if !m.Suspended() || m.Started() || !m.Parked() || m.ShouldRun() || m.DesiredState != "suspended" ||
+		m.Snapshot == nil || !m.Snapshot.Fits || m.Snapshot.Bytes <= 0 || m.Snapshot.ApparentBytes != 128<<20 || m.Snapshot.At == "" || m.ResumedAt != "" {
+		t.Errorf("suspended: %+v %+v", m, m.Snapshot)
+	}
+	if r := fixture[Status](t, "status-flkt-lazyflk-s6-resumed.json").Machines[0]; !r.Started() || r.Suspended() || r.Snapshot != nil || r.ResumedAt == "" {
+		t.Errorf("resumed: %+v", r)
+	}
+	var ac AppContext
+	raw, _ := fixtures.FS.ReadFile("context-flkt-lazyflk-s6.json")
+	if err := json.Unmarshal(raw, &ac); err != nil || len(ac.NextSteps) != 1 || !strings.Contains(ac.NextSteps[0], "is suspended; go on from its snapshot") || !ac.App.Machines[0].Suspended() {
+		t.Errorf("context: %+v %v", ac.NextSteps, err)
+	}
+	bs := fixture[[]Backup](t, "backups-kept-as.json")
+	if len(bs) != 2 || strings.Join(bs[0].KeptAs, ",") != "last,daily" || strings.Join(bs[1].KeptAs, ",") != "last" || bs[1].Mode != "suspended" {
+		t.Errorf("backups: %+v", bs)
+	}
+	if old := fixture[[]Backup](t, "backups-sample.json"); old[0].KeptAs != nil {
+		t.Error("a flk before 0.10.0 has no kept_as")
+	}
+	du := fixture[DiskUse](t, "disk-suspended.json")
+	mine := Size{}
+	for _, a := range du.Apps {
+		if a.App == "flkt-lazyflk-s6" {
+			mine = a.Snapshots
+		}
+	}
+	if mine.Bytes <= 0 || du.Totals.Snapshots.Bytes < mine.Bytes {
+		t.Errorf("snapshots on disk: %+v of %+v", mine, du.Totals.Snapshots)
+	}
+	if rows := fixture[[]CheckRun](t, "check-suspended.json"); len(rows) != 1 || rows[0].Skipped != "the machine is suspended" || rows[0].OK != nil {
+		t.Errorf("check: %+v", rows)
+	}
+	types := map[string]Event{}
+	raw, _ = fixtures.FS.ReadFile("events-suspend.txt")
+	for _, l := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		var e Event
+		if err := json.Unmarshal([]byte(l), &e); err != nil {
+			t.Fatal(err)
+		}
+		types[e.Type] = e
+	}
+	if s, r := types["machine.suspended"], types["machine.resumed"]; s.Reason != "suspend" || s.Machine == "" || r.Detail != "from its snapshot, suspended for 19s" {
+		t.Errorf("events: %+v %+v", s, r)
+	}
+	var live Event
+	raw, _ = fixtures.FS.ReadFile("events-follow-live.txt")
+	if err := json.Unmarshal(raw, &live); err != nil || live.Type != "follow.live" || live.App != "" || live.At == "" {
+		t.Errorf("follow.live: %+v %v", live, err)
+	}
+	help := fixture[Help](t, "help-all.json")
+	for _, f := range []string{FeatSuspend, FeatColdStart, FeatKeepDaily} {
+		if !help.Has(f) {
+			t.Errorf("the captured flk has %s", f)
+		}
 	}
 }

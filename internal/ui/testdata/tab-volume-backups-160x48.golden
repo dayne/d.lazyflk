@@ -3,44 +3,44 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk -a minecraft-flk volumes backups --json                                                                       │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ world-20261206T054911Z.ext4                                                                                         │
-│ ▾ minecraft-flk  1/1 ●                 │   2026-12-06 05:49Z · 21G used · checked clean (journal replayed)                                                   │
+│   ⇄ 10.47.11.3: udp/15637              │ world-20261207T110009Z.ext4                                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │   2026-12-07 11:00Z · 21G used · checked clean (journal replayed)                                                   │
 │   ● mellow-aurora-7882 ✔               │   mode live · release v14 · took 36s                                                                                │
-│   ▢ world 40GB (external)              │   verified clean 2026-12-06 05:49Z                                                                                  │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │   copied to /data/backup/flk 2026-12-06 06:02Z                                                                      │
-│ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
-│   ● hidden-comet-2020                  │ world-20261206T052255Z.ext4                                                                                         │
-│   ▢ mqttdata 1GB                       │   2026-12-06 05:23Z · 21G used · checked clean                                                                      │
-│   ⇄ 10.47.11.3: tcp/1883               │   mode offline · before deploying v14, from v13 · took 22s                                                          │
-│ ▾ vintagestory-flk  1/1 ●              │   verified clean 2026-12-06 05:23Z                                                                                  │
-│   ● frosty-river-2714                  │   copied to /data/backup/flk 2026-12-06 05:41Z                                                                      │
-│   ▢ vsdata 40GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ world-20261205T110004Z.ext4                                                                                         │
-│ ▸ gate-flk  stopped                    │   2026-12-05 11:00Z · 21G used · checked clean (journal replayed)                                                   │
-│ ▸ ncm  stopped                         │   mode live · release v13 · took 26s                                                                                │
-│ ▸ opencode-sandbox  stopped            │   current as of 2026-12-06 04:58Z: changed hook: nothing new since then (checked: server start, players online,     │
-│ ▸ valheim-flk  stopped                 │     player data, admin files, gamebus ledger): no backup needed                                                     │
-│                                        │   verified clean 2026-12-05 11:00Z                                                                                  │
-│ Host                                   │   copied to /data/backup/flk 2026-12-05 11:13Z                                                                      │
+│   ▢ world 40GB (external)              │   kept as last, daily                                                                                               │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │   current as of 2026-12-09 11:00Z: changed hook: nothing new since then (checked: server start, players online,     │
+│ ▾ mqtt-flk  1/1 ●                      │     player data, admin files, gamebus ledger): no backup needed                                                     │
+│   ● hidden-comet-2020                  │   verified clean 2026-12-07 11:00Z                                                                                  │
+│   ▢ mqttdata 1GB                       │   copied to /data/backup/flk 2026-12-07 11:13Z                                                                      │
+│   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
+│ ▾ redditp  1/1 ●                       │ world-20261206T110008Z.ext4                                                                                         │
+│   ● silent-lynx-8599                   │   2026-12-06 11:00Z · 21G used · checked clean (journal replayed)                                                   │
+│   ▢ home 4GB                           │   mode live · release v14 · took 39s                                                                                │
+│ ▾ vintagestory-flk  1/1 ●              │   kept as last, daily                                                                                               │
+│   ● frosty-river-2714                  │   verified clean 2026-12-06 11:13Z                                                                                  │
+│   ▢ vsdata 40GB (external)             │   copied to /data/backup/flk 2026-12-06 11:13Z                                                                      │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
+│ ▸ gate-flk  stopped                    │ world-20261206T054911Z.ext4                                                                                         │
+│ ▸ ncm  stopped                         │   2026-12-06 05:49Z · 21G used · checked clean (journal replayed)                                                   │
+│ ▸ opencode-sandbox  stopped            │   mode live · release v14 · took 36s                                                                                │
+│ ▸ valheim-flk  stopped                 │   kept as last, daily                                                                                               │
+│                                        │   verified clean 2026-12-06 11:13Z                                                                                  │
+│ Host                                   │   copied to /data/backup/flk 2026-12-06 06:02Z                                                                      │
 │   health ✔                             │                                                                                                                     │
-│                                        │ world-20261204T110004Z.ext4                                                                                         │
-│ ▸ Storage  fullest 67%                 │   2026-12-04 11:00Z · 21G used · checked clean (journal replayed)                                                   │
-│                                        │   mode live · release v13 · took 27s                                                                                │
-│ ▸ Podman  36 images                    │   verified clean 2026-12-04 11:00Z                                                                                  │
-│                                        │   no copy at /data/backup/flk any more: pruned there 2026-12-06 06:02Z                                              │
-│ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │ world-20261203T110004Z.ext4                                                                                         │
-│                                        │   2026-12-03 11:00Z · 21G used · checked clean (journal replayed)                                                   │
-│                                        │   mode live · release v13 · took 27s                                                                                │
-│                                        │   verified clean 2026-12-03 11:00Z                                                                                  │
-│                                        │   no copy at /data/backup/flk any more: pruned there 2026-12-06 05:41Z                                              │
+│                                        │ world-20261206T052255Z.ext4                                                                                         │
+│ ▸ Storage  fullest 72%                 │   2026-12-06 05:23Z · 21G used · checked clean                                                                      │
+│                                        │   mode offline · before deploying v14, from v13 · took 22s                                                          │
+│ ▸ Podman  41 images                    │   kept as last                                                                                                      │
+│                                        │   verified clean 2026-12-06 11:13Z                                                                                  │
+│ ▸ Services  4 running                  │   no copy at /data/backup/flk any more: pruned there 2026-12-07 11:13Z                                              │
 │                                        │                                                                                                                     │
-│                                        │ world-20261202T110004Z.ext4                                                                                         │
-│                                        │   2026-12-02 11:00Z · 21G used · checked clean (journal replayed)                                                   │
-│                                        │   mode live · release v13 · took 27s                                                                                │
-│                                        │   verified clean 2026-12-02 11:00Z                                                                                  │
-│                                        │   no copy at /data/backup/flk any more: pruned there 2026-12-05 11:13Z                                              │
-│                                        │ … 8 more (pgdn)                                                                                                     │
+│                                        │ world-20261205T110004Z.ext4                                                                                         │
+│                                        │   2026-12-05 11:00Z · 21G used · checked clean (journal replayed)                                                   │
+│                                        │   mode live · release v13 · took 26s                                                                                │
+│                                        │   not kept: it goes at the next backup (beyond keep, and no day or week holds it)                                   │
+│                                        │   current as of 2026-12-06 04:58Z: changed hook: nothing new since then (checked: server start, players online,     │
+│                                        │     player data, admin files, gamebus ledger): no backup needed                                                     │
+│                                        │   verified clean 2026-12-06 11:13Z                                                                                  │
+│                                        │ … 17 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

@@ -12,26 +12,26 @@
 │   ● hidden-comet-2020                  │ flkt-forge-build                                                                                                    │
 │   ▢ mqttdata 1GB                       │   build    77M  older release                                                                                       │
 │   ⇄ 10.47.11.3: tcp/1883               │               built 2026-11-11 00:36Z · 84ca06f2df24                                                                │
-│ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
-│   ● frosty-river-2714                  │ flkt-forge-build2                                                                                                   │
-│   ▢ vsdata 40GB (external)             │   build   8.0M  older release                                                                                       │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │               built 2026-11-11 00:38Z · 305c348fe12c                                                                │
-│ ▸ gate-flk  stopped                    │                                                                                                                     │
-│ ▸ ncm  stopped                         │ flkt-forge-m6                                                                                                       │
-│ ▸ opencode-sandbox  stopped            │   build    77M  older release                                                                                       │
-│ ▸ valheim-flk  stopped                 │               built 2026-11-12 07:33Z · 7c8fa5a6147e                                                                │
-│                                        │                                                                                                                     │
-│ Host                                   │ flkt-forge-nosp                                                                                                     │
-│   health ✔                             │   build   7.9M  older release                                                                                       │
+│ ▾ redditp  1/1 ●                       │                                                                                                                     │
+│   ● silent-lynx-8599                   │ flkt-forge-build2                                                                                                   │
+│   ▢ home 4GB                           │   build   8.0M  older release                                                                                       │
+│ ▾ vintagestory-flk  1/1 ●              │               built 2026-11-11 00:38Z · 305c348fe12c                                                                │
+│   ● frosty-river-2714                  │                                                                                                                     │
+│   ▢ vsdata 40GB (external)             │ flkt-forge-m6                                                                                                       │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   build    77M  older release                                                                                       │
+│ ▸ gate-flk  stopped                    │               built 2026-11-12 07:33Z · 7c8fa5a6147e                                                                │
+│ ▸ ncm  stopped                         │                                                                                                                     │
+│ ▸ opencode-sandbox  stopped            │ flkt-forge-nosp                                                                                                     │
+│ ▸ valheim-flk  stopped                 │   build   7.9M  older release                                                                                       │
 │                                        │               built 2026-11-12 02:50Z · ac5c091ab497                                                                │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
-│                                        │ gate-flk                                                                                                            │
-│ ▸ Podman  36 images                    │   v5     246M  in use · current                                                                                     │
-│                                        │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
-│ ▸ Services  4 running                  │   v4     246M  older release                                                                                        │
-│                                        │               built 2026-11-18 21:18Z · 71df57ecc877                                                                │
+│ Host                                   │                                                                                                                     │
+│   health ✔                             │ gate-flk                                                                                                            │
+│                                        │   v5     246M  in use · current                                                                                     │
+│ ▸ Storage  fullest 72%                 │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
+│                                        │   v4     246M  older release                                                                                        │
+│ ▸ Podman  41 images                    │               built 2026-11-18 21:18Z · 71df57ecc877                                                                │
 │                                        │   build   228M  older release                                                                                       │
-│                                        │               built 2026-11-18 21:02Z · 28d5ee2c7d27                                                                │
+│ ▸ Services  4 running                  │               built 2026-11-18 21:02Z · 28d5ee2c7d27                                                                │
 │                                        │                                                                                                                     │
 │                                        │ hello                                                                                                               │
 │                                        │   build   7.9M  older release                                                                                       │
@@ -40,7 +40,7 @@
 │                                        │ minecraft-flk                                                                                                       │
 │                                        │   v14    346M  running · current                                                                                    │
 │                                        │               built 2026-12-06 05:22Z · 7eccffb8a66a                                                                │
-│                                        │ … 16 more (pgdn)                                                                                                    │
+│                                        │ … 22 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

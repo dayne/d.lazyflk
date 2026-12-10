@@ -41,6 +41,8 @@
         ],
         "verify": "bin/mc-verify-backup",
         "changed": "bin/mc-changed",
+        "keep": 4,
+        "keep_daily": 7,
         "before_deploy": true
       },
       "keep_releases": 3
@@ -70,6 +72,9 @@
         "grace_period": "5m",
         "interval": "1h"
       }
+    },
+    "deploy": {
+      "before_roll": "bin/mc-preflight --for deploy --players-fail"
     },
     "vm": [
       {
@@ -191,10 +196,11 @@
     ],
     "huge_pages": null,
     "internal_hosts": false,
-    "log_max_mb": null
+    "log_max_mb": null,
+    "on_host_stop": "stop"
   },
   "preflight": null,
-  "before_roll": null,
+  "before_roll": "bin/mc-preflight --for deploy --players-fail",
   "local_before": null,
   "local_after": null,
   "warnings": [
