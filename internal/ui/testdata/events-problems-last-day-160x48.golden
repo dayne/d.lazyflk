@@ -1,0 +1,48 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Backups  Images                                                      │
+│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
+│   ● polar-river-2416 ✔                 │ $ flk events --all --json --follow  (live)                                                                          │
+│   ▢ endata 10GB (external)             │ i: go through them (the event whole, its build log, its app)                                                        │
+│   ⇄ 10.47.11.3: udp/15637              │ t: problems · b: the last day                                                                                       │
+│ ▾ minecraft-flk  1/1 ●                 │ 12-06 05:02:06  check.failed v1  flkt-lazyflk-s1 / 9f9dbafde59289  well (exec sh -c test\ \!\ -e\ /tmp/sick): exit  │
+│   ● mellow-aurora-7882 ✔               │   1                                                                                                                 │
+│   ▢ world 40GB (external)              │ 12-05 21:15:07  host.problem  host  boot_service: warn: flk-net.service runs /home/dayne/flk/setup-host.sh as root  │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │   at every boot: a file in a checkout, which whoever owns the checkout can edit. This flk installs a root-owned     │
+│ ▾ mqtt-flk  1/1 ●                      │   copy instead -> sudo /home/dayne/flk/setup-host.sh --install-service                                              │
+│   ● hidden-comet-2020                  │ 12-04 10:35:07  host.problem  host  backup_age: warn: no backup in 3 days: vintagestory-flk/vsdata (newest 3d ago)  │
+│   ▢ mqttdata 1GB                       │   -> is the backup job running? By hand: flk -a APP volumes backup                                                  │
+│   ⇄ 10.47.11.3: tcp/1883               │ 12-03 10:40:07  host.problem  host  backup_copies: warn: backup copies to /data/backup/flk are missing or older     │
+│ ▾ vintagestory-flk  1/1 ●              │   than 2 days: vintagestory-flk/vsdata (newest copy 2d ago) -> flk -a APP volumes copy (and check that backups run: │
+│   ● frosty-river-2714                  │   flk -a APP volumes backups)                                                                                       │
+│   ▢ vsdata 40GB (external)             │ 12-02 21:40:08  host.problem  host  build_containers: warn: 8 build containers left over (interrupted builds?):     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   alpine-working-container, 400c2c220a06-working-container, alpine-working-container-1,                             │
+│ ▸ gate-flk  stopped                    │   400c2c220a06-working-container-1, alpine-working-container-2, 400c2c220a06-working-container-2,                   │
+│ ▸ ncm  stopped                         │   alpine-working-container-3, 400c2c220a06-working-container-3 -> if no build is running: buildah rm fff4d3646eab   │
+│ ▸ opencode-sandbox  stopped            │   6688775cbecc 294a11641dc4 b1f870493537 86a32293d0a5 37c5c923e199 29df1bc59f59 1a929c46c0c4                        │
+│ ▸ redditp  stopped                     │ 10-13 22:08:13  port.dropped  flkt-mcshadow-30-64f4 / 25eeb39dbb956f  10.47.11.3:tcp/35385 (was ->                  │
+│ ▸ valheim-flk  stopped                 │   172.30.0.12:25565)                                                                                                │
+│                                        │ 10-13 22:08:08  port.dropped  flkt-mcshadow-30-64f4 / 25eeb39dbb956f  10.47.11.3:tcp/35385 (was ->                  │
+│ Host                                   │   172.30.0.12:25565)                                                                                                │
+│   health ✔                             │ 10-13 22:07:57  port.dropped  flkt-mcshadow-30-64f4 / ae4b5df0c3fe7f  10.47.11.3:tcp/35385 (was ->                  │
+│                                        │   172.30.0.13:25565)                                                                                                │
+│ ▸ Storage  fullest 67%                 │ 10-13 22:07:56  port.dropped  flkt-mcshadow-30-64f4 / 25eeb39dbb956f  10.47.11.3:tcp/35385 (was ->                  │
+│                                        │   172.30.0.12:25565)                                                                                                │
+│ ▸ Podman  47 images                    │ 10-13 22:07:45  machine.exited v4  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 3                │
+│                                        │ 10-13 22:07:42  machine.exited v3  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 3                │
+│ ▸ Services  4 running                  │ 10-13 22:07:39  machine.exited v2  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 0                │
+│                                        │ 10-13 22:07:36  machine.exited v1  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 0                │
+│                                        │ 10-13 22:07:34  machine.exited v1  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 0                │
+│                                        │ 10-13 22:07:30  port.dropped  flkt-mcshadow-42-61b3 / 161626fea201d3  10.47.11.3:tcp/48807 (was ->                  │
+│                                        │   172.30.0.12:25565)                                                                                                │
+│                                        │ 10-13 22:07:24  port.dropped  flkt-mcshadow-42-61b3 / 161626fea201d3  10.47.11.3:tcp/48807 (was ->                  │
+│                                        │   172.30.0.12:25565)                                                                                                │
+│                                        │ 10-13 22:07:21  deploy.failed v3  flkt-mcshadow-42-61b3  v3 failed its health checks on 161626fea201d3              │
+│                                        │   [frosty-raven-7880]: check never (tcp :9) didn't pass within 4s. 161626fea201d3 is back on v2 with its volumes as │
+│                                        │   they were                                                                                                         │
+│                                        │ 10-13 22:07:19  machine.rolled_back v2  flkt-mcshadow-42-61b3 / 161626fea201d3  Machine 161626fea201d3              │
+│                                        │ … 4 more (pgdn)                                                                                                     │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter actions  l logs  i rows  t kind  b further back  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll            │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

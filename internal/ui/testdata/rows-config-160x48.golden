@@ -12,24 +12,26 @@
 │   ● hidden-comet-2020                  │ deploy    before_roll: bin/mc-preflight --for deploy --players-fail (after the build, before the first machine; a   │
 │   ▢ mqttdata 1GB                       │           failure stops the deploy)                                                                                 │
 │   ⇄ 10.47.11.3: tcp/1883               │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
-│ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
-│   ● frosty-river-2714                  │ flk.toml sets  51 keys  ·  enter: in flk's table · K: every key                                                     │
-│   ▢ vsdata 40GB (external)             │   app                         = "minecraft-flk"                                                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ › kill_timeout                = 120                                                                                 │
-│ ▸ gate-flk  stopped                    │       Seconds between the stop signal and a hard kill; at most 300.                                                 │
-│ ▸ ncm  stopped                         │       type duration · default 10                                                                                    │
-│ ▸ opencode-sandbox  stopped            │   build.dockerfile            = "Dockerfile"  (the default anyway)                                                  │
-│ ▸ redditp  stopped                     │   env.MAX_RESTARTS            = "5"                                                                                 │
-│ ▸ valheim-flk  stopped                 │   env.MC_HEAP                 = "8G"                                                                                │
-│                                        │   env.MC_JAVA_OPTS            = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                  │
-│ Host                                   │     -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30             │
-│   health ✔                             │     -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5             │
+│ ▾ vintagestory-flk  1/1 ●              │ host stop stop: when the host goes down its machines stop, and boot again after ([flk] on_host_stop = "suspend"     │
+│   ● frosty-river-2714                  │   keeps what is in memory)                                                                                          │
+│   ▢ vsdata 40GB (external)             │                                                                                                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ flk.toml sets  51 keys  ·  enter: in flk's table · K: every key                                                     │
+│ ▸ gate-flk  stopped                    │   app                         = "minecraft-flk"                                                                     │
+│ ▸ ncm  stopped                         │ › kill_timeout                = 120                                                                                 │
+│ ▸ opencode-sandbox  stopped            │       Seconds between the stop signal and a hard kill; at most 300.                                                 │
+│ ▸ redditp  stopped                     │       type duration · default 10                                                                                    │
+│ ▸ valheim-flk  stopped                 │   build.dockerfile            = "Dockerfile"  (the default anyway)                                                  │
+│                                        │   env.MAX_RESTARTS            = "5"                                                                                 │
+│ Host                                   │   env.MC_HEAP                 = "8G"                                                                                │
+│   health ✔                             │   env.MC_JAVA_OPTS            = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                  │
+│                                        │     -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30             │
+│ ▸ Storage  fullest 67%                 │     -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5             │
 │                                        │     -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90           │
-│ ▸ Storage  fullest 67%                 │     -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1  │
+│ ▸ Podman  47 images                    │     -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1  │
 │                                        │     -XX:+UseCompactObjectHeaders"                                                                                   │
-│ ▸ Podman  47 images                    │   env.RESTART_DELAY           = "10"                                                                                │
+│ ▸ Services  4 running                  │   env.RESTART_DELAY           = "10"                                                                                │
 │                                        │   env.RESTART_WINDOW          = "600"                                                                               │
-│ ▸ Services  4 running                  │   env.STOP_TIMEOUT            = "100"                                                                               │
+│                                        │   env.STOP_TIMEOUT            = "100"                                                                               │
 │                                        │   env.TZ                      = "America/Anchorage"                                                                 │
 │                                        │   deploy.before_roll          = "bin/mc-preflight --for deploy --players-fail"                                      │
 │                                        │   vm.cpus                     = 4                                                                                   │
@@ -38,9 +40,7 @@
 │                                        │   mounts.destination          = "/server"                                                                           │
 │                                        │   services[1].internal_port   = 25565                                                                               │
 │                                        │   services[2].internal_port   = 19132                                                                               │
-│                                        │   services[3].internal_port   = 19132                                                                               │
-│                                        │   services[1].protocol        = "tcp"  (the default anyway)                                                         │
-│                                        │ … 257 more (pgdn)                                                                                                   │
+│                                        │ … 259 more (pgdn)                                                                                                   │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

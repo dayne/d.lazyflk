@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▸ minecraft-flk  1/1 ●     │ $ flk doctor --json                             │
+│ ▸ mqtt-flk  1/1 ●          │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ flk       0.13.0                                │
+│ ▸ gate-flk  stopped        │ state     /home/dayne/.local/share/flk          │
+│ ▸ ncm  stopped             │ source    /home/dayne/flk                       │
+│ ▸ opencode-sandbox  stopp… │ LAN IP    10.47.11.110                          │
+│ ▸ redditp  stopped         │ address   10.47.11.3 (advertised; host.toml     │
+│ ▸ valheim-flk  stopped     │           address)                              │
+│                            │ boot      installed                             │
+│ Host                       │ health    ✔ ready                               │
+│   health ✔                 │ memory    11.7G available of 30.6G · machines   │
+│                            │           are set to use 23.2G                  │
+│ ▸ Storage  fullest 67%     │ data dirs /home/dayne/.local/share/flk          │
+│                            │           /data/enshrouded                      │
+│ ▸ Podman  47 images        │           /data/minecraft/flk                   │
+│                            │ … 66 more (pgdn)                                │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
+└──────────────────────────────────────────────────────────────────────────────┘

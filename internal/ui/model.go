@@ -59,19 +59,25 @@ type Model struct {
 	// the cursor on a tab's rows (rows.go): on or off, where, on which
 	// row (by id, across redraws), whether it rides the first row, the
 	// rows as the tab last drew them, and an event shown whole
-	rowsOn      bool
-	rowCur      int
-	rowID       string
-	rowTop      bool
-	tabRows     []tabRow
-	filter      string // the tree shows what matches it; "" for all
-	filterEdit  bool   // it is being typed
-	filterInput string
-	rowBase     int       // the body line a tab's row part begins at, while it is built
-	rowLines    []rowLine // where the rows are drawn in the detail pane, for the mouse
-	eventBox    *flk.Event
-	relBox      *flk.Release // a release shown whole
-	cache       map[string]*fetched
+	rowsOn       bool
+	rowCur       int
+	rowID        string
+	rowTop       bool
+	tabRows      []tabRow
+	evKind       int         // which events the Events tabs show (eventKinds)
+	evSpan       int         // and how far back (eventSpans)
+	evMerged     []flk.Event // the stream's events and the span's, merged
+	evMergedAt   time.Time
+	evMergedLen  int
+	evMergedLast string
+	filter       string // the tree shows what matches it; "" for all
+	filterEdit   bool   // it is being typed
+	filterInput  string
+	rowBase      int       // the body line a tab's row part begins at, while it is built
+	rowLines     []rowLine // where the rows are drawn in the detail pane, for the mouse
+	eventBox     *flk.Event
+	relBox       *flk.Release // a release shown whole
+	cache        map[string]*fetched
 
 	logs    *logsView  // full-screen logs, when open
 	files   *filesView // a volume's files (flk files), when open
@@ -193,6 +199,14 @@ func (m *Model) sync() tea.Cmd {
 			if len(a.Volumes) > 0 {
 				cmds = append(cmds, m.want(m.backupSource(a.Name)))
 			}
+		}
+	}
+	if n.kind == kindHost && tab == "Health" && m.ev != nil && m.ev.off == "" {
+		cmds = append(cmds, m.want(m.eventsSinceSource(hostStartSpan))) // what came back at the last host start
+	}
+	if tab == "Events" {
+		if src := m.eventSpanSource(); src != nil {
+			cmds = append(cmds, m.want(src))
 		}
 	}
 	if n.kind == kindHost && tab == "Backups" {
@@ -362,6 +376,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		if cmd, taken := m.rowsKey(k); taken {
 			return cmd
 		}
+	}
+	if m.eventsKey(k) {
+		return m.sync()
 	}
 	switch k {
 	case "i":
@@ -1165,7 +1182,7 @@ func (m *Model) footerKeys() []string {
 	}
 	if r, ok := m.row(); ok {
 		if r.event != nil {
-			return []string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "esc", "back", "tab", "tabs", "?", "help"}
+			return []string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "t", "kind", "b", "further back", "esc", "back", "tab", "tabs", "?", "help"}
 		}
 		if r.rel != nil {
 			return []string{"↑↓", "move", "enter", "the release", "l", "build log", "r", "roll back to it", "esc", "back", "tab", "tabs", "?", "help"}
@@ -1203,6 +1220,9 @@ func (m *Model) footerKeys() []string {
 	keys = append(keys, "l", "logs")
 	if n, ok := m.selected(); ok && hasRows(n.kind, m.tabName(n)) {
 		keys = append(keys, "i", "rows")
+	}
+	if n, ok := m.selected(); ok && m.tabName(n) == "Events" {
+		keys = append(keys, "t", "kind", "b", "further back")
 	}
 	if len(m.attnItems()) > 0 && m.hc != nil {
 		keys = append(keys, "a", "attention")

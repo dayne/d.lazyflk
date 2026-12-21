@@ -1024,3 +1024,39 @@ func TestBackupConfirmLastWait(t *testing.T) {
 		t.Errorf("confirm: %s", cmd.Warn)
 	}
 }
+
+// A changed secret restarts a suspended machine too (flk wakes it from
+// its snapshot to stop it): the confirm says so.
+func TestSecretOnSuspended(t *testing.T) {
+	a := flk.App{Name: "flkt-x", Secrets: []string{"KEY"}, Machines: []flk.Machine{
+		{ID: "m1", State: "started", DesiredState: "started"},
+		{ID: "m2", State: "suspended", DesiredState: "suspended"},
+	}}
+	set := find(t, For(Target{Kind: App, App: a}), "set secret")
+	c := set.Command(map[string]string{"name": "KEY", "value": "v", "stage": "now"})
+	if !strings.Contains(c.Warn, "Restarts 1 running machine") || !strings.Contains(c.Warn, "Wakes 1 suspended machine from the snapshot") {
+		t.Errorf("now: %q", c.Warn)
+	}
+	if strings.Contains(c.Line(), "v\n") || c.Stdin != "v\n" {
+		t.Errorf("the value goes on stdin only: %q / %q", c.Line(), c.Stdin)
+	}
+	c = set.Command(map[string]string{"name": "KEY", "value": "v", "stage": "later"})
+	if !strings.Contains(c.Warn, "suspended ones stay suspended") || c.Args[len(c.Args)-1] != "--stage" {
+		t.Errorf("later: %q %v", c.Warn, c.Args)
+	}
+	var help string
+	for _, f := range set.Fields {
+		if f.Name == "stage" {
+			help = f.Help
+		}
+	}
+	if !strings.Contains(help, "wakes suspended ones") {
+		t.Errorf("the field's help: %q", help)
+	}
+	// none suspended: as it was
+	a.Machines = a.Machines[:1]
+	c = find(t, For(Target{Kind: App, App: a}), "unset secret").Command(map[string]string{"name": "KEY", "stage": "now"})
+	if c.Warn != "Restarts 1 running machine to pick it up." {
+		t.Errorf("without a suspended machine: %q", c.Warn)
+	}
+}

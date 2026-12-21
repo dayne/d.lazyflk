@@ -349,7 +349,8 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		if tab == "Services" {
 			return append(out, serviceLines(v.Services, w)...)
 		}
-		return append(append(append(out, m.hostOverview()...), ""), doctorLines(v, w)...)
+		out = append(append(out, m.hostOverview()...), "")
+		return append(append(out, m.hostStartLines(w)...), doctorLines(v, w)...)
 	case []flk.Image:
 		return append(out, imageLines(v)...)
 	case flk.PortsList:
@@ -772,6 +773,15 @@ func configLines(text string, w int) []string {
 				v = "on: machines reach each other as APP.internal (in /etc/hosts, after a deploy)"
 			}
 			out = append(out, field("internal", v))
+		}
+		if hs := cs.MachineConfig.OnHostStop; hs != nil {
+			v := styleDim.Render("stop: when the host goes down its machines stop, and boot again after ([flk] on_host_stop = \"suspend\" keeps what is in memory)")
+			if *hs == "suspend" {
+				v = "suspend: when the host goes down their memory goes to disk, and they go on where they were after ([flk] on_host_stop)"
+			} else if *hs != "stop" {
+				v = *hs + " ([flk] on_host_stop)"
+			}
+			out = append(out, field("host stop", v))
 		}
 		out = append(out, "")
 	}

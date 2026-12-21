@@ -5,18 +5,18 @@
 │ ▸ mqtt-flk  1/1 ●          │ enter the event whole · g go to its app or      │
 │ ▸ vintagestory-flk  1/1 ●  │   machine · l a deploy's build log · f a host   │
 │ ▸ gate-flk  stopped        │   problem's fix · esc back                      │
-│ ▸ ncm  stopped             │ › 12-10 04:34:53  backup.succeeded v1           │
-│ ▸ opencode-sandbox  stopp… │   flkt-lazyflk-s6 / c4d243d79db045  data:       │
-│ ▸ redditp  stopped         │   data-20261210T043451Z.ext4, mode stop, fsck   │
-│ ▸ valheim-flk  stopped     │   clean, 1.3s                                   │
-│                            │   12-10 04:34:53  machine.started v1            │
-│ Host                       │     flkt-lazyflk-s6 / c4d243d79db045  Machine   │
-│   health ✔                 │     c4d243d79db045 [sunny-meadow-3041] started  │
-│                            │     again after the backup  (after a backup)    │
-│ ▸ Storage  fullest 67%     │   12-10 04:34:53  machine.stopped v1            │
-│                            │     flkt-lazyflk-s6 / c4d243d79db045  to be     │
-│ ▸ Podman  47 images        │     started again (stop-all, or a backup)  (for │
-│                            │ … 298 more (pgdn)                               │
+│ ▸ ncm  stopped             │ t: all · b: the newest flk sends                │
+│ ▸ opencode-sandbox  stopp… │ › 12-10 04:34:53  backup.succeeded v1           │
+│ ▸ redditp  stopped         │   flkt-lazyflk-s6 / c4d243d79db045  data:       │
+│ ▸ valheim-flk  stopped     │   data-20261210T043451Z.ext4, mode stop, fsck   │
+│                            │   clean, 1.3s                                   │
+│ Host                       │   12-10 04:34:53  machine.started v1            │
+│   health ✔                 │     flkt-lazyflk-s6 / c4d243d79db045  Machine   │
+│                            │     c4d243d79db045 [sunny-meadow-3041] started  │
+│ ▸ Storage  fullest 67%     │     again after the backup  (after a backup)    │
+│                            │   12-10 04:34:53  machine.stopped v1            │
+│ ▸ Podman  47 images        │     flkt-lazyflk-s6 / c4d243d79db045  to be     │
+│                            │ … 299 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

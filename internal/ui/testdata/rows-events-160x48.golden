@@ -3,33 +3,34 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk events --all --json --follow  (live)                                                                          │
 │   ▢ endata 10GB (external)             │ enter the event whole · g go to its app or machine · l a deploy's build log · f a host problem's fix · esc back     │
-│   ⇄ 10.47.11.3: udp/15637              │ › 12-10 04:34:53  backup.succeeded v1  flkt-lazyflk-s6 / c4d243d79db045  data: data-20261210T043451Z.ext4, mode     │
-│ ▾ minecraft-flk  1/1 ●                 │   stop, fsck clean, 1.3s                                                                                            │
-│   ● mellow-aurora-7882 ✔               │   12-10 04:34:53  machine.started v1  flkt-lazyflk-s6 / c4d243d79db045  Machine c4d243d79db045 [sunny-meadow-3041]  │
-│   ▢ world 40GB (external)              │     started again after the backup  (after a backup)                                                                │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │   12-10 04:34:53  machine.stopped v1  flkt-lazyflk-s6 / c4d243d79db045  to be started again (stop-all, or a backup) │
-│ ▾ mqtt-flk  1/1 ●                      │     (for a backup)                                                                                                  │
-│   ● hidden-comet-2020                  │   12-10 04:34:50  machine.resumed v1  flkt-lazyflk-s6 / c4d243d79db045  from its snapshot, suspended for 19s        │
-│   ▢ mqttdata 1GB                       │     (someone asked: flk machine start)                                                                              │
-│   ⇄ 10.47.11.3: tcp/1883               │   12-10 04:34:50  backup.succeeded  flkt-lazyflk-s6  data: data-20261210T043450Z.ext4, mode suspended, fsck clean,  │
-│ ▾ vintagestory-flk  1/1 ●              │     0.0s                                                                                                            │
-│   ● frosty-river-2714                  │   12-10 04:34:32  machine.suspended v1  flkt-lazyflk-s6 / c4d243d79db045  0.0GB of memory written in 0.2s  (someone │
-│   ▢ vsdata 40GB (external)             │     asked: flk machine suspend)                                                                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   12-10 04:34:32  deploy.succeeded v1  flkt-lazyflk-s6  deploy                                                      │
-│ ▸ gate-flk  stopped                    │   12-10 04:34:32  check.passed v1  flkt-lazyflk-s6 / c4d243d79db045  up (log /^up$/) in 1s                          │
-│ ▸ ncm  stopped                         │   12-10 04:34:31  machine.created v1  flkt-lazyflk-s6 / c4d243d79db045  Machine c4d243d79db045 [sunny-meadow-3041]  │
-│ ▸ opencode-sandbox  stopped            │     created                                                                                                         │
-│ ▸ redditp  stopped                     │   12-10 04:34:31  deploy.started v1  flkt-lazyflk-s6  deploy, new machines                                          │
-│ ▸ valheim-flk  stopped                 │   12-06 05:02:27  backup.skipped  flkt-lazyflk-s1 / 9f9dbafde59289  data: nothing new since                         │
-│                                        │     data-20261206T050227Z.ext4 (no machine running, and the volume wasn't written since)                            │
-│ Host                                   │   12-06 05:02:27  backup.succeeded  flkt-lazyflk-s1  data: data-20261206T050227Z.ext4, mode offline, fsck clean,    │
-│   health ✔                             │     0.0s                                                                                                            │
-│                                        │   12-06 05:02:27  machine.stopped v1  flkt-lazyflk-s1 / 9f9dbafde59289  (someone asked: flk machine stop)           │
-│ ▸ Storage  fullest 67%                 │   12-06 05:02:06  check.failed v1  flkt-lazyflk-s1 / 9f9dbafde59289  well (exec sh -c test\ \!\ -e\ /tmp/sick):     │
-│                                        │     exit 1                                                                                                          │
-│ ▸ Podman  47 images                    │   12-06 05:01:58  deploy.succeeded v1  flkt-lazyflk-s1  deploy                                                      │
-│                                        │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  once (log /^up$/) in 0s                        │
-│ ▸ Services  4 running                  │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  room (disk /data under 90%) in 0s              │
+│   ⇄ 10.47.11.3: udp/15637              │ t: all · b: the newest flk sends                                                                                    │
+│ ▾ minecraft-flk  1/1 ●                 │ › 12-10 04:34:53  backup.succeeded v1  flkt-lazyflk-s6 / c4d243d79db045  data: data-20261210T043451Z.ext4, mode     │
+│   ● mellow-aurora-7882 ✔               │   stop, fsck clean, 1.3s                                                                                            │
+│   ▢ world 40GB (external)              │   12-10 04:34:53  machine.started v1  flkt-lazyflk-s6 / c4d243d79db045  Machine c4d243d79db045 [sunny-meadow-3041]  │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │     started again after the backup  (after a backup)                                                                │
+│ ▾ mqtt-flk  1/1 ●                      │   12-10 04:34:53  machine.stopped v1  flkt-lazyflk-s6 / c4d243d79db045  to be started again (stop-all, or a backup) │
+│   ● hidden-comet-2020                  │     (for a backup)                                                                                                  │
+│   ▢ mqttdata 1GB                       │   12-10 04:34:50  machine.resumed v1  flkt-lazyflk-s6 / c4d243d79db045  from its snapshot, suspended for 19s        │
+│   ⇄ 10.47.11.3: tcp/1883               │     (someone asked: flk machine start)                                                                              │
+│ ▾ vintagestory-flk  1/1 ●              │   12-10 04:34:50  backup.succeeded  flkt-lazyflk-s6  data: data-20261210T043450Z.ext4, mode suspended, fsck clean,  │
+│   ● frosty-river-2714                  │     0.0s                                                                                                            │
+│   ▢ vsdata 40GB (external)             │   12-10 04:34:32  machine.suspended v1  flkt-lazyflk-s6 / c4d243d79db045  0.0GB of memory written in 0.2s  (someone │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     asked: flk machine suspend)                                                                                     │
+│ ▸ gate-flk  stopped                    │   12-10 04:34:32  deploy.succeeded v1  flkt-lazyflk-s6  deploy                                                      │
+│ ▸ ncm  stopped                         │   12-10 04:34:32  check.passed v1  flkt-lazyflk-s6 / c4d243d79db045  up (log /^up$/) in 1s                          │
+│ ▸ opencode-sandbox  stopped            │   12-10 04:34:31  machine.created v1  flkt-lazyflk-s6 / c4d243d79db045  Machine c4d243d79db045 [sunny-meadow-3041]  │
+│ ▸ redditp  stopped                     │     created                                                                                                         │
+│ ▸ valheim-flk  stopped                 │   12-10 04:34:31  deploy.started v1  flkt-lazyflk-s6  deploy, new machines                                          │
+│                                        │   12-06 05:02:27  backup.skipped  flkt-lazyflk-s1 / 9f9dbafde59289  data: nothing new since                         │
+│ Host                                   │     data-20261206T050227Z.ext4 (no machine running, and the volume wasn't written since)                            │
+│   health ✔                             │   12-06 05:02:27  backup.succeeded  flkt-lazyflk-s1  data: data-20261206T050227Z.ext4, mode offline, fsck clean,    │
+│                                        │     0.0s                                                                                                            │
+│ ▸ Storage  fullest 67%                 │   12-06 05:02:27  machine.stopped v1  flkt-lazyflk-s1 / 9f9dbafde59289  (someone asked: flk machine stop)           │
+│                                        │   12-06 05:02:06  check.failed v1  flkt-lazyflk-s1 / 9f9dbafde59289  well (exec sh -c test\ \!\ -e\ /tmp/sick):     │
+│ ▸ Podman  47 images                    │     exit 1                                                                                                          │
+│                                        │   12-06 05:01:58  deploy.succeeded v1  flkt-lazyflk-s1  deploy                                                      │
+│ ▸ Services  4 running                  │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  once (log /^up$/) in 0s                        │
+│                                        │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  room (disk /data under 90%) in 0s              │
 │                                        │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  well (exec sh -c test\ \!\ -e\ /tmp/sick) in   │
 │                                        │     0s                                                                                                              │
 │                                        │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  up (log /^up$/) in 1s                          │
@@ -39,10 +40,9 @@
 │                                        │   12-06 04:15:03  host.recovered  host  backup_copies: backups are copied to /data/backup/flk                       │
 │                                        │   12-06 04:15:03  host.recovered  host  backup_age: every backed-up volume has a backup from the last 3 days        │
 │                                        │   12-06 04:15:03  host.recovered  host  boot_service: boot service (machines come back after a reboot)              │
-│                                        │   12-05 21:15:07  host.problem  host  boot_service: warn: flk-net.service runs /home/dayne/flk/setup-host.sh as     │
-│                                        │ … 102 more (pgdn)                                                                                                   │
+│                                        │ … 103 more (pgdn)                                                                                                   │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  enter the event  g go to it  l build log  f fix  esc back  tab tabs  ? help                                                                         │
+│ ↑↓ move  enter the event  g go to it  l build log  f fix  t kind  b further back  esc back  tab tabs  ? help                                                 │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

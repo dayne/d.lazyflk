@@ -220,11 +220,17 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 	default:
 		out = append(out, styleWarn.Render("events stream down"+or(": "+f.err, "")+"; reconnecting, polling meanwhile"))
 	}
-	out = append(out, "")
-	n := 0
-	for i := len(f.list) - 1; i >= 0; i-- {
-		e := f.list[i]
-		if (app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) {
+	out = append(out, "", "")
+	list, why := m.eventList()
+	kind := m.eventKind()
+	n, older := 0, 0
+	for i := len(list) - 1; i >= 0; i-- {
+		e := list[i]
+		if (app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) || !eventOfKind(kind, e) {
+			continue
+		}
+		if n >= eventShownMax {
+			older++
 			continue
 		}
 		ev := e
@@ -238,7 +244,13 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 			out[r.line] = m.rowMark(i) + out[r.line]
 		}
 	}
+	out[2] = styleDim.Render(m.eventsHead(n, older))
+	if why != "" {
+		out[2] += styleWarn.Render("  (" + why + ")")
+	}
 	switch {
+	case n == 0 && (kind != "all" || m.evSpan > 0):
+		out = append(out, styleDim.Render("no such events in "+eventSpans[m.evSpan%len(eventSpans)].words))
 	case n == 0:
 		out = append(out, styleDim.Render("no events yet"))
 	case m.rowsOn:
@@ -312,9 +324,9 @@ func oneLine(s string) string {
 // follow a failure, so they're a warning.
 func eventStyle(t string) string {
 	switch {
-	case strings.HasSuffix(t, "failed"), t == "machine.gave_up":
+	case eventLevel(t) == 2:
 		return styleBad.Render(t)
-	case t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped", t == "host.problem":
+	case eventLevel(t) == 1:
 		return styleWarn.Render(t)
 	case strings.HasSuffix(t, "succeeded"), strings.HasSuffix(t, "passed"), strings.HasSuffix(t, "recovered"),
 		t == "machine.started", t == "machine.created", t == "machine.updated", t == "machine.resumed":

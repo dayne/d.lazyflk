@@ -251,6 +251,20 @@ func TestRowsSnapshots(t *testing.T) {
 		rowOf(t, m, func(e flk.Event) bool { return e.Type == "backup.skipped" })
 		press(m, "enter")
 		snap(t, m, "rows-event-whole")
+		press(m, "esc", "esc", "t", "b")
+		send(m)
+		snap(t, m, "events-problems-last-day")
+
+		// the host's Health tab after the reference host's reboot of 2026-12-11
+		m = demoModel(t, sz[0], sz[1])
+		send(m, runCmd(m.startEvents())...)
+		goTo(m, kindHost)
+		press(m, "1")
+		send(m)
+		at := time.Date(2026, 12, 11, 4, 0, 0, 0, time.UTC)
+		m.now = func() time.Time { return at }
+		m.cache[m.eventsSinceSource(hostStartSpan).cmd] = &fetched{val: eventsSince(hostStartEvents(t)), at: at}
+		snap(t, m, "health-host-start")
 	}
 }
 

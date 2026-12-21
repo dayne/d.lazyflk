@@ -223,9 +223,7 @@ Decided by Dayne, 2026-12-21:
   the "disk is N% full" attention line like the others.
 - [x] Real `setup` steps: `context-flkt-lazyflk-s8.json`, a test app
   registered before its volume and first deploy.
-- [ ] A real `info` step. Not captured: it takes a host port held by
-  another machine, so two test apps asking for one port; the test
-  builds it by hand.
+- [x] A real `info` step: `context-flkt-lazyflk-s9b.json` (sprint 9).
 
 ### Part 6: flk 0.13.0, giving blocks back (built)
 
@@ -280,8 +278,8 @@ gap.
   `resumed_at` and the events since the newest boot.
 - I8. A `--since` on the Events tabs (today, this week) once a host
   has more history than the tail flk sends.
-- I9. Old git history still holds the unmasked minecraft log. Rewrite
-  and force-push only if you ask; is the GitHub repo public?
+- I9. Old git history still holds the unmasked minecraft log: to be
+  removed after sprint 10 (Dayne, 2026-12-21; see that sprint).
 - I10. "Safe to reboot?": what a host stop will do to each app,
   before the admin reboots. Waits for flk's check (`stop-all --check`,
   its spaceengineers #10).
@@ -403,6 +401,120 @@ from the cursor), 4, 5, and 6 if there is room.
   built there yet.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
+
+## Plan: sprint 10 (lazyflk 0.10.0; agreed 2026-12-21; done 2026-12-21, but for its open box)
+
+"What happened here?": the history answers questions, after a reboot
+or an incident. Checked against flk 0.13.1; none of the six things
+asked of flk on 2026-12-21 is built there, so nothing here waits for
+them. All five parts are built. Ended like the others: `make check`, a
+live check with `--test-apps flkt-`, CHANGELOG, a minor release.
+
+Decided by Dayne, 2026-12-21:
+- Q1: `stop-all --suspend` as a host action stays out.
+- Q2: the old minecraft log comes out of git history after this
+  sprint (see "After the sprint").
+- Q3: the clipboard key is not `y`: `y` stays "yes" and nothing else.
+
+### Part 1: the Events tabs by kind
+
+- [x] A key cycles what the tab shows: all, problems, deploys,
+  backups, machines (starts and stops). On the host's and an app's
+  Events; the choice is shown in the tab's first line.
+- [x] The cursor and its keys (`enter`, `g`, `l`, `f`) work on the
+  filtered list; the cursor stays on its event when the kind changes
+  and the event is still shown.
+- [x] Which event types are which kind comes from the type's first
+  part (`deploy.*`, `backup.*`, `machine.*`, `host.*`, `check.*`); a
+  type a newer flk adds shows under "all" and is never hidden there.
+
+### Part 2: further back on Events
+
+- [x] A key widens the tab from the tail flk sends to today, 7 days,
+  14 days (`events --since`, as the Backups tab reads already); the
+  tab says how far back it shows.
+- [x] New events still arrive at the top while a wider span is shown.
+
+### Part 3: "since boot" on the host panel
+
+To check first: whether flk's events mark the host's boot clearly
+enough to tell "since the newest boot" (a `host.*` event, or the
+`reason` host on the machines' events). If not, that is a gap:
+register it with flk, and this part shrinks to what `resumed_at`
+alone says, or waits.
+- [x] On the host's Health tab, after a boot: what resumed from a
+  snapshot, what came back cold, what should run and didn't come
+  back; from `resumed_at` and the events since the newest boot.
+- [x] Gone once it is old (a day?) or nothing is left to say.
+- [x] A fixture from the reference host's own history if it has a
+  boot in it; no reboot is made for this.
+
+### Part 4: copy to the clipboard (the one to cut if the sprint runs long)
+
+- [ ] Not built: `c` in a release's box (it shows no command; what
+  to copy there is undecided).
+- [x] A key (`c` where it is free: the confirm box, the job view, an
+  event's box, a release's box; never `y`) copies the shown
+  `$ flk -a NAME ...` line, or the event's detail, with the
+  terminal's own escape (OSC 52), so it works over ssh.
+- [x] Says "copied" in the footer; the help page says that a terminal
+  or tmux may refuse it (tmux: `set-clipboard on`).
+- [x] Never a secret: stdin values aren't in the shown command, and
+  stay out.
+
+### Part 5: small leftovers
+
+- [x] `[flk] on_host_stop` called out on the Config tab's summary.
+- [x] The wording for `secrets set` on a suspended machine.
+- [x] Sprint 8's stale "a real `info` step" box ticked (done in
+  sprint 9).
+
+### How it went
+
+- Keys: `t` the kind (all, problems, deploys, backups, machines,
+  checks), `b` further back. The spans are the last day, 7 and 30
+  days, not "today" and 14: a duration is what flk takes, and
+  `--since 14d` is the Backups tab's own read (one cache entry per
+  command). A tab draws its newest 1500 events and counts the rest.
+- Part 3's check: flk has no event of the host's own for a boot, and
+  `reason: "host"` is a boot or a restart of flk's units alike.
+  Registered with flk (its TODO, "For lazyflk", 2026-12-21, with a
+  stop at mud's reboot that has reason `stop` where the others have
+  `host`). Built as "Brought up by flk's services ... a boot of the
+  host, or a restart of flk's units", from the events of the last
+  day; only machines of apps that exist now count (flk's own test
+  runs make such events all day). Fixture: `events-host-start.txt`,
+  mud's reboot of 2026-12-11.
+- The job view and the command log copied with `y` already: moved to
+  `c` with the rest.
+- Live, with `--test-apps flkt-`, on one test app (since destroyed):
+  `t` and `b` on the host's real history (30 days of problems: over
+  4000 events, keys still answer), the Config tab's `host stop` line,
+  `c` in a confirm box and a job view, and "set secret" on a suspended
+  machine (confirm read: `flk -a flkt-lazyflk-s10 secrets set
+  S10_KEY=-`, answered y; flk resumed it from its snapshot, stopped
+  and started it, as the confirm said). Not seen live: the Health
+  block (no host start in the last day), `c` in an event's box.
+
+### Order
+
+1 and 2 together (one tab), then 3, 4, 5.
+
+### After the sprint
+
+- The unmasked minecraft log in the commits before 2026-12-05
+  (player names, chat): rewrite history to remove it, then a force
+  push of main and the tags. Dayne said yes to removing it,
+  2026-12-21; the rewrite and the push are confirmed again when it
+  is time (Dayne does the pushes). Open: is the GitHub repo public,
+  and are there clones or forks that keep the old commits?
+
+### Left out
+
+- `stop-all --suspend` as a host action (Q1).
+- "Safe to reboot?": waits for flk's `stop-all --check`.
+- What waits for the six things asked of flk on 2026-12-21.
+- flkforge: on hold.
 
 ## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
 

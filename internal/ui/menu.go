@@ -548,6 +548,8 @@ func (m *Model) confirmKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.runJob(c.title, c.cmd)
 	case "n", "N", "esc", "q":
 		m.confirm = nil
+	case "c": // the command as shown, for a ticket or another shell; the box stays
+		return m.copy(c.cmd.Line())
 	}
 	return nil
 }
@@ -576,7 +578,7 @@ func (m *Model) confirmBox() []string {
 		foot = m.hints("enter", "run (once it matches)", "esc", "cancel")
 	} else {
 		body = append(body, styleWarn.Render("Run it?"))
-		foot = m.hints("y", "run", "n esc", "cancel")
+		foot = m.hints("y", "run", "n esc", "cancel", "c", "copy command")
 	}
 	return box(c.title, body, foot, w)
 }

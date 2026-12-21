@@ -2,12 +2,12 @@
 │ Apps                       │ minecraft-flk                                   │
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │ … 13 above (pgup)                               │
-│ ▸ vintagestory-flk  1/1 ●  │           deploy --players-fail (after the      │
-│ ▸ gate-flk  stopped        │           build, before the first machine; a    │
-│ ▸ ncm  stopped             │           failure stops the deploy)             │
-│ ▸ opencode-sandbox  stopp… │ internal  off: [flk] internal_hosts = true for  │
-│ ▸ redditp  stopped         │           APP.internal names                    │
+│ ▸ mqtt-flk  1/1 ●          │ … 17 above (pgup)                               │
+│ ▸ vintagestory-flk  1/1 ●  │           APP.internal names                    │
+│ ▸ gate-flk  stopped        │ host stop stop: when the host goes down its     │
+│ ▸ ncm  stopped             │   machines stop, and boot again after ([flk]    │
+│ ▸ opencode-sandbox  stopp… │   on_host_stop = "suspend" keeps what is in     │
+│ ▸ redditp  stopped         │   memory)                                       │
 │ ▸ valheim-flk  stopped     │                                                 │
 │                            │ flk.toml sets  51 keys  ·  enter: in flk's      │
 │ Host                       │   table · K: every key                          │

@@ -1,0 +1,36 @@
+{"at":"2026-12-11T01:26:05.477Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"machine.stopped","release":3,"detail":"to be started again (stop-all, or a backup)","reason":"host"}
+{"at":"2026-12-11T01:26:05.477Z","app":"redditp","machine":"e7fa01cdb36175","type":"machine.stopped","release":1,"detail":"to be started again (stop-all, or a backup)","reason":"host"}
+{"at":"2026-12-11T01:26:07.484Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"machine.stopped","release":11,"detail":"to be started again (stop-all, or a backup)","reason":"host"}
+{"at":"2026-12-11T01:26:07.686Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"machine.stopped","release":12,"detail":"to be started again (stop-all, or a backup)","reason":"host"}
+{"at":"2026-12-11T01:26:10.691Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"machine.stopped","release":14,"detail":"to be started again (stop-all, or a backup)","reason":"stop"}
+{"at":"2026-12-11T01:26:10.729Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"port.dropped","detail":"10.47.11.3:udp/15637 (was -> 172.30.0.16:15637)"}
+{"at":"2026-12-11T01:26:10.729Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.dropped","detail":"10.47.11.3:tcp/25565 (was -> 172.30.0.10:25565)"}
+{"at":"2026-12-11T01:26:10.729Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.dropped","detail":"10.47.11.3:udp/19132 (was -> 172.30.0.10:19132)"}
+{"at":"2026-12-11T01:26:10.730Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.dropped","detail":"10.47.11.3:tcp/19132 (was -> 172.30.0.10:19132)"}
+{"at":"2026-12-11T01:26:10.730Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"port.dropped","detail":"10.47.11.3:tcp/1883 (was -> 172.30.0.15:1883)"}
+{"at":"2026-12-11T01:26:10.730Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"port.dropped","detail":"10.47.11.3:tcp/42420 (was -> 172.30.0.11:42420)"}
+{"at":"2026-12-11T01:26:10.730Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"port.dropped","detail":"10.47.11.3:udp/42420 (was -> 172.30.0.11:42420)"}
+{"at":"2026-12-11T01:26:34.151Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"port.forwarded","detail":"10.47.11.3:udp/15637 -> 172.30.0.16:15637"}
+{"at":"2026-12-11T01:26:34.151Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"machine.started","release":12,"detail":"enshrouded-flk: 9c0506c2b04571 [polar-river-2416] resumed","kernel":"6.18.62+","reason":"host"}
+{"at":"2026-12-11T01:26:34.248Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.forwarded","detail":"10.47.11.3:tcp/25565 -> 172.30.0.10:25565"}
+{"at":"2026-12-11T01:26:34.248Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.forwarded","detail":"10.47.11.3:udp/19132 -> 172.30.0.10:19132"}
+{"at":"2026-12-11T01:26:34.248Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"port.forwarded","detail":"10.47.11.3:tcp/19132 -> 172.30.0.10:19132"}
+{"at":"2026-12-11T01:26:34.248Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"machine.started","release":14,"detail":"minecraft-flk: 225d58f615e7e6 [mellow-aurora-7882] resumed","kernel":"6.18.62+","reason":"host"}
+{"at":"2026-12-11T01:26:49.899Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"port.forwarded","detail":"10.47.11.3:tcp/1883 -> 172.30.0.15:1883"}
+{"at":"2026-12-11T01:26:49.899Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"machine.started","release":3,"detail":"mqtt-flk: 3b94db4908c652 [hidden-comet-2020] resumed","kernel":"6.18.62+","reason":"host"}
+{"at":"2026-12-11T01:26:51.468Z","app":"redditp","machine":"e7fa01cdb36175","type":"machine.started","release":1,"detail":"redditp: e7fa01cdb36175 [silent-lynx-8599] resumed","kernel":"6.18.62+","reason":"host"}
+{"at":"2026-12-11T01:26:53.083Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"port.forwarded","detail":"10.47.11.3:tcp/42420 -> 172.30.0.11:42420"}
+{"at":"2026-12-11T01:26:53.083Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"port.forwarded","detail":"10.47.11.3:udp/42420 -> 172.30.0.11:42420"}
+{"at":"2026-12-11T01:26:53.083Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"machine.started","release":11,"detail":"vintagestory-flk: f8f979ffff11cf [frosty-river-2714] resumed","kernel":"6.18.62+","reason":"host"}
+{"at":"2026-12-11T01:28:01.184Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"check.passed","release":12,"detail":"query (udp :15637)"}
+{"at":"2026-12-11T01:28:01.191Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"check.passed","release":12,"detail":"disk (disk /data under 80%)"}
+{"at":"2026-12-11T01:28:37.622Z","app":"enshrouded-flk","machine":"9c0506c2b04571","type":"check.passed","release":12,"detail":"ready (log /Switching state from LoadEcsScene to Run/)"}
+{"at":"2026-12-11T01:28:37.627Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"check.passed","release":14,"detail":"ready (log /Run /geyser help for help/)"}
+{"at":"2026-12-11T01:28:37.627Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"check.passed","release":14,"detail":"port (tcp :25565)"}
+{"at":"2026-12-11T01:28:37.628Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"check.passed","release":14,"detail":"bedrock (tcp :19132)"}
+{"at":"2026-12-11T01:28:37.634Z","app":"minecraft-flk","machine":"225d58f615e7e6","type":"check.passed","release":14,"detail":"disk (disk /server under 85%)"}
+{"at":"2026-12-11T01:28:37.637Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"check.passed","release":3,"detail":"ready (log /mosquitto version [0-9.]+ running/)"}
+{"at":"2026-12-11T01:28:37.638Z","app":"mqtt-flk","machine":"3b94db4908c652","type":"check.passed","release":3,"detail":"port (tcp :1883)"}
+{"at":"2026-12-11T01:28:37.639Z","app":"redditp","machine":"e7fa01cdb36175","type":"check.passed","release":1,"detail":"sshd (tcp :22)"}
+{"at":"2026-12-11T01:28:37.642Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"check.passed","release":11,"detail":"ready (log /Dedicated Server now running on Port/)"}
+{"at":"2026-12-11T01:28:37.643Z","app":"vintagestory-flk","machine":"f8f979ffff11cf","type":"check.passed","release":11,"detail":"port (tcp :42420)"}

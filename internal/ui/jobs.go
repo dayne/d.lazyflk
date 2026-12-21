@@ -308,11 +308,11 @@ func (m *Model) jobScreen(j *job) string {
 	}
 	var keys string
 	if j.running() {
-		keys = m.hints("ctrl+c", "interrupt", "esc", "hide (it keeps running)", "↑↓ pgup/dn", "scroll", "y", "copy command")
+		keys = m.hints("ctrl+c", "interrupt", "esc", "hide (it keeps running)", "↑↓ pgup/dn", "scroll", "c", "copy command")
 	} else {
-		keys = m.hints("esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "y", "copy command", "L", "command log")
+		keys = m.hints("esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "c", "copy command", "L", "command log")
 		if j.failedDeploy() != "" && m.canBuildLog() {
-			keys = m.hints("l", "build log", "esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "y", "copy command", "L", "command log")
+			keys = m.hints("l", "build log", "esc", "close", "↑↓ pgup/dn", "scroll", "w", "wrap", "c", "copy command", "L", "command log")
 		}
 	}
 	if m.note != "" {
@@ -350,7 +350,7 @@ func (m *Model) jobKey(k string) tea.Cmd {
 		j.back = 0
 	case "w":
 		j.nowrap = !j.nowrap
-	case "y":
+	case "c": // not y: y is "yes" and nothing else
 		return m.copy(j.line)
 	case "l":
 		if app := j.failedDeploy(); app != "" && m.canBuildLog() {
@@ -402,7 +402,7 @@ func (m *Model) cmdlogScreen() string {
 	for len(body) < h-4 {
 		body = append(body, "")
 	}
-	keys := m.hints("↑↓", "move", "enter", "output", "y", "copy command", "esc", "back")
+	keys := m.hints("↑↓", "move", "enter", "output", "c", "copy command", "esc", "back")
 	m.screenZones(m.footPairs)
 	return strings.Join(box("Command log ─ what lazyflk ran this session", body, keys, w), "\n")
 }
@@ -420,7 +420,7 @@ func (m *Model) cmdlogKey(k string) tea.Cmd {
 		if len(m.jobs) > 0 {
 			m.shown = m.jobs[len(m.jobs)-1-v.cursor]
 		}
-	case "y":
+	case "c":
 		if len(m.jobs) > 0 {
 			return m.copy(m.jobs[len(m.jobs)-1-v.cursor].line)
 		}
@@ -431,6 +431,6 @@ func (m *Model) cmdlogKey(k string) tea.Cmd {
 // copy puts text on the clipboard through the terminal (OSC 52, which
 // works over SSH where the terminal supports it) and says so.
 func (m *Model) copy(text string) tea.Cmd {
-	m.note = "copied (if your terminal allows OSC 52): " + text
+	m.note = "copied (if your terminal allows OSC 52): " + oneLine(text)
 	return tea.SetClipboard(text)
 }

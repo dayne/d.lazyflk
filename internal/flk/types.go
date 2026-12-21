@@ -515,6 +515,10 @@ type MachineConfig struct {
 	HugePages    string            `json:"huge_pages"`
 	// InternalHosts is [flk] internal_hosts (flk ad960ec); nil from an older flk.
 	InternalHosts *bool `json:"internal_hosts"`
+	// OnHostStop is [flk] on_host_stop, "stop" or "suspend" (flk 0.11.0):
+	// what happens to the machines when the host goes down. nil from an
+	// older flk.
+	OnHostStop *string `json:"on_host_stop"`
 	// LogMaxMB is [flk] log_max_mb (flk 0.6.0): nil for the host's limit.
 	LogMaxMB *float64 `json:"log_max_mb"`
 }
@@ -787,6 +791,9 @@ type Event struct {
 	// host, policy, …; flk after 0.8.0), Kernel what a boot ran (flk 0.7.0).
 	Reason string `json:"reason"`
 	Kernel string `json:"kernel"`
+	// From is "snapshot" on a machine.resumed that went on from one (flk
+	// 0.11.0); empty at the end of a backup's pause.
+	From string `json:"from"`
 	// Volume and File name a backup.* event's volume and backup file,
 	// Why says what a backup.skipped found (flk after 0.8.0).
 	Volume string `json:"volume"`

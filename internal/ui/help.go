@@ -24,6 +24,8 @@ var mainHelp = struct {
 	keys: []helpKey{
 		{"↑ ↓  k j", "move in the tree"},
 		{"← →", "fold or unfold an app or a section (enter opens a section too)"},
+		{"c", "in a confirm box, a command's output, the command log and an event's box: copy the flk command shown (or the event as flk sent it) to the clipboard, with the terminal's own escape (OSC 52), so it works over ssh. A terminal may refuse it; inside tmux it needs `set -g set-clipboard on`. Secret values are never part of a shown command"},
+		{"t  b", "on an Events tab: t goes through the kinds of event shown (all, problems, deploys, backups, machines, checks), b how far back (the newest flk sends, the last day, 7 days, 30 days: flk events --since). Both hold on every Events tab until changed; new events keep arriving at the top"},
 		{"/", "filter the tree: type part of an app's, machine's or volume's name, a machine's id, or a state (problem, stopped, suspended, running). enter keeps it, esc shows every app again. It only hides lines: an action still takes the line under the cursor"},
 		{"tab  shift+tab", "next or previous tab"},
 		{"1 … 9", "jump to a tab"},

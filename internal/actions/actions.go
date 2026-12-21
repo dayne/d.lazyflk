@@ -619,10 +619,10 @@ func appActions(t Target) []Action {
 	unset := Action{Key: "U", Label: "unset secret", Help: "remove a secret",
 		Confirm: Ask,
 		Fields: []Field{{Name: "name", Label: "name", Choices: a.Secrets},
-			stageField(running)},
+			stageField(running, suspendedCount(a))},
 		build: func(v map[string]string) Command {
 			args := app(a, "secrets", "unset", v["name"])
-			return secretCommand(args, v, running, "")
+			return secretCommand(args, v, running, suspendedCount(a), "")
 		}}
 	if len(a.Secrets) == 0 {
 		unset.Disabled = "no secrets"
@@ -680,10 +680,10 @@ func appActions(t Target) []Action {
 			Fields: []Field{
 				{Name: "name", Label: "name", Required: true, Help: "an env var name, e.g. API_KEY"},
 				{Name: "value", Label: "value", Secret: true, Help: "never shown or logged"},
-				stageField(running)},
+				stageField(running, suspendedCount(a))},
 			build: func(v map[string]string) Command {
 				args := app(a, "secrets", "set", strings.TrimSpace(v["name"])+"=-")
-				return secretCommand(args, v, running, v["value"]+"\n")
+				return secretCommand(args, v, running, suspendedCount(a), v["value"]+"\n")
 			}},
 		unset,
 		volumeCreate(t, ""), volumeImport(a), backup(t, nil),
@@ -850,22 +850,52 @@ func rollback(a flk.App, rels []flk.Release, backups []flk.Backup, running int) 
 	return act
 }
 
-func stageField(running int) Field {
+// suspendedCount is the app's machines that are suspended: a snapshot
+// to go on from, no process.
+func suspendedCount(a flk.App) int {
+	n := 0
+	for _, m := range a.Machines {
+		if m.Suspended() {
+			n++
+		}
+	}
+	return n
+}
+
+func stageField(running, suspended int) Field {
 	f := Field{Name: "stage", Label: "apply", Choices: []string{"now", "later"},
 		Help: "now restarts running machines; later stages it for the next start or deploy (--stage)"}
-	if running == 0 {
+	switch {
+	case suspended > 0:
+		f.Help = "now restarts running machines, and wakes suspended ones to restart them too (their snapshots are used up); later stages it for the next start or deploy (--stage)"
+	case running == 0:
 		f.Help = "no machine is running, so it applies on the next start either way"
 	}
 	return f
 }
 
-func secretCommand(args []string, v map[string]string, running int, stdin string) Command {
+// secretCommand words what a changed secret does. flk restarts the
+// running machines, and a suspended one too: it goes on from its
+// snapshot only to be stopped gracefully, then boots with the new value.
+func secretCommand(args []string, v map[string]string, running, suspended int, stdin string) Command {
 	c := Command{Args: args, Stdin: stdin}
-	if v["stage"] == "later" {
+	var parts []string
+	if running > 0 {
+		parts = append(parts, fmt.Sprintf("Restarts %s to pick it up.", plural(running, "running machine")))
+	}
+	if suspended > 0 {
+		parts = append(parts, fmt.Sprintf("Wakes %s from the snapshot, stops and boots again: what was in memory is gone, as after a restart.",
+			plural(suspended, "suspended machine")))
+	}
+	switch {
+	case v["stage"] == "later" && suspended > 0:
+		c.Args = append(c.Args, "--stage")
+		c.Warn = "Staged: running machines keep the old value until they restart or the app deploys; suspended ones stay suspended, and go on with the old value when they resume."
+	case v["stage"] == "later":
 		c.Args = append(c.Args, "--stage")
 		c.Warn = "Staged: running machines keep the old value until they restart or the app deploys."
-	} else if running > 0 {
-		c.Warn = fmt.Sprintf("Restarts %s to pick it up.", plural(running, "running machine"))
+	default:
+		c.Warn = strings.Join(parts, " ")
 	}
 	return c
 }

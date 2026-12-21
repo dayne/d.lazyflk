@@ -23,6 +23,46 @@ How versions work:
 
 Nothing yet.
 
+## 0.10.0 (2026-12-21)
+
+"What happened here?": the Events tabs narrowed and widened, what
+came back after a host start, copy with `c`. TODO.md, sprint 10.
+
+### Added
+
+- On an Events tab, `t` goes through the kinds of event shown: all,
+  problems (what failed, exited, was rolled back or dropped), deploys,
+  backups, machines, checks. The cursor (`i`) and its keys work on
+  what is shown, and stay on their event when it still is. A type a
+  newer flk adds is always under "all".
+- `b` reads further back than the newest events flk sends: the last
+  day, 7 days, 30 days (`flk events --since`). New events keep
+  arriving at the top. Both choices hold on every Events tab until
+  changed, and the tab's third line says them. A tab draws its newest
+  1500 events and counts the rest.
+- The host's Health tab says what came back the last time flk's
+  services brought the machines up, for a day: which started cold,
+  which went on from a snapshot (flk 0.11.0), whose snapshot couldn't
+  be used, and which were taken down and aren't running. flk's events
+  don't tell a boot of the host from a restart of flk's units, so
+  lazyflk says "a boot of the host, or a restart of flk's units"
+  (asked of flk).
+- `c` copies to the clipboard (OSC 52, so it works over ssh): the flk
+  command in a confirm box, where the box stays open, and the event
+  as flk sent it in an event's box. Secret values are never part of
+  a shown command.
+- The Config tab's summary says `[flk] on_host_stop` (flk 0.11.0):
+  whether the app's machines stop or are suspended when the host goes
+  down.
+
+### Changed
+
+- Copying the command in a command's output and in the command log is
+  `c`, no longer `y`: `y` is "yes" and nothing else.
+- "set secret" and "unset secret" say what happens to a suspended
+  machine: flk wakes it from its snapshot, stops it and boots it
+  again, so what was in memory is gone; staged, it stays suspended.
+
 ## 0.9.0 (2026-12-21)
 
 The cursor on the rest of the lists, a Config tab that explains its

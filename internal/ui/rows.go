@@ -348,6 +348,8 @@ func (m *Model) eventBoxKey(k string) tea.Cmd {
 	switch k {
 	case "esc", "enter", "q":
 		m.eventBox = nil
+	case "c": // the event as flk sent it, or its detail when that is all there is
+		return m.copy(or(e.Raw, e.Detail))
 	case "l", "g", "f":
 		return m.eventKey(e, k)
 	}
@@ -411,7 +413,7 @@ func (m *Model) eventBoxLines() []string {
 			}
 		}
 	}
-	keys := []string{"esc", "close", "g", "go to it"}
+	keys := []string{"esc", "close", "c", "copy it", "g", "go to it"}
 	if strings.HasPrefix(e.Type, "deploy.") && m.canBuildLog() {
 		keys = append(keys, "l", "build log")
 	}

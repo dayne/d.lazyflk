@@ -16,7 +16,7 @@
 │ ▸ Storage  fullest 67%     │             300s, then every 1h                 │
 │                            │ deploy    before_roll: bin/mc-preflight --for   │
 │ ▸ Podman  47 images        │           deploy --players-fail (after the      │
-│                            │ … 340 more (pgdn)                               │
+│                            │ … 344 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

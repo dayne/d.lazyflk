@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▸ minecraft-flk  1/1 ●     │ $ flk events --all --json --follow  (live)      │
+│ ▸ mqtt-flk  1/1 ●          │ i: go through them (the event whole, its build  │
+│ ▸ vintagestory-flk  1/1 ●  │   log, its app)                                 │
+│ ▸ gate-flk  stopped        │ t: problems · b: the last day                   │
+│ ▸ ncm  stopped             │ 12-06 05:02:06  check.failed v1                 │
+│ ▸ opencode-sandbox  stopp… │   flkt-lazyflk-s1 / 9f9dbafde59289  well (exec  │
+│ ▸ redditp  stopped         │   sh -c test\ \!\ -e\ /tmp/sick): exit 1        │
+│ ▸ valheim-flk  stopped     │ 12-05 21:15:07  host.problem  host              │
+│                            │   boot_service: warn: flk-net.service runs      │
+│ Host                       │   /home/dayne/flk/setup-host.sh as root at      │
+│   health ✔                 │   every boot: a file in a checkout, which       │
+│                            │   whoever owns the checkout can edit. This flk  │
+│ ▸ Storage  fullest 67%     │   installs a root-owned copy instead -> sudo    │
+│                            │   /home/dayne/flk/setup-host.sh                 │
+│ ▸ Podman  47 images        │   --install-service                             │
+│                            │ … 82 more (pgdn)                                │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter actions  l logs  i rows  t kind  ? help  q quit     │
+└──────────────────────────────────────────────────────────────────────────────┘
