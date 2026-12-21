@@ -1,10 +1,10 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│                            │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
-│ Host                       │  Overview                                       │
-│   health ✔                 │                                                 │
-│                            │ $ podman ps -a --external --format json ·       │
-│ ▾ Storage                  │   podman images --format json                   │
-│   / 64%                    │                                                 │
+│   health ✔                 │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
+│                            │  Overview                                       │
+│ ▾ Storage                  │                                                 │
+│   / 64%                    │ $ podman ps -a --external --format json ·       │
+│   /data/enshrouded 2%      │   podman images --format json                   │
+│   /data/minecraft 67%      │                                                 │
 │ ┌ image docker.io/steamcmd/steamcmd:ubuntu-24 ─ actions ───────────────────┐ │
 │ │ c  copy: podman image rm docker.io/ste…  lazyflk doesn't delete images;… │ │
 │ │ p  copy: podman image prune              removes images nothing uses or… │ │

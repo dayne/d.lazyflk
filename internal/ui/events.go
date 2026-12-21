@@ -118,10 +118,15 @@ func (m *Model) eventChunk(msg eventChunkMsg) tea.Cmd {
 			f.last, f.atLast = e.At, map[string]bool{}
 		}
 		f.atLast[l.Text] = true
+		e.Raw = l.Text
 		f.list = append(f.list, e)
 		if t, err := time.Parse(time.RFC3339, e.At); err == nil && !t.Before(f.started.Add(-2*time.Second)) {
-			// live, not history. A host event is about no app: it is the
+			// live, not history. An open Logs view hears of its app's
+			// machines. A host event is about no app: it is the
 			// host's health that changed
+			if m.logs != nil {
+				m.logs.machineEvent(e)
+			}
 			if e.Host() {
 				host = true
 			} else {
@@ -222,11 +227,24 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 		if (app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) {
 			continue
 		}
+		ev := e
+		m.addRow(tabRow{id: e.At + " " + e.Type + " " + e.App + " " + e.Machine, event: &ev}, len(out))
 		out = append(out, m.eventLine(e, app == ""))
 		n++
 	}
-	if n == 0 {
+	m.settleRows()
+	if m.rowsOn { // the cursor's mark, now that it is settled
+		for i, r := range m.tabRows {
+			out[r.line] = m.rowMark(i) + out[r.line]
+		}
+	}
+	switch {
+	case n == 0:
 		out = append(out, styleDim.Render("no events yet"))
+	case m.rowsOn:
+		out[1] = styleDim.Render("enter the event whole · g go to its app or machine · l a deploy's build log · f a host problem's fix · esc back")
+	default:
+		out[1] = styleDim.Render("i: go through them (the event whole, its build log, its app)")
 	}
 	return out
 }
@@ -266,8 +284,9 @@ func (m *Model) eventLine(e flk.Event, withApp bool) string {
 	}
 	if d := oneLine(e.Detail); d != "" {
 		s += "  " + d
-	} else if e.Reason != "" {
-		s += "  " + styleDim.Render("("+e.Reason+")") // a stop says why (flk after 0.8.0)
+	}
+	if why := reasonWords(e); why != "" {
+		s += "  " + styleDim.Render("("+why+")") // a stop says why (flk after 0.8.0)
 	}
 	if e.Log != "" {
 		s += styleDim.Render("  build log: " + e.Log)

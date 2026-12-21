@@ -1,0 +1,24 @@
+[
+  {
+    "app": "flkt-lazyflk-s8",
+    "volume_id": "vol_f5f43bd7ea4053e8",
+    "volume": "world",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s8/volumes/vol_f5f43bd7ea4053e8.ext4",
+    "machine": "4c7f990314ad9a",
+    "release": 3,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-21T21:33:51Z",
+    "seconds": 5.0,
+    "window_seconds": 0.0,
+    "trimmed_bytes": 4096,
+    "file": "world-20261221T213346Z.ext4",
+    "path": "/tmp/claude-1000/s/894373009947/scratchpad/s8-backups/flkt-lazyflk-s8/world/world-20261221T213346Z.ext4",
+    "bytes_used": 1314816,
+    "kept_as": [
+      "last"
+    ]
+  }
+]

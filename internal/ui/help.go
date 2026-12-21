@@ -36,6 +36,7 @@ var mainHelp = struct {
 		{"d", "deploy the selected app"},
 		{"E", "edit the app's flk.toml in your editor; Config then shows how flk reads it"},
 		{"a", "go through Needs attention; enter runs the fix flk suggests"},
+		{"i", "put the cursor on the tab's rows (Events, the host's Backups): ↑↓ move it, esc takes it off. On an event: enter shows it whole, g goes to its app or machine, l opens a deploy's build log, f a host problem's fix. On a Backups row: enter goes to the volume"},
 		{"L", "command log: what lazyflk ran, with its output"},
 		{":", "every flk command: find it, fill in a form, run it"},
 		{"H", "flk's guides (flk help TOPIC): cheatsheet, operate, troubleshoot…"},

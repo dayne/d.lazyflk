@@ -5,18 +5,18 @@
 │   ● mellow-aurora-7882 ✔   │ $ df -k --output=target,size,used,avail,pcent   │
 │   ▢ world 40GB (external)  │   /home/dayne/.local/share/flk /data/enshrouded │
 │   ⇄ tcp/25565 udp/19132 t… │   /data/minecraft/flk /data/valheim             │
-│ ▸ mqtt-flk  1/1 ●          │   /data/vintagestory/flk                        │
-│ ▸ vintagestory-flk  1/1 ●  │                                                 │
-│ ▸ gate-flk  stopped        │  64% ██████░░░░ /                               │
-│ ▸ ncm  stopped             │      69G free of 199G                           │
-│ ▸ opencode-sandbox  stopp… │      holds /home/dayne/.local/share/flk         │
-│ ▸ redditp  stopped         │                                                 │
-│ ▸ valheim-flk  stopped     │   2% ░░░░░░░░░░ /data/enshrouded                │
-│                            │      18G free of 20G                            │
-│ Host                       │      holds /data/enshrouded                     │
-│   health ✔                 │                                                 │
-│                            │  67% ██████░░░░ /data/minecraft                 │
-│ ▸ Storage  fullest 67%     │ … 79 more (pgdn)                                │
+│ ▸ mqtt-flk  1/1 ●          │   /data/vintagestory/flk /data/flk-backups      │
+│ ▸ vintagestory-flk  1/1 ●  │   /data/backup/flk                              │
+│ ▸ gate-flk  stopped        │                                                 │
+│ ▸ ncm  stopped             │  64% ██████░░░░ /                               │
+│ ▸ opencode-sandbox  stopp… │      69G free of 199G                           │
+│ ▸ redditp  stopped         │      holds /home/dayne/.local/share/flk         │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │   2% ░░░░░░░░░░ /data/enshrouded                │
+│ Host                       │      18G free of 20G                            │
+│   health ✔                 │      holds /data/enshrouded                     │
+│                            │                                                 │
+│ ▸ Storage  fullest 67%     │ … 88 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

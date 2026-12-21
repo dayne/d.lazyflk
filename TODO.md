@@ -3,7 +3,7 @@
 lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 ("For lazyflk", github.com/dayne/d.flk) and SPEC section 9; G1–G11 are done.
 
-## Open (gathered 2026-12-05; planned as sprint 8 below)
+## Open (gathered 2026-12-05; planned as sprints 8 and 9 below)
 
 Everything below this section is done or is history, unless it is
 listed here.
@@ -88,9 +88,8 @@ from `help --all --json`), and saying which mounts have `discard`.
   backed up; minecraft's and enshrouded's quiet days read as nothing
   new). After Disk; Images is key 7 now (B3, my choice: say if not).
 - [x] Never backed up: dim, last, no mark (B1, decided).
-- [ ] `enter` on a row to go to the volume. Not built: a tab has no
-  cursor until sprint 8's list-with-cursor; the tab says where the
-  actions are.
+- [x] `enter` on a row to go to the volume: built in sprint 8 (part
+  4), with the cursor on a tab's rows.
 - Dropped: the host's attention mark from this tab. flk doctor already
   warns about a backup older than `backup_warn_days` and a late or
   missing copy, and those are entries in Needs attention; the tab
@@ -110,18 +109,17 @@ from `help --all --json`), and saying which mounts have `discard`.
 - [x] What the keep settings grow to: flk doctor's `backup_space` line
   as it is (flk already works it out: "217.8GB now, about 286.2GB at
   their keep counts; 154.0GB free"), not a sum of lazyflk's own.
-- [ ] By filesystem. Not built, and found on the way: the df view
-  above lists flk's `mount_dirs`, and the backup dir (59% full, where
-  the 218G are) and the copy's dir aren't among them. Adding them is
-  small but changes `df.txt`'s capture; next sprint, or with the
-  filesystem fields asked of flk.
+- [x] By filesystem: the df view above the list now has the backup
+  dir's and the copy's disks too (sprint 8, part 5). Grouping what
+  flk keeps under each disk waits for the filesystem fields asked of
+  flk.
 
 ### Part 4: doctor's step kinds, and the backup warnings (built)
 
 flk's kinds are problem, optional, stopped, setup, info, ok
 (`lib/flk/cli/context.rb`). `setup` is what a new app still needs
 (register, create a volume, the first deploy), not the host's setup as
-sprint 8's part 2 guessed.
+the plan of 2026-12-10 guessed.
 - [x] `ok` is no entry; `setup` (`→`) and `info` (`·`) come after the
   problems; an unknown kind stays a problem. `context --all` on the
   reference host sends only `stopped` steps today, so Q4's answer is
@@ -129,8 +127,8 @@ sprint 8's part 2 guessed.
 - [x] The `backup_copy_to` warning: `f` already led to the host
   settings form on that key (its hint is a `flk config set`); now
   there is a test with flk's wording.
-- [ ] Real `setup` and `info` steps as fixtures: the tests build them
-  by hand. A `flkt-*` app before its first deploy gives a `setup` one.
+- [x] Real `setup` steps as a fixture (sprint 8, part 5). `info` is
+  still built by hand.
 
 ### Gaps registered with the flk agent (2026-12-21)
 
@@ -155,67 +153,145 @@ None blocks parts 1 to 4 as planned.
   view (flk's spaceengineers #10 first), the Logs tab going on to an
   app's new machine after a replacement (flk's #8; check live with a
   `flkt-*` app whether lazyflk has it), stop reasons in words on the
-  Events tabs (fits sprint 8's part 1).
+  Events tabs (sprint 8, part 3).
 
-## Plan: sprint 8 (lazyflk 0.8.0; proposed 2026-12-10 as sprint 7, NOT STARTED)
+## Plan: sprint 8 (lazyflk 0.8.0; agreed 2026-12-21; done 2026-12-21, but for its open boxes)
 
-Written before a reboot; nothing here is built. Renumbered on
-2026-12-21: the backup and disk sprint above goes first, and part 2
-here is built there (its part 4). The four open items
-above, in the order I'd build them. No new flk feature is needed for
-parts 1 to 3 as planned; part 4 may need one (see its question). Ends
-like the other sprints: `make check`, a live check with
+A cursor on the lists. Reshaped on 2026-12-21 from the plan of
+2026-12-10 around what sprint 7 left open and what flk added since;
+that plan's parts 3 and 4 are sprint 9 below.
+Ends like the others: `make check`, a live check with
 `--test-apps flkt-`, CHANGELOG, a minor release.
 
-### Part 1: a cursor on the Events tabs (the build log from an event)
+Decided by Dayne, 2026-12-21:
+- Q1: `enter` on an event opens it whole; the jump to its app or
+  machine is another key.
+- Q2: a `host.problem` row offers its fix when the step is still
+  open, if that is cheap; left out if it isn't.
+- Q3: the config key hints and the `/` filter wait for sprint 9.
 
-Today `eventLines` (`internal/ui/events.go`) renders a list that only
-scrolls. Events carry `release` on every deploy, machine, check and
-volume row, so a row can lead somewhere.
-- [ ] A cursor on the host and app Events tabs: up/down move it, the
-  view follows it, and it stays on its event while new ones arrive
-  (stick to the newest only when it's already there).
-- [ ] `enter` on a row opens that event whole: the full `detail`
-  (today cut to one line), the time, and every extra field (`reason`,
-  `secs`, `bytes`, `away_secs`, `why`, `fsck`, `kernel`).
-- [ ] `l` on a `deploy.*` row opens that release's build log, through
-  what `B` already uses (the build with that release; say so when flk
-  has pruned it).
-- [ ] On the host tab, `g` (or enter's box) jumps to the row's app or
-  machine in the tree.
-- [ ] Tests on `events.txt`, `events-test-app.txt`; snapshots redone.
+### Part 1: one list with a cursor (built)
 
-Questions:
-- Q1. Is `enter` = "the event whole" right, or should enter jump to the
-  app and the box be another key?
-- Q2. Should a `host.problem` row offer its fix (the same `f` as the
-  Doctor step) when the step is still open? I'd say yes if it is cheap.
-- Q3. A release-less build (a build that failed before a release got a
-  number) has no event with `release`. Check what flk emits then; if
-  nothing ties the event to its build, that is a gap to register with
-  the flk agent (an event field `build`), not to guess from times.
+- [x] `i` puts the cursor on the tab's rows, esc takes it off
+  (`internal/ui/rows.go`). While it is on, up/down and pgup/pgdn move
+  it and the tab follows; every other key is the main view's (tabs,
+  help, the palette). Leaving the tab takes it off. A tab's builder
+  records its rows (`addRow`); the footer and the tab's second line
+  say what a row takes; the help page has `i`.
+- [x] Tests (`rows_test.go`) and two snapshots (`rows-events`,
+  `rows-event-whole`), with the time zone pinned: events show local
+  time.
+- Not built: the mouse. A click on a row doesn't move the cursor; the
+  wheel scrolls as before.
 
-### Part 2: the unused `next_steps_detail` kinds (built in sprint 7, part 4)
+### Part 2: the Events tabs (built)
 
-Only `stopped` (left out) and `problem` are read (`attentionSteps`,
-`internal/ui/tree.go`). flk also sends `setup`, `info` and `ok`; the
-fixtures have one `ok` and no `setup` or `info`.
-- [ ] `ok`: not a problem. Never counts toward the host's attention
-  mark; shown dim, or not at all, on Doctor.
-- [ ] `setup`: sent to the Host setup lines (sprint 4) and offered
-  `f` fix setup, not listed twice.
-- [ ] `info`: shown, plain, below the problems; no mark in the tree.
-- [ ] An unknown kind stays a problem (a newer flk must not go quiet).
-- [ ] Fixtures: capture real `setup` and `info` steps (find in flk's
-  source what makes them; a `flkt-*` app if an app can cause one). If
-  the reference host can't produce one without root or a real app,
-  the test builds the case by hand, as the kernel one does.
+- [x] The cursor on the host, app and machine Events tabs; it stays
+  on its event as new ones arrive, and rides the newest from the
+  first row.
+- [x] `enter`: the event whole, from the line as flk printed it, so a
+  field a newer flk adds shows too; seconds and bytes in units.
+- [x] `l`: a deploy's build log by its release (`releases log vN`),
+  or by the file a failed build's event names (`log`). Checked: a
+  build that fails before a release has that file on its event, so
+  there is no gap to register.
+- [x] `g`: to the event's machine, or its app when the machine is
+  gone; says so when the app is gone too.
+- [x] `f` on a `host.problem`: the fix of the open step with the same
+  label (the settings form, flk setup --fix, or the step's command);
+  says when the problem is over. It was cheap (Q2).
+- Checked live on `flkt-lazyflk-s8`: the cursor, a deploy's event
+  whole, its build log.
 
-Questions:
-- Q4. Does the one `ok` step today show as a problem on your host? If
-  so this part is a bug fix and could go out first as 0.6.1.
+### Part 3: why a machine stopped, in words (built)
 
-### Part 3: `/` filters the tree
+- [x] Every `machine.*` row with a reason says it in words, after its
+  detail; the event whole has both the words and flk's `reason`. The
+  words follow flk's own table (`lib/flk/events.rb`, REASONS).
+- [x] Tests on every reason; `host` and `stop-all` by hand (the
+  fixtures have backup, stop, start, suspend, before_deploy).
+
+### Part 4: the Backups tab takes the cursor (built)
+
+- [x] `enter` (or `g`) on a row selects that volume in the tree, its
+  app unfolded, on its Backups tab.
+
+### Part 5: what sprint 7 left (built, but for `info`)
+
+- [x] The backup dir and a local `backup_copy_to` in the Disk tab's
+  df view, once the tab has read the host's settings; `capture.sh`'s
+  df takes the same dirs in the same order. Their disks count for
+  the "disk is N% full" attention line like the others.
+- [x] Real `setup` steps: `context-flkt-lazyflk-s8.json`, a test app
+  registered before its volume and first deploy.
+- [ ] A real `info` step. Not captured: it takes a host port held by
+  another machine, so two test apps asking for one port; the test
+  builds it by hand.
+
+### Part 6: flk 0.13.0, giving blocks back (built)
+
+Checked first: flk says `discard` in `config show --json`
+(`machine_config.mount_specs`, what flk.toml has) and in a machine's
+record (`mounts`, what the machine runs with), not in `context`. No
+gap.
+- [x] Volume menu `T` trim, where the command table has it; disabled
+  with no running machine on the volume. Offered whatever the mount
+  says: flk refuses with the way to turn it on. Seen live on the test
+  app, the refusal and, with `discard = true`, a real trim.
+- [x] The volume's Overview says `discard` from the app's
+  `config show` (read when the Overview shows). It is flk.toml's
+  word: until the next deploy the machine may still run without it.
+- Dropped: the trim's result in words of lazyflk's own. The job shows
+  flk's line (how much was given back, in how long, what the image
+  takes now), which says it.
+
+### Part 7: Logs across a machine's replacement (built)
+
+- [x] Checked live: after `machine destroy` and `scale count 1` the
+  app's Logs view stayed on the dead console, with tail's errors, and
+  never showed the new machine. A deploy that updates in place was
+  fine.
+- [x] The app's view starts its stream again when a machine it
+  doesn't know boots (any of flk's boot events: a new machine's first
+  is `machine.created`), once the reload has that machine, and says
+  "the app has a new machine: following it from here". Seen live. A
+  single machine's view says when its machine was destroyed.
+- To drop when flk's `logs -f` follows by itself (its spaceengineers
+  #8).
+
+### Ideas, not in the sprint (say which you want)
+
+- I1. The same cursor on Releases: `enter` shows a release whole, `l`
+  its build log, and roll back to *that* release from the row.
+- I2. The same on an app's Backups: restore from the row under the
+  cursor instead of picking in a form.
+- I3. A host Events filter by kind (problems only, deploys only).
+- I4. `y` copies the shown command (`$ flk -a NAME ...`) or an
+  event's detail to the clipboard (OSC 52), for pasting into a ticket
+  or a root shell.
+- I5. `[flk] on_host_stop` called out on Config, and the wording for
+  `secrets set` on a suspended machine (both left out of sprint 6);
+  sprint 9's config hints give the first for free.
+- I6. `stop-all --suspend` before a reboot: a host action with a
+  confirm that lists every app it will suspend. Left out of sprint 6
+  because it acts on every app. Needs your yes, and a rule for
+  `--test-apps` (refused there).
+- I7. After a reboot: a "since boot" line on the host panel (what
+  resumed, what came back cold, what didn't come back), from
+  `resumed_at` and the events since the newest boot.
+- I8. A `--since` on the Events tabs (today, this week) once a host
+  has more history than the tail flk sends.
+- I9. Old git history still holds the unmasked minecraft log. Rewrite
+  and force-push only if you ask; is the GitHub repo public?
+- I10. "Safe to reboot?": what a host stop will do to each app,
+  before the admin reboots. Waits for flk's check (`stop-all --check`,
+  its spaceengineers #10).
+
+## Plan: sprint 9 (proposed 2026-12-10 as parts of sprint 7; NOT STARTED, not agreed)
+
+What sprint 8 put off (Q3). To be discussed before it starts.
+
+### Part 1: `/` filters the tree
 
 - [ ] `/` opens a one-line filter over the tree; typing narrows to
   apps and machines whose name, id or state matches; `enter` keeps it
@@ -228,13 +304,13 @@ Questions:
 
 Questions:
 - Q5. The TODO said "maybe, if a host outgrows folding". The reference
-  host has about ten apps. Build it now, or leave it out of sprint 8?
+  host has about ten apps. Build it now, or leave it out?
   I'd build it only with the state words; by name alone it earns
   little at this size.
 - Q6. Is `/` free to take? In the logs view it already searches, which
   fits; check the palette's key and the help page.
 
-### Part 4: hints from `config_keys` on the Config tab
+### Part 2: hints from `config_keys` on the Config tab
 
 `flk help --all --json` lists 133 flk.toml keys, each with `table`,
 `type`, `default`, `flk_only`, `read` and a `doc` line; lazyflk parses
@@ -257,39 +333,6 @@ Questions:
 - Q8. Is this worth a cursor on a fourth tab, or is `?` on the Config
   tab opening a searchable key reference enough? The reference is a
   day's work less.
-
-### Order and size
-
-Part 2 is in sprint 7 now. Part 1 first (the largest, and the one
-you asked for), then 4, then 3 if Q5 says yes. Parts 1 and 4 both put
-a cursor on a tab that only scrolled: build one list-with-cursor and
-use it twice, and Backups, Releases and Checks can take it after.
-
-### Ideas, not in the sprint (say which you want)
-
-- I1. The same cursor on Releases: `enter` shows a release whole, `l`
-  its build log, and roll back to *that* release from the row.
-- I2. The same on Backups: restore from the row under the cursor
-  instead of picking in a form.
-- I3. A host Events filter by kind (problems only, deploys only), with
-  the keys part 3 learns.
-- I4. `y` copies the shown command (`$ flk -a NAME ...`) or an
-  event's detail to the clipboard (OSC 52), for pasting into a ticket
-  or a root shell.
-- I5. `[flk] on_host_stop` called out on Config, and the wording for
-  `secrets set` on a suspended machine (both left out of sprint 6);
-  part 4 gives the first for free.
-- I6. `stop-all --suspend` before a reboot: a host action with a
-  confirm that lists every app it will suspend. Left out of sprint 6
-  because it acts on every app; a reboot like today's is the case for
-  it. Needs your yes, and a rule for `--test-apps` (refused there).
-- I7. After a reboot: a "since boot" line on the host panel (what
-  resumed, what came back cold, what didn't come back), from
-  `resumed_at` and the events since the newest boot.
-- I8. A `--since` on the Events tabs (today, this week) once a host
-  has more history than the tail flk sends.
-- I9. Old git history still holds the unmasked minecraft log. Rewrite
-  and force-push only if you ask; is the GitHub repo public?
 
 ## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
 

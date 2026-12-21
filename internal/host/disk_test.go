@@ -23,6 +23,18 @@ func TestParseDFFixture(t *testing.T) {
 	if err := json.Unmarshal(raw, &hc); err != nil || len(hc.MountDirs) == 0 {
 		t.Fatalf("mount dirs: %v %v", hc.MountDirs, err)
 	}
+	// then where the backups and their copies go, when those are local
+	// dirs (capture.sh; the Disk tab asks df in the same order)
+	var cfg struct {
+		Settings map[string]any `json:"settings"`
+	}
+	raw, _ = fs.ReadFile(fixtures.FS, "config-host.json")
+	json.Unmarshal(raw, &cfg)
+	for _, k := range []string{"backup_dir", "backup_copy_to"} {
+		if d, _ := cfg.Settings[k].(string); strings.HasPrefix(d, "/") {
+			hc.MountDirs = append(hc.MountDirs, d)
+		}
+	}
 	disks, err := ParseDF(string(out), hc.MountDirs)
 	if err != nil {
 		t.Fatal(err)

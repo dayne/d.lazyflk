@@ -90,8 +90,16 @@ for a in json.load(open('context-all.json'))['apps']:
   if [ -f "$f" ]; then cp "$f" "lazyflk-$app.toml"; else rm -f "lazyflk-$app.toml"; fi
 done
 
-# df over flk's mount_dirs (they start with the state dir)
-df -k --output=target,size,used,avail,pcent $(python3 -c "import json; print(' '.join(json.load(open('context-all.json'))['mount_dirs']))") > df.txt
+# df over flk's mount_dirs (they start with the state dir), then where the
+# backups and their copies go when those are local dirs (the Disk tab's order)
+df -k --output=target,size,used,avail,pcent $(python3 -c "
+import json
+dirs = json.load(open('context-all.json'))['mount_dirs']
+s = json.load(open('config-host.json'))['settings']
+for k in ('backup_dir', 'backup_copy_to'):
+    d = s.get(k) or ''
+    if d.startswith('/') and d not in dirs: dirs.append(d)
+print(' '.join(dirs))") > df.txt
 
 # host tools, for the providers
 podman ps -a --external --format json > podman-ps.json

@@ -19,6 +19,8 @@
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                     │                                                                                                                     │
 │   /data/vintagestory 34%               │                                                                                                                     │
+│   /data/flk-backups 59%                │                                                                                                                     │
+│   /data/backup 32%                     │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Podman                               │                                                                                                                     │
 │   ◇ d939ca003550 (untagged) 7.7M       │                                                                                                                     │
@@ -39,8 +41,6 @@
 │   ◇ 09aeda499e81 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 59282e806fa3 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 2bc907237930 (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 40a1a2eb9a5c (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 031f5968f814 (untagged) 7.7M       │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

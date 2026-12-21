@@ -19,13 +19,15 @@
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                  ┌ image docker.io/steamcmd/steamcmd:ubuntu-24 ─ actions ───────────────────────────┐                                     │
 │   /data/vintagestory 34%            │ c  copy: podman image rm docker.io/steamcm…  lazyflk doesn't delete images; pas… │                                     │
-│                                     │ p  copy: podman image prune                  removes images nothing uses or tag… │                                     │
-│ ▾ Podman                            │                                                                                  │                                     │
-│   ◇ d939ca003550 (untagged) 7.7M    │ lazyflk doesn't delete images; paste it in a shell                               │                                     │
-│   ◇ ec79a968c335 (untagged) 7.7M    │ copies: podman image rm docker.io/steamcmd/steamcmd:ubuntu-24                    │                                     │
-│   ◇ 928af77d6186 (untagged) 7.7M    ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│   ◇ 78635e1f0eb0 (untagged) 7.7M    │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
-│   ◇ 7f858eee3300 (untagged) 7.7M    └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│   /data/flk-backups 59%             │ p  copy: podman image prune                  removes images nothing uses or tag… │                                     │
+│   /data/backup 32%                  │                                                                                  │                                     │
+│                                     │ lazyflk doesn't delete images; paste it in a shell                               │                                     │
+│ ▾ Podman                            │ copies: podman image rm docker.io/steamcmd/steamcmd:ubuntu-24                    │                                     │
+│   ◇ d939ca003550 (untagged) 7.7M    ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│   ◇ ec79a968c335 (untagged) 7.7M    │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
+│   ◇ 928af77d6186 (untagged) 7.7M    └──────────────────────────────────────────────────────────────────────────────────┘                                     │
+│   ◇ 78635e1f0eb0 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 7f858eee3300 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ steamcmd/steamcmd:ubuntu-24 355M   │                                                                                                                     │
 │   ◇ 5c7c218d87cf (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 19d6ff218a94 (untagged) 7.7M       │                                                                                                                     │
@@ -39,8 +41,6 @@
 │   ◇ 09aeda499e81 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 59282e806fa3 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 2bc907237930 (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 40a1a2eb9a5c (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 031f5968f814 (untagged) 7.7M       │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

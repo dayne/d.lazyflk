@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "flk": {
+    "version": "0.13.0",
+    "state_dir": "/home/dayne/.local/share/flk",
+    "source": "/home/dayne/flk",
+    "reference": "flk help --all",
+    "kernel": {
+      "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+      "version": "6.18.62+",
+      "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+    }
+  },
+  "host": {
+    "ok": true,
+    "problems": [
+
+    ]
+  },
+  "cwd": "/home/dayne/d.lazyflk",
+  "config": null,
+  "app": {
+    "name": "flkt-lazyflk-s8",
+    "registered": true,
+    "config_warnings": [
+
+    ],
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s8",
+    "config_path": "/tmp/claude-1000/s/894373009947/scratchpad/flkt-lazyflk-s8/flk.toml",
+    "release": null,
+    "releases": 0,
+    "scale": null,
+    "machines": [
+
+    ],
+    "volumes": [
+
+    ],
+    "secrets": [
+
+    ],
+    "ports": {
+      "active": [
+
+      ],
+      "waiting": [
+
+      ],
+      "blocked": [
+
+      ]
+    }
+  },
+  "other_apps": [
+    {
+      "name": "enshrouded-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 14,
+      "config_path": "/home/dayne/enshrouded.flk/flk.toml"
+    },
+    {
+      "name": "gate-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 5,
+      "config_path": "/home/dayne/gate.flk/flk.toml"
+    },
+    {
+      "name": "minecraft-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 14,
+      "config_path": "/home/dayne/minecraft.flk/flk.toml"
+    },
+    {
+      "name": "mqtt-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 3,
+      "config_path": "/home/dayne/mqtt.flk/flk.toml"
+    },
+    {
+      "name": "ncm",
+      "machines": 1,
+      "started": 0,
+      "release": 2,
+      "config_path": "/home/dayne/ncm.flk/flk.toml"
+    },
+    {
+      "name": "opencode-sandbox",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/opencode.flk/flk.toml"
+    },
+    {
+      "name": "redditp",
+      "machines": 1,
+      "started": 0,
+      "release": 1,
+      "config_path": "/home/dayne/redditp.flk/flk.toml"
+    },
+    {
+      "name": "valheim-flk",
+      "machines": 1,
+      "started": 0,
+      "release": 4,
+      "config_path": "/home/dayne/valheim.flk/flk.toml"
+    },
+    {
+      "name": "vintagestory-flk",
+      "machines": 1,
+      "started": 1,
+      "release": 14,
+      "config_path": "/home/dayne/vintagestory.flk/flk.toml"
+    }
+  ],
+  "next_steps": [
+    "[[mounts]] source 'world' needs 1 more volume: flk volumes create world --size 1",
+    "deploy the first release: flk deploy"
+  ],
+  "next_steps_detail": [
+    {
+      "text": "[[mounts]] source 'world' needs 1 more volume: flk volumes create world --size 1",
+      "app": "flkt-lazyflk-s8",
+      "machine": null,
+      "kind": "setup"
+    },
+    {
+      "text": "deploy the first release: flk deploy",
+      "app": "flkt-lazyflk-s8",
+      "machine": null,
+      "kind": "setup"
+    }
+  ]
+}

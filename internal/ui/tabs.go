@@ -201,6 +201,26 @@ func (m *Model) diskSource() *source {
 	if len(paths) == 0 {
 		return nil
 	}
+	// and where the backups and their copies go (host.toml), once the
+	// Disk tab has read it: they fill a disk of their own
+	if f := m.cache[m.hostConfigSource().cmd]; f != nil {
+		if hc, ok := f.val.(flk.HostConfig); ok {
+			paths = append([]string(nil), paths...)
+			for _, key := range []string{"backup_dir", "backup_copy_to"} {
+				dir := hc.Value(key)
+				if !strings.HasPrefix(dir, "/") { // unset, or a copy on another host (HOST:DIR)
+					continue
+				}
+				known := false
+				for _, p := range paths {
+					known = known || p == dir
+				}
+				if !known {
+					paths = append(paths, dir)
+				}
+			}
+		}
+	}
 	disk := m.opt.Disk
 	return &source{cmd: strings.Join(host.DFArgs(paths), " "), ttl: 30 * time.Second,
 		load: func(ctx context.Context) (any, error) {

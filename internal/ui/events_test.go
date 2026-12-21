@@ -144,7 +144,7 @@ func TestHostEvents(t *testing.T) {
 	send(m, runCmd(m.startEvents())...)
 	goTo(m, kindHost)
 	press(m, "2")
-	if s := screen(m); !strings.Contains(s, "host.problem  host  backup_age: warn: no backup in 3 days") || !strings.Contains(s, "host.recovered  host  boot_service: ") {
+	if s := ansi.Strip(strings.Join(m.eventLines("", "", 150), "\n")); !strings.Contains(s, "host.problem  host  backup_age: warn: no backup in 3 days") || !strings.Contains(s, "host.recovered  host  boot_service: ") {
 		t.Errorf("host events:\n%s", s)
 	}
 	if s := strings.Join(m.eventLines("minecraft-flk", "", 150), "\n"); strings.Contains(s, "host.") {

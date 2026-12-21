@@ -1207,6 +1207,18 @@ func volumeActions(t Target) []Action {
 	if t.Help != nil && t.Help.HasCommand("files", "chown") {
 		acts = append(acts, owner)
 	}
+	if t.Help != nil && t.Help.HasCommand("volumes", "trim") { // flk 0.13.0
+		trim := Action{Key: "T", Label: "trim", Help: "give the blocks of deleted files back to the host (its mount needs discard = true; the machine keeps running)",
+			Confirm: Ask, Long: true, build: func(map[string]string) Command {
+				return Command{Args: app(a, "volumes", "trim", v.Name),
+					Warn: "Has the running machine's filesystem discard its free blocks, so " + v.Name + "'s image on the host shrinks to what the volume holds. " +
+						"Nothing stops and no file changes. flk refuses when the mount has no discard = true in flk.toml (set it, then deploy once)."}
+			}}
+		if user == nil || !user.Started() {
+			trim.Disabled = "no machine is running on it: the machine's own filesystem does the trim"
+		}
+		acts = append(acts, trim)
+	}
 	attached := ""
 	if v.AttachedMachine != "" {
 		attached = "attached to machine " + v.AttachedMachine + ": destroy that machine (or scale down) first"

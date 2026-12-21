@@ -125,6 +125,12 @@ func TestBackupWaitAndTrim(t *testing.T) {
 			t.Errorf("the fixture's rows lack %q:\n%s", want, text)
 		}
 	}
+	// a real row of a volume mounted with discard: trimmed before the copy
+	tr := fixtureJSON[[]flk.Backup](t, "backups-trimmed.json")
+	text = ansi.Strip(strings.Join(backupLines(flk.Volume{ID: tr[0].VolumeID, Name: tr[0].Volume}, tr), "\n"))
+	if tr[0].TrimmedBytes == nil || !strings.Contains(text, "back to the host first") || !strings.Contains(text, "machine paused") {
+		t.Errorf("the trimmed fixture's row:\n%s", text)
+	}
 	bs[0].WindowSeconds, bs[0].TrimmedBytes = nil, nil // an older flk
 	text = ansi.Strip(strings.Join(backupLines(v, bs), "\n"))
 	if !strings.Contains(text, "took 7s") || strings.Contains(text, "back to the host") {
@@ -177,5 +183,19 @@ func TestStepKindsShown(t *testing.T) {
 	}
 	if s := strings.Join(got, " "); s != "!d !e →c ·b" {
 		t.Errorf("attention items: %s", s)
+	}
+	// real ones: a test app registered, before its volume and first deploy
+	ac := fixtureJSON[flk.AppContext](t, "context-flkt-lazyflk-s8.json")
+	withState(t, m, func(hc *flk.HostContext) {
+		hc.NextSteps, hc.NextStepsDetail = nil, nil
+		for _, d := range ac.NextStepsDetail {
+			d.Text = "flkt-lazyflk-s8: " + d.Text // as context --all prefixes them
+			hc.NextSteps = append(hc.NextSteps, d.Text)
+			hc.NextStepsDetail = append(hc.NextStepsDetail, d)
+		}
+	})
+	items := m.attnItems()
+	if len(ac.NextStepsDetail) != 2 || len(items) < 2 || ansi.Strip(items[0].icon) != "→" || !strings.Contains(items[1].text, "deploy the first release") {
+		t.Errorf("the fixture's setup steps: %d detailed, items %+v", len(ac.NextStepsDetail), items)
 	}
 }

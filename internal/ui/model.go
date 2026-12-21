@@ -56,7 +56,16 @@ type Model struct {
 
 	tabs      map[nodeKind]int // selected tab per kind of selection
 	detailTop int              // detail pane scroll
-	cache     map[string]*fetched
+	// the cursor on a tab's rows (rows.go): on or off, where, on which
+	// row (by id, across redraws), whether it rides the first row, the
+	// rows as the tab last drew them, and an event shown whole
+	rowsOn   bool
+	rowCur   int
+	rowID    string
+	rowTop   bool
+	tabRows  []tabRow
+	eventBox *flk.Event
+	cache    map[string]*fetched
 
 	logs    *logsView  // full-screen logs, when open
 	files   *filesView // a volume's files (flk files), when open
@@ -143,6 +152,11 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	cmd := m.update(msg)
 	if m.viewKey() != before {
 		m.detailTop = 0
+		if n, ok := m.selected(); !ok || !hasRows(n.kind, m.tabName(n)) {
+			m.closeRows() // the cursor stays on rows only where there are some
+		} else if m.rowsOn {
+			m.rowCur, m.rowID, m.rowTop = 0, "", true
+		}
 	}
 	return m, tea.Batch(cmd, m.sync())
 }
@@ -159,12 +173,16 @@ func (m *Model) sync() tea.Cmd {
 	if m.quick() {
 		cmds = append(cmds, m.want(m.doctorSource()))
 	}
+	if tab == "Overview" && n.kind == kindVolume {
+		cmds = append(cmds, m.want(m.configSource(m.apps[n.app].Name))) // whether its mount has discard
+	}
 	if tab == "Overview" && (n.kind == kindMachine || n.kind == kindApp) && m.hc.Schema >= 1 {
 		cmds = append(cmds, m.want(m.statsSource()), m.want(m.mountsSource()))
 	}
 	if n.kind == kindHost && tab == "Disk" && m.hc.Schema >= 1 {
 		// and what can be freed, what each volume's backups hold, doctor's sum
-		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.pruneLookSource()), m.want(m.imagesSource()), m.want(m.doctorSource()))
+		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.pruneLookSource()), m.want(m.imagesSource()), m.want(m.doctorSource()),
+			m.want(m.hostConfigSource())) // where the backups go: the df view shows those disks too
 		for _, a := range m.apps {
 			if len(a.Volumes) > 0 {
 				cmds = append(cmds, m.want(m.backupSource(a.Name)))
@@ -206,10 +224,19 @@ func (m *Model) update(msg tea.Msg) tea.Cmd {
 			m.reloadAgain = false
 			return m.reload()
 		}
+		var renew tea.Cmd
+		if v := m.logs; v != nil && v.renew && msg.err == nil { // the app's new machine is in: follow it
+			for _, a := range m.apps {
+				if a.Name == v.app {
+					renew = v.renewed(append([]flk.Machine(nil), a.Machines...))
+				}
+			}
+		}
 		if m.hc != nil && settingRE.MatchString(strings.Join(m.hc.NextSteps, "\n")) {
 			// a step's fix is the settings form: have host.toml ready for it
-			return tea.Batch(m.want(m.helpSource()), m.want(m.hostConfigSource()))
+			return tea.Batch(renew, m.want(m.helpSource()), m.want(m.hostConfigSource()))
 		}
+		return renew
 	case tickMsg:
 		if m.loading || (m.eventsLive() && m.now().Sub(m.lastLoad) < eventBackstop) {
 			return m.tick() // events say when something changes
@@ -319,8 +346,16 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		return cmd
 	case m.attn:
 		return m.attnKey(k)
+	case m.eventBox != nil:
+		return m.eventBoxKey(k)
+	case m.rowsOn:
+		if cmd, taken := m.rowsKey(k); taken {
+			return cmd
+		}
 	}
 	switch k {
+	case "i":
+		m.openRows()
 	case "q":
 		return m.quit()
 	case "L":
@@ -946,6 +981,8 @@ func (m *Model) Render() string {
 		top = m.formBox()
 	case m.menu != nil:
 		top = m.menuBox()
+	case m.eventBox != nil:
+		top = m.eventBoxLines()
 	}
 	if top != nil {
 		boxes := m.boxZones
@@ -1095,6 +1132,12 @@ func (m *Model) footerKeys() []string {
 	if m.attn {
 		return []string{"↑↓", "move", "enter", "fix", "esc", "back"}
 	}
+	if r, ok := m.row(); ok {
+		if r.event != nil {
+			return []string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "esc", "back", "tab", "tabs", "?", "help"}
+		}
+		return []string{"↑↓", "move", "enter", "go to the volume", "esc", "back", "tab", "tabs", "?", "help"}
+	}
 	keys := []string{"↑↓", "move", "tab", "tabs"}
 	if !m.opt.ReadOnly {
 		keys = append(keys, "enter", "actions")
@@ -1115,6 +1158,9 @@ func (m *Model) footerKeys() []string {
 		keys = append(keys, "enter", "look")
 	}
 	keys = append(keys, "l", "logs")
+	if n, ok := m.selected(); ok && hasRows(n.kind, m.tabName(n)) {
+		keys = append(keys, "i", "rows")
+	}
 	if len(m.attnItems()) > 0 && m.hc != nil {
 		keys = append(keys, "a", "attention")
 	}
@@ -1246,10 +1292,12 @@ func (m *Model) detailLines(w, h int) []string {
 		for _, sp := range spans {
 			m.tabSpans = append(m.tabSpans, tabSpan{sp.tab, row, sp.x0 + off, sp.x1 + off})
 		}
+		m.tabRows = m.tabRows[:0]
 		body = m.tabBody(n, names[active], w, h-len(head)-1)
 		if names[active] != "Logs" { // the log preview fits itself to h
-			body = softWrap(body, w)
+			body = m.wrapRows(body, w)
 		}
+		m.followRow(len(body), h-len(head)-1)
 	case m.err != nil:
 		head = []string{styleBad.Render("flk failed")}
 		body = append([]string{"$ " + flk.CommandLine("context", "--all", "--json"), ""}, wrap(m.err.Error(), w)...)

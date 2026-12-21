@@ -246,7 +246,11 @@ func (m *Model) backupHealthLines(w int) []string {
 	out = append(out, head+styleDim.Render(" · "+human(total)+" of backups"))
 	nameW = min(nameW, max(w-healthDays-4, 12))
 	out = append(out, styleDim.Render(fmt.Sprintf("  %-*s %s", nameW, "", stripHead(now))))
-	for _, r := range rows {
+	for i, r := range rows {
+		m.addRow(tabRow{id: r.app + "/" + r.vol, app: r.app, vol: r.vol}, len(out))
+		if i == len(rows)-1 {
+			m.settleRows()
+		}
 		icon := styleOK.Render("✔")
 		switch r.rank {
 		case rankBad:
@@ -286,8 +290,16 @@ func (m *Model) backupHealthLines(w int) []string {
 			out = append(out, "  "+styleDim.Render(l))
 		}
 	}
-	out = append(out, "", styleDim.Render("● backed up  ○ nothing new (backup --if-changed)  ✘ failed  · nothing"),
-		styleDim.Render("the actions are on each volume: its app's Volumes tab, or the volume in the tree"))
+	if m.rowsOn { // the cursor's mark: the rows are settled only after the last
+		for i, r := range m.tabRows {
+			out[r.line] = m.rowMark(i) + out[r.line]
+		}
+	}
+	hint := "i: go through them; enter on one goes to the volume, where its actions are"
+	if m.rowsOn {
+		hint = "enter: go to the volume, where its actions are · esc back"
+	}
+	out = append(out, "", styleDim.Render("● backed up  ○ nothing new (backup --if-changed)  ✘ failed  · nothing"), styleDim.Render(hint))
 	return out
 }
 

@@ -329,6 +329,10 @@ type Mount struct {
 	Volume      string `json:"volume"`
 	Source      string `json:"source"`
 	Destination string `json:"destination"`
+	// Discard: the volume's drive takes discards, so a trim in the machine
+	// gives deleted files' blocks back to the host ([[mounts]] discard,
+	// flk 0.13.0). Only there when on.
+	Discard bool `json:"discard"`
 }
 
 type Volume struct {
@@ -370,13 +374,15 @@ type Port struct {
 
 // AppContext is `flk -a APP context --json`.
 type AppContext struct {
-	Flk       FlkInfo        `json:"flk"`
-	Host      Host           `json:"host"`
-	Cwd       string         `json:"cwd"`
-	App       *App           `json:"app"`
-	OtherApps []AppSummary   `json:"other_apps"`
-	NextSteps []string       `json:"next_steps"`
-	Config    map[string]any `json:"config"`
+	Flk       FlkInfo      `json:"flk"`
+	Host      Host         `json:"host"`
+	Cwd       string       `json:"cwd"`
+	App       *App         `json:"app"`
+	OtherApps []AppSummary `json:"other_apps"`
+	NextSteps []string     `json:"next_steps"`
+	// NextStepsDetail: each step's kind (flk 40ae7f4), as in HostContext.
+	NextStepsDetail []StepDetail   `json:"next_steps_detail"`
+	Config          map[string]any `json:"config"`
 }
 
 // AppSummary is a row of `flk apps list --json`.
@@ -779,6 +785,9 @@ type Event struct {
 	Volume string `json:"volume"`
 	File   string `json:"file"`
 	Why    string `json:"why"`
+	// Raw is the line as flk printed it: every field, also those a newer
+	// flk adds. Set by who reads the stream.
+	Raw string `json:"-"`
 }
 
 // Host reports an event about the host itself, not an app.

@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▸ minecraft-flk  1/1 ●     │ … 29 above (pgup)                               │
+│ ▸ mqtt-flk  1/1 ●          │     flkt-lazyflk-s6  deploy                     │
+│ ┌ event ───────────────────────────────────────────────────────────────────┐ │
+│ │ at        2026-12-06 05:02:27.543  (15d 15h ago; 05:02:27Z)              │ │
+│ │ type      backup.skipped                                                 │ │
+│ │ app       flkt-lazyflk-s1                                                │ │
+│ │ machine   9f9dbafde59289                                                 │ │
+│ │ file      data-20261206T050227Z.ext4                                     │ │
+│ │ volume    data                                                           │ │
+│ │ why       no machine running, and the volume wasn't written since        │ │
+│ │                                                                          │ │
+│ │ data: nothing new since data-20261206T050227Z.ext4 (no machine running,  │ │
+│ │ and the volume wasn't written since)                                     │ │
+│ ├──────────────────────────────────────────────────────────────────────────┤ │
+│ │ esc close  g go to it                                                    │ │
+│ └──────────────────────────────────────────────────────────────────────────┘ │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  enter the event  g go to it  l build log  f fix  esc back  ? help   │
+└──────────────────────────────────────────────────────────────────────────────┘

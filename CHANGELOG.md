@@ -23,6 +23,54 @@ How versions work:
 
 Nothing yet.
 
+## 0.8.0 (2026-12-21)
+
+A cursor on the lists, and flk 0.13.0's trim. TODO.md, sprint 8.
+
+### Added
+
+- `i` puts a cursor on a tab's rows, on the Events tabs and the host's
+  Backups tab: up and down move it (not the tree's selection), the tab
+  scrolls with it, esc takes it off. On the Events tabs it stays on
+  its event while new ones arrive; on the first row it rides the
+  newest.
+- On an event: `enter` shows it whole (the detail unshortened, the
+  time, every field flk sent, also those a newer flk adds); `g` goes
+  to its machine in the tree, or its app when the machine is gone; `l`
+  on a deploy's event opens that release's build log, or a failed
+  build's own log; `f` on a `host.problem` offers its fix while the
+  problem is still open.
+- On a row of the host's Backups tab, `enter` goes to that volume, on
+  its Backups tab, where its actions are.
+- Events say why a machine stopped, started, paused or was suspended,
+  in words: "for a backup", "the host went down, or flk's services
+  were restarted", "flk stop-all, by hand", "its restart policy" (flk
+  0.11.1 has the reason right on every machine). A reason lazyflk
+  doesn't know is shown as flk sent it.
+- Volume menu `T` trim (`flk volumes trim`, flk 0.13.0): the running
+  machine gives the blocks of deleted files back to the host. flk
+  refuses, and says how to turn it on, when the mount has no
+  `discard = true`. A volume's Overview says when its mount has it.
+- The Disk tab's free-space view also shows the disks the backups and
+  their copies are on (`backup_dir`, and `backup_copy_to` when it is a
+  local dir), and a nearly full one is in Needs attention like the
+  others.
+
+### Fixed
+
+- An app's Logs view stayed on a destroyed machine's console and never
+  showed the app's new machine (`flk logs -f` lists the consoles
+  once). It now follows again when a machine it doesn't know boots,
+  and says so. A single machine's own view says when its machine is
+  gone. A deploy that updates a machine in place was always fine.
+
+### For developers
+
+- New fixtures from a test app (flk 0.13.0): its context before the
+  first deploy (two `setup` steps), its config with `discard` on a
+  mount, a backup's row with `trimmed_bytes`. `df.txt` has the backup
+  disks' rows after flk's `mount_dirs`.
+
 ## 0.7.0 (2026-12-21)
 
 Backup health and where the disk went (flk 0.12.0 and 0.13.0).

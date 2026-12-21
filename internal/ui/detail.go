@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"encoding/json"
 	"fmt"
 	"github.com/dayne/d.lazyflk/internal/actions"
 	"strings"
@@ -258,6 +259,18 @@ func (m *Model) volumeOverview(a flk.App, v flk.Volume) []string {
 	}
 	if v.OwnerFromImage {
 		out = append(out, field("owner", styleDim.Render("not set yet: its root takes the image's owner of the mount point when a machine first uses it")))
+	}
+	// [[mounts]] discard in flk.toml (flk 0.13.0), when the app's config is read
+	if f := m.cache[m.configSource(a.Name).cmd]; f != nil {
+		text, _ := f.val.(string)
+		var cs flk.ConfigShow
+		if text != "" && json.Unmarshal([]byte(text), &cs) == nil {
+			for _, mt := range cs.MachineConfig.MountSpecs {
+				if mt.Source == v.Name && mt.Discard {
+					out = append(out, field("discard", "on in flk.toml: trim (menu: T) gives deleted files' blocks back to the host; a backup trims first"))
+				}
+			}
+		}
 	}
 	return out
 }

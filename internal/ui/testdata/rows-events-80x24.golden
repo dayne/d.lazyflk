@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▸ minecraft-flk  1/1 ●     │ $ flk events --all --json --follow  (live)      │
+│ ▸ mqtt-flk  1/1 ●          │ enter the event whole · g go to its app or      │
+│ ▸ vintagestory-flk  1/1 ●  │   machine · l a deploy's build log · f a host   │
+│ ▸ gate-flk  stopped        │   problem's fix · esc back                      │
+│ ▸ ncm  stopped             │ › 12-10 04:34:53  backup.succeeded v1           │
+│ ▸ opencode-sandbox  stopp… │   flkt-lazyflk-s6 / c4d243d79db045  data:       │
+│ ▸ redditp  stopped         │   data-20261210T043451Z.ext4, mode stop, fsck   │
+│ ▸ valheim-flk  stopped     │   clean, 1.3s                                   │
+│                            │   12-10 04:34:53  machine.started v1            │
+│ Host                       │     flkt-lazyflk-s6 / c4d243d79db045  Machine   │
+│   health ✔                 │     c4d243d79db045 [sunny-meadow-3041] started  │
+│                            │     again after the backup  (after a backup)    │
+│ ▸ Storage  fullest 67%     │   12-10 04:34:53  machine.stopped v1            │
+│                            │     flkt-lazyflk-s6 / c4d243d79db045  to be     │
+│ ▸ Podman  47 images        │     started again (stop-all, or a backup)  (for │
+│                            │ … 298 more (pgdn)                               │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  enter the event  g go to it  l build log  f fix  esc back  ? help   │
+└──────────────────────────────────────────────────────────────────────────────┘

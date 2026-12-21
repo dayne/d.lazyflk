@@ -1,14 +1,14 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│                            │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
-│ Host                       │  Overview                                       │
-│   health ✔                 │                                                 │
-│                            │ $ podman ps -a --external --format json ·       │
-│ ▾ Storage                  │   podman images --format json                   │
-│   / 64%                    │                                                 │
-│   /data/enshrouded 2%      │ id        8b5a5b3da715                          │
-│   /data/minecraft 67%      │ size      355M                                  │
-│   /data/valheim 1%         │ created   2026-12-16T00:54:52Z                  │
-│   /data/vintagestory 34%   │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
+│   health ✔                 │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
+│                            │  Overview                                       │
+│ ▾ Storage                  │                                                 │
+│   / 64%                    │ $ podman ps -a --external --format json ·       │
+│   /data/enshrouded 2%      │   podman images --format json                   │
+│   /data/minecraft 67%      │                                                 │
+│   /data/valheim 1%         │ id        8b5a5b3da715                          │
+│   /data/vintagestory 34%   │ size      355M                                  │
+│   /data/flk-backups 59%    │ created   2026-12-16T00:54:52Z                  │
+│   /data/backup 32%         │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
 │                            │ used      no container uses it                  │
 │ ▾ Podman                   │                                                 │
 │   ◇ d939ca003550 (untagge… │ Not one of flk's (flk.local/*). A Dockerfile's  │

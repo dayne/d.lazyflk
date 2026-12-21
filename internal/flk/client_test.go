@@ -273,7 +273,8 @@ func TestEveryFixtureServed(t *testing.T) {
 			"backups-skipped.json": true, "volumes-restored-from-app.json": true, "check-passing.json": true, "check-stopped.json": true,
 			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true,
 			"config-flkt-lazyflk-s5.json": true, "status-flkt-lazyflk-s6.json": true, "status-flkt-lazyflk-s6-resumed.json": true,
-			"context-flkt-lazyflk-s6.json": true, "backups-kept-as.json": true, "backups-window.json": true, "check-suspended.json": true, "disk-suspended.json": true,
+			"context-flkt-lazyflk-s6.json": true, "backups-kept-as.json": true, "backups-window.json": true, "backups-trimmed.json": true,
+			"context-flkt-lazyflk-s8.json": true, "config-flkt-lazyflk-s8.json": true, "check-suspended.json": true, "disk-suspended.json": true,
 			"events-suspend.txt": true, "events-follow-live.txt": true}
 		hostTool := strings.HasPrefix(name, "lazyflk-") || strings.HasPrefix(name, "podman-") || strings.HasPrefix(name, "journal-") ||
 			strings.HasPrefix(name, "lsblk") || name == "systemctl-show.txt" || name == "systemctl-show-sockets.txt" || name == "id-groups.txt" || name == "buildah-version.txt"

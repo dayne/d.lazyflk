@@ -29,7 +29,13 @@ func fixtureDisk(_ context.Context, paths []string) ([]host.Disk, error) {
 	if err != nil {
 		return nil, err
 	}
-	return host.ParseDF(string(out), paths)
+	// df.txt has a row for each path capture.sh asked about, in order:
+	// flk's mount_dirs, then the backup dir and the copies' dir
+	lines := strings.SplitAfter(string(out), "\n")
+	if len(lines) > len(paths)+1 {
+		lines = lines[:len(paths)+1]
+	}
+	return host.ParseDF(strings.Join(lines, ""), paths)
 }
 
 // runCmd runs a command and everything it batches, returning the messages.

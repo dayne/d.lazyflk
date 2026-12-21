@@ -1,5 +1,4 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ Apps                       │ minecraft-flk / volume world                    │
 │ ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────┐ │
 │ │ f  browse files              look inside it, or a backup of it: list, r… │ │
 │ │ b  back up                   copy world to the backup dir, then prune o… │ │
@@ -11,6 +10,7 @@
 │ │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882… │ │
 │ │ F  restore from another app  copy another app's backup into a new volum… │ │
 │ │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ T  trim                      give the blocks of deleted files back to t… │ │
 │ │ D  unregister                attached to machine 225d58f615e7e6: destro… │ │
 │ │ X  destroy with data         attached to machine 225d58f615e7e6: destro… │ │
 │ │ n  new volume                create a volume for [[mounts]] source = NA… │ │

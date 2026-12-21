@@ -22,7 +22,7 @@
 │ ▸ redditp  stopped                     │ · redditp / home                    ··············  never backed up                                                 │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
 │                                        │ ● backed up  ○ nothing new (backup --if-changed)  ✘ failed  · nothing                                               │
-│ Host                                   │ the actions are on each volume: its app's Volumes tab, or the volume in the tree                                    │
+│ Host                                   │ i: go through them; enter on one goes to the volume, where its actions are                                          │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
@@ -44,5 +44,5 @@
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
+│ ↑↓ move  tab tabs  enter actions  l logs  i rows  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                              │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

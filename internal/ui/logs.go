@@ -61,6 +61,12 @@ type logsView struct {
 	sending bool   // the > prompt is open
 	line    string // what's typed at it
 
+	// renew: the app got a machine this view doesn't know (an event said
+	// so): follow again once the app's machines are loaded. flk logs -f
+	// lists the consoles once and would stay on the ones it began with
+	// (flk's spaceengineers #8).
+	renew bool
+
 	gen    int // bumped per stream so late chunks from an old one are dropped
 	stream *flk.Stream
 	ended  bool
@@ -165,6 +171,42 @@ func (v *logsView) stop() {
 		v.stream.Stop()
 		v.stream = nil
 	}
+}
+
+// machineEvent tells a view following flk logs what a live event says of
+// its app's machines: one it doesn't know has started (all of the app's
+// machines: follow again, see renew), or the one it follows is gone.
+func (v *logsView) machineEvent(e flk.Event) {
+	if v.fixed != nil || e.App != v.app || e.Machine == "" {
+		return
+	}
+	known := false
+	for _, mc := range v.machines {
+		known = known || mc.ID == e.Machine
+	}
+	// every boot is one of these; a new machine's first is created
+	boot := e.Type == "machine.created" || e.Type == "machine.started" || e.Type == "machine.updated" ||
+		e.Type == "machine.restarted" || e.Type == "machine.rolled_back" || e.Type == "machine.resumed"
+	switch {
+	case boot && !known && v.sel < 0:
+		v.renew = true
+	case boot && !known:
+		v.note = "the app has a new machine (" + e.Machine + "): esc, then l on the app follows it"
+	case e.Type == "machine.destroyed" && v.sel >= 0 && v.machines[v.sel].ID == e.Machine:
+		v.note = "this machine is gone (destroyed): its log ends here"
+	}
+}
+
+// renewed follows again with the app's machines as they are now.
+func (v *logsView) renewed(machines []flk.Machine) tea.Cmd {
+	v.renew = false
+	if len(machines) == 0 {
+		return nil
+	}
+	v.machines = machines
+	cmd := v.start()
+	v.note = "the app has a new machine: following it from here"
+	return cmd
 }
 
 // readChunk waits for the next output and returns everything already

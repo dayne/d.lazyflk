@@ -1,0 +1,72 @@
+{
+  "file": "/tmp/claude-1000/s/894373009947/scratchpad/flkt-lazyflk-s8/flk.toml",
+  "parsed": {
+    "app": "flkt-lazyflk-s8",
+    "kill_timeout": 30,
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "env": {
+      "MOTD": "flk shadow server two",
+      "SAVE_SECONDS": "2"
+    },
+    "vm": [
+      {
+        "cpus": 1,
+        "memory": "512mb"
+      }
+    ],
+    "mounts": [
+      {
+        "source": "world",
+        "destination": "/data",
+        "discard": true
+      }
+    ]
+  },
+  "machine_config": {
+    "cpus": 1,
+    "memory_mb": 512,
+    "env": {
+      "MOTD": "flk shadow server two",
+      "SAVE_SECONDS": "2"
+    },
+    "mount_specs": [
+      {
+        "source": "world",
+        "destination": "/data",
+        "discard": true
+      }
+    ],
+    "internal_port": null,
+    "internal_protocol": null,
+    "ports": [
+
+    ],
+    "kill_timeout": 30,
+    "kernel_args": null,
+    "stdin": "console",
+    "restart": {
+      "policy": "on-failure",
+      "retries": 10
+    },
+    "bind": null,
+    "checks": [
+
+    ],
+    "huge_pages": null,
+    "internal_hosts": false,
+    "log_max_mb": null,
+    "on_host_stop": "stop"
+  },
+  "preflight": null,
+  "before_roll": null,
+  "local_before": null,
+  "local_after": null,
+  "warnings": [
+
+  ],
+  "image_warnings": [
+
+  ]
+}

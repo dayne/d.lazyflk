@@ -18,7 +18,7 @@
 │ 1 … 9              jump to a tab                                             │
 │ pgup pgdn          scroll the tab (also ctrl+u ctrl+d)                       │
 │ l                  follow logs: the machine, or all of the app's machines    │
-│ … 14 more (↓)                                                                │
+│ … 15 more (↓)                                                                │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ scroll · any other key closes this help                                   │
 └──────────────────────────────────────────────────────────────────────────────┘
