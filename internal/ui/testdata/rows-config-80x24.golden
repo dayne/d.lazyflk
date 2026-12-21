@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ minecraft-flk                                   │
+│ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
+│ ▸ minecraft-flk  1/1 ●     │                                                 │
+│ ▸ mqtt-flk  1/1 ●          │ … 13 above (pgup)                               │
+│ ▸ vintagestory-flk  1/1 ●  │           deploy --players-fail (after the      │
+│ ▸ gate-flk  stopped        │           build, before the first machine; a    │
+│ ▸ ncm  stopped             │           failure stops the deploy)             │
+│ ▸ opencode-sandbox  stopp… │ internal  off: [flk] internal_hosts = true for  │
+│ ▸ redditp  stopped         │           APP.internal names                    │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │ flk.toml sets  51 keys  ·  enter: in flk's      │
+│ Host                       │   table · K: every key                          │
+│   health ✔                 │   app                     = "minecraft-flk"     │
+│                            │ › kill_timeout            = 120                 │
+│ ▸ Storage  fullest 67%     │       Seconds between the stop signal and a     │
+│                            │       hard kill; at most 300.                   │
+│ ▸ Podman  47 images        │       type duration · default 10                │
+│                            │ … 331 more (pgdn)                               │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  enter the key in flk's table  K every key  esc back  ? help         │
+└──────────────────────────────────────────────────────────────────────────────┘

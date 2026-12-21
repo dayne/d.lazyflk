@@ -20,6 +20,10 @@ type guideView struct {
 	editing bool
 	input   string
 	match   int
+	// fixed is a text of lazyflk's own shown in this viewer instead of a
+	// guide (the flk.toml key table), under fixedTitle; esc closes it.
+	fixed      []string
+	fixedTitle string
 }
 
 // guideOrder is the order a new admin reads them in; topics flk adds
@@ -57,6 +61,9 @@ func (m *Model) guideSource(topic string) *source {
 
 // guideLines is the open topic's text, or nil while it loads.
 func (m *Model) guideLines() ([]string, string) {
+	if m.guides.fixed != nil {
+		return m.guides.fixed, ""
+	}
 	src := m.guideSource(m.guides.topic)
 	f := m.cache[src.cmd]
 	switch {
@@ -71,7 +78,7 @@ func (m *Model) guideLines() ([]string, string) {
 func (m *Model) guideKey(msg tea.KeyPressMsg) tea.Cmd {
 	g := m.guides
 	k := msg.String()
-	if g.topic == "" {
+	if g.topic == "" && g.fixed == nil {
 		topics := m.topics()
 		switch k {
 		case "esc", "q", "H":
@@ -111,6 +118,10 @@ func (m *Model) guideKey(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	switch k {
 	case "esc", "q", "left", "h":
+		if g.fixed != nil {
+			m.guides = nil
+			return nil
+		}
 		g.topic = ""
 	case "up", "k":
 		g.top--
@@ -167,7 +178,7 @@ func (m *Model) guideScreen() string {
 	inner, room := w-4, h-4
 	var body []string
 	var title, foot string
-	if g.topic == "" {
+	if g.topic == "" && g.fixed == nil {
 		title = "Guides ─ flk help TOPIC"
 		help, ok := m.flkHelp()
 		if !ok {
@@ -192,6 +203,9 @@ func (m *Model) guideScreen() string {
 		foot = m.hints("↑↓", "choose", "enter", "read", "esc", "back")
 	} else {
 		title = "Guide ─ flk help " + g.topic
+		if g.fixed != nil {
+			title = g.fixedTitle
+		}
 		lines, status := m.guideLines()
 		if lines == nil {
 			body = append(body, styleDim.Render("$ flk help "+g.topic), "", status)
@@ -209,7 +223,7 @@ func (m *Model) guideScreen() string {
 		if len(lines) > room {
 			title += fmt.Sprintf(" ─ %d%%", min(100, (g.top+room)*100/len(lines)))
 		}
-		foot = m.hints("↑↓ pgup/dn", "scroll", "/", "search", "n/N", "match", "esc", "topics")
+		foot = m.hints("↑↓ pgup/dn", "scroll", "/", "search", "n/N", "match", "esc", map[bool]string{true: "back", false: "topics"}[g.fixed != nil])
 		m.addWheel(1, h-3, func(d int) {
 			g.top = max(min(g.top+d, len(lines)-room), 0)
 		})

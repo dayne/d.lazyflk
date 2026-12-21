@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ minecraft-flk / volume world                    │
+│ ▸ enshrouded-flk  1/1 ●    │  Overview  Backups                              │
+│ ▾ minecraft-flk  1/1 ●     │                                                 │
+│   ● mellow-aurora-7882 ✔   │ … 7 above (pgup)                                │
+│   ▢ world 40GB (external)  │     verified clean 2026-12-21 11:00Z            │
+│   ⇄ tcp/25565 udp/19132 t… │     copied to /data/backup/flk 2026-12-21       │
+│ ▸ mqtt-flk  1/1 ●          │       11:13Z                                    │
+│ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │ › world-20261221T014603Z.ext4                   │
+│ ▸ ncm  stopped             │     2026-12-21 01:46Z · 21G used · checked      │
+│ ▸ opencode-sandbox  stopp… │       clean (journal replayed)                  │
+│ ▸ redditp  stopped         │     mode live · release v14 · took 28s          │
+│ ▸ valheim-flk  stopped     │     kept as last, daily                         │
+│                            │     verified clean 2026-12-21 01:59Z            │
+│ Host                       │     copied to /data/backup/flk 2026-12-21       │
+│   health ✔                 │       01:59Z                                    │
+│                            │                                                 │
+│ ▸ Storage  fullest 67%     │ … 58 more (pgdn)                                │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  t restore  a restore as new  v verify  c copy  esc back  ? help     │
+└──────────────────────────────────────────────────────────────────────────────┘

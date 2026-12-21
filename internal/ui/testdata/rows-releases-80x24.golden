@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps                       │ minecraft-flk                                   │
+│ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
+│ ▸ minecraft-flk  1/1 ●     │                                                 │
+│ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk releases --json          │
+│ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │   v14  2026-12-06 05:22Z  Dockerfile  current   │
+│ ▸ ncm  stopped             │        build log:                               │
+│ ▸ opencode-sandbox  stopp… │          /home/dayne/.local/share/flk/apps/mine │
+│ ▸ redditp  stopped         │          craft-flk/builds/v14.log               │
+│ ▸ valheim-flk  stopped     │        kernel 6.18.62+                          │
+│                            │        on mellow-aurora-7882                    │
+│ Host                       │        backed up first: world (before_deploy)   │
+│   health ✔                 │ › v13  2026-11-21 04:56Z  Dockerfile  kept      │
+│                            │        backed up first: world (before_deploy)   │
+│ ▸ Storage  fullest 67%     │   v12  2026-11-20 17:50Z  Dockerfile  kept      │
+│                            │        backed up first: world (before_deploy)   │
+│ ▸ Podman  47 images        │   v11  2026-11-20 17:23Z  Dockerfile  pruned    │
+│                            │ … 15 more (pgdn)                                │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  enter the release  l build log  r roll back to it  esc back  ? help │
+└──────────────────────────────────────────────────────────────────────────────┘

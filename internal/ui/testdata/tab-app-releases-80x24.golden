@@ -16,9 +16,9 @@
 │ ▸ Storage  fullest 67%     │      backed up first: world (before_deploy)     │
 │                            │ v11  2026-11-20 17:23Z  Dockerfile  pruned      │
 │ ▸ Podman  47 images        │      backed up first: world (before_deploy)     │
-│                            │ … 14 more (pgdn)                                │
+│                            │ … 15 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
+│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  i rows  ? help  q quit   │
 └──────────────────────────────────────────────────────────────────────────────┘

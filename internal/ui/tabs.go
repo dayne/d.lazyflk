@@ -323,17 +323,26 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 			if !m.opt.ReadOnly {
 				out = append(out, styleDim.Render("E edits flk.toml in your editor; d deploys it"), "")
 			}
-			return append(out, configLines(v, w)...)
+			return append(out, m.configTab(v, w, len(out))...)
 		}
 		return append(out, strings.Split(strings.TrimRight(cleanText(v), "\n"), "\n")...)
 	case []flk.Release:
+		m.rowBase = len(out)
 		return append(out, m.releaseLines(m.apps[n.app], v, w)...)
 	case []flk.Secret:
 		return append(out, secretLines(v)...)
 	case []flk.Backup:
 		a := m.apps[n.app]
 		if n.kind == kindVolume {
-			return append(out, backupLines(a.Volumes[n.volume], v)...)
+			base := len(out)
+			lines := backupRows(a.Volumes[n.volume], v, func(b flk.Backup, line int) {
+				m.addRow(tabRow{id: "backup " + b.File, bak: &b}, base+line)
+			})
+			lines = m.markRows(lines, base, len(volumeBackups(a.Volumes[n.volume], v)))
+			if m.rowsOn && len(lines) > 0 {
+				lines[len(lines)-1] = styleDim.Render("t restore · a restore as new · v verify · c copy · f its files: from the backup under the cursor · esc back")
+			}
+			return append(out, lines...)
 		}
 		return append(out, m.appVolumeLines(a, v)...)
 	case flk.Doctor:
@@ -516,7 +525,11 @@ func tookText(b flk.Backup) string {
 	return fmt.Sprintf("%s %s of %s", actions.WaitWord(b.Mode), actions.Secs(*b.WindowSeconds), actions.Secs(b.Seconds))
 }
 
-func backupLines(v flk.Volume, all []flk.Backup) []string {
+func backupLines(v flk.Volume, all []flk.Backup) []string { return backupRows(v, all, nil) }
+
+// backupRows is backupLines; row hears of each backup and the line it
+// begins at.
+func backupRows(v flk.Volume, all []flk.Backup, row func(b flk.Backup, line int)) []string {
 	mine := volumeBackups(v, all)
 	if len(mine) == 0 {
 		return []string{styleDim.Render("no backups of " + v.Name + " yet (enter: back up)")}
@@ -532,6 +545,9 @@ func backupLines(v flk.Volume, all []flk.Backup) []string {
 			how += fmt.Sprintf(" · before deploying v%d, from v%d", b.ForRelease, b.Release)
 		case b.Release > 0:
 			how += fmt.Sprintf(" · release v%d", b.Release)
+		}
+		if row != nil {
+			row(b, len(out))
 		}
 		out = append(out, styleTitle.Render(b.File),
 			fmt.Sprintf("  %s · %s used · %s", when(b.CreatedAt), host.Human(b.BytesUsed/1024), checkText(b)),
@@ -560,7 +576,7 @@ func backupLines(v flk.Volume, all []flk.Backup) []string {
 			out = append(out, "  "+copyText(c))
 		}
 	}
-	out = append(out, "", styleDim.Render("enter: verify, copy, restore (machine stopped), or restore as a new volume (nothing stops)"))
+	out = append(out, "", styleDim.Render("enter: verify, copy, restore (machine stopped), or restore as a new volume (nothing stops) · i: pick the backup first"))
 	return out
 }
 
@@ -583,7 +599,11 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 		}
 	}
 	var out []string
+	base := m.rowBase
+	m.rowBase = 0
 	for _, r := range sorted {
+		rel := r
+		m.addRow(tabRow{id: fmt.Sprintf("release %d", r.Version), rel: &rel}, base+len(out))
 		s := fmt.Sprintf("v%-3d %s  %s", r.Version, when(r.CreatedAt), or(r.Source, "?"))
 		switch {
 		case r.Failed():
@@ -644,8 +664,14 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 	if len(out) == 0 {
 		return append(out, styleDim.Render("no releases yet: flk deploy"))
 	}
-	if kept > 0 {
-		out = append(out, "", styleDim.Render("kept: can be rolled back to (enter, r) · pruned: its image is gone"))
+	out = m.markRows(out, base, len(sorted))
+	switch {
+	case m.rowsOn:
+		out = append(out, "", styleDim.Render("enter the release whole · l its build log · r roll back to it · esc back"))
+	case kept > 0:
+		out = append(out, "", styleDim.Render("kept: can be rolled back to (enter, r) · pruned: its image is gone · i: go through them"))
+	default:
+		out = append(out, "", styleDim.Render("i: go through them (a release whole, its build log)"))
 	}
 	return out
 }
@@ -673,6 +699,29 @@ func imageWarningLines(ws []flk.ImageWarning, w int, indent string) []string {
 
 // configLines is `flk config show --json`: its warnings and checks up
 // top, then the JSON as flk printed it.
+// configTab is the Config tab: what flk makes of the file (configLines'
+// summary), the keys the file sets with flk's word on each, then flk's
+// output as it printed it. base is the lines the tab has above it.
+func (m *Model) configTab(text string, w, base int) []string {
+	lines := configLines(text, w)
+	var cs flk.ConfigShow
+	if json.Unmarshal([]byte(text), &cs) != nil {
+		return lines
+	}
+	// the summary ends at its blank line; the keys go between it and the JSON
+	cut := 0
+	raw := strings.Split(strings.TrimRight(cleanText(text), "\n"), "\n")
+	if n := len(lines) - len(raw); n > 0 {
+		cut = n
+	}
+	keys := m.configKeyLines(cs, w, base+cut)
+	if keys == nil {
+		return lines
+	}
+	out := append(append([]string(nil), lines[:cut]...), keys...)
+	return append(append(out, styleDim.Render("as flk printed it:")), lines[cut:]...)
+}
+
 func configLines(text string, w int) []string {
 	var cs flk.ConfigShow
 	var out []string

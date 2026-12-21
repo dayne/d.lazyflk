@@ -8,6 +8,7 @@
 │                                                                                                                                                              │
 │ ↑ ↓  k j           move in the tree                                                                                                                          │
 │ ← →                fold or unfold an app or a section (enter opens a section too)                                                                            │
+│ /                  filter the tree: type part of an app's, machine's or volume's name, a machine's id, or a state (problem, stopped, suspended, running). e… │
 │ tab  shift+tab     next or previous tab                                                                                                                      │
 │ 1 … 9              jump to a tab                                                                                                                             │
 │ pgup pgdn          scroll the tab (also ctrl+u ctrl+d)                                                                                                       │
@@ -20,14 +21,13 @@
 │ d                  deploy the selected app                                                                                                                   │
 │ E                  edit the app's flk.toml in your editor; Config then shows how flk reads it                                                                │
 │ a                  go through Needs attention; enter runs the fix flk suggests                                                                               │
-│ i                  put the cursor on the tab's rows (Events, the host's Backups): ↑↓ move it, esc takes it off. On an event: enter shows it whole, g goes t… │
+│ i                  put the cursor on the tab's rows (Events, an app's Releases and Config, a volume's and the host's Backups): ↑↓ move it, esc takes it off… │
 │ L                  command log: what lazyflk ran, with its output                                                                                            │
 │ :                  every flk command: find it, fill in a form, run it                                                                                        │
 │ H                  flk's guides (flk help TOPIC): cheatsheet, operate, troubleshoot…                                                                         │
 │ ?                  this help                                                                                                                                 │
 │ q  ctrl+c          quit (asks first while a command runs)                                                                                                    │
 │ mouse              click rows, tabs, entries and footer keys; the wheel scrolls (Shift selects text)                                                         │
-│                                                                                                                                                              │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
 │                                                                                                                                                              │

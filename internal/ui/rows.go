@@ -21,16 +21,39 @@ import (
 
 // tabRow is one row of the tab being shown, as its builder recorded it.
 type tabRow struct {
-	id    string     // what keeps the cursor on it across redraws
-	line  int        // its first line in the tab's body
-	event *flk.Event // an Events row
-	app   string     // a Backups row: the volume's app
-	vol   string     // and the volume's name
+	id    string       // what keeps the cursor on it across redraws
+	line  int          // its first line in the tab's body
+	event *flk.Event   // an Events row
+	app   string       // a Backups row: the volume's app
+	vol   string       // and the volume's name
+	cfg   *cfgKey      // a Config row: a key the app's file sets
+	rel   *flk.Release // a Releases row
+	bak   *flk.Backup  // a row of a volume's Backups
 }
 
 // hasRows reports whether a tab has rows for the cursor.
 func hasRows(k nodeKind, tab string) bool {
-	return tab == "Events" || (k == kindHost && tab == "Backups")
+	return tab == "Events" || (k == kindHost && tab == "Backups") || (k == kindApp && (tab == "Config" || tab == "Releases")) ||
+		(k == kindVolume && tab == "Backups")
+}
+
+// rowLine is a line of the detail pane (counted from its top) that a
+// row is drawn on.
+type rowLine struct{ y, row int }
+
+// clickRow is a click on a row: the cursor goes there (and comes on);
+// on the row it is already on, the click is enter.
+func (m *Model) clickRow(i int) tea.Cmd {
+	if i >= len(m.tabRows) {
+		return nil
+	}
+	if m.rowsOn && m.rowCur == i {
+		cmd, _ := m.rowsKey("enter")
+		return cmd
+	}
+	m.attn = false
+	m.rowsOn, m.rowTop, m.rowCur, m.rowID = true, i == 0, i, m.tabRows[i].id
+	return nil
 }
 
 // rowMark starts a row's first line while the cursor is on the rows.
@@ -109,13 +132,13 @@ func (m *Model) followRow(total, room int) {
 func (m *Model) openRows() {
 	n, ok := m.selected()
 	if !ok || !hasRows(n.kind, m.tabName(n)) {
-		m.note = "this tab has no rows to go through (Events and the host's Backups have)"
+		m.note = "this tab has no rows to go through (Events, an app's Releases and Config, a volume's and the host's Backups have)"
 		return
 	}
 	m.rowsOn, m.rowCur, m.rowID, m.rowTop = true, 0, "", true
 }
 
-func (m *Model) closeRows() { m.rowsOn, m.eventBox = false, nil }
+func (m *Model) closeRows() { m.rowsOn, m.eventBox, m.relBox = false, nil, nil }
 
 // row is the row under the cursor, if the tab has drawn any.
 func (m *Model) row() (tabRow, bool) {
@@ -147,13 +170,35 @@ func (m *Model) rowsKey(k string) (tea.Cmd, bool) {
 		step(-page)
 	case "pgdown", "ctrl+d":
 		step(page)
-	case "enter", "l", "g", "f":
+	case "enter", "l", "g", "f", "r", "t", "a", "v", "c":
 		r, ok := m.row()
 		if !ok {
 			return nil, true
 		}
+		switch {
+		case r.rel != nil:
+			if k == "enter" || k == "l" || k == "r" {
+				return m.releaseKey(*r.rel, k), true
+			}
+			return nil, false
+		case r.bak != nil:
+			if k == "enter" || k == "t" || k == "a" || k == "v" || k == "c" || k == "f" {
+				return m.backupKey(*r.bak, k), true
+			}
+			return nil, false
+		case k == "r" || k == "t" || k == "a" || k == "v" || k == "c":
+			return nil, false // not this kind of row's: the main view's key
+		}
 		if r.event != nil {
 			return m.eventKey(*r.event, k), true
+		}
+		if r.cfg != nil {
+			if n, ok := m.selected(); ok && k == "enter" && r.cfg.key != nil {
+				m.openKeyTable(m.apps[n.app].Name, r.cfg.key.Key)
+			} else if k == "enter" {
+				m.note = "flk's table has no key " + r.cfg.path
+			}
+			return nil, true
 		}
 		if k == "enter" || k == "g" {
 			m.goToVolume(r.app, r.vol)
@@ -462,4 +507,199 @@ func reasonWords(e flk.Event) string {
 		return "someone asked: flk machine suspend"
 	}
 	return "reason: " + e.Reason
+}
+
+// markRows puts the cursor's mark on each row's first line, in a tab
+// part that begins at line base of the body and recorded count rows
+// last; other lines move right with them.
+func (m *Model) markRows(lines []string, base, count int) []string {
+	m.settleRows()
+	if !m.rowsOn || count == 0 {
+		return lines
+	}
+	rows := m.tabRows[len(m.tabRows)-count:]
+	first := map[int]int{}
+	for i, r := range rows {
+		first[r.line-base] = len(m.tabRows) - count + i
+	}
+	out := make([]string, len(lines))
+	for i, l := range lines {
+		if n, ok := first[i]; ok {
+			out[i] = m.rowMark(n) + l
+		} else if i >= rows[0].line-base && l != "" {
+			out[i] = "  " + l
+		} else {
+			out[i] = l
+		}
+	}
+	return out
+}
+
+// rowAction opens an action of the selection's menu, by its key there,
+// with its form started from the row under the cursor: preset names
+// fields and the value each starts with. A field that doesn't offer its
+// value means the action can't take this row, and why says so.
+func (m *Model) rowAction(key string, preset map[string]string, why string) tea.Cmd {
+	n, ok := m.selected()
+	if !ok {
+		return nil
+	}
+	m.menu = &menuView{key: n.key(m.apps)}
+	acts, title := m.menuActions()
+	m.menu = nil
+	for _, a := range acts {
+		if a.Key != key {
+			continue
+		}
+		for _, f := range a.Fields {
+			v, has := preset[f.Name]
+			offered := len(f.Choices) == 0
+			for _, c := range f.Choices {
+				offered = offered || c == v
+			}
+			if has && !offered && a.Disabled == "" {
+				m.note = a.Label + ": " + why
+				return nil
+			}
+		}
+		cmd := m.choose(title, a)
+		if m.form != nil {
+			for name, v := range preset {
+				if _, has := m.form.vals[name]; has {
+					m.form.vals[name] = v
+				}
+			}
+		}
+		return cmd
+	}
+	m.note = "that isn't on this menu here (read-only, or not for this selection)"
+	return nil
+}
+
+// releaseKey is a key on a release: on its row, or in its box.
+func (m *Model) releaseKey(r flk.Release, k string) tea.Cmd {
+	n, ok := m.selected()
+	if !ok || n.kind != kindApp {
+		return nil
+	}
+	app := m.apps[n.app].Name
+	v := fmt.Sprintf("v%d", r.Version)
+	switch k {
+	case "enter":
+		m.relBox = &r
+	case "l":
+		switch {
+		case !m.canBuildLog():
+			m.note = "this flk has no releases log (flk 0.6.0 or later)"
+		case r.BuildLog == "":
+			m.note = "flk has no build log of " + v + " (any more)"
+		default:
+			m.relBox = nil
+			return m.openCommandLogs(actions.Command{Args: []string{"-a", app, "releases", "log", v}}, "build log ─ "+app+" "+v)
+		}
+	case "r":
+		m.relBox = nil
+		return m.rowAction("r", map[string]string{"to": v}, v+" can't be rolled back to: its image is gone, it failed, or it is the current release")
+	}
+	return nil
+}
+
+func (m *Model) relBoxKey(k string) tea.Cmd {
+	r := *m.relBox
+	switch k {
+	case "esc", "enter", "q":
+		m.relBox = nil
+	case "l", "r":
+		return m.releaseKey(r, k)
+	}
+	return nil
+}
+
+// relBoxLines is a release whole.
+func (m *Model) relBoxLines() []string {
+	r := *m.relBox
+	w := min(m.width-4, 100)
+	inner := w - 4
+	var body []string
+	add := func(label, value string) {
+		for i, l := range wrap(value, inner-12) {
+			if i > 0 {
+				label = ""
+			}
+			body = append(body, field(label, l))
+		}
+	}
+	state := "pruned: its image is gone"
+	switch {
+	case r.Failed():
+		state = styleBad.Render("failed")
+		if r.FailedAt != "" {
+			state += " " + when(r.FailedAt)
+		}
+	case r.Current:
+		state = styleOK.Render("current")
+	case r.Image:
+		state = "kept: can be rolled back to"
+	}
+	add("release", fmt.Sprintf("v%d", r.Version))
+	add("made", when(r.CreatedAt))
+	add("by", or(r.Source, "?"))
+	body = append(body, field("state", state))
+	if r.RollbackOf > 0 {
+		add("copies", fmt.Sprintf("v%d (a rollback)", r.RollbackOf))
+	}
+	if r.Tag != "" {
+		add("image", r.Tag)
+	}
+	if r.Path != "" {
+		add("rootfs", r.Path)
+	}
+	add("machines", fmt.Sprintf("%d on it now", r.Machines))
+	if k := r.Kernel; k != nil && k.Version != "" {
+		add("kernel", k.Version)
+	}
+	if o := r.Origin; o != nil {
+		add("sent from", o.Host+":"+o.Path)
+	}
+	for _, b := range r.Backups {
+		add("backed up", b.Volume+": "+b.File+" (before this deploy)")
+	}
+	add("build log", or(r.BuildLog, "none kept"))
+	if r.Failure != "" {
+		body = append(body, "")
+		for _, l := range wrap(r.Failure, inner) {
+			body = append(body, styleBad.Render(l))
+		}
+	}
+	if len(r.Warnings) > 0 {
+		body = append(body, "")
+		body = append(body, imageWarningLines(r.Warnings, inner, "")...)
+	}
+	keys := []string{"esc", "close"}
+	if r.BuildLog != "" && m.canBuildLog() {
+		keys = append(keys, "l", "build log")
+	}
+	if !m.opt.ReadOnly && r.Image && !r.Failed() && !r.Current {
+		keys = append(keys, "r", "roll back to it")
+	}
+	m.footPairs = keys
+	return box(fmt.Sprintf("release v%d", r.Version), body, hints(keys), w)
+}
+
+// backupKey is a key on a backup's row: the volume menu's action of that
+// key, its form started from this backup.
+func (m *Model) backupKey(b flk.Backup, k string) tea.Cmd {
+	switch k {
+	case "enter":
+		m.note = "t restore · a restore as new · v verify · c copy · f its files: each starts from " + b.File
+		return nil
+	case "f": // the files in this backup, not in the volume as it is now
+		cmd := m.openFiles()
+		if m.files == nil {
+			return cmd
+		}
+		m.files.backup = b.File
+		return tea.Batch(cmd, m.want(m.lsSource()))
+	}
+	return m.rowAction(k, map[string]string{"backup": b.File}, b.File+" isn't one it can take")
 }

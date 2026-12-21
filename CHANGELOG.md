@@ -23,6 +23,52 @@ How versions work:
 
 Nothing yet.
 
+## 0.9.0 (2026-12-21)
+
+The cursor on the rest of the lists, a Config tab that explains its
+keys, and a filter on the tree. TODO.md, sprint 9.
+
+### Added
+
+- The Config tab lists the keys the app's flk.toml sets, each with its
+  value, above flk's own output. `i` puts the cursor on them: the key
+  under it shows flk's description, its type and its default, and
+  whether the file only repeats the default. A key flk doesn't know (a
+  typo, or a newer flk's) is marked, and so is a fly.toml key flk
+  accepts and doesn't use. `enter` finds the key among all of flk's;
+  `K` opens that whole table, by section, with the app's own values
+  marked, and `/` searches it. All of it is flk's own (`config show
+  --json`, `help --all --json`): with a flk that has neither, the tab
+  is as before. Nothing here changes the file; `E` edits it.
+- `i` on an app's Releases tab: `enter` shows a release whole (image,
+  rootfs, machines on it, kernel, the backups its deploy took, its
+  build log's file, why it failed, flk's warnings about its image),
+  `l` opens its build log, `r` starts a roll back to it.
+- `i` on a volume's Backups tab: `t` restore, `a` restore as new, `v`
+  verify and `c` copy start from the backup under the cursor, and `f`
+  browses that backup's files.
+- These are the menu's own actions: the same form, with the row
+  already chosen, and the same confirm box with its flk command.
+  `--test-apps` and `--read-only` hold for them as they do in the
+  menu. A row an action can't take (a release whose image is gone,
+  the current one) says so and opens nothing.
+- A click on a row puts the cursor there, and turns it on; a click on
+  the row it is on is `enter`.
+- `/` filters the tree: part of an app's, machine's or volume's name,
+  a machine's id, or a state (`problem`, `stopped`, `suspended`,
+  `running`). The tree narrows as you type; `enter` keeps the filter
+  (shown beside "Apps"), `esc` shows every app again. Apps it shows
+  are unfolded. It only hides lines: an action still takes the line
+  under the cursor, and its confirm box still names it.
+
+### Fixed
+
+- A step flk marks as only informing (a host port another machine
+  holds, which this one gets when that stops) made its app look like
+  one with a problem: `!` in the tree, sorted first, `!` on its
+  Overview. Now it shows with a dot there, as it did in Needs
+  attention, and the app sorts and folds as a healthy one.
+
 ## 0.8.0 (2026-12-21)
 
 A cursor on the lists, and flk 0.13.0's trim. TODO.md, sprint 8.

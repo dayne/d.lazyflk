@@ -13,36 +13,36 @@
 │   ▢ mqttdata 1GB                       │           failure stops the deploy)                                                                                 │
 │   ⇄ 10.47.11.3: tcp/1883               │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
-│   ● frosty-river-2714                  │ {                                                                                                                   │
-│   ▢ vsdata 40GB (external)             │   "file": "/home/dayne/minecraft.flk/flk.toml",                                                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   "parsed": {                                                                                                       │
-│ ▸ gate-flk  stopped                    │     "app": "minecraft-flk",                                                                                         │
-│ ▸ ncm  stopped                         │     "kill_timeout": 120,                                                                                            │
-│ ▸ opencode-sandbox  stopped            │     "build": {                                                                                                      │
-│ ▸ redditp  stopped                     │       "dockerfile": "Dockerfile"                                                                                    │
-│ ▸ valheim-flk  stopped                 │     },                                                                                                              │
-│                                        │     "env": {                                                                                                        │
-│ Host                                   │       "TZ": "America/Anchorage",                                                                                    │
-│   health ✔                             │       "MC_HEAP": "8G",                                                                                              │
-│                                        │       "MC_JAVA_OPTS": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                            │
-│ ▸ Storage  fullest 67%                 │         -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30         │
-│                                        │         -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5         │
-│ ▸ Podman  47 images                    │         -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90       │
-│                                        │         -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem                         │
-│ ▸ Services  4 running                  │         -XX:MaxTenuringThreshold=1 -XX:+UseCompactObjectHeaders",                                                   │
-│                                        │       "RESTART_DELAY": "10",                                                                                        │
-│                                        │       "MAX_RESTARTS": "5",                                                                                          │
-│                                        │       "RESTART_WINDOW": "600",                                                                                      │
-│                                        │       "STOP_TIMEOUT": "100"                                                                                         │
-│                                        │     },                                                                                                              │
-│                                        │     "restart": [                                                                                                    │
-│                                        │       {                                                                                                             │
-│                                        │         "policy": "on-failure",                                                                                     │
-│                                        │         "retries": 1                                                                                                │
-│                                        │       }                                                                                                             │
-│                                        │ … 195 more (pgdn)                                                                                                   │
+│   ● frosty-river-2714                  │ flk.toml sets  51 keys  ·  i: what each means · K: every key flk knows                                              │
+│   ▢ vsdata 40GB (external)             │ app                         = "minecraft-flk"                                                                       │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ kill_timeout                = 120                                                                                   │
+│ ▸ gate-flk  stopped                    │ build.dockerfile            = "Dockerfile"  (the default anyway)                                                    │
+│ ▸ ncm  stopped                         │ env.MAX_RESTARTS            = "5"                                                                                   │
+│ ▸ opencode-sandbox  stopped            │ env.MC_HEAP                 = "8G"                                                                                  │
+│ ▸ redditp  stopped                     │ env.MC_JAVA_OPTS            = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                    │
+│ ▸ valheim-flk  stopped                 │   -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30               │
+│                                        │   -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5               │
+│ Host                                   │   -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90             │
+│   health ✔                             │   -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1    │
+│                                        │   -XX:+UseCompactObjectHeaders"                                                                                     │
+│ ▸ Storage  fullest 67%                 │ env.RESTART_DELAY           = "10"                                                                                  │
+│                                        │ env.RESTART_WINDOW          = "600"                                                                                 │
+│ ▸ Podman  47 images                    │ env.STOP_TIMEOUT            = "100"                                                                                 │
+│                                        │ env.TZ                      = "America/Anchorage"                                                                   │
+│ ▸ Services  4 running                  │ deploy.before_roll          = "bin/mc-preflight --for deploy --players-fail"                                        │
+│                                        │ vm.cpus                     = 4                                                                                     │
+│                                        │ vm.memory                   = "11gb"                                                                                │
+│                                        │ mounts.source               = "world"                                                                               │
+│                                        │ mounts.destination          = "/server"                                                                             │
+│                                        │ services[1].internal_port   = 25565                                                                                 │
+│                                        │ services[2].internal_port   = 19132                                                                                 │
+│                                        │ services[3].internal_port   = 19132                                                                                 │
+│                                        │ services[1].protocol        = "tcp"  (the default anyway)                                                           │
+│                                        │ services[2].protocol        = "udp"                                                                                 │
+│                                        │ services[3].protocol        = "tcp"  (the default anyway)                                                           │
+│                                        │ … 255 more (pgdn)                                                                                                   │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
+│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  i rows  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                          │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

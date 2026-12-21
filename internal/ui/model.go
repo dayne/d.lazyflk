@@ -59,13 +59,19 @@ type Model struct {
 	// the cursor on a tab's rows (rows.go): on or off, where, on which
 	// row (by id, across redraws), whether it rides the first row, the
 	// rows as the tab last drew them, and an event shown whole
-	rowsOn   bool
-	rowCur   int
-	rowID    string
-	rowTop   bool
-	tabRows  []tabRow
-	eventBox *flk.Event
-	cache    map[string]*fetched
+	rowsOn      bool
+	rowCur      int
+	rowID       string
+	rowTop      bool
+	tabRows     []tabRow
+	filter      string // the tree shows what matches it; "" for all
+	filterEdit  bool   // it is being typed
+	filterInput string
+	rowBase     int       // the body line a tab's row part begins at, while it is built
+	rowLines    []rowLine // where the rows are drawn in the detail pane, for the mouse
+	eventBox    *flk.Event
+	relBox      *flk.Release // a release shown whole
+	cache       map[string]*fetched
 
 	logs    *logsView  // full-screen logs, when open
 	files   *filesView // a volume's files (flk files), when open
@@ -344,10 +350,14 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			m.logs = nil
 		}
 		return cmd
+	case m.filterEdit:
+		return m.filterKey(msg)
 	case m.attn:
 		return m.attnKey(k)
 	case m.eventBox != nil:
 		return m.eventBoxKey(k)
+	case m.relBox != nil:
+		return m.relBoxKey(k)
 	case m.rowsOn:
 		if cmd, taken := m.rowsKey(k); taken {
 			return cmd
@@ -356,6 +366,14 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	switch k {
 	case "i":
 		m.openRows()
+	case "/":
+		m.openFilter()
+	case "esc":
+		m.clearFilter()
+	case "K":
+		if n, ok := m.selected(); ok && n.kind == kindApp && m.tabName(n) == "Config" {
+			m.openKeyTable(m.apps[n.app].Name, "")
+		}
 	case "q":
 		return m.quit()
 	case "L":
@@ -580,7 +598,7 @@ func (m *Model) setContext(hc flk.HostContext) {
 	}
 	hc.NextSteps = attentionSteps(hc) // stopped on purpose: the panel's last line, not a step
 	m.hc = &hc
-	m.apps = sortApps(hc.Apps, hc.NextSteps)
+	m.apps = sortApps(hc.Apps, problemSteps(hc))
 	m.rebuild(key)
 }
 
@@ -607,13 +625,18 @@ func (m *Model) isFolded(key string, healthy, auto bool) bool {
 func (m *Model) rebuild(key string) {
 	sections := m.providerNodes()
 	auto := map[string]bool{} // healthy apps folded to fit
+	filtered := strings.TrimSpace(m.filterText()) != ""
 	build := func() []node {
-		return buildTree(m.hc, m.apps, func(a flk.App) bool {
+		nodes := buildTree(m.hc, m.apps, func(a flk.App) bool {
+			if filtered { // what matches may be inside: nothing stays folded
+				return false
+			}
 			return m.isFolded("app/"+a.Name, m.appRuns(a), auto[a.Name] || m.appQuiet(a))
 		}, sections...)
+		return m.filterNodes(nodes)
 	}
 	m.nodes = build()
-	for i := len(m.apps) - 1; i >= 0 && m.height > 0 && len(m.nodes) > m.treeHeight(); i-- { // from the bottom up
+	for i := len(m.apps) - 1; i >= 0 && !filtered && m.height > 0 && len(m.nodes) > m.treeHeight(); i-- { // from the bottom up
 		if a := m.apps[i]; m.appHealthy(a) {
 			auto[a.Name] = true
 			m.nodes = build()
@@ -636,7 +659,7 @@ func (m *Model) rebuild(key string) {
 	}
 }
 
-func (m *Model) appHealthy(a flk.App) bool { return len(appProblems(a, m.hc.NextSteps)) == 0 }
+func (m *Model) appHealthy(a flk.App) bool { return len(appProblems(a, problemSteps(*m.hc))) == 0 }
 
 // appQuiet is an app stopped on purpose with nothing else wrong: it folds
 // by itself and sorts last.
@@ -688,6 +711,9 @@ func (m *Model) fold(collapse bool) {
 	var key string
 	var healthy bool
 	switch {
+	case n.kind >= kindApp && n.kind <= kindPorts && strings.TrimSpace(m.filterText()) != "":
+		m.note = "the filter keeps the apps it shows open (esc clears it)"
+		return
 	case n.kind >= kindApp && n.kind <= kindPorts:
 		key, healthy = "app/"+m.apps[n.app].Name, m.appRuns(m.apps[n.app])
 	case n.kind == kindProvider || n.kind == kindSection:
@@ -983,6 +1009,8 @@ func (m *Model) Render() string {
 		top = m.menuBox()
 	case m.eventBox != nil:
 		top = m.eventBoxLines()
+	case m.relBox != nil:
+		top = m.relBoxLines()
 	}
 	if top != nil {
 		boxes := m.boxZones
@@ -1087,6 +1115,9 @@ func keyHints(pairs ...string) string {
 }
 
 func (m *Model) footer() string {
+	if m.filterEdit {
+		return m.filterFoot()
+	}
 	if m.note != "" {
 		return styleWarn.Render(m.note)
 	}
@@ -1136,9 +1167,21 @@ func (m *Model) footerKeys() []string {
 		if r.event != nil {
 			return []string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "esc", "back", "tab", "tabs", "?", "help"}
 		}
+		if r.rel != nil {
+			return []string{"↑↓", "move", "enter", "the release", "l", "build log", "r", "roll back to it", "esc", "back", "tab", "tabs", "?", "help"}
+		}
+		if r.bak != nil {
+			return []string{"↑↓", "move", "t", "restore", "a", "restore as new", "v", "verify", "c", "copy", "f", "files", "esc", "back", "?", "help"}
+		}
+		if r.cfg != nil {
+			return []string{"↑↓", "move", "enter", "the key in flk's table", "K", "every key", "esc", "back", "tab", "tabs", "?", "help"}
+		}
 		return []string{"↑↓", "move", "enter", "go to the volume", "esc", "back", "tab", "tabs", "?", "help"}
 	}
 	keys := []string{"↑↓", "move", "tab", "tabs"}
+	if m.filter != "" {
+		keys = []string{"esc", "all apps", "↑↓", "move", "tab", "tabs"}
+	}
 	if !m.opt.ReadOnly {
 		keys = append(keys, "enter", "actions")
 		if n, ok := m.selected(); ok {
@@ -1167,7 +1210,7 @@ func (m *Model) footerKeys() []string {
 	if len(m.jobs) > 0 {
 		keys = append(keys, "L", "cmd log")
 	}
-	return append(keys, "?", "help", "q", "quit", ":", "commands", "H", "guides", "←→", "fold", "pgup/dn", "scroll")
+	return append(keys, "?", "help", "q", "quit", ":", "commands", "/", "filter", "H", "guides", "←→", "fold", "pgup/dn", "scroll")
 }
 
 // onlyHostBind reports ports all bound to the host's address, which the
@@ -1306,17 +1349,37 @@ func (m *Model) detailLines(w, h int) []string {
 		body = []string{"$ " + flk.CommandLine("context", "--all", "--json")}
 	}
 	copy(out, head)
+	m.rowLines = m.rowLines[:0]
 	room := h - len(head) - 1
 	if room <= 0 {
 		return out
 	}
 	m.detailTop = max(min(m.detailTop, len(body)-room), 0)
 	shown := body[m.detailTop:min(m.detailTop+room, len(body))]
+	first, last := 0, len(shown)
 	if below := len(body) - m.detailTop - room; below > 0 {
 		shown = append(shown[:room-1], styleDim.Render(fmt.Sprintf("… %d more (pgdn)", below+1)))
+		last = room - 1
 	}
 	if m.detailTop > 0 {
 		shown[0] = styleDim.Render(fmt.Sprintf("… %d above (pgup)", m.detailTop+1))
+		first = 1
+	}
+	for i, r := range m.tabRows { // the lines each row is drawn on
+		end := len(body)
+		if i+1 < len(m.tabRows) {
+			end = m.tabRows[i+1].line
+		} else {
+			for l := r.line + 1; l < len(body); l++ { // the last row ends at the first empty line
+				if strings.TrimSpace(ansi.Strip(body[l])) == "" {
+					end = l
+					break
+				}
+			}
+		}
+		for l := max(r.line, m.detailTop+first); l < min(end, m.detailTop+last); l++ {
+			m.rowLines = append(m.rowLines, rowLine{y: len(head) + 1 + l - m.detailTop, row: i})
+		}
 	}
 	copy(out[len(head)+1:], shown)
 	return out
@@ -1469,6 +1532,10 @@ func (m *Model) mainZones(lw, body, attnRows int) {
 			}
 			return nil
 		})
+	}
+	for _, rl := range m.rowLines {
+		i := rl.row
+		m.addZone(rightX, m.width-2, 1+rl.y, func() tea.Cmd { return m.clickRow(i) })
 	}
 	y0 := body + 2
 	for i, item := range m.attnMap {

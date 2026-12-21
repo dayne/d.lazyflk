@@ -537,9 +537,12 @@ type Check struct {
 
 // ConfigShow is `flk config show`: what flk understood of the app's config.
 type ConfigShow struct {
-	File          string        `json:"file"`
-	MachineConfig MachineConfig `json:"machine_config"`
-	Warnings      []string      `json:"warnings"`
+	File string `json:"file"`
+	// Parsed is the file as flk parsed it: every key it sets, also ones
+	// flk doesn't read.
+	Parsed        map[string]any `json:"parsed"`
+	MachineConfig MachineConfig  `json:"machine_config"`
+	Warnings      []string       `json:"warnings"`
 	// ImageWarnings are the current release's (flk 8947c87): empty when
 	// there are none, nil before a deploy or from an older flk.
 	ImageWarnings []ImageWarning `json:"image_warnings"`
@@ -588,6 +591,10 @@ type ConfigKey struct {
 	Type    string `json:"type"`
 	Default any    `json:"default"`
 	Doc     string `json:"doc"`
+	// FlkOnly: fly.toml has no such key. Read false: a fly.toml key flk
+	// accepts and doesn't use (nil from a flk that doesn't say).
+	FlkOnly bool  `json:"flk_only"`
+	Read    *bool `json:"read"`
 }
 
 type Command struct {

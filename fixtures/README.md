@@ -46,6 +46,7 @@ digests only.
 | status-flkt-lazyflk-s6-resumed.json | the same app's `status --json` after `flk machine start`: `resumed_at` |
 | backups-window.json | `flk -a flkt-lazyflk-s7 volumes backups --to DIR --json` (flk 0.13.0; mcshadow from flk's tests without its port, a running machine) after three backups `--to DIR --no-copy`: mode stop, pause, live. `window_seconds` (3.4s down of 3.5s; 0.0s paused and live), `trimmed_bytes` null (no `discard` on the mount). Not recaptured |
 | context-flkt-lazyflk-s8.json | `flk -a flkt-lazyflk-s8 context --json` (flk 0.13.0; mcshadow without its port) after `flk launch --no-deploy`, before its volume and its first deploy: two next steps of kind `setup`. Not recaptured |
+| context-flkt-lazyflk-s9b.json | `flk -a flkt-lazyflk-s9b context --json` (flk 0.13.1; mcshadow with host port 39209, since destroyed) while a second test app (flkt-lazyflk-s9a) held that port: a next step of kind `info` ("host port ... is held by another machine"). Not recaptured |
 | config-flkt-lazyflk-s8.json | the same app's `config show --json` with `discard = true` on its mount (`machine_config.mount_specs`). Not recaptured |
 | backups-trimmed.json | the same app's `volumes backups --to DIR --json` after a pause-mode backup `--to DIR --no-copy` with that mount: `trimmed_bytes` (4096). Not recaptured |
 | backups-kept-as.json | the same app's `volumes backups --json` (`[flk.backup] keep = 2, keep_daily = 3`) after a backup while suspended and one after the resume, both `--no-copy`: `kept_as`, mode `suspended` |

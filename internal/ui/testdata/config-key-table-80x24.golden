@@ -1,0 +1,24 @@
+┌ flk.toml keys ─ minecraft-flk ─ 5% ──────────────────────────────────────────┐
+│       The app's name: lowercase letters, digits, dashes. Required.           │
+│       type string · no default                                               │
+│ ● kill_timeout                                                               │
+│       kill_timeout = 120                                                     │
+│       Seconds between the stop signal and a hard kill; at most 300.          │
+│       type duration · default 10                                             │
+│                                                                              │
+│ [build]                                                                      │
+│ ● dockerfile                                                                 │
+│       build.dockerfile = "Dockerfile"                                        │
+│       The Dockerfile to build, relative to the config's directory.           │
+│       type string · default "Dockerfile"                                     │
+│   image                                                                      │
+│       A prebuilt image to run; skips the build.                              │
+│       type string · no default                                               │
+│   args                                                                       │
+│       Build arguments (ARG) for the Dockerfile.                              │
+│       type table                                                             │
+│                                                                              │
+│ [env]                                                                        │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ pgup/dn scroll  / search  n/N match  esc back                             │
+└──────────────────────────────────────────────────────────────────────────────┘

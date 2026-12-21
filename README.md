@@ -27,7 +27,9 @@ text with Shift held (Option on macOS), or start with `--no-mouse`.
 
 Keys: `↑↓` move, `←→` fold, `tab`/`1`…`9` tabs, `pgup`/`pgdn` scroll a tab,
 `l` follow logs (then `f` follow, `/` search, `n`/`N`, `w` wrap, `[ ]`
-machine, `esc` back), `?` help for the current view, `q` quit.
+machine, `esc` back), `i` a cursor on a tab's rows (events, releases,
+backups, the keys of flk.toml), `/` filter the tree by name or state
+(`esc` shows every app again), `?` help for the current view, `q` quit.
 
 Actions: `enter` or `x` opens the selection's actions; `s` starts or stops
 a machine (or all of an app's: `flk start`/`flk stop`), `d` deploys an app, `E` edits its flk.toml in `$VISUAL` or

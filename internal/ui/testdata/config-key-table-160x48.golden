@@ -1,0 +1,48 @@
+┌ flk.toml keys ─ minecraft-flk ─ 11% ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│       The app's name: lowercase letters, digits, dashes. Required.                                                                                           │
+│       type string · no default                                                                                                                               │
+│ ● kill_timeout                                                                                                                                               │
+│       kill_timeout = 120                                                                                                                                     │
+│       Seconds between the stop signal and a hard kill; at most 300.                                                                                          │
+│       type duration · default 10                                                                                                                             │
+│                                                                                                                                                              │
+│ [build]                                                                                                                                                      │
+│ ● dockerfile                                                                                                                                                 │
+│       build.dockerfile = "Dockerfile"                                                                                                                        │
+│       The Dockerfile to build, relative to the config's directory.                                                                                           │
+│       type string · default "Dockerfile"                                                                                                                     │
+│   image                                                                                                                                                      │
+│       A prebuilt image to run; skips the build.                                                                                                              │
+│       type string · no default                                                                                                                               │
+│   args                                                                                                                                                       │
+│       Build arguments (ARG) for the Dockerfile.                                                                                                              │
+│       type table                                                                                                                                             │
+│                                                                                                                                                              │
+│ [env]                                                                                                                                                        │
+│ ● NAME                                                                                                                                                       │
+│       env.MAX_RESTARTS = "5"                                                                                                                                 │
+│       env.MC_HEAP = "8G"                                                                                                                                     │
+│       env.MC_JAVA_OPTS = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+Al… │
+│       env.RESTART_DELAY = "10"                                                                                                                               │
+│       env.RESTART_WINDOW = "600"                                                                                                                             │
+│       env.STOP_TIMEOUT = "100"                                                                                                                               │
+│       env.TZ = "America/Anchorage"                                                                                                                           │
+│       One variable per key; names are letters, digits and underscores.                                                                                       │
+│       type string · no default                                                                                                                               │
+│                                                                                                                                                              │
+│ [experimental]                                                                                                                                               │
+│   cmd                                                                                                                                                        │
+│       Replaces the image's CMD.                                                                                                                              │
+│       type command · no default                                                                                                                              │
+│   entrypoint                                                                                                                                                 │
+│       Replaces the image's ENTRYPOINT.                                                                                                                       │
+│       type command · no default                                                                                                                              │
+│                                                                                                                                                              │
+│ [deploy]                                                                                                                                                     │
+│   preflight                                                                                                                                                  │
+│       A host command a deploy runs first, in the config's directory, with FLK_APP and FLK_RELEASE; non-zero stops the deploy before any backup or build.     │
+│       type string · no default · flk only (fly.toml has no such key)                                                                                         │
+│ ● before_roll                                                                                                                                                │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ pgup/dn scroll  / search  n/N match  esc back                                                                                                             │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

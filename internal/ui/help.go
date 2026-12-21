@@ -24,6 +24,7 @@ var mainHelp = struct {
 	keys: []helpKey{
 		{"↑ ↓  k j", "move in the tree"},
 		{"← →", "fold or unfold an app or a section (enter opens a section too)"},
+		{"/", "filter the tree: type part of an app's, machine's or volume's name, a machine's id, or a state (problem, stopped, suspended, running). enter keeps it, esc shows every app again. It only hides lines: an action still takes the line under the cursor"},
 		{"tab  shift+tab", "next or previous tab"},
 		{"1 … 9", "jump to a tab"},
 		{"pgup pgdn", "scroll the tab (also ctrl+u ctrl+d)"},
@@ -36,7 +37,7 @@ var mainHelp = struct {
 		{"d", "deploy the selected app"},
 		{"E", "edit the app's flk.toml in your editor; Config then shows how flk reads it"},
 		{"a", "go through Needs attention; enter runs the fix flk suggests"},
-		{"i", "put the cursor on the tab's rows (Events, the host's Backups): ↑↓ move it, esc takes it off. On an event: enter shows it whole, g goes to its app or machine, l opens a deploy's build log, f a host problem's fix. On a Backups row: enter goes to the volume"},
+		{"i", "put the cursor on the tab's rows (Events, an app's Releases and Config, a volume's and the host's Backups): ↑↓ move it, esc takes it off. On an event: enter shows it whole, g goes to its app or machine, l opens a deploy's build log, f a host problem's fix. On a host Backups row: enter goes to the volume. On a release: enter shows it whole, l its build log, r rolls back to it. On a volume's backup: t, a, v, c are the menu's restore, restore as new, verify and copy, and f its files, from that backup. On a Config key: enter finds it among all of flk's keys (K: all of them)"},
 		{"L", "command log: what lazyflk ran, with its output"},
 		{":", "every flk command: find it, fill in a form, run it"},
 		{"H", "flk's guides (flk help TOPIC): cheatsheet, operate, troubleshoot…"},

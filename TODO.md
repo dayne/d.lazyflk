@@ -3,7 +3,7 @@
 lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 ("For lazyflk", github.com/dayne/d.flk) and SPEC section 9; G1–G11 are done.
 
-## Open (gathered 2026-12-05; planned as sprints 8 and 9 below)
+## Open (gathered 2026-12-05; all done by sprints 8 and 9 below)
 
 Everything below this section is done or is history, unless it is
 listed here.
@@ -13,14 +13,13 @@ listed here.
   commands, UUIDs, outside addresses). Names are learned from the lines
   that introduce a player, so read the diff after a recapture. The
   commits before this one still have the unmasked captures.
-- [ ] flk.toml keys from `flk help --all --json` (`config_keys`): could
-  drive hints in a config view. An idea, not designed.
-- [ ] Maybe: `/` filters the tree, if a host outgrows folding.
-- [ ] A build log from an event: `l` works on a failed deploy's output
-  and `B` picks any build, but the Events tabs are lists without a
-  cursor.
-- [ ] `next_steps_detail` kinds `setup`, `info` and `ok` aren't used
-  (only `stopped` and `problem` are).
+- [x] flk.toml keys from `flk help --all --json` (`config_keys`): the
+  Config tab explains the keys the file sets (sprint 9, part 1).
+- [x] `/` filters the tree (sprint 9, part 6).
+- [x] A build log from an event: `i` puts a cursor on the Events
+  tabs, `l` opens a deploy's build log (sprint 8).
+- [x] `next_steps_detail` kinds `setup`, `info` and `ok` are used
+  (sprint 8; `info` no longer marks its app as a problem, sprint 9).
 
 Parked, by Dayne's decision:
 - Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t
@@ -287,52 +286,123 @@ gap.
   before the admin reboots. Waits for flk's check (`stop-all --check`,
   its spaceengineers #10).
 
-## Plan: sprint 9 (proposed 2026-12-10 as parts of sprint 7; NOT STARTED, not agreed)
+## Plan: sprint 9 (lazyflk 0.9.0; agreed 2026-12-21; done 2026-12-21)
 
-What sprint 8 put off (Q3). To be discussed before it starts.
+The cursor on the rest, and a Config tab that explains itself.
+Checked against flk 0.13.1 (a fix to remote copies; nothing new for
+lazyflk). All six parts are built. Ended like the others: `make check`,
+a live check with `--test-apps flkt-`, CHANGELOG, a minor release.
 
-### Part 1: `/` filters the tree
+Decided by Dayne, 2026-12-21:
+- Q1: the menus' forms stay beside the cursor. The cursor only says
+  which row an action starts from.
+- Q2: the `/` filter is last, and cut if the sprint runs long.
+- Q3: the Config tab lists the keys the app's file sets; the whole
+  table of flk's keys is one key away.
 
-- [ ] `/` opens a one-line filter over the tree; typing narrows to
+### Part 1: the Config tab explains its keys
+
+`flk help --all --json` lists 134 flk.toml keys, each with `table`,
+`type`, `default`, `flk_only`, `read` and a `doc` line; lazyflk parses
+them (`Help.ConfigKeys`) and uses them nowhere. `config show --json`
+has the file as flk parsed it (`parsed`), so what the file sets is
+known without reading flk.toml: the old Q7 is answered, no gap.
+- [x] `i` on Config: the cursor on the keys the file sets (from
+  `parsed`, a table's keys as `table.key`, a list of tables by its
+  entries), each with its value.
+- [x] The selected key's `doc`, type and default below the list, and
+  whether its value is the default anyway.
+- [x] A key in the file that isn't in flk's table, or that this flk
+  doesn't read (`read` false): marked, with what that means (a typo,
+  a key of a newer flk or of fly's that flk ignores).
+- [x] A key (`K`, if free) opens the whole table: every key flk
+  knows, by table, searchable, the app's own marked.
+- [x] Read-only. `E` already opens the file in the editor.
+- [x] Tests on `config-minecraft-flk.json` and the test apps'
+  configs; snapshots.
+
+Checked first (and kept as a test, TestFileKeysAllKnown): every key of
+every captured flk.toml has its row in flk's table, so nothing to
+register with flk.
+- How `parsed` shows `[[mounts]]`, `[[services]]` and their nested
+  ports, and whether every key there has its row in `config_keys`
+  (name by name on the fixtures). A key flk reads that its own table
+  lacks is flk's to fix: register it, don't list it as unread.
+
+### Part 2: the cursor on Releases
+
+- [x] `i` on an app's Releases tab: `enter` shows the release whole
+  (image, built when, warnings, which machines are on it), `l` its
+  build log.
+- [x] Roll back from the row: the menu's roll back opens with the
+  release under the cursor chosen; its form and confirm are as today
+  (Q1).
+
+### Part 3: the cursor on a volume's Backups
+
+- [x] `i` on a volume's Backups tab: restore, restore as new, verify,
+  copy and browse files open with the backup under the cursor chosen;
+  forms and confirms as today.
+
+### Part 4: the mouse on rows
+
+- [x] A click on a row puts the cursor on it (and turns the cursor
+  on); the wheel scrolls as today.
+
+### Part 5: a real `info` step
+
+- [x] Two `flkt-*` apps asking for one host port: the second's
+  `context` has a step of kind `info` ("host port ... is held by
+  another machine"). A fixture, and the test that builds one by hand
+  reads it instead.
+
+### Part 6: `/` filters the tree (last; cut if the sprint runs long)
+
+- [x] `/` opens a one-line filter over the tree; typing narrows to
   apps and machines whose name, id or state matches; `enter` keeps it
   (shown in the tree's title, `esc` clears), `esc` while typing drops
   it. Matching apps unfold; the cursor stays on a shown row.
-- [ ] Words that mean a state: `problem`, `stopped`, `suspended`,
+- [x] Words that mean a state: `problem`, `stopped`, `suspended`,
   `running`, so "what is down" is one filter.
-- [ ] Never changes what an action aims at: actions still take the
+- [x] Never changes what an action aims at: actions still take the
   row under the cursor, and the confirm box still names it.
+- `/` is free in the main view (the logs view searches with it,
+  which fits); the help page gets it.
 
-Questions:
-- Q5. The TODO said "maybe, if a host outgrows folding". The reference
-  host has about ten apps. Build it now, or leave it out?
-  I'd build it only with the state words; by name alone it earns
-  little at this size.
-- Q6. Is `/` free to take? In the logs view it already searches, which
-  fits; check the palette's key and the help page.
+### How it went
 
-### Part 2: hints from `config_keys` on the Config tab
+- The whole table opens in the guides' viewer (it scrolls and
+  searches already), under `K` on the Config tab.
+- A release's row also has its box's keys; a backup's row has `f`
+  (that backup's files) beside the four the plan named.
+- Under a filter the apps shown are always unfolded, and ←→ on one
+  says so: a fold made there would outlive the filter.
+- Part 5's fixture is `context-flkt-lazyflk-s9b.json`. It showed a
+  bug: an `info` step made its app look like one with a problem (`!`
+  in the tree, sorted first). Fixed; `setup` steps still mark their
+  app with `!`, as before.
+- Live, with `--test-apps flkt-`, on two test apps (since destroyed,
+  backups too): the filter, the Config keys and the table, a release
+  whole and its build log, a roll back from a row (confirm read:
+  `flk -a flkt-lazyflk-s9a releases rollback v1`, answered y), a
+  click on a row, a verify from a backup's row, that backup's files,
+  the `info` step with its dot. A roll back from a row of
+  minecraft-flk was refused before any form. Not done live: restore,
+  restore as new and copy from a row (tests only).
 
-`flk help --all --json` lists 133 flk.toml keys, each with `table`,
-`type`, `default`, `flk_only`, `read` and a `doc` line; lazyflk parses
-them (`Help.ConfigKeys`) and uses them nowhere.
-- [ ] On Config, a cursor over the keys of `config show`; the selected
-  key's `doc`, type and default on a line below (or `?` on a key).
-- [ ] Mark what differs from flk's default, so an app's own choices
-  stand out from the 133.
-- [ ] Say when a key in the file is one this flk doesn't read (`read`
-  false, or not in the table): the classic typo or old key.
-- [ ] Read-only. lazyflk doesn't edit flk.toml; `e` could open the
-  file in `$EDITOR` later, which is its own decision.
+### Order
 
-Questions:
-- Q7. Does `config show --json` say which values came from the file
-  and which are defaults? If not, "differs from the default" is a
-  comparison lazyflk makes, and "unread key in the file" can't be told
-  at all without flk saying it: a gap to register, not to work around
-  by reading flk.toml.
-- Q8. Is this worth a cursor on a fourth tab, or is `?` on the Config
-  tab opening a searchable key reference enough? The reference is a
-  day's work less.
+1, then 2 and 3 (the same change twice: an action that takes its row
+from the cursor), 4, 5, and 6 if there is room.
+
+### Left out
+
+- "Safe to reboot?" (I10): flk's check isn't built (its
+  spaceengineers #10).
+- What waits for the six things asked of flk on 2026-12-21: none is
+  built there yet.
+- `stop-all --suspend` as a host action (I6): it acts on every app;
+  needs Dayne's yes and a rule for `--test-apps`.
 
 ## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
 

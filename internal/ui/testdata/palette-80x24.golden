@@ -20,5 +20,5 @@
 ├ ├──────────────────────────────────────────────────────────────────────────┤─┤
 │ │ type to find  ↑↓ choose  enter fill in and run  esc close                │ │
 ├─└──────────────────────────────────────────────────────────────────────────┘─┤
-│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
+│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  / filter │
 └──────────────────────────────────────────────────────────────────────────────┘

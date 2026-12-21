@@ -80,6 +80,35 @@ func appProblems(a flk.App, steps []string) []string {
 	return out
 }
 
+// problemSteps is the steps that say something is wrong: all but the
+// ones flk marks as only informing (kind info: a host port another
+// machine holds, this one's when that stops). Those show, with a dot,
+// and don't make their app one with a problem.
+func problemSteps(hc flk.HostContext) []string {
+	info := map[string]bool{}
+	for _, d := range hc.NextStepsDetail {
+		info[d.Text] = d.Kind == "info"
+	}
+	var out []string
+	for _, s := range hc.NextSteps {
+		if !info[s] {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// infoSteps is an app's steps of kind info, without their "APP: ".
+func infoSteps(a flk.App, hc flk.HostContext) []string {
+	var out []string
+	for _, d := range hc.NextStepsDetail {
+		if rest, ok := strings.CutPrefix(d.Text, a.Name+": "); ok && d.Kind == "info" {
+			out = append(out, rest)
+		}
+	}
+	return out
+}
+
 // attentionSteps is flk's next steps without the ones that only say a
 // machine the admin stopped is stopped: flk lists those, here they aren't
 // problems (the panel counts them in one line). flk says which they are
@@ -287,6 +316,9 @@ func buildTree(hc *flk.HostContext, apps []flk.App, folded func(a flk.App) bool,
 func (m *Model) treeLine(n node) string {
 	switch n.kind {
 	case kindHeading:
+		if f := strings.TrimSpace(m.filterText()); f != "" && n.text == "Apps" {
+			return styleTitle.Render(n.text) + " " + styleWarn.Render("/"+f)
+		}
 		return styleTitle.Render(n.text)
 	case kindInfo:
 		return styleDim.Render("  " + n.text)
@@ -311,7 +343,7 @@ func (m *Model) treeLine(n node) string {
 		}
 		s := fmt.Sprintf("%s %s  %d/%d %s", arrow, a.Name, started, len(a.Machines), icon)
 		switch {
-		case len(appProblems(a, m.hc.NextSteps)) > 0:
+		case len(appProblems(a, problemSteps(*m.hc))) > 0:
 			s += " " + styleBad.Render("!")
 		case appParked(a):
 			s = styleDim.Render(fmt.Sprintf("%s %s  %s", arrow, a.Name, parkedWord(a)))

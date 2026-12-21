@@ -1,0 +1,24 @@
+┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
+│ Apps /stopped              │ gate-flk                                        │
+│ ▾ gate-flk  stopped        │  Overview  Logs  Events  Ports  Volumes ›       │
+│   ○ quiet-otter-5699       │                                                 │
+│   ▢ gate_tailscale 1GB     │ release v5 (of 5) · 2026-11-18 21:28Z           │
+│ ▾ ncm  stopped             │                                                 │
+│   ○ frosty-comet-7023      │ machine a07cd47609ae13 ○ stopped 172.30.0.17    │
+│   ▢ ncm 40GB               │   quiet-otter-5699 · 1 cpus · 512MB · v5        │
+│ ▾ opencode-sandbox  stopp… │                                                 │
+│   ○ lucky-harbor-5563      │ ports  none forwarded                           │
+│   ▢ code_workspace 30GB    │ volume gate_tailscale 1GB                       │
+│ ▾ redditp  stopped         │   /home/dayne/.local/share/flk/apps/gate-flk/vo │
+│   ○ silent-lynx-8599       │     lumes/vol_1b1ae341433f984c.ext4             │
+│   ▢ home 4GB               │                                                 │
+│ ▾ valheim-flk  stopped     │                                                 │
+│   ○ mellow-glacier-2878    │                                                 │
+│   ▢ vhdata 10GB (external) │                                                 │
+│                            │                                                 │
+│ Host                       │                                                 │
+├ Needs attention ───────────┴─────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ esc all apps  ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help     │
+└──────────────────────────────────────────────────────────────────────────────┘

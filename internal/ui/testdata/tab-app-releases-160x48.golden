@@ -26,7 +26,7 @@
 │   health ✔                             │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
 │                                        │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
-│                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
+│                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone · i: go through them                             │
 │ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
@@ -44,5 +44,5 @@
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
+│ ↑↓ move  tab tabs  enter actions  d deploy  l logs  i rows  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                          │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

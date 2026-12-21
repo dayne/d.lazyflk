@@ -1,0 +1,48 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps /stopped                          │ gate-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                       │
+│ ▾ gate-flk  stopped                    │                                                                                                                     │
+│   ○ quiet-otter-5699                   │ release v5 (of 5) · 2026-11-18 21:28Z                                                                               │
+│   ▢ gate_tailscale 1GB                 │                                                                                                                     │
+│ ▾ ncm  stopped                         │ machine a07cd47609ae13 ○ stopped 172.30.0.17                                                                        │
+│   ○ frosty-comet-7023                  │   quiet-otter-5699 · 1 cpus · 512MB · v5                                                                            │
+│   ▢ ncm 40GB                           │                                                                                                                     │
+│ ▾ opencode-sandbox  stopped            │ ports  none forwarded                                                                                               │
+│   ○ lucky-harbor-5563                  │ volume gate_tailscale 1GB                                                                                           │
+│   ▢ code_workspace 30GB                │   /home/dayne/.local/share/flk/apps/gate-flk/volumes/vol_1b1ae341433f984c.ext4                                      │
+│ ▾ redditp  stopped                     │                                                                                                                     │
+│   ○ silent-lynx-8599                   │                                                                                                                     │
+│   ▢ home 4GB                           │                                                                                                                     │
+│ ▾ valheim-flk  stopped                 │                                                                                                                     │
+│   ○ mellow-glacier-2878                │                                                                                                                     │
+│   ▢ vhdata 10GB (external)             │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ Host                                   │                                                                                                                     │
+│   health ✔                             │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Services  4 running                  │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ esc all apps  ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                    │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

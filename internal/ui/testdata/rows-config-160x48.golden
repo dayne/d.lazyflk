@@ -1,0 +1,48 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps                                   │ minecraft-flk ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                                  │
+│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
+│   ● polar-river-2416 ✔                 │ $ flk -a minecraft-flk config show --json                                                                           │
+│   ▢ endata 10GB (external)             │                                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ E edits flk.toml in your editor; d deploys it                                                                       │
+│ ▾ minecraft-flk  1/1 ●                 │                                                                                                                     │
+│   ● mellow-aurora-7882 ✔               │ checks    ready: log line "Run /geyser help for help" within 300s                                                   │
+│   ▢ world 40GB (external)              │           port: tcp :25565 within 300s, then every 5m                                                               │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │           bedrock: tcp :19132 within 300s, then every 5m                                                            │
+│ ▾ mqtt-flk  1/1 ●                      │           disk: disk /server under 85% within 300s, then every 1h                                                   │
+│   ● hidden-comet-2020                  │ deploy    before_roll: bin/mc-preflight --for deploy --players-fail (after the build, before the first machine; a   │
+│   ▢ mqttdata 1GB                       │           failure stops the deploy)                                                                                 │
+│   ⇄ 10.47.11.3: tcp/1883               │ internal  off: [flk] internal_hosts = true for APP.internal names                                                   │
+│ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
+│   ● frosty-river-2714                  │ flk.toml sets  51 keys  ·  enter: in flk's table · K: every key                                                     │
+│   ▢ vsdata 40GB (external)             │   app                         = "minecraft-flk"                                                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ › kill_timeout                = 120                                                                                 │
+│ ▸ gate-flk  stopped                    │       Seconds between the stop signal and a hard kill; at most 300.                                                 │
+│ ▸ ncm  stopped                         │       type duration · default 10                                                                                    │
+│ ▸ opencode-sandbox  stopped            │   build.dockerfile            = "Dockerfile"  (the default anyway)                                                  │
+│ ▸ redditp  stopped                     │   env.MAX_RESTARTS            = "5"                                                                                 │
+│ ▸ valheim-flk  stopped                 │   env.MC_HEAP                 = "8G"                                                                                │
+│                                        │   env.MC_JAVA_OPTS            = "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200                  │
+│ Host                                   │     -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30             │
+│   health ✔                             │     -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5             │
+│                                        │     -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90           │
+│ ▸ Storage  fullest 67%                 │     -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1  │
+│                                        │     -XX:+UseCompactObjectHeaders"                                                                                   │
+│ ▸ Podman  47 images                    │   env.RESTART_DELAY           = "10"                                                                                │
+│                                        │   env.RESTART_WINDOW          = "600"                                                                               │
+│ ▸ Services  4 running                  │   env.STOP_TIMEOUT            = "100"                                                                               │
+│                                        │   env.TZ                      = "America/Anchorage"                                                                 │
+│                                        │   deploy.before_roll          = "bin/mc-preflight --for deploy --players-fail"                                      │
+│                                        │   vm.cpus                     = 4                                                                                   │
+│                                        │   vm.memory                   = "11gb"                                                                              │
+│                                        │   mounts.source               = "world"                                                                             │
+│                                        │   mounts.destination          = "/server"                                                                           │
+│                                        │   services[1].internal_port   = 25565                                                                               │
+│                                        │   services[2].internal_port   = 19132                                                                               │
+│                                        │   services[3].internal_port   = 19132                                                                               │
+│                                        │   services[1].protocol        = "tcp"  (the default anyway)                                                         │
+│                                        │ … 257 more (pgdn)                                                                                                   │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  enter the key in flk's table  K every key  esc back  tab tabs  ? help                                                                               │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

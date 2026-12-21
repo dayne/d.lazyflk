@@ -79,11 +79,15 @@ func (m *Model) appOverview(a flk.App) []string {
 	for _, mt := range m.mounts(a.Name, "") {
 		out = append(out, styleLabel.Render("mounted")+" "+mountText(mt))
 	}
-	if probs := appProblems(a, m.hc.NextSteps); len(probs) > 0 {
+	probs, infos := appProblems(a, problemSteps(*m.hc)), infoSteps(a, *m.hc)
+	if len(probs)+len(infos) > 0 {
 		out = append(out, "")
-		for _, p := range probs {
-			out = append(out, styleBad.Render("! ")+p)
-		}
+	}
+	for _, p := range probs {
+		out = append(out, styleBad.Render("! ")+p)
+	}
+	for _, p := range infos {
+		out = append(out, styleDim.Render("· ")+p)
 	}
 	return out
 }

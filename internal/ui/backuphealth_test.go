@@ -198,4 +198,47 @@ func TestStepKindsShown(t *testing.T) {
 	if len(ac.NextStepsDetail) != 2 || len(items) < 2 || ansi.Strip(items[0].icon) != "→" || !strings.Contains(items[1].text, "deploy the first release") {
 		t.Errorf("the fixture's setup steps: %d detailed, items %+v", len(ac.NextStepsDetail), items)
 	}
+	// and a real info step: a test app whose host port another one holds
+	info := fixtureJSON[flk.AppContext](t, "context-flkt-lazyflk-s9b.json")
+	if len(info.NextStepsDetail) != 1 || info.NextStepsDetail[0].Kind != "info" {
+		t.Fatalf("the s9b fixture should have one info step: %+v", info.NextStepsDetail)
+	}
+	withState(t, m, func(hc *flk.HostContext) {
+		hc.NextSteps, hc.NextStepsDetail = nil, nil
+		for _, d := range append(append([]flk.StepDetail(nil), info.NextStepsDetail...), ac.NextStepsDetail...) {
+			d.Text = d.App + ": " + d.Text
+			hc.NextSteps = append(hc.NextSteps, d.Text)
+			hc.NextStepsDetail = append(hc.NextStepsDetail, d)
+		}
+	})
+	if items := m.attnItems(); len(items) != 3 || ansi.Strip(items[2].icon) != "·" || !strings.Contains(items[2].text, "held by another machine") {
+		t.Errorf("the info step comes after the setup steps, with its dot: %+v", items)
+	}
+}
+
+// A step that only informs (the s9b fixture's: its host port is held by
+// another machine) doesn't make its app one with a problem: no ! in the
+// tree, a dot on the Overview and in the panel.
+func TestInfoStepIsNoProblem(t *testing.T) {
+	m := demoModel(t, 160, 48)
+	d := fixtureJSON[flk.AppContext](t, "context-flkt-lazyflk-s9b.json").NextStepsDetail[0]
+	d.Text = testApp + ": " + d.Text // as context --all would have it for this app
+	withState(t, m, func(hc *flk.HostContext) {
+		hc.NextSteps = append(hc.NextSteps, d.Text)
+		hc.NextStepsDetail = append(hc.NextStepsDetail, d)
+	})
+	goTo(m, kindApp)
+	n, _ := m.selected()
+	a := m.apps[n.app]
+	if !m.appHealthy(a) || strings.Contains(ansi.Strip(m.treeLine(n)), "!") {
+		t.Errorf("an info step isn't a problem: healthy %v, tree line %q", m.appHealthy(a), ansi.Strip(m.treeLine(n)))
+	}
+	press(m, "1")
+	s := screen(m)
+	if !strings.Contains(s, "· host port tcp/39209 is held by another machine") || strings.Contains(s, "! host port") {
+		t.Errorf("the Overview shows it with a dot:\n%s", s)
+	}
+	if !strings.Contains(s, "· "+testApp+": host port tcp/39209") {
+		t.Errorf("the panel shows it too:\n%s", s)
+	}
 }
