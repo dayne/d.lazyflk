@@ -109,14 +109,14 @@
     },
     {
       "id": "memory",
-      "label": "memory: 30.6G, 14.4G available; machines are set to use 24.2G",
+      "label": "memory: 30.6G, 11.7G available; machines are set to use 23.2G",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "disk:/",
-      "label": "disk / (flk's state): 73% used, 39.8GB free",
+      "label": "disk / (flk's state): 65% used, 69.2GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -144,14 +144,14 @@
     },
     {
       "id": "disk:/data/vintagestory",
-      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 44% used, 82.1GB free",
+      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 37% used, 92.7GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "backup_space",
-      "label": "backups go to /data/flk-backups: 217.4GB now, about 285.5GB at their keep counts; 154.5GB free; full copies (ext4 has no reflinks)",
+      "label": "backups go to /data/flk-backups: 217.8GB now, about 286.2GB at their keep counts; 154.0GB free; full copies (ext4 has no reflinks)",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -200,7 +200,7 @@
       "active": "active",
       "sub": "exited",
       "result": "success",
-      "since": "2026-11-25T02:34:18Z"
+      "since": "2026-12-11T01:26:33Z"
     },
     {
       "unit": "flk-machines.service",
@@ -209,7 +209,7 @@
       "active": "active",
       "sub": "exited",
       "result": "success",
-      "since": "2026-11-25T02:34:38Z"
+      "since": "2026-12-11T01:26:55Z"
     },
     {
       "unit": "flk-tmux.service",
@@ -218,25 +218,25 @@
       "active": "active",
       "sub": "running",
       "result": "success",
-      "since": "2026-12-06T20:36:40Z"
+      "since": "2026-12-11T01:26:33Z"
     },
     {
       "unit": "flk-check.timer",
       "installed": true,
       "enabled": true,
       "active": "active",
-      "sub": "running",
+      "sub": "waiting",
       "result": "success",
-      "since": "2026-12-10T04:34:01Z"
+      "since": "2026-12-21T20:52:02Z"
     },
     {
       "unit": "flk-check.service",
       "installed": true,
       "enabled": false,
-      "active": "activating",
-      "sub": "start",
+      "active": "inactive",
+      "sub": "dead",
       "result": "success",
-      "since": "2026-12-10T04:34:01Z"
+      "since": "2026-12-21T20:52:02Z"
     }
   ],
   "kernel": {
@@ -246,9 +246,9 @@
   },
   "memory": {
     "total_mb": 31364,
-    "available_mb": 14704,
-    "machines_mb": 24832,
-    "running_mb": 24832
+    "available_mb": 11953,
+    "machines_mb": 23808,
+    "running_mb": 23808
   },
   "setup": {
     "user": "dayne",

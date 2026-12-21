@@ -1,0 +1,228 @@
+[
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": null,
+    "release": 13,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T18:10:01Z",
+    "seconds": 12.1,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 14,
+    "verify": "clean",
+    "verified_at": "2026-12-21T18:10:01Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8225MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T18:15:57Z",
+        "ok": true,
+        "seconds": 319.7
+      }
+    ],
+    "file": "vsdata-20261221T180949Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261221T180949Z.ext4",
+    "bytes_used": 9396924416,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T10:35:24Z",
+    "seconds": 16.6,
+    "verify": "clean",
+    "verified_at": "2026-12-21T10:35:24Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8225MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T10:41:14Z",
+        "ok": true,
+        "seconds": 349.7
+      }
+    ],
+    "file": "vsdata-20261221T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261221T103507Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-20T10:35:23Z",
+    "seconds": 16.4,
+    "verify": "clean",
+    "verified_at": "2026-12-20T10:42:18Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8189MB, ModPaths Mods,/opt/vs-mods\nvs-verify-backup: deep: quick_check ok, 2428550 chunks, 6 players",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-20T10:41:14Z",
+        "ok": true,
+        "seconds": 350.6
+      }
+    ],
+    "file": "vsdata-20261220T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261220T103507Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-19T10:35:23Z",
+    "seconds": 16.6,
+    "verify": "clean",
+    "verified_at": "2026-12-19T10:35:23Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8189MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-19T10:41:14Z",
+        "ok": true,
+        "seconds": 350.7,
+        "pruned_at": "2026-12-21T18:15:57Z"
+      }
+    ],
+    "file": "vsdata-20261219T103506Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261219T103506Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": null,
+    "release": 12,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-18T21:54:46Z",
+    "seconds": 13.8,
+    "reason": "before_deploy",
+    "for_release": 13,
+    "verify": "clean",
+    "verified_at": "2026-12-18T21:54:46Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8188MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T22:01:12Z",
+        "ok": true,
+        "seconds": 349.1,
+        "pruned_at": "2026-12-21T10:41:14Z"
+      }
+    ],
+    "file": "vsdata-20261218T215432Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261218T215432Z.ext4",
+    "bytes_used": 10280742912,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 12,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-18T10:35:22Z",
+    "seconds": 15.9,
+    "verify": "clean",
+    "verified_at": "2026-12-18T10:35:22Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8180MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T10:41:11Z",
+        "ok": true,
+        "seconds": 349.0,
+        "pruned_at": "2026-12-20T10:41:14Z"
+      }
+    ],
+    "file": "vsdata-20261218T103506Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261218T103506Z.ext4",
+    "bytes_used": 10280742912,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 12,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-17T10:35:23Z",
+    "seconds": 16.3,
+    "verify": "clean",
+    "verified_at": "2026-12-17T10:35:24Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8143MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-17T10:41:13Z",
+        "ok": true,
+        "seconds": 349.3,
+        "pruned_at": "2026-12-19T10:41:14Z"
+      }
+    ],
+    "file": "vsdata-20261217T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261217T103507Z.ext4",
+    "bytes_used": 10277941248,
+    "kept_as": [
+      "last"
+    ]
+  }
+]

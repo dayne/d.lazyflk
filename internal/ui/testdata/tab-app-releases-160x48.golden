@@ -12,24 +12,22 @@
 │   ● hidden-comet-2020                  │      backed up first: world (before_deploy)                                                                         │
 │   ▢ mqttdata 1GB                       │ v12  2026-11-20 17:50Z  Dockerfile  kept                                                                            │
 │   ⇄ 10.47.11.3: tcp/1883               │      backed up first: world (before_deploy)                                                                         │
-│ ▾ redditp  1/1 ●                       │ v11  2026-11-20 17:23Z  Dockerfile  pruned                                                                          │
-│   ● silent-lynx-8599                   │      backed up first: world (before_deploy)                                                                         │
-│   ▢ home 4GB                           │ v10  2026-10-17 20:46Z  Dockerfile  pruned                                                                          │
-│ ▾ vintagestory-flk  1/1 ●              │      backed up first: world (before_deploy)                                                                         │
-│   ● frosty-river-2714                  │ v9   2026-10-13 08:31Z  Dockerfile  pruned                                                                          │
-│   ▢ vsdata 40GB (external)             │ v8   2026-10-12 07:08Z  Dockerfile  pruned                                                                          │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
-│ ▸ gate-flk  stopped                    │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
-│ ▸ ncm  stopped                         │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
-│ ▸ opencode-sandbox  stopped            │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
-│ ▸ valheim-flk  stopped                 │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
-│                                        │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
-│ Host                                   │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
-│   health ✔                             │                                                                                                                     │
+│ ▾ vintagestory-flk  1/1 ●              │ v11  2026-11-20 17:23Z  Dockerfile  pruned                                                                          │
+│   ● frosty-river-2714                  │      backed up first: world (before_deploy)                                                                         │
+│   ▢ vsdata 40GB (external)             │ v10  2026-10-17 20:46Z  Dockerfile  pruned                                                                          │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │      backed up first: world (before_deploy)                                                                         │
+│ ▸ gate-flk  stopped                    │ v9   2026-10-13 08:31Z  Dockerfile  pruned                                                                          │
+│ ▸ ncm  stopped                         │ v8   2026-10-12 07:08Z  Dockerfile  pruned                                                                          │
+│ ▸ opencode-sandbox  stopped            │ v7   2026-10-12 06:58Z  Dockerfile  pruned                                                                          │
+│ ▸ redditp  stopped                     │ v6   2026-10-12 06:41Z  Dockerfile  pruned                                                                          │
+│ ▸ valheim-flk  stopped                 │ v5   2026-10-12 06:34Z  Dockerfile  pruned                                                                          │
+│                                        │ v4   2026-10-12 05:35Z  Dockerfile  pruned                                                                          │
+│ Host                                   │ v3   2026-10-12 05:30Z  Dockerfile  pruned                                                                          │
+│   health ✔                             │ v2   2026-10-12 05:20Z  Dockerfile  pruned                                                                          │
+│                                        │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone                                                  │
-│ ▸ Storage  fullest 72%                 │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▸ Podman  41 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -41,8 +39,10 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

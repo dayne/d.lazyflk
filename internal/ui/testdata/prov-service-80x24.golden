@@ -1,6 +1,6 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│   ◇ debian:13 118M         │ service ssh.service ─  Overview                 │
-│   ◇ debian:12-slim 74M     │                                                 │
+│   ◇ debian:12-slim 74M     │ service ssh.service ─  Overview                 │
+│   ◇ debian:13 118M         │                                                 │
 │   ◇ fedora:latest 188M     │ $ systemctl show --timestamp=utc -p ...         │
 │   ◇ archlinux:base 392M    │   UNIT... · journalctl -u UNIT                  │
 │   ◇ 3b0c5a2ef254 (untagge… │                                                 │
@@ -8,17 +8,17 @@
 │   ◇ ubuntu:24.04 77M       │ what      OpenBSD Secure Shell server           │
 │   ◇ ruby:3.3-alpine 69M    │ state     active (running)                      │
 │   ◇ eclipse-mosquitto:2.1… │ enabled   disabled                              │
-│   ◇ alpine:3.20 7.7M       │ since     Tue 2026-12-08 15:21:09 UTC           │
-│   ◇ distroless/static-deb… │ pid       943280                                │
+│   ◇ alpine:3.20 7.7M       │ since     Fri 2026-12-11 01:27:30 UTC           │
+│   ◇ distroless/static-deb… │ pid       2619                                  │
 │   ◇ ubuntu:26.04 108M      │                                                 │
-│   18 flk images: host Ima… │ pinned by default                               │
+│   20 flk images: host Ima… │ pinned by default                               │
 │                            │                                                 │
 │ ▾ Services                 │                                                 │
 │   ● flk-net                │                                                 │
 │   ● flk-machines           │                                                 │
 │   ● ssh                    │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

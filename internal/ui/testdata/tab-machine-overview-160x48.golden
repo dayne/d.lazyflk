@@ -10,26 +10,24 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
 │   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    7101MB used of 11264MB                                                                                    │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        3d 7h                                                                                                     │
-│ ▾ redditp  1/1 ●                       │ pid       1366542 (firecracker)                                                                                     │
-│   ● silent-lynx-8599                   │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ home 4GB                           │ checks    ✔ bedrock  passing for 3d 7h · tcp · every 5m, last 1m ago                                                │
-│ ▾ vintagestory-flk  1/1 ●              │           ✔ disk     passing for 3d 7h · disk · every 1h, last 51m ago                                              │
-│   ● frosty-river-2714                  │           ✔ port     passing for 3d 7h · tcp · every 5m, last 1m ago                                                │
-│   ▢ vsdata 40GB (external)             │           – ready    not run since this boot · log · at deploys and check now (C)                                   │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
-│ ▸ gate-flk  stopped                    │           udp/19132 → 10.47.11.3:19132                                                                              │
-│ ▸ ncm  stopped                         │           tcp/19132 → 10.47.11.3:19132                                                                              │
-│ ▸ opencode-sandbox  stopped            │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
-│ ▸ valheim-flk  stopped                 │ volumes   world → /server                                                                                           │
-│                                        │ created   2026-10-12 05:01Z                                                                                         │
-│ Host                                   │ updated   2026-12-06 20:36Z                                                                                         │
-│   health ✔                             │                                                                                                                     │
+│   ▢ mqttdata 1GB                       │ memory    10467MB used of 11264MB                                                                                   │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        18h 52m                                                                                                   │
+│ ▾ vintagestory-flk  1/1 ●              │ pid       1358168 (firecracker)                                                                                     │
+│   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
+│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 18h 50m · tcp · every 5m, last 1m ago                                              │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 18h 50m · disk · every 1h, last 51m ago                                            │
+│ ▸ gate-flk  stopped                    │           ✔ port     passing for 18h 50m · tcp · every 5m, last 1m ago                                              │
+│ ▸ ncm  stopped                         │           ✔ ready    passed 18h 50m ago · log · at deploys and check now (C)                                        │
+│ ▸ opencode-sandbox  stopped            │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
+│ ▸ redditp  stopped                     │           udp/19132 → 10.47.11.3:19132                                                                              │
+│ ▸ valheim-flk  stopped                 │           tcp/19132 → 10.47.11.3:19132                                                                              │
+│                                        │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
+│ Host                                   │ volumes   world → /server                                                                                           │
+│   health ✔                             │ created   2026-10-12 05:01Z                                                                                         │
+│                                        │ updated   2026-12-21 01:59Z                                                                                         │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 72%                 │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▸ Podman  41 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -41,8 +39,10 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  s stop  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                              │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

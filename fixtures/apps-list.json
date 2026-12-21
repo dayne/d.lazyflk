@@ -3,7 +3,7 @@
     "name": "enshrouded-flk",
     "machines": 1,
     "started": 1,
-    "release": 12,
+    "release": 14,
     "config_path": "/home/dayne/enshrouded.flk/flk.toml"
   },
   {
@@ -44,7 +44,7 @@
   {
     "name": "redditp",
     "machines": 1,
-    "started": 1,
+    "started": 0,
     "release": 1,
     "config_path": "/home/dayne/redditp.flk/flk.toml"
   },
@@ -59,7 +59,7 @@
     "name": "vintagestory-flk",
     "machines": 1,
     "started": 1,
-    "release": 11,
+    "release": 14,
     "config_path": "/home/dayne/vintagestory.flk/flk.toml"
   }
 ]

@@ -10,26 +10,24 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │             external: outside flk's state dir                                                                       │
 │ ▾ mqtt-flk  1/1 ●                      │   attached  mellow-aurora-7882 (225d58f615e7e6)                                                                     │
 │   ● hidden-comet-2020                  │   created   2026-10-12 05:01Z                                                                                       │
-│   ▢ mqttdata 1GB                       │   backup    2026-12-07 11:00Z (checked clean (journal replayed), 7 kept)                                            │
-│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-07 11:00Z                                                                        │
-│ ▾ redditp  1/1 ●                       │                                                                                                                     │
-│   ● silent-lynx-8599                   │ enter on a volume: back up, restore, extend                                                                         │
-│   ▢ home 4GB                           │                                                                                                                     │
+│   ▢ mqttdata 1GB                       │   backup    2026-12-21 11:00Z (checked clean (journal replayed), 7 kept)                                            │
+│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-21 11:00Z                                                                        │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
-│   ● frosty-river-2714                  │                                                                                                                     │
+│   ● frosty-river-2714                  │ enter on a volume: back up, restore, extend                                                                         │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
 │ ▸ ncm  stopped                         │                                                                                                                     │
 │ ▸ opencode-sandbox  stopped            │                                                                                                                     │
+│ ▸ redditp  stopped                     │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 72%                 │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  41 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -41,8 +39,10 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

@@ -168,7 +168,26 @@ func TestEveryFixtureServed(t *testing.T) {
 	c, f := fakeClient()
 	ctx := context.Background()
 	help, _ := c.Help(ctx)
-	c.HostContext(ctx)
+	hc, _ := c.HostContext(ctx)
+	for _, a := range hc.Apps { // the host's Backups tab reads every app's
+		if len(a.Volumes) > 0 {
+			if _, err := c.Backups(ctx, a.Name); err != nil {
+				t.Errorf("backups of %s: %v", a.Name, err)
+			}
+		}
+	}
+	c.Run(ctx, "images", "prune", "--dry-run") // the Disk tab's "can be freed"
+	evs, err := c.BackupEvents(ctx, "14d")
+	skipped := false
+	for _, e := range evs {
+		if !strings.HasPrefix(e.Type, "backup.") || e.App == "" || e.Volume == "" {
+			t.Errorf("backup event without its app or volume: %+v", e)
+		}
+		skipped = skipped || e.Type == "backup.skipped"
+	}
+	if err != nil || len(evs) == 0 || !skipped {
+		t.Errorf("backup events: %d, a skipped one %v, %v", len(evs), skipped, err)
+	}
 	c.Run(ctx, "context", "--all")
 	c.Run(ctx, "context")
 	c.AppContext(ctx, "minecraft-flk")
@@ -254,7 +273,7 @@ func TestEveryFixtureServed(t *testing.T) {
 			"backups-skipped.json": true, "volumes-restored-from-app.json": true, "check-passing.json": true, "check-stopped.json": true,
 			"status-flkt-lazyflk-s1.json": true, "context-flkt-lazyflk-s1.json": true, "config-flkt-lazyflk-s1.json": true, "releases-flkt-lazyflk-s1.json": true,
 			"config-flkt-lazyflk-s5.json": true, "status-flkt-lazyflk-s6.json": true, "status-flkt-lazyflk-s6-resumed.json": true,
-			"context-flkt-lazyflk-s6.json": true, "backups-kept-as.json": true, "check-suspended.json": true, "disk-suspended.json": true,
+			"context-flkt-lazyflk-s6.json": true, "backups-kept-as.json": true, "backups-window.json": true, "check-suspended.json": true, "disk-suspended.json": true,
 			"events-suspend.txt": true, "events-follow-live.txt": true}
 		hostTool := strings.HasPrefix(name, "lazyflk-") || strings.HasPrefix(name, "podman-") || strings.HasPrefix(name, "journal-") ||
 			strings.HasPrefix(name, "lsblk") || name == "systemctl-show.txt" || name == "systemctl-show-sockets.txt" || name == "id-groups.txt" || name == "buildah-version.txt"

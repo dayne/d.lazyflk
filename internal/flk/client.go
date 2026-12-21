@@ -186,6 +186,24 @@ func (c *Client) Backups(ctx context.Context, app string) ([]Backup, error) {
 	return decode[[]Backup](c, ctx, "-a", app, "volumes", "backups", "--json")
 }
 
+// BackupEvents is the backup.* events since a time or a duration back
+// ("14d"), oldest first: flk events --all --json --since SINCE.
+func (c *Client) BackupEvents(ctx context.Context, since string) ([]Event, error) {
+	out, err := c.Run(ctx, "events", "--all", "--json", "--since", since)
+	if err != nil {
+		return nil, err
+	}
+	var evs []Event
+	for _, l := range strings.Split(string(out), "\n") {
+		var e Event
+		if !strings.Contains(l, `"backup.`) || json.Unmarshal([]byte(l), &e) != nil || !strings.HasPrefix(e.Type, "backup.") {
+			continue
+		}
+		evs = append(evs, e)
+	}
+	return evs, nil
+}
+
 func (c *Client) Secrets(ctx context.Context, app string) ([]Secret, error) {
 	return decode[[]Secret](c, ctx, "-a", app, "secrets", "list", "--json")
 }

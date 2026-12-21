@@ -998,3 +998,29 @@ func TestDeployNamesLocalHooks(t *testing.T) {
 		t.Errorf("old flk: %q", old.Command(nil).Warn)
 	}
 }
+
+// The backup confirm says how long the machine waited last time, when
+// flk measured it (window_seconds, flk 0.12.0).
+func TestBackupConfirmLastWait(t *testing.T) {
+	w1, w2 := 0.1, 12.0
+	v := flk.Volume{ID: "vol_1", Name: "data"}
+	bs := []flk.Backup{
+		{VolumeID: "vol_1", Volume: "data", Mode: "pause", Seconds: 7, WindowSeconds: &w1},
+		{VolumeID: "vol_2", Volume: "logs", Mode: "stop", Seconds: 30, WindowSeconds: &w2},
+		{VolumeID: "vol_1", Volume: "data", Mode: "stop", Seconds: 60, WindowSeconds: &w2}, // older: not the last time
+	}
+	if got, want := lastWait(bs, &v), " Last time (data, mode pause): machine paused 0.1s of 7.0s."; got != want {
+		t.Errorf("one volume: %q, want %q", got, want)
+	}
+	if got, want := lastWait(bs, nil), " Last time (logs, mode stop): machine down 12s of 30s."; got != want {
+		t.Errorf("all volumes: %q, want %q", got, want)
+	}
+	bs[0].WindowSeconds = nil // the newest wasn't measured: say nothing
+	if got := lastWait(bs, &v); got != "" {
+		t.Errorf("unmeasured: %q", got)
+	}
+	cmd := backup(Target{App: flk.App{Name: "flkt-x", Volumes: []flk.Volume{v}}, Backups: bs[1:]}, nil).build(map[string]string{})
+	if !strings.Contains(cmd.Warn, "Last time (logs, mode stop)") {
+		t.Errorf("confirm: %s", cmd.Warn)
+	}
+}

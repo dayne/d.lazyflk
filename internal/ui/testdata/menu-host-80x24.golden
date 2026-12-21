@@ -1,6 +1,6 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ Apps                       │ Host                                            │
-│ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ┌ host ─ actions ──────────────────────────────────────────────────────────┐ │
 │ │ u  resume all     nothing to resume                                      │ │
 │ │ S  stop all       stop every running machine, remembering to resume them │ │
@@ -18,7 +18,7 @@
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
 │ │ ↑↓ enter choose (or press its key)  esc close                            │ │
 ├ └──────────────────────────────────────────────────────────────────────────┘─┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  L cmd log  ? help  q quit  ←→ fold │
 └──────────────────────────────────────────────────────────────────────────────┘

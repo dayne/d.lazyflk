@@ -24,7 +24,7 @@ func tabNames(k nodeKind) []string {
 	case kindMachine:
 		return []string{"Overview", "Logs", "Events", "Record"}
 	case kindHost:
-		return []string{"Health", "Events", "Services", "Ports", "Disk", "Images"}
+		return []string{"Health", "Events", "Services", "Ports", "Disk", "Backups", "Images"}
 	case kindVolume:
 		return []string{"Overview", "Backups"}
 	}
@@ -262,6 +262,9 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		}
 		return m.eventLines("", "", w)
 	}
+	if n.kind == kindHost && tab == "Backups" { // from every app's backups, not one command
+		return m.backupHealthLines(w)
+	}
 	src := m.tabSource(n, tab)
 	if src == nil {
 		if n.kind == kindHost && tab == "Disk" {
@@ -327,7 +330,7 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		if f := m.cache[m.diskUseSource().cmd]; f != nil {
 			out = append(out, "", styleDim.Render("$ "+m.diskUseSource().cmd))
 			if du, ok := f.val.(flk.DiskUse); ok {
-				out = append(out, diskUseLines(du)...)
+				out = append(out, m.diskUseLines(du, w)...)
 			} else if f.err != nil {
 				out = append(out, styleDim.Render("flk disk failed (needs flk with G8): "+firstLine(f.err.Error())))
 			}
@@ -484,6 +487,15 @@ func copyText(c flk.BackupCopy) string {
 }
 
 // backupLines lists one volume's backups, newest first.
+// tookText is how long a backup took and, where flk measured it (0.12.0),
+// how much of that the machine waited: stopped, paused, or copied live.
+func tookText(b flk.Backup) string {
+	if b.WindowSeconds == nil {
+		return fmt.Sprintf("took %.0fs", b.Seconds)
+	}
+	return fmt.Sprintf("%s %s of %s", actions.WaitWord(b.Mode), actions.Secs(*b.WindowSeconds), actions.Secs(b.Seconds))
+}
+
 func backupLines(v flk.Volume, all []flk.Backup) []string {
 	mine := volumeBackups(v, all)
 	if len(mine) == 0 {
@@ -503,7 +515,10 @@ func backupLines(v flk.Volume, all []flk.Backup) []string {
 		}
 		out = append(out, styleTitle.Render(b.File),
 			fmt.Sprintf("  %s · %s used · %s", when(b.CreatedAt), host.Human(b.BytesUsed/1024), checkText(b)),
-			styleDim.Render(fmt.Sprintf("  %s · took %.0fs", how, b.Seconds)))
+			styleDim.Render(fmt.Sprintf("  %s · %s", how, tookText(b))))
+		if b.TrimmedBytes != nil && *b.TrimmedBytes > 0 { // flk 0.13.0, a volume mounted with discard
+			out = append(out, styleDim.Render("  gave "+human(*b.TrimmedBytes)+" back to the host first (deleted files' blocks)"))
+		}
 		switch { // flk 0.10.0: why it stays
 		case b.KeptAs == nil:
 		case len(b.KeptAs) == 0:

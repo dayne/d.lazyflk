@@ -6,19 +6,19 @@
 │   ▢ world 40GB (external)  │ name      mellow-aurora-7882                    │
 │   ⇄ tcp/25565 udp/19132 t… │ state     ● started                             │
 │ ▸ mqtt-flk  1/1 ●          │ release   v14                                   │
-│ ▸ redditp  1/1 ●           │ ip        172.30.0.10:25565                     │
-│ ▸ vintagestory-flk  1/1 ●  │ size      4 cpus · 11264MB                      │
-│ ▸ gate-flk  stopped        │ root disk 954MB (g in its menu grows it, until  │
-│ ▸ ncm  stopped             │   the next deploy)                              │
-│ ▸ opencode-sandbox  stopp… │ kernel    6.18.62+                              │
+│ ▸ vintagestory-flk  1/1 ●  │ ip        172.30.0.10:25565                     │
+│ ▸ gate-flk  stopped        │ size      4 cpus · 11264MB                      │
+│ ▸ ncm  stopped             │ root disk 954MB (g in its menu grows it, until  │
+│ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
+│ ▸ redditp  stopped         │ kernel    6.18.62+                              │
 │ ▸ valheim-flk  stopped     │ cpu       2% (100% = one host CPU; it has 4)    │
-│                            │ memory    7101MB used of 11264MB                │
-│ Host                       │ up        3d 7h                                 │
-│   health ✔                 │ pid       1366542 (firecracker)                 │
+│                            │ memory    10467MB used of 11264MB               │
+│ Host                       │ up        18h 52m                               │
+│   health ✔                 │ pid       1358168 (firecracker)                 │
 │                            │ restart   on-failure · 1 retry                  │
-│ ▸ Storage  fullest 72%     │ … 17 more (pgdn)                                │
+│ ▸ Storage  fullest 67%     │ … 17 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  s stop  l logs  ? help  q quit  : commands │
 └──────────────────────────────────────────────────────────────────────────────┘

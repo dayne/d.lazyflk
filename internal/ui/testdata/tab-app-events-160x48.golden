@@ -12,9 +12,6 @@
 │   ● hidden-comet-2020                  │                                                                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
-│ ▾ redditp  1/1 ●                       │                                                                                                                     │
-│   ● silent-lynx-8599                   │                                                                                                                     │
-│   ▢ home 4GB                           │                                                                                                                     │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
@@ -22,14 +19,15 @@
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
 │ ▸ ncm  stopped                         │                                                                                                                     │
 │ ▸ opencode-sandbox  stopped            │                                                                                                                     │
+│ ▸ redditp  stopped                     │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Storage  fullest 72%                 │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  41 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
@@ -41,8 +39,10 @@
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                            │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

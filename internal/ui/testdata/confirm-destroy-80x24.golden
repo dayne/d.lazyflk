@@ -16,9 +16,9 @@
 │ │ enter run (once it matches)  esc cancel                                  │ │
 │ └──────────────────────────────────────────────────────────────────────────┘ │
 │                            │                                                 │
-│ ▸ Storage  fullest 72%     │                                                 │
+│ ▸ Storage  fullest 67%     │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  L cmd log  ? help        │
 └──────────────────────────────────────────────────────────────────────────────┘

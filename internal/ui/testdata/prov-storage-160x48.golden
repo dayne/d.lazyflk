@@ -11,38 +11,38 @@
 │ ▾ mqtt-flk  1/1 ●                      │   /dev/nvme0n1p3  part, 1.8T, LVM2_member                                                                           │
 │   ● hidden-comet-2020                  │   /dev/nvme0n1  disk, 1.8T · WD_BLACK SN770 2TB                                                                     │
 │   ▢ mqttdata 1GB                       │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/1883               │ 1020G of /dev/nvme0n1p3 isn't in any logical volume yet: room to grow /data/minecraft                               │
-│ ▾ redditp  1/1 ●                       │   (e.g. sudo lvextend -r -L +10G /dev/mapper/ubuntu--vg-mc--data)                                                   │
-│   ● silent-lynx-8599                   │                                                                                                                     │
-│   ▢ home 4GB                           │                                                                                                                     │
-│ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
+│   ⇄ 10.47.11.3: tcp/1883               │ 967G of /dev/nvme0n1p3 isn't in any logical volume yet: room to grow /data/minecraft                                │
+│ ▾ vintagestory-flk  1/1 ●              │   (e.g. sudo lvextend -r -L +10G /dev/mapper/ubuntu--vg-mc--data)                                                   │
 │   ● frosty-river-2714                  │                                                                                                                     │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │                                                                                                                     │
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
 │ ▸ ncm  stopped                         │                                                                                                                     │
 │ ▸ opencode-sandbox  stopped            │                                                                                                                     │
+│ ▸ redditp  stopped                     │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ Host                                   │                                                                                                                     │
 │   health ✔                             │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Storage                              │                                                                                                                     │
-│   / 72%                                │                                                                                                                     │
+│   / 64%                                │                                                                                                                     │
 │   /data/enshrouded 2%                  │                                                                                                                     │
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                     │                                                                                                                     │
-│   /data/vintagestory 41%               │                                                                                                                     │
+│   /data/vintagestory 34%               │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  41 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox, valheim-flk                                                                     │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands  H guides  ←→ fold  pgup/dn scroll                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

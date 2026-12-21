@@ -66,11 +66,19 @@ F -a $APP machine status "$ID" > machine-status.json
 # a real server's log: players' names, chat and addresses don't go in the repo
 F -a $APP logs -n 40 --no-tail | mask_log > logs-$APP.txt
 F -a $APP config show --json > config-$APP.json
-F -a $APP volumes backups --json > backups-$APP.json
+# every app's backups and the backup events of the last 14 days, for the
+# host's Backups tab; no test apps' events (their history stays in flk's log)
+python3 -c "
+import json
+for a in json.load(open('context-all.json'))['apps']:
+    if a.get('volumes'): print(a['name'])
+" | while read -r app; do F -a "$app" volumes backups --json > "backups-$app.json"; done
+F events --all --json --since 14d | grep '"type":"backup\.' | grep -v '"app":"flkt-' > events-backups.txt
 F config show --host > config-host.json
 F machine stats --all --json > machine-stats.json
 F disk --json > disk.json
 F images --json > images.json
+F images prune --dry-run > images-prune-dry-run.txt # a dry run: it only reads
 
 # each app's own actions (.lazyflk.toml next to its flk.toml), when it has them
 python3 -c "

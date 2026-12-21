@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
 │ Apps                       │ Host                                            │
-│ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
+│ ▸ enshrouded-flk  1/1 ●    │ ‹ Services  Ports  Disk  Backups  Images        │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882 ✔   │ $ df -k --output=target,size,used,avail,pcent   │
 │   ▢ world 40GB (external)  │   /home/dayne/.local/share/flk /data/enshrouded │
 │   ⇄ tcp/25565 udp/19132 t… │   /data/minecraft/flk /data/valheim             │
 │ ▸ mqtt-flk  1/1 ●          │   /data/vintagestory/flk                        │
-│ ▸ redditp  1/1 ●           │                                                 │
-│ ▸ vintagestory-flk  1/1 ●  │  72% ███████░░░ /                               │
-│ ▸ gate-flk  stopped        │      40G free of 147G                           │
-│ ▸ ncm  stopped             │      holds /home/dayne/.local/share/flk         │
-│ ▸ opencode-sandbox  stopp… │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │  64% ██████░░░░ /                               │
+│ ▸ ncm  stopped             │      69G free of 199G                           │
+│ ▸ opencode-sandbox  stopp… │      holds /home/dayne/.local/share/flk         │
+│ ▸ redditp  stopped         │                                                 │
 │ ▸ valheim-flk  stopped     │   2% ░░░░░░░░░░ /data/enshrouded                │
 │                            │      18G free of 20G                            │
 │ Host                       │      holds /data/enshrouded                     │
 │   health ✔                 │                                                 │
 │                            │  67% ██████░░░░ /data/minecraft                 │
-│ ▸ Storage  fullest 72%     │ … 62 more (pgdn)                                │
+│ ▸ Storage  fullest 67%     │ … 79 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

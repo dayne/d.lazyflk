@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -162,7 +163,18 @@ func (m *Model) sync() tea.Cmd {
 		cmds = append(cmds, m.want(m.statsSource()), m.want(m.mountsSource()))
 	}
 	if n.kind == kindHost && tab == "Disk" && m.hc.Schema >= 1 {
-		cmds = append(cmds, m.want(m.diskUseSource()))
+		// and what can be freed, what each volume's backups hold, doctor's sum
+		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.pruneLookSource()), m.want(m.imagesSource()), m.want(m.doctorSource()))
+		for _, a := range m.apps {
+			if len(a.Volumes) > 0 {
+				cmds = append(cmds, m.want(m.backupSource(a.Name)))
+			}
+		}
+	}
+	if n.kind == kindHost && tab == "Backups" {
+		for _, src := range m.backupHealthSources() {
+			cmds = append(cmds, m.want(src))
+		}
 	}
 	cmds = append(cmds, m.wantProviders())
 	return tea.Batch(cmds...)
@@ -688,8 +700,32 @@ func (m *Model) attnItems() []attnItem {
 	if m.err != nil {
 		items = append(items, attnItem{icon: styleBad.Render("✘"), text: "refresh failed: " + firstLine(m.err.Error())})
 	}
-	for _, s := range m.hc.NextSteps {
+	// flk's kinds (next_steps_detail): what a new app still needs (setup)
+	// and what only informs (info) come after the problems, and look like
+	// what they are. Any other kind, and an older flk's steps, are problems.
+	kind := map[string]string{}
+	for _, d := range m.hc.NextStepsDetail {
+		kind[d.Text] = d.Kind
+	}
+	rank := func(s string) int {
+		switch kind[s] {
+		case "setup":
+			return 1
+		case "info":
+			return 2
+		}
+		return 0
+	}
+	steps := append([]string(nil), m.hc.NextSteps...)
+	sort.SliceStable(steps, func(i, j int) bool { return rank(steps[i]) < rank(steps[j]) })
+	for _, s := range steps {
 		it := attnItem{icon: styleWarn.Render("!"), text: s}
+		switch rank(s) {
+		case 1:
+			it.icon = styleKey.Render("→")
+		case 2:
+			it.icon = styleDim.Render("·")
+		}
 		if fix, ok := actions.Fix(s, m.apps); ok && (!m.opt.ReadOnly || looks(fix)) {
 			it.fix = &fix
 		}

@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ Apps                       │ Host                                            │
-│ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
-│ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882 ✔   │ starting flk events…                            │
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▾ minecraft-flk  1/1 ●     │ starting flk events…                            │
+│   ● mellow-aurora-7882 ✔   │                                                 │
 │   ▢ world 40GB (external)  │                                                 │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
-│ ▸ redditp  1/1 ●           │                                                 │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
 │ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │                                                 │
 │ ▸ opencode-sandbox  stopp… │                                                 │
+│ ▸ redditp  stopped         │                                                 │
 │ ▸ valheim-flk  stopped     │                                                 │
 │                            │                                                 │
 │ Host                       │                                                 │
 │   health ✔                 │                                                 │
 │                            │                                                 │
-│ ▸ Storage  fullest 72%     │                                                 │
+│ ▸ Storage  fullest 67%     │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,247 @@
+[
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 14,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-17T10:00:08Z",
+    "seconds": 5.5,
+    "verify": "clean",
+    "verified_at": "2026-12-17T10:00:08Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-17T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5
+      }
+    ],
+    "checked_at": "2026-12-21T10:00:03Z",
+    "checked_detail": "changed hook: nobody played since endata-20261217T100002Z.ext4 (quiet night 4)",
+    "file": "endata-20261217T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261217T100002Z.ext4",
+    "bytes_used": 247304192,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": null,
+    "release": 13,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-16T13:03:59Z",
+    "seconds": 0.4,
+    "reason": "before_deploy",
+    "for_release": 14,
+    "verify": "clean",
+    "verified_at": "2026-12-16T13:03:59Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677156 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-16T13:04:28Z",
+        "ok": true,
+        "seconds": 8.6
+      }
+    ],
+    "file": "endata-20261216T130358Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261216T130358Z.ext4",
+    "bytes_used": 247287808,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 13,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-13T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-13T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-13T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5
+      }
+    ],
+    "checked_at": "2026-12-16T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261213T100002Z.ext4 (quiet night 3)",
+    "file": "endata-20261213T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261213T100002Z.ext4",
+    "bytes_used": 247283712,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": null,
+    "release": 12,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-12T21:25:44Z",
+    "seconds": 0.4,
+    "reason": "before_deploy",
+    "for_release": 13,
+    "verify": "clean",
+    "verified_at": "2026-12-12T21:25:44Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-12T21:26:14Z",
+        "ok": true,
+        "seconds": 8.4,
+        "pruned_at": "2026-12-17T10:00:16Z"
+      }
+    ],
+    "file": "endata-20261212T212544Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261212T212544Z.ext4",
+    "bytes_used": 247259136,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-11T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-11T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-11T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-16T13:04:28Z"
+      }
+    ],
+    "checked_at": "2026-12-12T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261211T100002Z.ext4 (quiet night 1)",
+    "file": "endata-20261211T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261211T100002Z.ext4",
+    "bytes_used": 247255040,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-07T10:00:09Z",
+    "seconds": 5.7,
+    "verify": "clean",
+    "verified_at": "2026-12-07T10:00:09Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677156 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-07T10:00:17Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-13T10:00:16Z"
+      }
+    ],
+    "checked_at": "2026-12-10T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261207T100003Z.ext4 (quiet night 3)",
+    "file": "endata-20261207T100003Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261207T100003Z.ext4",
+    "bytes_used": 247115776,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-05T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-05T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-05T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-12T21:26:14Z"
+      }
+    ],
+    "checked_at": "2026-12-06T10:00:05Z",
+    "checked_detail": "changed hook: nobody played since endata-20261205T100002Z.ext4 (quiet night 1)",
+    "file": "endata-20261205T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261205T100002Z.ext4",
+    "bytes_used": 247046144,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  }
+]

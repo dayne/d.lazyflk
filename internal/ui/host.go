@@ -360,8 +360,74 @@ func imageLines(imgs []flk.Image) []string {
 	return out
 }
 
-// diskUseLines is what flk keeps where (G8), under the df view.
-func diskUseLines(du flk.DiskUse) []string {
+// pruneLookSource is what flk images prune would remove: its dry run,
+// which only reads.
+func (m *Model) pruneLookSource() *source {
+	return m.textSource([]string{"images", "prune", "--dry-run"}, 5*time.Minute)
+}
+
+// freeable is one thing on the host that can go, and how.
+type freeable struct {
+	what, how string
+}
+
+// freeables lists what lazyflk knows can be freed: what a prune of the
+// images would take (flk's dry run, in its words: it gives counts, no
+// sizes), images of apps that are gone, and backups no keep rule holds.
+func (m *Model) freeables() []freeable {
+	var out []freeable
+	if f := m.cache[m.pruneLookSource().cmd]; f != nil {
+		text, _ := f.val.(string)
+		for _, l := range strings.Split(text, "\n") {
+			l = strings.TrimSuffix(strings.TrimSpace(l), ":")
+			if rest, ok := strings.CutPrefix(l, "Would remove "); ok && !strings.HasPrefix(rest, "0 ") {
+				out = append(out, freeable{rest, "host menu: F, free space (flk images prune)"})
+			}
+		}
+	}
+	if f := m.cache[m.imagesSource().cmd]; f != nil {
+		imgs, _ := f.val.([]flk.Image)
+		var orphan int64
+		seen := map[string]bool{}
+		for _, im := range imgs {
+			if im.Orphan && !seen[im.ID] {
+				seen[im.ID] = true
+				orphan += im.SizeBytes
+			}
+		}
+		if orphan > 0 {
+			out = append(out, freeable{human(orphan) + " of images of apps that are gone", "host menu: P, prune images (flk apps prune)"})
+		}
+	}
+	var n int
+	var bytes int64
+	for _, a := range m.apps {
+		all, _ := m.backups(a.Name)
+		for _, b := range all {
+			if b.KeptAs != nil && len(b.KeptAs) == 0 { // flk 0.10.0: no rule holds it
+				n++
+				bytes += b.BytesUsed
+			}
+		}
+	}
+	if n > 0 {
+		out = append(out, freeable{fmt.Sprintf("%s in %s no keep rule holds", human(bytes), plural(n, "backup")), "they go at the volume's next backup"})
+	}
+	return out
+}
+
+// shareBar is part of whole as a bar of n cells and a percentage.
+func shareBar(part, whole int64, n int) string {
+	if whole <= 0 {
+		return ""
+	}
+	fill := int((part*int64(n) + whole/2) / whole)
+	return strings.Repeat("█", fill) + styleDim.Render(strings.Repeat("░", n-fill)) + fmt.Sprintf(" %2d%%", (part*100+whole/2)/whole)
+}
+
+// diskUseLines is what flk keeps where (G8), under the df view: what can
+// be freed first, then the apps and the backups, largest first.
+func (m *Model) diskUseLines(du flk.DiskUse, w int) []string {
 	sz := func(s flk.Size) string {
 		if s.Bytes == 0 && s.Apparent == 0 {
 			return "-"
@@ -389,8 +455,16 @@ func diskUseLines(du flk.DiskUse) []string {
 	}
 	out := []string{styleTitle.Render("What flk uses") + styleDim.Render("  (allocated; sparse files count what's written)"),
 		field("state", fmt.Sprintf("%s in %s", human(du.StateDir.Bytes), du.StateDir.Path)),
-		"",
+		"", styleTitle.Render("Can be freed"),
 	}
+	if fr := m.freeables(); len(fr) == 0 {
+		out = append(out, styleDim.Render("  nothing flk knows of"))
+	} else {
+		for _, f := range fr {
+			out = append(out, "  "+f.what, styleDim.Render("    "+f.how))
+		}
+	}
+	out = append(out, "")
 	t := du.Totals
 	// suspended machines' memory (flk 0.11.0): a column while there is any
 	cols := func(snap flk.Size, rest ...string) []string {
@@ -399,28 +473,45 @@ func diskUseLines(du flk.DiskUse) []string {
 		}
 		return rest
 	}
-	head := []string{"images", "rootfs", "volumes", "logs", "external"}
+	head := []string{"all", "images", "rootfs", "volumes", "logs", "external"}
 	if t.Snapshots.Bytes > 0 {
-		head = []string{"images", "rootfs", "volumes", "logs", "snapshot", "external"}
+		head = []string{"all", "images", "rootfs", "volumes", "logs", "snapshot", "external"}
 	}
+	sum := func(s ...flk.Size) (n int64) {
+		for _, x := range s {
+			n += x.Bytes
+		}
+		return n
+	}
+	appAll := func(a flk.AppDisk) int64 {
+		return sum(a.Images, a.Rootfs, a.Volumes, a.Logs, a.Snapshots, a.ExternalVolumes)
+	}
+	apps := append([]flk.AppDisk(nil), du.Apps...)
+	sort.SliceStable(apps, func(i, j int) bool { return appAll(apps[i]) > appAll(apps[j]) }) // the largest first
 	out = append(out, styleDim.Render(row("app", head...)))
-	for _, a := range du.Apps {
-		out = append(out, row(a.App, cols(a.Snapshots, sz(a.Images), sz(a.Rootfs), sz(a.Volumes), sz(a.Logs), sz(a.ExternalVolumes))...))
+	for _, a := range apps {
+		out = append(out, row(a.App, cols(a.Snapshots, human(appAll(a)), sz(a.Images), sz(a.Rootfs), sz(a.Volumes), sz(a.Logs), sz(a.ExternalVolumes))...))
 	}
-	out = append(out, styleDim.Render(row("all", cols(t.Snapshots, sz(t.Images), sz(t.Rootfs), sz(t.Volumes), sz(t.Logs), sz(t.ExternalVolumes))...)))
+	all := sum(t.Images, t.Rootfs, t.Volumes, t.Logs, t.Snapshots, t.ExternalVolumes)
+	out = append(out, styleDim.Render(row("all", cols(t.Snapshots, human(all), sz(t.Images), sz(t.Rootfs), sz(t.Volumes), sz(t.Logs), sz(t.ExternalVolumes))...)))
 	if b := du.Backups; b != nil {
 		out = append(out, "", field("backups", fmt.Sprintf("%s in %s", human(b.Bytes), b.Dir)))
 		var names []string
 		for n := range b.Apps {
 			names = append(names, n)
 		}
-		sort.Strings(names)
+		sort.Slice(names, func(i, j int) bool { // the largest first
+			if bi, bj := b.Apps[names[i]].Bytes, b.Apps[names[j]].Bytes; bi != bj {
+				return bi > bj
+			}
+			return names[i] < names[j]
+		})
 		for _, n := range names {
 			ba := b.Apps[n]
-			if ba.Bytes == 0 && len(ba.Volumes) == 0 {
-				continue // an app whose backups are gone
+			if ba.Bytes == 0 {
+				continue // an app whose backups are gone, or that never had one (the Backups tab lists those)
 			}
-			out = append(out, field("", fmt.Sprintf("%s %s", fit(n, nameW), human(ba.Bytes))))
+			out = append(out, field("", fmt.Sprintf("%s %8s  %s", fit(n, nameW), human(ba.Bytes), shareBar(ba.Bytes, b.Bytes, 10))))
 			var vols []string
 			for v := range ba.Volumes {
 				vols = append(vols, v)
@@ -428,9 +519,43 @@ func diskUseLines(du flk.DiskUse) []string {
 			sort.Strings(vols)
 			for _, v := range vols {
 				bv := ba.Volumes[v]
-				out = append(out, field("", styleDim.Render(fmt.Sprintf("  %s %s in %s", fit(v, nameW-2), human(bv.Bytes), plural(bv.Count, "backup")))))
+				s := fmt.Sprintf("  %s %s in %s", fit(v, nameW-2), human(bv.Bytes), plural(bv.Count, "backup"))
+				if holds := m.newestBackupBytes(n, v); holds > 0 {
+					s += ", the newest holds " + human(holds)
+				}
+				out = append(out, field("", styleDim.Render(s)))
+			}
+		}
+		// flk doctor's own sum: now, at the keep counts, and what is free
+		if f := m.cache[m.doctorSource().cmd]; f != nil {
+			if d, ok := f.val.(flk.Doctor); ok {
+				for _, c := range d.Checks {
+					if c.ID != "backup_space" {
+						continue
+					}
+					style := styleDim
+					if c.Status != "pass" {
+						style = styleWarn
+					}
+					out = append(out, "")
+					for _, l := range wrap(c.Label, w-2) {
+						out = append(out, style.Render(l))
+					}
+				}
 			}
 		}
 	}
 	return append(out, "", styleDim.Render("images: release rootfs · rootfs: each machine's copy · external: volumes outside the state dir"))
+}
+
+// newestBackupBytes is what the newest backup of an app's volume holds,
+// 0 when the app's backups aren't loaded.
+func (m *Model) newestBackupBytes(app, vol string) int64 {
+	all, _ := m.backups(app)
+	for _, b := range all { // newest first
+		if b.Volume == vol {
+			return b.BytesUsed
+		}
+	}
+	return 0
 }

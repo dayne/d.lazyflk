@@ -1,6 +1,6 @@
 Mounted on         1K-blocks      Used    Avail Use%
-/                  154232632 105099704 41755592  72%
-/data/enshrouded    20466256    243464 19157832   2%
-/data/minecraft    102626232  64439820 32927148  67%
+/                  208935416 126738768 72596388  64%
+/data/enshrouded    20466256    243904 19157392   2%
+/data/minecraft    102626232  64452108 32914860  67%
 /data/valheim       20466256     81464 19319832   1%
-/data/vintagestory 153707984  59773884 86053396  41%
+/data/vintagestory 153707984  48618940 97208340  34%

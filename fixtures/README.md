@@ -1,6 +1,6 @@
 # Fixtures
 
-Real output from the reference host (flk 0.11.0, commit d166c1d, 2026-12-09:
+Real output from the reference host (flk 0.13.0, commit deccc68, 2026-12-21:
 nine apps, some of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
@@ -27,8 +27,10 @@ digests only.
 | secrets-minecraft-flk.json | `flk -a minecraft-flk secrets list --json` |
 | machine-status.json | `flk -a minecraft-flk machine status ID` |
 | logs-minecraft-flk.txt | `flk -a minecraft-flk logs -n 40 --no-tail`, through capture.sh's `mask_log`: a real server's log, so player names are player1, player2..., chat and commands are dropped, account UUIDs zeroed and outside addresses 203.0.113.1. The one fixture that isn't flk's output as it came |
+| backups-APP.json | `flk -a APP volumes backups --json`, for every app with a volume (the host's Backups tab reads them all) |
+| events-backups.txt | `flk events --all --json --since 14d`, the `backup.*` lines only and none of a `flkt-*` app: the Backups tab's history |
+| images-prune-dry-run.txt | `flk images prune --dry-run` (the Disk tab's "can be freed") |
 | config-minecraft-flk.json | `flk -a minecraft-flk config show --json` (same as without --json) |
-| backups-minecraft-flk.json | `flk -a minecraft-flk volumes backups --json` |
 | backups-sample.json | `flk -a flkt-lazyflk-m2 volumes backups --json` at flk 407ff4d: a test app (since destroyed) after one offline and one stop-mode backup |
 | releases-warnings.json, config-warnings.json | `flk -a flkt-lazyflk-warn releases --json` and `config show --json` at flk fe20255: a test app (since destroyed) whose image has no CMD, so its release and config carry an image warning |
 | releases-log.txt | `flk -a flkt-lazyflk-bl releases log`: the build log of a test app (tests/apps/hello, since destroyed), deployed for it. The fake serves it for any app |
@@ -42,6 +44,7 @@ digests only.
 | config-flkt-lazyflk-s5.json | `flk -a flkt-lazyflk-s5 config show --json` at flk 9420297: a test app (tests/apps/hello, since destroyed) whose flk.toml has `[deploy] preflight`, `local_before` and `local_after`. The fake serves it for that name |
 | status-flkt-lazyflk-s6.json, context-flkt-lazyflk-s6.json, check-suspended.json, disk-suspended.json | `flk -a flkt-lazyflk-s6 status --json`, `context --json`, `check --json` and `flk disk --json` at flk d166c1d while the machine of a test app (tests/apps/sftp with a volume; since destroyed) was suspended (`flk machine suspend`): state `suspended`, its `snapshot`, the check skipped, snapshots in the disk figures |
 | status-flkt-lazyflk-s6-resumed.json | the same app's `status --json` after `flk machine start`: `resumed_at` |
+| backups-window.json | `flk -a flkt-lazyflk-s7 volumes backups --to DIR --json` (flk 0.13.0; mcshadow from flk's tests without its port, a running machine) after three backups `--to DIR --no-copy`: mode stop, pause, live. `window_seconds` (3.4s down of 3.5s; 0.0s paused and live), `trimmed_bytes` null (no `discard` on the mount). Not recaptured |
 | backups-kept-as.json | the same app's `volumes backups --json` (`[flk.backup] keep = 2, keep_daily = 3`) after a backup while suspended and one after the resume, both `--no-copy`: `kept_as`, mode `suspended` |
 | events-suspend.txt | `flk -a flkt-lazyflk-s6 events --json -n 100`: `machine.suspended`, `machine.resumed` from a snapshot. The fake serves them after events-test-app.txt |
 | events-follow-live.txt | the `follow.live` line of `flk events --all --json --follow -n 2` (flk 0.10.0: its mark between history and live, no event). The fake serves it last |

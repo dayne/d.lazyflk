@@ -3,22 +3,22 @@
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Ports  Volumes  Releases  Secrets  Config     │
 │ ▸ minecraft-flk  1/1 ●     │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ $ flk -a minecraft-flk config show --json       │
-│ ▸ redditp  1/1 ●           │                                                 │
-│ ▸ vintagestory-flk  1/1 ●  │ E edits flk.toml in your editor; d deploys it   │
-│ ▸ gate-flk  stopped        │                                                 │
-│ ▸ ncm  stopped             │ checks    ready: log line "Run /geyser help for │
-│ ▸ opencode-sandbox  stopp… │           help" within 300s                     │
+│ ▸ vintagestory-flk  1/1 ●  │                                                 │
+│ ▸ gate-flk  stopped        │ E edits flk.toml in your editor; d deploys it   │
+│ ▸ ncm  stopped             │                                                 │
+│ ▸ opencode-sandbox  stopp… │ checks    ready: log line "Run /geyser help for │
+│ ▸ redditp  stopped         │           help" within 300s                     │
 │ ▸ valheim-flk  stopped     │           port: tcp :25565 within 300s, then    │
 │                            │             every 5m                            │
 │ Host                       │           bedrock: tcp :19132 within 300s, then │
 │   health ✔                 │             every 5m                            │
 │                            │           disk: disk /server under 85% within   │
-│ ▸ Storage  fullest 72%     │             300s, then every 1h                 │
+│ ▸ Storage  fullest 67%     │             300s, then every 1h                 │
 │                            │ deploy    before_roll: bin/mc-preflight --for   │
-│ ▸ Podman  41 images        │           deploy --players-fail (after the      │
+│ ▸ Podman  47 images        │           deploy --players-fail (after the      │
 │                            │ … 255 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  d deploy  l logs  ? help  q quit  H guides │
 └──────────────────────────────────────────────────────────────────────────────┘

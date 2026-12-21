@@ -84,6 +84,8 @@ func appProblems(a flk.App, steps []string) []string {
 // machine the admin stopped is stopped: flk lists those, here they aren't
 // problems (the panel counts them in one line). flk says which they are
 // (next_steps_detail, kind stopped); an older flk is told by its wording.
+// Kind ok ("all good") is no step either. Every other kind stays, one
+// flk adds later too: a newer flk must not go quiet here.
 func attentionSteps(hc flk.HostContext) []string {
 	kind := map[string]string{}
 	for _, d := range hc.NextStepsDetail {
@@ -92,8 +94,8 @@ func attentionSteps(hc flk.HostContext) []string {
 	var out []string
 	for _, s := range hc.NextSteps {
 		k, known := kind[s]
-		if k == "stopped" || (!known && isParkedStep(hc.Apps, s)) {
-			continue
+		if k == "stopped" || k == "ok" || (!known && isParkedStep(hc.Apps, s)) {
+			continue // ok: flk's "all good", no step at all
 		}
 		out = append(out, s)
 	}

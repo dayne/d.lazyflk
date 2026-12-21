@@ -188,11 +188,11 @@ func TestKeptAsAndSnapshotDisk(t *testing.T) {
 	}
 
 	du := fixtureJSON[flk.DiskUse](t, "disk-suspended.json")
-	s = ansi.Strip(strings.Join(diskUseLines(du), "\n"))
+	s = ansi.Strip(strings.Join(m.diskUseLines(du, 120), "\n"))
 	if !strings.Contains(s, "snapshot") || !strings.Contains(s, "43") {
 		t.Errorf("disk with a snapshot:\n%s", s)
 	}
-	if s = ansi.Strip(strings.Join(diskUseLines(fixtureJSON[flk.DiskUse](t, "disk.json")), "\n")); strings.Contains(s, "snapshot") {
+	if s = ansi.Strip(strings.Join(m.diskUseLines(fixtureJSON[flk.DiskUse](t, "disk.json"), 120), "\n")); strings.Contains(s, "snapshot") {
 		t.Errorf("no snapshots, no column:\n%s", s)
 	}
 }

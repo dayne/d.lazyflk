@@ -3,7 +3,7 @@
 lazyflk's own backlog. What lazyflk needs from flk is in flk's `TODO.md`
 ("For lazyflk", github.com/dayne/d.flk) and SPEC section 9; G1–G11 are done.
 
-## Open (gathered 2026-12-05)
+## Open (gathered 2026-12-05; planned as sprint 8 below)
 
 Everything below this section is done or is history, unless it is
 listed here.
@@ -26,6 +26,270 @@ Parked, by Dayne's decision:
 - Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t
   HOST lazyflk` is the way once lazyflk is installed there.
 - flkforge ("New app…"): on hold until Dayne says.
+
+## Plan: sprint 7 (lazyflk 0.7.0; agreed 2026-12-21; done 2026-12-21, but for its open boxes)
+
+Backup health and where the disk went. Proposed after reading flk
+0.11.1 to 0.12.1 (fixtures are at 0.11.0) and the reference host as it
+is today. It goes ahead of the sprint proposed
+on 2026-12-10, which is sprint 8 below now, and takes that sprint's
+part 2 with it. Ends like the others: `make check`, a live check with
+`--test-apps flkt-`, CHANGELOG, a minor release.
+
+Why now. flk's last three releases all came from backups and disk
+going wrong without anyone seeing it: 34 identical backups of two idle
+volumes (168GB), 63GB of superseded build images, backups twice the
+size of what the volume held. On the reference host today: backups are
+235GB and two volumes are 97% of it (minecraft `world` 157GB in 7
+backups of 22.4GB, vintagestory `vsdata` 71GB); three volumes have no
+backup at all (`gate-flk/gate_tailscale`, `ncm/ncm`, `redditp/home`);
+31 dangling images wait for a prune; minecraft had no new backup for
+10 days, rightly (`backup.skipped` nine times). lazyflk has most of
+these facts somewhere, alphabetical and two levels down; nothing ranks
+them or says which is wrong.
+
+Decided by Dayne, 2026-12-21:
+- Backup health is a host tab of its own, not a part of Disk.
+- The cost of the keep settings is shown as numbers. No changing
+  `keep` from there.
+- B1: volumes never backed up are shown dim, at the bottom, no mark.
+- The gaps are registered (flk `TODO.md`, "For lazyflk", 2026-12-21).
+
+flk 0.13.0 came out the same day (`[[mounts]] discard = true`,
+`flk volumes trim`, `trimmed_bytes` on a backup's row and on
+`backup.succeeded`). What it changes here: the fixtures are taken at
+0.13.0, and part 1 shows `trimmed_bytes`. Left for a later sprint:
+`volumes trim` as an action on a volume (the palette has it already,
+from `help --all --json`), and saying which mounts have `discard`.
+
+### Part 1: fixtures at flk 0.13.0, and how long the machine waited (built)
+
+- [x] Recaptured at flk 0.13.0 (deccc68), diff read, snapshots redone.
+- [x] `window_seconds`: "machine down 3.4s of 3.5s" (flk's words for
+  each mode), "took 27s" where flk sends none. The reference host's
+  own rows are all null: `backups-window.json` is a test app's, in
+  stop, pause and live mode.
+- [x] `trimmed_bytes` on a backup's row. Tested on a built row only:
+  no volume on the host has `discard`.
+- [x] The backup confirm says how long the machine waited last time.
+  Not seen live: lazyflk's back up goes to the real backup dir and its
+  copy, and a destroyed test app's backups stay there until
+  `apps prune --backups`, which takes every destroyed app's. The live
+  check stopped at the confirm (it named `flkt-lazyflk-s7`; answered
+  n); the sentence is tested on the fixture's rows.
+- [x] `capture.sh` takes the backup events of 14 days, the `backup.*`
+  lines only and none of a `flkt-*` app (212 lines; the skips' `why`
+  names what was checked, no player).
+
+### Part 2: the Backups tab (host) (built)
+
+- [x] One row for each volume, worst first, with the strip of 14 days;
+  checked live on the reference host (9 volumes, 6 fine, 3 never
+  backed up; minecraft's and enshrouded's quiet days read as nothing
+  new). After Disk; Images is key 7 now (B3, my choice: say if not).
+- [x] Never backed up: dim, last, no mark (B1, decided).
+- [ ] `enter` on a row to go to the volume. Not built: a tab has no
+  cursor until sprint 8's list-with-cursor; the tab says where the
+  actions are.
+- Dropped: the host's attention mark from this tab. flk doctor already
+  warns about a backup older than `backup_warn_days` and a late or
+  missing copy, and those are entries in Needs attention; the tab
+  would say them twice. A failed backup that doctor doesn't report
+  shows on the tab only: watch whether that is enough.
+- B2: nine calls a refresh were fine on the reference host (the tab
+  filled in well under ten seconds, cached 30s).
+
+### Part 3: the Disk screen says what to do (built)
+
+- [x] "Can be freed": `flk images prune --dry-run` (a new read, every
+  5 minutes while the tab shows), images of apps that are gone,
+  backups no keep rule holds. Counts without sizes for the prune (B4,
+  the gap is registered).
+- [x] Apps largest first with a total; backups largest first with
+  their share and what each volume's newest backup holds.
+- [x] What the keep settings grow to: flk doctor's `backup_space` line
+  as it is (flk already works it out: "217.8GB now, about 286.2GB at
+  their keep counts; 154.0GB free"), not a sum of lazyflk's own.
+- [ ] By filesystem. Not built, and found on the way: the df view
+  above lists flk's `mount_dirs`, and the backup dir (59% full, where
+  the 218G are) and the copy's dir aren't among them. Adding them is
+  small but changes `df.txt`'s capture; next sprint, or with the
+  filesystem fields asked of flk.
+
+### Part 4: doctor's step kinds, and the backup warnings (built)
+
+flk's kinds are problem, optional, stopped, setup, info, ok
+(`lib/flk/cli/context.rb`). `setup` is what a new app still needs
+(register, create a volume, the first deploy), not the host's setup as
+sprint 8's part 2 guessed.
+- [x] `ok` is no entry; `setup` (`→`) and `info` (`·`) come after the
+  problems; an unknown kind stays a problem. `context --all` on the
+  reference host sends only `stopped` steps today, so Q4's answer is
+  no: nothing showed wrongly.
+- [x] The `backup_copy_to` warning: `f` already led to the host
+  settings form on that key (its hint is a `flk config set`); now
+  there is a test with flk's wording.
+- [ ] Real `setup` and `info` steps as fixtures: the tests build them
+  by hand. A `flkt-*` app before its first deploy gives a `setup` one.
+
+### Gaps registered with the flk agent (2026-12-21)
+
+In flk's `TODO.md` "For lazyflk" (not committed there: its agent had
+work open in that file). No flk developer session was found to message.
+None blocks parts 1 to 4 as planned.
+- Bytes in `flk images prune --dry-run --json`.
+- podman's store in `flk disk` (accepted there already, asked by
+  nexus's agent): lazyflk's "can be freed" would use it.
+- The images `volumes restore` leaves (`*.before-restore-TIME`) listed
+  in `flk disk` and removable (spaceengineers #9): the same.
+- In `flk disk --json`, for the state dir, the backup dir and the copy
+  target: device, filesystem, free space, whether it reflinks. lazyflk
+  could then say "the copy is on the same disk as the backups" and
+  "this backup will stop the machine for the whole copy".
+- Whether a volume is meant to be backed up (B1).
+
+### Left out, on purpose
+
+- Changing `keep` or the tiers from the Backups tab (decided above).
+- The other ideas from the 2026-12-21 review: a "safe to reboot?"
+  view (flk's spaceengineers #10 first), the Logs tab going on to an
+  app's new machine after a replacement (flk's #8; check live with a
+  `flkt-*` app whether lazyflk has it), stop reasons in words on the
+  Events tabs (fits sprint 8's part 1).
+
+## Plan: sprint 8 (lazyflk 0.8.0; proposed 2026-12-10 as sprint 7, NOT STARTED)
+
+Written before a reboot; nothing here is built. Renumbered on
+2026-12-21: the backup and disk sprint above goes first, and part 2
+here is built there (its part 4). The four open items
+above, in the order I'd build them. No new flk feature is needed for
+parts 1 to 3 as planned; part 4 may need one (see its question). Ends
+like the other sprints: `make check`, a live check with
+`--test-apps flkt-`, CHANGELOG, a minor release.
+
+### Part 1: a cursor on the Events tabs (the build log from an event)
+
+Today `eventLines` (`internal/ui/events.go`) renders a list that only
+scrolls. Events carry `release` on every deploy, machine, check and
+volume row, so a row can lead somewhere.
+- [ ] A cursor on the host and app Events tabs: up/down move it, the
+  view follows it, and it stays on its event while new ones arrive
+  (stick to the newest only when it's already there).
+- [ ] `enter` on a row opens that event whole: the full `detail`
+  (today cut to one line), the time, and every extra field (`reason`,
+  `secs`, `bytes`, `away_secs`, `why`, `fsck`, `kernel`).
+- [ ] `l` on a `deploy.*` row opens that release's build log, through
+  what `B` already uses (the build with that release; say so when flk
+  has pruned it).
+- [ ] On the host tab, `g` (or enter's box) jumps to the row's app or
+  machine in the tree.
+- [ ] Tests on `events.txt`, `events-test-app.txt`; snapshots redone.
+
+Questions:
+- Q1. Is `enter` = "the event whole" right, or should enter jump to the
+  app and the box be another key?
+- Q2. Should a `host.problem` row offer its fix (the same `f` as the
+  Doctor step) when the step is still open? I'd say yes if it is cheap.
+- Q3. A release-less build (a build that failed before a release got a
+  number) has no event with `release`. Check what flk emits then; if
+  nothing ties the event to its build, that is a gap to register with
+  the flk agent (an event field `build`), not to guess from times.
+
+### Part 2: the unused `next_steps_detail` kinds (built in sprint 7, part 4)
+
+Only `stopped` (left out) and `problem` are read (`attentionSteps`,
+`internal/ui/tree.go`). flk also sends `setup`, `info` and `ok`; the
+fixtures have one `ok` and no `setup` or `info`.
+- [ ] `ok`: not a problem. Never counts toward the host's attention
+  mark; shown dim, or not at all, on Doctor.
+- [ ] `setup`: sent to the Host setup lines (sprint 4) and offered
+  `f` fix setup, not listed twice.
+- [ ] `info`: shown, plain, below the problems; no mark in the tree.
+- [ ] An unknown kind stays a problem (a newer flk must not go quiet).
+- [ ] Fixtures: capture real `setup` and `info` steps (find in flk's
+  source what makes them; a `flkt-*` app if an app can cause one). If
+  the reference host can't produce one without root or a real app,
+  the test builds the case by hand, as the kernel one does.
+
+Questions:
+- Q4. Does the one `ok` step today show as a problem on your host? If
+  so this part is a bug fix and could go out first as 0.6.1.
+
+### Part 3: `/` filters the tree
+
+- [ ] `/` opens a one-line filter over the tree; typing narrows to
+  apps and machines whose name, id or state matches; `enter` keeps it
+  (shown in the tree's title, `esc` clears), `esc` while typing drops
+  it. Matching apps unfold; the cursor stays on a shown row.
+- [ ] Words that mean a state: `problem`, `stopped`, `suspended`,
+  `running`, so "what is down" is one filter.
+- [ ] Never changes what an action aims at: actions still take the
+  row under the cursor, and the confirm box still names it.
+
+Questions:
+- Q5. The TODO said "maybe, if a host outgrows folding". The reference
+  host has about ten apps. Build it now, or leave it out of sprint 8?
+  I'd build it only with the state words; by name alone it earns
+  little at this size.
+- Q6. Is `/` free to take? In the logs view it already searches, which
+  fits; check the palette's key and the help page.
+
+### Part 4: hints from `config_keys` on the Config tab
+
+`flk help --all --json` lists 133 flk.toml keys, each with `table`,
+`type`, `default`, `flk_only`, `read` and a `doc` line; lazyflk parses
+them (`Help.ConfigKeys`) and uses them nowhere.
+- [ ] On Config, a cursor over the keys of `config show`; the selected
+  key's `doc`, type and default on a line below (or `?` on a key).
+- [ ] Mark what differs from flk's default, so an app's own choices
+  stand out from the 133.
+- [ ] Say when a key in the file is one this flk doesn't read (`read`
+  false, or not in the table): the classic typo or old key.
+- [ ] Read-only. lazyflk doesn't edit flk.toml; `e` could open the
+  file in `$EDITOR` later, which is its own decision.
+
+Questions:
+- Q7. Does `config show --json` say which values came from the file
+  and which are defaults? If not, "differs from the default" is a
+  comparison lazyflk makes, and "unread key in the file" can't be told
+  at all without flk saying it: a gap to register, not to work around
+  by reading flk.toml.
+- Q8. Is this worth a cursor on a fourth tab, or is `?` on the Config
+  tab opening a searchable key reference enough? The reference is a
+  day's work less.
+
+### Order and size
+
+Part 2 is in sprint 7 now. Part 1 first (the largest, and the one
+you asked for), then 4, then 3 if Q5 says yes. Parts 1 and 4 both put
+a cursor on a tab that only scrolled: build one list-with-cursor and
+use it twice, and Backups, Releases and Checks can take it after.
+
+### Ideas, not in the sprint (say which you want)
+
+- I1. The same cursor on Releases: `enter` shows a release whole, `l`
+  its build log, and roll back to *that* release from the row.
+- I2. The same on Backups: restore from the row under the cursor
+  instead of picking in a form.
+- I3. A host Events filter by kind (problems only, deploys only), with
+  the keys part 3 learns.
+- I4. `y` copies the shown command (`$ flk -a NAME ...`) or an
+  event's detail to the clipboard (OSC 52), for pasting into a ticket
+  or a root shell.
+- I5. `[flk] on_host_stop` called out on Config, and the wording for
+  `secrets set` on a suspended machine (both left out of sprint 6);
+  part 4 gives the first for free.
+- I6. `stop-all --suspend` before a reboot: a host action with a
+  confirm that lists every app it will suspend. Left out of sprint 6
+  because it acts on every app; a reboot like today's is the case for
+  it. Needs your yes, and a rule for `--test-apps` (refused there).
+- I7. After a reboot: a "since boot" line on the host panel (what
+  resumed, what came back cold, what didn't come back), from
+  `resumed_at` and the events since the newest boot.
+- I8. A `--since` on the Events tabs (today, this week) once a host
+  has more history than the tail flk sends.
+- I9. Old git history still holds the unmasked minecraft log. Rewrite
+  and force-push only if you ask; is the GitHub repo public?
 
 ## Plan: flk 0.5.0 to 0.8.0 (agreed with Dayne, 2026-12-05)
 

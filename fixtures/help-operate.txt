@@ -174,7 +174,9 @@ if a disk isn't covered, e.g. a `nofail` or network mount: then re-run
 checks the values; `flk config show --host` prints the file.)
 
 Then `flk volumes backup` copies all of the app's volumes there (sparse:
-only used space), checks each copy with e2fsck, and deletes the oldest past
+only used space), checks each copy with e2fsck (which also frees the blocks
+of deleted files in the copy, so a backup is as big as what `df` shows in
+the machine, not as all the volume ever wrote), and deletes the oldest past
 `keep` (one a day or a week can stay longer: "A longer history" below). By default the machine is stopped for the copy and started again
 (seconds to minutes of downtime, by size); `[flk.backup]` in flk.toml can
 copy while it runs instead, with hooks that make the app save and pause
@@ -253,6 +255,13 @@ volumes and `backup_dir` on one XFS (or btrfs) filesystem they're reflinks:
 instant, and taking space only as the volume changes, which also makes
 `pause` mode and `before_deploy` cheap.
 
+A volume's image only grows: deleting files in the machine frees nothing
+on the host. With `discard = true` in the volume's `[[mounts]]` (then
+`flk deploy`), `flk volumes trim` has the running machine give the blocks
+of deleted files back, and every backup of the running machine does it
+first. `du -h` on the image (its path: `flk volumes list --json`) shows
+what it takes; `flk help --all`, Config, has the details.
+
 On a schedule, with a systemd user timer (no root;
 `loginctl enable-linger $USER` once so it runs while you're logged out):
 
@@ -270,6 +279,17 @@ On a schedule, with a systemd user timer (no root;
 
     systemctl --user daemon-reload && systemctl --user enable --now flk-backup-APP.timer
 
+A timer's PATH is not your shell's: it usually has no `~/.local/bin`. A
+`[flk.backup]` hook (`pre`, `post`, `verify`, `changed`) that calls `flk`
+or another tool of yours then fails there and works by hand; a `changed`
+hook that fails this way backs up every time. Give the unit the PATH,
+under `[Service]`:
+
+    Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+or have the hook call flk by its full path. To see what a run printed:
+`journalctl --user -u flk-backup-APP.service`.
+
 **Quiet days.** A backup every night of a world nobody touched pushes
 older, different backups out of `keep`. Have the job run
 `flk -a APP volumes backup --if-changed` instead: it makes no backup when
@@ -281,6 +301,8 @@ in `flk events`). What "new" means:
   `[flk.backup] changed = "bin/anyone-played"`: exit 10 for "nothing
   new", anything else backs up (`flk help --all`, Config). Without the
   hook a running machine is always backed up.
+Each volume is judged by itself: with no volume named, a kept volume
+nobody writes is skipped while the app's running one is backed up.
 A skip marks the newest backup as still current, and `flk doctor`'s
 backup-age warnings count from that, so they stay quiet through a quiet
 month and still show a job that died. If that backup's copy to

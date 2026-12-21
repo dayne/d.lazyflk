@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ Apps                       │ Host                                            │
-│ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
-│ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882 ✔   │ $ flk doctor --json                             │
-│   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132 t… │ ✔ flk-net.service  active (exited)              │
-│ ▸ mqtt-flk  1/1 ●          │   enabled · since 2026-11-25 02:34Z             │
-│ ▸ redditp  1/1 ●           │   at boot: the bridge, NAT and port forwarding  │
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▾ minecraft-flk  1/1 ●     │ $ flk doctor --json                             │
+│   ● mellow-aurora-7882 ✔   │                                                 │
+│   ▢ world 40GB (external)  │ ✔ flk-net.service  active (exited)              │
+│   ⇄ tcp/25565 udp/19132 t… │   enabled · since 2026-12-11 01:26Z             │
+│ ▸ mqtt-flk  1/1 ●          │   at boot: the bridge, NAT and port forwarding  │
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
 │ ▸ gate-flk  stopped        │ ✔ flk-machines.service  active (exited)         │
-│ ▸ ncm  stopped             │   enabled · since 2026-11-25 02:34Z             │
+│ ▸ ncm  stopped             │   enabled · since 2026-12-11 01:26Z             │
 │ ▸ opencode-sandbox  stopp… │   at boot: flk resume; at shutdown: stops       │
-│ ▸ valheim-flk  stopped     │     machines gracefully                         │
-│                            │                                                 │
-│ Host                       │ ✔ flk-tmux.service  active (running)            │
-│   health ✔                 │   enabled · since 2026-12-06 20:36Z             │
-│                            │                                                 │
-│ ▸ Storage  fullest 72%     │ … 8 more (pgdn)                                 │
+│ ▸ redditp  stopped         │     machines gracefully                         │
+│ ▸ valheim-flk  stopped     │                                                 │
+│                            │ ✔ flk-tmux.service  active (running)            │
+│ Host                       │   enabled · since 2026-12-11 01:26Z             │
+│   health ✔                 │                                                 │
+│                            │ ✔ flk-check.timer  active (waiting)             │
+│ ▸ Storage  fullest 67%     │ … 7 more (pgdn)                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘

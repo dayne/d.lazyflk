@@ -23,6 +23,52 @@ How versions work:
 
 Nothing yet.
 
+## 0.7.0 (2026-12-21)
+
+Backup health and where the disk went (flk 0.12.0 and 0.13.0).
+TODO.md, sprint 7.
+
+### Added
+
+- Host tab **Backups**: every volume on the host in one list, the ones
+  to look at first. Each row says how old the newest backup is, its
+  check and verify, whether it was copied, how many backups there are
+  and their size beside what the newest holds, and has a strip of the
+  last 14 days: backed up, nothing new (`backup --if-changed` skipped
+  it), failed, nothing. A volume with a failed backup or check comes
+  first, then one older than `backup_warn_days` with no skip since,
+  then one whose copy is late or failed. Volumes never backed up are
+  last and dim: flk can't say whether that is meant. Read-only; the
+  actions stay on each volume. (The Images tab is key 7 now.)
+- Host Disk tab: "Can be freed" leads what flk uses: what `flk images
+  prune` would remove (its dry run, so counts, not sizes), images of
+  apps that are gone, backups no keep rule holds, each with where the
+  action is. Apps and backups are listed largest first, the apps with
+  a total, the backups with their share of the backup dir and what
+  each volume's newest backup holds. flk doctor's line on the backup
+  dir (now, at the keep counts, free) closes the list.
+- A backup says how long the machine waited, where flk measured it
+  (flk 0.12.0): "machine down 3.4s of 3.5s", "machine paused 0.0s of
+  5.0s", "copied live 0.0s of 5.0s". The back up confirm says how long
+  it was last time.
+- A backup of a volume mounted with `discard` says what the machine
+  gave back to the host first (flk 0.13.0, `trimmed_bytes`).
+
+### Changed
+
+- Needs attention reads flk's kind of each step: "all good" (kind ok)
+  is no entry; what a new app still needs (setup, `→`) and what only
+  informs (info, `·`) come after the problems. A kind lazyflk doesn't
+  know stays a problem.
+
+### For developers
+
+- Fixtures recaptured at flk 0.13.0 (deccc68). `capture.sh` now takes
+  every app's `volumes backups --json`, the backup events of the last
+  14 days without test apps' (`events-backups.txt`) and
+  `images prune --dry-run`. `backups-window.json` is a test app's
+  stop, pause and live backups with `window_seconds`.
+
 ## 0.6.0 (2026-12-09)
 
 Machine snapshots (flk 0.11.0) and backups kept by day and week (flk

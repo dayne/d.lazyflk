@@ -918,10 +918,12 @@ func backup(t Target, v *flk.Volume) Action {
 		args = append(args, v.Name)
 		what = v.Name
 	}
+	v0 := v
 	act := Action{Key: "b", Label: "back up", Help: "copy " + what + " to the backup dir, then prune old copies",
 		Confirm: Ask, Long: true, build: func(v map[string]string) Command {
 			warn := "Copies " + what + ". In stop mode (the default) the machine using a volume stops for the copy and starts again; [flk.backup] mode in flk.toml can make it live or pause." +
 				" If the backup dir is short on space, the oldest backups beyond keep go first; if it still won't fit, nothing is copied."
+			warn += lastWait(t.Backups, v0)
 			args := append([]string(nil), args...)
 			for _, k := range []struct{ field, opt, word string }{{"daily", "--keep-daily", "days"}, {"weekly", "--keep-weekly", "weeks"}} {
 				if n := strings.TrimSpace(v[k.field]); n != "" {
@@ -940,6 +942,50 @@ func backup(t Target, v *flk.Volume) Action {
 		act.Disabled = "no volumes"
 	}
 	return act
+}
+
+// WaitWord is what a machine did while a backup in mode was taken.
+func WaitWord(mode string) string {
+	switch mode {
+	case "stop":
+		return "machine down" // flk's own words for each
+	case "pause":
+		return "machine paused"
+	case "live":
+		return "copied live"
+	}
+	return "machine waited"
+}
+
+// Secs is a duration in seconds: tenths below ten, whole above.
+func Secs(s float64) string {
+	if s < 10 {
+		return fmt.Sprintf("%.1fs", s)
+	}
+	return fmt.Sprintf("%.0fs", s)
+}
+
+// lastWait is a sentence for the backup confirm: how long the machine
+// waited at the newest backup flk measured (window_seconds, flk 0.12.0),
+// of one volume or, with v nil, the longest among each volume's newest.
+// "" when flk measured none.
+func lastWait(backups []flk.Backup, v *flk.Volume) string {
+	var worst *flk.Backup
+	seen := map[string]bool{}
+	for i, b := range backups { // newest first
+		key := or(b.VolumeID, b.Volume)
+		if seen[key] || b.Mode == "offline" || (v != nil && b.VolumeID != v.ID && (b.VolumeID != "" || b.Volume != v.Name)) {
+			continue
+		}
+		seen[key] = true
+		if b.WindowSeconds != nil && (worst == nil || *b.WindowSeconds > *worst.WindowSeconds) {
+			worst = &backups[i]
+		}
+	}
+	if worst == nil {
+		return ""
+	}
+	return fmt.Sprintf(" Last time (%s, mode %s): %s %s of %s.", worst.Volume, or(worst.Mode, "?"), WaitWord(worst.Mode), Secs(*worst.WindowSeconds), Secs(worst.Seconds))
 }
 
 // volumeNameRE is flk's rule for volume names.

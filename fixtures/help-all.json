@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.11.0",
+  "version": "0.13.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -1765,7 +1765,7 @@
           "json": false,
           "notes": [
             "How the app is kept from writing comes from [flk.backup] in flk.toml (see flk help --all): by default its machine is stopped for the copy and started again; mode = \"live\" with pre/post hooks (e.g. save-off / save-on) copies while it runs.",
-            "Copies are sparse, and instant on XFS/btrfs when the backup dir shares the volume's filesystem. The copy is checked with e2fsck (a copy of a running machine gets its journal replayed).",
+            "Copies are sparse, and instant on XFS/btrfs when the backup dir shares the volume's filesystem. With the volume on XFS/btrfs and the backup dir on another disk, the machine is stopped or paused only for an instant copy beside the volume; the copy to the backup dir follows once it runs again. The copy is checked with e2fsck (a copy of a running machine gets its journal replayed), which also frees the blocks of deleted files in it: a backup takes what the volume holds (df), not all it ever wrote.",
             "With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied there too (see flk volumes copy); a failed copy makes the command fail, but the backup is kept."
           ]
         },
@@ -1954,6 +1954,25 @@
             }
           ],
           "json": false
+        },
+        {
+          "name": "trim",
+          "usage": "flk volumes trim [ID|NAME...] [--json]",
+          "summary": "Give the blocks of deleted files back to the host (default: every volume that can); its machine must be running",
+          "args": "[ID|NAME...]",
+          "options": [
+            {
+              "switches": [
+                "--json"
+              ],
+              "description": "Print JSON instead of a table"
+            }
+          ],
+          "json": true,
+          "notes": [
+            "For a volume mounted with [[mounts]] discard = true (flk only; Firecracker 1.17 or newer): the machine's filesystem discards its free blocks (what fstrim does) and the volume's image on the host shrinks to what the volume holds. Without it an image only grows, to every block the app ever wrote.",
+            "flk volumes backup does this itself just before it copies such a volume of a running machine. The machine needs a release deployed since flk 0.13 (its agent does the trim)."
+          ]
         }
       ]
     }
@@ -2268,6 +2287,16 @@
       "flk_only": true,
       "read": true,
       "doc": "Fill the volume, while it's empty, with what the image has at destination (as Docker does for a new named volume)."
+    },
+    {
+      "key": "mounts.discard",
+      "table": "[[mounts]]",
+      "name": "discard",
+      "type": "boolean",
+      "default": false,
+      "flk_only": true,
+      "read": true,
+      "doc": "Let the machine give blocks of deleted files back to the volume's image on the host (flk volumes trim, and before each backup)."
     },
     {
       "key": "services.internal_port",

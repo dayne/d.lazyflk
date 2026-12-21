@@ -129,6 +129,7 @@ func TestBoundPorts(t *testing.T) {
 // flk disk --json lists backups per volume (flk 4b26b65); apps whose
 // backups are all gone are left out.
 func TestDiskBackupsPerVolume(t *testing.T) {
+	m := demoModel(t, 160, 48)
 	var du flk.DiskUse
 	err := json.Unmarshal([]byte(`{"state_dir": {"path": "/s", "bytes": 1}, "apps": [], "totals": {},
 	  "backups": {"dir": "/data/flk-backups", "bytes": 156352782336, "apparent": 1, "apps": {
@@ -137,7 +138,7 @@ func TestDiskBackupsPerVolume(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := strings.Join(strings.Fields(ansi.Strip(strings.Join(diskUseLines(du), "\n"))), " ")
+	s := strings.Join(strings.Fields(ansi.Strip(strings.Join(m.diskUseLines(du, 120), "\n"))), " ")
 	if !strings.Contains(s, "minecraft-flk 122G") || !strings.Contains(s, "world 122G in 6 backups") || strings.Contains(s, "flkt-gone") {
 		t.Errorf("%s", s)
 	}

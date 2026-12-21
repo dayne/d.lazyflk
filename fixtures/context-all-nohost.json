@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.11.0",
+    "version": "0.13.0",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "kernel": {
@@ -31,11 +31,11 @@
       "home": "/home/dayne/.local/share/flk/apps/enshrouded-flk",
       "config_path": "/home/dayne/enshrouded.flk/flk.toml",
       "release": {
-        "version": 12,
-        "tag": "flk.local/enshrouded-flk:v12",
-        "path": "/home/dayne/.local/share/flk/apps/enshrouded-flk/images/v12.ext4",
+        "version": 14,
+        "tag": "flk.local/enshrouded-flk:v14",
+        "path": "/home/dayne/.local/share/flk/apps/enshrouded-flk/images/v14.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-12-04T21:29:36Z",
+        "created_at": "2026-12-16T13:03:54Z",
         "config": {
           "cpus": 4,
           "memory_mb": 6144,
@@ -110,25 +110,26 @@
           ],
           "huge_pages": null,
           "internal_hosts": false,
-          "log_max_mb": 25
+          "log_max_mb": 25,
+          "on_host_stop": "stop"
         },
         "warnings": [
 
         ],
         "kernel": {
-          "version": "6.18.56+",
-          "sha256": "af348226aa2a25b846156150d5cdb5dae3bf2a022f1db176e3a2b9a3249817bf"
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
         },
         "backups": [
           {
             "machine": "9c0506c2b04571",
             "volume": "endata",
             "volume_id": "vol_592e3379d947fd0a",
-            "file": "endata-20261204T212940Z.ext4"
+            "file": "endata-20261216T130358Z.ext4"
           }
         ]
       },
-      "releases": 12,
+      "releases": 14,
       "scale": null,
       "machines": [
         {
@@ -136,13 +137,13 @@
           "name": "polar-river-2416",
           "state": "started",
           "desired_state": "started",
-          "pid": 1365750,
+          "pid": 137298,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 12,
+          "release": 14,
           "ip": "172.30.0.16",
           "cpus": 4,
           "memory_mb": 6144,
@@ -169,25 +170,25 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-16T13:04:20Z",
+              "since": "2026-12-16T13:04:20Z",
               "detail": null
             },
             "query": {
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-10T04:32:04Z",
-              "since": "2026-12-06T20:37:04Z",
+              "at": "2026-12-21T20:50:01Z",
+              "since": "2026-12-16T13:04:20Z",
               "detail": null
             },
             "disk": {
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-10T03:37:04Z",
-              "since": "2026-12-06T20:37:04Z",
+              "at": "2026-12-21T20:05:00Z",
+              "since": "2026-12-16T13:04:20Z",
               "detail": null
             }
           },
@@ -198,7 +199,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-23T05:36:20Z",
-          "updated_at": "2026-12-06T20:36:04Z"
+          "updated_at": "2026-12-16T13:04:05Z"
         }
       ],
       "volumes": [
@@ -504,7 +505,7 @@
           "name": "mellow-aurora-7882",
           "state": "started",
           "desired_state": "started",
-          "pid": 1366542,
+          "pid": 1358168,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -547,33 +548,33 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-21T02:00:12Z",
+              "since": "2026-12-21T02:00:12Z",
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-10T04:32:04Z",
-              "since": "2026-12-06T20:42:04Z",
+              "at": "2026-12-21T20:50:01Z",
+              "since": "2026-12-21T02:00:12Z",
               "detail": null
             },
             "bedrock": {
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-10T04:32:04Z",
-              "since": "2026-12-06T20:42:04Z",
+              "at": "2026-12-21T20:50:01Z",
+              "since": "2026-12-21T02:00:12Z",
               "detail": null
             },
             "disk": {
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-10T03:42:03Z",
-              "since": "2026-12-06T20:42:04Z",
+              "at": "2026-12-21T20:00:00Z",
+              "since": "2026-12-21T02:00:12Z",
               "detail": null
             }
           },
@@ -584,7 +585,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-12T05:01:50Z",
-          "updated_at": "2026-12-06T20:36:04Z"
+          "updated_at": "2026-12-21T01:59:30Z"
         }
       ],
       "volumes": [
@@ -720,7 +721,7 @@
           "name": "hidden-comet-2020",
           "state": "started",
           "desired_state": "started",
-          "pid": 1466081,
+          "pid": 2436,
           "restart": {
             "policy": "always",
             "retries": 10
@@ -753,17 +754,17 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-11T01:28:37Z",
+              "since": "2026-12-11T01:28:37Z",
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-11T01:28:37Z",
+              "since": "2026-12-11T01:28:37Z",
               "detail": null
             }
           },
@@ -774,7 +775,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-15T05:52:15Z",
-          "updated_at": "2026-12-06T20:36:34Z"
+          "updated_at": "2026-12-11T01:26:49Z"
         }
       ],
       "volumes": [
@@ -1116,9 +1117,9 @@
         {
           "id": "e7fa01cdb36175",
           "name": "silent-lynx-8599",
-          "state": "started",
-          "desired_state": "started",
-          "pid": 4078519,
+          "state": "stopped",
+          "desired_state": "stopped",
+          "pid": null,
           "restart": {
             "policy": "always",
             "retries": 10
@@ -1148,9 +1149,9 @@
             "sshd": {
               "type": "tcp",
               "interval": null,
-              "ok": true,
-              "at": "2026-12-08T23:08:53Z",
-              "since": "2026-12-08T23:08:53Z",
+              "ok": null,
+              "at": null,
+              "since": null,
               "detail": null
             }
           },
@@ -1161,7 +1162,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-12-08T23:08:52Z",
-          "updated_at": "2026-12-08T23:08:52Z"
+          "updated_at": "2026-12-18T19:03:21Z"
         }
       ],
       "volumes": [
@@ -1367,11 +1368,11 @@
       "home": "/home/dayne/.local/share/flk/apps/vintagestory-flk",
       "config_path": "/home/dayne/vintagestory.flk/flk.toml",
       "release": {
-        "version": 11,
-        "tag": "flk.local/vintagestory-flk:v11",
-        "path": "/home/dayne/.local/share/flk/apps/vintagestory-flk/images/v11.ext4",
+        "version": 14,
+        "tag": "flk.local/vintagestory-flk:v14",
+        "path": "/home/dayne/.local/share/flk/apps/vintagestory-flk/images/v14.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-11-14T06:39:38Z",
+        "created_at": "2026-12-21T18:09:45Z",
         "config": {
           "cpus": 4,
           "memory_mb": 6144,
@@ -1427,21 +1428,27 @@
             }
           ],
           "huge_pages": null,
-          "internal_hosts": false
+          "internal_hosts": false,
+          "log_max_mb": null,
+          "on_host_stop": "stop"
         },
         "warnings": [
 
         ],
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+        },
         "backups": [
           {
             "machine": "f8f979ffff11cf",
             "volume": "vsdata",
             "volume_id": "vol_5a6b2f6636b00a10",
-            "file": "vsdata-20261114T063941Z.ext4"
+            "file": "vsdata-20261221T180949Z.ext4"
           }
         ]
       },
-      "releases": 11,
+      "releases": 14,
       "scale": null,
       "machines": [
         {
@@ -1449,13 +1456,13 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 867592,
+          "pid": 2925965,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
-          "release": 11,
+          "release": 14,
           "ip": "172.30.0.11",
           "cpus": 4,
           "memory_mb": 6144,
@@ -1479,7 +1486,7 @@
               "destination": "/data"
             }
           ],
-          "root_disk_mb": 1320,
+          "root_disk_mb": 1322,
           "internal_names": [
 
           ],
@@ -1487,17 +1494,17 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-21T18:10:37Z",
+              "since": "2026-12-21T18:10:37Z",
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": null,
-              "ok": null,
-              "at": null,
-              "since": null,
+              "ok": true,
+              "at": "2026-12-21T18:10:37Z",
+              "since": "2026-12-21T18:10:37Z",
               "detail": null
             }
           },
@@ -1508,7 +1515,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-10T01:35:20Z"
+          "updated_at": "2026-12-21T18:10:02Z"
         }
       ],
       "volumes": [
@@ -1563,6 +1570,7 @@
     "gate-flk: machine a07cd47609ae13 [quiet-otter-5699] is stopped; start it: flk machine start a07cd47609ae13",
     "ncm: machine 11489866771bbb [frosty-comet-7023] is stopped; start it: flk machine start 11489866771bbb",
     "opencode-sandbox: machine 476376ad8e351e [lucky-harbor-5563] is stopped; start it: flk machine start 476376ad8e351e",
+    "redditp: machine e7fa01cdb36175 [silent-lynx-8599] is stopped; start it: flk machine start e7fa01cdb36175",
     "valheim-flk: machine c99fe500e58ab8 [mellow-glacier-2878] is stopped; start it: flk machine start c99fe500e58ab8"
   ],
   "next_steps_detail": [
@@ -1582,6 +1590,12 @@
       "text": "opencode-sandbox: machine 476376ad8e351e [lucky-harbor-5563] is stopped; start it: flk machine start 476376ad8e351e",
       "app": "opencode-sandbox",
       "machine": "476376ad8e351e",
+      "kind": "stopped"
+    },
+    {
+      "text": "redditp: machine e7fa01cdb36175 [silent-lynx-8599] is stopped; start it: flk machine start e7fa01cdb36175",
+      "app": "redditp",
+      "machine": "e7fa01cdb36175",
       "kind": "stopped"
     },
     {

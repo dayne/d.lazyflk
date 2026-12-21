@@ -717,6 +717,13 @@ type Backup struct {
 	Check     string  `json:"check"` // clean, repaired, errors, unchecked
 	Journal   bool    `json:"journal_replayed"`
 	Seconds   float64 `json:"seconds"`
+	// WindowSeconds is how long the machine was stopped, paused or (live)
+	// being copied, where Seconds is the whole backup (flk 0.12.0). Nil
+	// from an older flk, and where flk didn't measure one.
+	WindowSeconds *float64 `json:"window_seconds"`
+	// TrimmedBytes is what the machine gave back to the host just before
+	// the copy, on a volume mounted with discard (flk 0.13.0); nil else.
+	TrimmedBytes *int64 `json:"trimmed_bytes"`
 	// flk volumes verify (flk 4ff9e9b); empty until it's been verified
 	Verify       string `json:"verify"` // clean, errors, hook_failed
 	VerifiedAt   string `json:"verified_at"`
@@ -767,6 +774,11 @@ type Event struct {
 	// host, policy, …; flk after 0.8.0), Kernel what a boot ran (flk 0.7.0).
 	Reason string `json:"reason"`
 	Kernel string `json:"kernel"`
+	// Volume and File name a backup.* event's volume and backup file,
+	// Why says what a backup.skipped found (flk after 0.8.0).
+	Volume string `json:"volume"`
+	File   string `json:"file"`
+	Why    string `json:"why"`
 }
 
 // Host reports an event about the host itself, not an app.

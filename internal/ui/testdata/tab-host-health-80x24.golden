@@ -1,24 +1,24 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│ Apps                       │ Host                                            │
-│ ▸ enshrouded-flk  1/1 ●    │  Health  Events  Services  Ports  Disk  Images  │
-│ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882 ✔   │ $ flk doctor --json                             │
-│   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132 t… │ flk       0.11.0                                │
-│ ▸ mqtt-flk  1/1 ●          │ state     /home/dayne/.local/share/flk          │
-│ ▸ redditp  1/1 ●           │ source    /home/dayne/flk                       │
+│ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
+│ ▸ enshrouded-flk  1/1 ●    │                                                 │
+│ ▾ minecraft-flk  1/1 ●     │ $ flk doctor --json                             │
+│   ● mellow-aurora-7882 ✔   │                                                 │
+│   ▢ world 40GB (external)  │ flk       0.13.0                                │
+│   ⇄ tcp/25565 udp/19132 t… │ state     /home/dayne/.local/share/flk          │
+│ ▸ mqtt-flk  1/1 ●          │ source    /home/dayne/flk                       │
 │ ▸ vintagestory-flk  1/1 ●  │ LAN IP    10.47.11.110                          │
 │ ▸ gate-flk  stopped        │ address   10.47.11.3 (advertised; host.toml     │
 │ ▸ ncm  stopped             │           address)                              │
 │ ▸ opencode-sandbox  stopp… │ boot      installed                             │
-│ ▸ valheim-flk  stopped     │ health    ✔ ready                               │
-│                            │ memory    14.4G available of 30.6G · machines   │
-│ Host                       │           are set to use 24.2G                  │
-│   health ✔                 │ data dirs /home/dayne/.local/share/flk          │
-│                            │           /data/enshrouded                      │
-│ ▸ Storage  fullest 72%     │ … 59 more (pgdn)                                │
+│ ▸ redditp  stopped         │ health    ✔ ready                               │
+│ ▸ valheim-flk  stopped     │ memory    11.7G available of 30.6G · machines   │
+│                            │           are set to use 23.2G                  │
+│ Host                       │ data dirs /home/dayne/.local/share/flk          │
+│   health ✔                 │           /data/enshrouded                      │
+│                            │           /data/minecraft/flk                   │
+│ ▸ Storage  fullest 67%     │ … 58 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
-│ ✔ nothing needs attention · 4 apps stopped: gate-flk, ncm, opencode-sandbox… │
+│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  ? help  q quit  : commands         │
 └──────────────────────────────────────────────────────────────────────────────┘
