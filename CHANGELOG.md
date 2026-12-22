@@ -21,7 +21,10 @@ How versions work:
 
 ## Unreleased
 
-Nothing yet.
+- History rewritten on 2026-12-21 to mask a player's name, an account
+  id and outside addresses in old versions of the minecraft log
+  fixture and its snapshots. Every commit and tag has a new hash;
+  no file at any release changed otherwise.
 
 ## 0.10.0 (2026-12-21)
 
@@ -380,7 +383,7 @@ Health while running, for flk 0.6.0 and later (TODO.md, sprints 1 and 2).
   host memory, the setup record, a release's origin); the screens that
   show them come in the next releases.
 
-## 0.1.0 (2026-11-11, commit 637fd25)
+## 0.1.0 (2026-11-11, commit e3bdb98)
 
 Everything up to here, named afterwards (on 2026-12-05): v1 of the SPEC
 and what followed it. For flk 0.4.0; it works with older ones.

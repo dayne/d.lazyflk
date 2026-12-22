@@ -502,12 +502,18 @@ alone says, or waits.
 
 ### After the sprint
 
-- The unmasked minecraft log in the commits before 2026-12-05
-  (player names, chat): rewrite history to remove it, then a force
-  push of main and the tags. Dayne said yes to removing it,
-  2026-12-21; the rewrite and the push are confirmed again when it
-  is time (Dayne does the pushes). Open: is the GitHub repo public,
-  and are there clones or forks that keep the old commits?
+- [x] The unmasked minecraft log in the commits before 2026-12-05:
+  history rewritten 2026-12-21 (Dayne said yes; the repo is public,
+  with no forks or clones). The old commits held one player's name,
+  one account id and 19 outside addresses in the log fixture and ten
+  snapshots of it, no chat; they now carry what `capture.sh` writes
+  today. All 69 commits and 11 tags are kept, with new hashes from
+  the second commit on; the files at main and at v0.6.0 were
+  compared and are unchanged.
+- [ ] Dayne: force push of main and the tags, then ask GitHub
+  Support to purge the old commits (they stay reachable by hash on
+  GitHub until then), and delete `~/lazyflk-before-rewrite.bundle`,
+  which holds the old history.
 
 ### Left out
 
@@ -550,7 +556,7 @@ gets tags and a changelog.
   described; `[peers]` left to the file (a table; told flk).
 - [x] `flk.Help.Has` / `Needs`: a feature is offered where flk's table
   lists it, else "needs flk 0.6.0 or later (this is 0.4.0)".
-- [x] Tag `v0.1.0` (commit 637fd25, local: not pushed) and `CHANGELOG.md`.
+- [x] Tag `v0.1.0` (commit e3bdb98) and `CHANGELOG.md`.
 
 ### Sprint 2: live health (lazyflk 0.2.0; done 2026-12-05)
 
