@@ -27,7 +27,7 @@
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │ gate-flk                                                                                                            │
 │                                        │   v5     246M  in use · current                                                                                     │
-│ ▸ Podman  48 images                    │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
+│ ▸ Podman  47 images                    │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
 │                                        │   v4     246M  older release                                                                                        │
 │ ▸ Services  4 running                  │               built 2026-11-18 21:18Z · 71df57ecc877                                                                │
 │                                        │   build   228M  older release                                                                                       │

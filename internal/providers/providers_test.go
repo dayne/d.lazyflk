@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -107,7 +108,7 @@ func TestPodman(t *testing.T) {
 		names = append(names, it.Label)
 	}
 	all := strings.Join(names, "\n")
-	if strings.Contains(all, "flk.local") || !strings.Contains(all, "flk images: host Images tab") || !strings.Contains(all, "◇ alpine:") {
+	if strings.Contains(all, "flk.local") || !strings.Contains(all, "flk images: host Images tab") || !regexp.MustCompile(`(?m)^◇ [a-z0-9./-]+:\S+ [0-9.]+[KMG]$`).MatchString(all) { // a base image by its short name, whichever the host has
 		t.Errorf("images:\n%s", all)
 	}
 	if shortRef("docker.io/library/alpine:3.20") != "alpine:3.20" || shortRef("localhost/x:1") != "localhost/x:1" {

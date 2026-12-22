@@ -346,6 +346,20 @@ func TestHostActions(t *testing.T) {
 	if find(t, acts, "stop all").Command(nil).Line() != "flk stop-all" || find(t, acts, "resume all").Disabled == "" {
 		t.Error("host lifecycle")
 	}
+	for _, a := range acts { // a flk before 0.17.0 has no stop-all --check
+		if a.Label == "safe to reboot?" {
+			t.Error("safe to reboot? without flk's --check")
+		}
+	}
+	var h flk.Help
+	b, _ := fixtures.FS.ReadFile("help-all.json")
+	if err := json.Unmarshal(b, &h); err != nil {
+		t.Fatal(err)
+	}
+	ask := find(t, For(Target{Kind: Host, Apps: hc.Apps, Help: &h}), "safe to reboot?")
+	if c := ask.Command(nil); c.Line() != "flk stop-all --check --json" || !c.Read || !ask.Read || c.Exits[2] == "" || c.Shape != ShapeStopCheck || ask.Confirm != Ask {
+		t.Errorf("safe to reboot?: %+v", ask)
+	}
 	c := find(t, acts, "copy: sudo /home/u/flk/setup-host.sh")
 	if c.View != ViewCopy || c.Copy != "sudo /home/u/flk/setup-host.sh" {
 		t.Errorf("root step: %+v", c)

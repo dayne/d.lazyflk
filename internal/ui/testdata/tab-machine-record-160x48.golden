@@ -27,7 +27,7 @@
 │                                        │       "MAX_RESTARTS": "5",                                                                                          │
 │ ▸ Storage  fullest 67%                 │       "RESTART_WINDOW": "600",                                                                                      │
 │                                        │       "STOP_TIMEOUT": "100"                                                                                         │
-│ ▸ Podman  48 images                    │     },                                                                                                              │
+│ ▸ Podman  47 images                    │     },                                                                                                              │
 │                                        │     "mount_specs": [                                                                                                │
 │ ▸ Services  4 running                  │       {                                                                                                             │
 │                                        │         "source": "world",                                                                                          │

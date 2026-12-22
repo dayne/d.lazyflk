@@ -203,6 +203,7 @@
   "before_roll": "bin/mc-preflight --for deploy --players-fail",
   "local_before": null,
   "local_after": null,
+  "before_host_stop": null,
   "warnings": [
 
   ],

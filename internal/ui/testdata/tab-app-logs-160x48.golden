@@ -27,7 +27,7 @@
 │                                        │     at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamC… │
 │ ▸ Storage  fullest 67%                 │     at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:487)  │
 │                                        │     at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)       │
-│ ▸ Podman  48 images                    │     at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)                            │
+│ ▸ Podman  47 images                    │     at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)                            │
 │                                        │     at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)                                     │
 │ ▸ Services  4 running                  │     at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)                       │
 │                                        │     at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)                         │

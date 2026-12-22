@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.16.1",
+  "version": "0.17.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -21,7 +21,7 @@
   "exit_codes": {
     "0": "success",
     "1": "error (message on stderr, starting with 'Error:')",
-    "2": "flk check: it ran, and a health check is failing",
+    "2": "flk check: it ran, and a health check is failing; flk stop-all --check: an app objects to a stop",
     "130": "interrupted (Ctrl-C)"
   },
   "commands": [
@@ -167,7 +167,7 @@
     },
     {
       "name": "stop-all",
-      "usage": "flk stop-all [--suspend]",
+      "usage": "flk stop-all [--suspend] [--check] [--json]",
       "summary": "Gracefully stop every running machine, remembering to resume them",
       "options": [
         {
@@ -175,10 +175,23 @@
             "--suspend"
           ],
           "description": "Suspend every machine that can be, whatever its app's on_host_stop says"
+        },
+        {
+          "switches": [
+            "--check"
+          ],
+          "description": "Stop nothing: ask each running app whether a stop suits it now ([flk] before_host_stop)"
+        },
+        {
+          "switches": [
+            "--json"
+          ],
+          "description": "Print JSON instead of a table"
         }
       ],
-      "json": false,
+      "json": true,
       "notes": [
+        "--check is for the one about to reboot the host or restart flk's units: it stops nothing. For each app with a running machine it runs the app's [flk] before_host_stop command (on the host, in the app's directory, with FLK_APP and FLK_MACHINES; 60s at most) and prints what each said. A command that exits non-zero objects, and its last line is the reason (\"2 players on\"). Exit 0: nothing objects; exit 2: an app does. An app without the key isn't asked. --json (with --check): [{ app, machines: [ID], command, ok (true, false, or null when not asked), detail }]. The stop-all of a shutdown asks nobody: it can't be refused.",
         "What the host does at shutdown (flk-machines.service): all machines stop in parallel, each with its kill_timeout, and `flk resume` brings them back.",
         "Run by a unit, it sends a host.stopping event first (shutdown: true when the host is going down, false when only flk's units stop).",
         "Machines of an app with [flk] on_host_stop = \"suspend\" are suspended instead (flk machine suspend): their memory goes to disk and flk resume goes on from it, so the app doesn't start again. One that can't be suspended (its release is from before flk 0.11, no room on disk) is stopped the usual way, and the output says why. --suspend does that for every machine this once: before host maintenance, say.",
@@ -188,7 +201,7 @@
     },
     {
       "name": "launch",
-      "usage": "flk launch [--name NAME] [--image IMAGE] [--port PORT] [--cpus N] [--memory MB] [--no-deploy]",
+      "usage": "flk launch [--name NAME] [--image IMAGE] [--port PORT] [--cpus N] [--memory MB] [--no-deploy] [--delete-ignored]",
       "summary": "Create flk.toml (if missing) in the current directory, register the app, deploy",
       "options": [
         {
@@ -226,6 +239,12 @@
             "--no-deploy"
           ],
           "description": "Register the app but don't deploy"
+        },
+        {
+          "switches": [
+            "--delete-ignored"
+          ],
+          "description": "For an app on another host: remove from its copy there what .flkignore names"
         }
       ],
       "json": false,
@@ -236,7 +255,7 @@
     },
     {
       "name": "build",
-      "usage": "flk build [--image IMAGE] [--json]",
+      "usage": "flk build [--image IMAGE] [--json] [--delete-ignored]",
       "summary": "Build the image and rootfs as a deploy would, and say what flk will do with them (no release, no machines)",
       "options": [
         {
@@ -250,6 +269,12 @@
             "--json"
           ],
           "description": "Print JSON"
+        },
+        {
+          "switches": [
+            "--delete-ignored"
+          ],
+          "description": "For an app on another host: remove from its copy there what .flkignore names"
         }
       ],
       "json": true,
@@ -264,7 +289,7 @@
     },
     {
       "name": "deploy",
-      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup] [--no-preflight] [--no-before-roll] [--no-local-hooks]",
+      "usage": "flk deploy [--image IMAGE] [--no-rollback] [--no-backup] [--no-preflight] [--no-before-roll] [--no-local-hooks] [--delete-ignored]",
       "summary": "Build the image and roll machines to a new release",
       "options": [
         {
@@ -302,6 +327,12 @@
             "--no-local-hooks"
           ],
           "description": "Skip the [deploy] local_before and local_after commands"
+        },
+        {
+          "switches": [
+            "--delete-ignored"
+          ],
+          "description": "For an app on another host: remove from its copy there what .flkignore names"
         }
       ],
       "json": false,
@@ -2671,6 +2702,16 @@
       "flk_only": true,
       "read": true,
       "doc": "What flk stop-all does to the app's machines when the host goes down or flk's units restart: \"stop\" (graceful stop, a boot at flk resume) or \"suspend\" (memory to disk; flk resume goes on where it was, in under a second). Not with huge_pages. Applies at the next deploy."
+    },
+    {
+      "key": "flk.before_host_stop",
+      "table": "[flk]",
+      "name": "before_host_stop",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "A host command flk stop-all --check runs in the config's directory, with FLK_APP and FLK_MACHINES, before a planned stop or reboot of the host: non-zero means the app objects, and its last line says why (\"2 players on\"). A shutdown itself never asks."
     },
     {
       "key": "flk.keep_releases",

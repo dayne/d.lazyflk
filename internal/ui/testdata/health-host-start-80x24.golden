@@ -3,7 +3,7 @@
 │ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ▸ minecraft-flk  1/1 ●     │ $ flk doctor --json                             │
 │ ▸ mqtt-flk  1/1 ●          │                                                 │
-│ ▸ vintagestory-flk  1/1 ●  │ flk       0.16.1                                │
+│ ▸ vintagestory-flk  1/1 ●  │ flk       0.17.0                                │
 │ ▸ gate-flk  stopped        │ state     /home/dayne/.local/share/flk          │
 │ ▸ ncm  stopped             │ source    /home/dayne/flk                       │
 │ ▸ opencode-sandbox  stopp… │ LAN IP    10.47.11.110                          │
@@ -13,9 +13,9 @@
 │ Host                       │ health    ✔ ready                               │
 │   health ✔                 │ up since  2026-12-11 01:26Z (2h 33m ago: the    │
 │                            │   host's boot)                                  │
-│ ▸ Storage  fullest 67%     │ memory    13.3G available of 30.6G · machines   │
+│ ▸ Storage  fullest 67%     │ memory    12.1G available of 30.6G · machines   │
 │                            │           are set to use 23.2G                  │
-│ ▸ Podman  48 images        │ data dirs /home/dayne/.local/share/flk          │
+│ ▸ Podman  47 images        │ data dirs /home/dayne/.local/share/flk          │
 │                            │ … 70 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

@@ -21,6 +21,34 @@ How versions work:
 
 ## Unreleased
 
+## 0.13.0 (2026-12-22)
+
+"Safe to reboot?": ask the apps before a planned stop of the host.
+TODO.md, sprint 13.
+
+### Added
+
+- **Safe to reboot? (host menu, R; needs flk 0.17.0).** Runs `flk
+  stop-all --check --json`, which stops nothing: flk runs the `[flk]
+  before_host_stop` command of every app with a running machine and
+  lazyflk shows what each said. The verdict comes first ("1 app objects
+  to a stop of the host now."), then the apps that object with their
+  reason and the command that was asked, the ones that agree, and the
+  ones not asked because they have no such key. When no app has the
+  key it says so: nothing objecting is then no answer. It asks before
+  it runs, since the apps' commands run on the host.
+- The check only looks, so it is on the host's menu and runs under
+  `--test-apps` and `--read-only` too.
+- **Config tab:** an app's `[flk] before_host_stop` is on the summary
+  ("reboot?"), and the key is explained with the others (i, K) from
+  flk's own table.
+
+### Changed
+
+- Fixtures recaptured at flk 0.17.0, with the host's own answer to the
+  check (`stop-check.json`) and one from three test apps
+  (`stop-check-flkt.json`: one objects, one agrees, one isn't asked).
+
 ## 0.12.0 (2026-12-22)
 
 Logs that keep up through flk, a reboot you can read in the history,

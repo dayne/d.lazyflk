@@ -27,7 +27,7 @@
 │                                        │   copied to /data/backup/flk 2026-12-21 01:59Z                                                                      │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │ world-20261211T110005Z.ext4                                                                                         │
-│ ▸ Podman  48 images                    │   2026-12-11 11:00Z · 21G used · checked clean (journal replayed)                                                   │
+│ ▸ Podman  47 images                    │   2026-12-11 11:00Z · 21G used · checked clean (journal replayed)                                                   │
 │                                        │   mode live · release v14 · took 26s                                                                                │
 │ ▸ Services  4 running                  │   kept as last, daily                                                                                               │
 │                                        │   current as of 2026-12-20 11:00Z: changed hook: nothing new since then (checked: server start, players online,     │

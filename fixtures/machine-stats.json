@@ -9,7 +9,7 @@
     "memory_mb": 6144,
     "cpu_percent": 50.0,
     "rss_mb": 1518,
-    "uptime_s": 546600
+    "uptime_s": 553402
   },
   {
     "app": "gate-flk",
@@ -32,8 +32,8 @@
     "cpus": 4,
     "memory_mb": 11264,
     "cpu_percent": 2.0,
-    "rss_mb": 9527,
-    "uptime_s": 3242
+    "rss_mb": 9764,
+    "uptime_s": 10044
   },
   {
     "app": "mqtt-flk",
@@ -43,9 +43,9 @@
     "pid": 3458184,
     "cpus": 1,
     "memory_mb": 256,
-    "cpu_percent": 2.0,
+    "cpu_percent": 0.0,
     "rss_mb": 83,
-    "uptime_s": 83395
+    "uptime_s": 90198
   },
   {
     "app": "ncm",
@@ -104,7 +104,7 @@
     "cpus": 4,
     "memory_mb": 6144,
     "cpu_percent": 6.0,
-    "rss_mb": 3384,
-    "uptime_s": 518
+    "rss_mb": 4153,
+    "uptime_s": 7321
   }
 ]

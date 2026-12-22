@@ -27,7 +27,7 @@
 │                                        │  59% █████░░░░░ /data/flk-backups                                                                                   │
 │ ▸ Storage  fullest 67%                 │      155G free of 393G                                                                                              │
 │                                        │      holds /data/flk-backups                                                                                        │
-│ ▸ Podman  48 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │  35% ███░░░░░░░ /data/backup                                                                                        │
 │ ▸ Services  4 running                  │      380G free of 590G                                                                                              │
 │                                        │      holds /data/backup/flk                                                                                         │
@@ -35,7 +35,7 @@
 │                                        │ $ flk disk --json                                                                                                   │
 │                                        │ What flk uses  (allocated; sparse files count what's written)                                                       │
 │                                        │ state     55G in /home/dayne/.local/share/flk                                                                       │
-│                                        │ images    24G in podman's store, 228 images  measured 2026-12-22 20:54Z                                             │
+│                                        │ images    24G in podman's store, 228 images  measured 2026-12-22 22:47Z                                             │
 │                                        │                                                                                                                     │
 │                                        │ Can be freed                                                                                                        │
 │                                        │   about 335M of podman's store: 41 images flk doesn't keep                                                          │

@@ -19,10 +19,10 @@ func TestLookFirstRunsEverywhere(t *testing.T) {
 		goTo(m, kindHost)
 		press(m, "enter")
 		s := screen(m)
-		if !strings.Contains(s, "P  prune images") || strings.Contains(s, "P  prune images   --test-apps") {
+		if !strings.Contains(s, "P  prune images") || strings.Contains(s, "P  prune images     --test-apps") {
 			t.Fatalf("%s: prune images is on the menu, not greyed:\n%s", mode, s)
 		}
-		if mode == "test-apps" && !strings.Contains(s, "S  stop all       --test-apps flkt-") {
+		if mode == "test-apps" && !strings.Contains(s, "S  stop all         --test-apps flkt-") {
 			t.Errorf("%s: stop all stays greyed:\n%s", mode, s)
 		}
 		if mode == "read-only" && strings.Contains(s, "stop all") {

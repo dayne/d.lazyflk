@@ -1,0 +1,62 @@
+{
+  "file": "/tmp/claude-1000/s/480770049600/scratchpad/s13a/flk.toml",
+  "parsed": {
+    "app": "flkt-lazyflk-s13a",
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "env": {
+      "GREETING": "from scratch, it's $static"
+    },
+    "vm": [
+      {
+        "cpus": 1,
+        "memory_mb": 128
+      }
+    ],
+    "flk": {
+      "before_host_stop": "echo checking players; echo 2 players on; exit 1"
+    }
+  },
+  "machine_config": {
+    "cpus": 1,
+    "memory_mb": 128,
+    "env": {
+      "GREETING": "from scratch, it's $static"
+    },
+    "mount_specs": [
+
+    ],
+    "internal_port": null,
+    "internal_protocol": null,
+    "ports": [
+
+    ],
+    "kill_timeout": 10,
+    "kernel_args": null,
+    "stdin": "console",
+    "restart": {
+      "policy": "on-failure",
+      "retries": 10
+    },
+    "bind": null,
+    "checks": [
+
+    ],
+    "huge_pages": null,
+    "internal_hosts": false,
+    "log_max_mb": null,
+    "on_host_stop": "stop"
+  },
+  "preflight": null,
+  "before_roll": null,
+  "local_before": null,
+  "local_after": null,
+  "before_host_stop": "echo checking players; echo 2 players on; exit 1",
+  "warnings": [
+
+  ],
+  "image_warnings": [
+
+  ]
+}

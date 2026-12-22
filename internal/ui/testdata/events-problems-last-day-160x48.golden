@@ -27,7 +27,7 @@
 │                                        │   172.30.0.13:25565)                                                                                                │
 │ ▸ Storage  fullest 67%                 │ 10-13 22:07:56  port.dropped  flkt-mcshadow-30-64f4 / 25eeb39dbb956f  10.47.11.3:tcp/35385 (was ->                  │
 │                                        │   172.30.0.12:25565)                                                                                                │
-│ ▸ Podman  48 images                    │ 10-13 22:07:45  machine.exited v4  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 3                │
+│ ▸ Podman  47 images                    │ 10-13 22:07:45  machine.exited v4  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 3                │
 │                                        │ 10-13 22:07:42  machine.exited v3  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 3                │
 │ ▸ Services  4 running                  │ 10-13 22:07:39  machine.exited v2  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 0                │
 │                                        │ 10-13 22:07:36  machine.exited v1  flkt-hello-10-4b56 / d9c1d04193320d  the app exited with status 0                │

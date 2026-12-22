@@ -3,7 +3,7 @@
 │ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ▾ minecraft-flk  1/1 ●     │ $ flk doctor --json                             │
 │   ● mellow-aurora-7882 ✔   │                                                 │
-│   ▢ world 40GB (external)  │ flk       0.16.1                                │
+│   ▢ world 40GB (external)  │ flk       0.17.0                                │
 │   ⇄ tcp/25565 udp/19132 t… │ state     /home/dayne/.local/share/flk          │
 │ ▸ mqtt-flk  1/1 ●          │ source    /home/dayne/flk                       │
 │ ▸ vintagestory-flk  1/1 ●  │ LAN IP    10.47.11.110                          │
@@ -11,9 +11,9 @@
 │ ▸ ncm  stopped             │           address)                              │
 │ ▸ opencode-sandbox  stopp… │ boot      installed                             │
 │ ▸ redditp  stopped         │ health    ✔ ready                               │
-│ ▸ valheim-flk  stopped     │ up since  2026-12-11 01:26Z (11d 19h ago: the   │
+│ ▸ valheim-flk  stopped     │ up since  2026-12-11 01:26Z (11d 21h ago: the   │
 │                            │   host's boot)                                  │
-│ Host                       │ memory    13.3G available of 30.6G · machines   │
+│ Host                       │ memory    12.1G available of 30.6G · machines   │
 │   health ✔                 │           are set to use 23.2G                  │
 │                            │ data dirs /home/dayne/.local/share/flk          │
 │ ▸ Storage  fullest 67%     │ … 62 more (pgdn)                                │

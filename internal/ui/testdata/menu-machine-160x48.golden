@@ -27,7 +27,7 @@
 │                                     │ 3  save              write the world to disk now and wait until it's saved       │                                     │
 │ ▸ Storage  fullest 67%              │ 4  backup            the nightly backup, now: live (no restart, ~25s), checked,… │                                     │
 │                                     │ 5  preflight         can the tools do their job? tools, flk, mounts, space, RCO… │                                     │
-│ ▸ Podman  48 images                 │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
+│ ▸ Podman  47 images                 │ 6  backup-check      what the backup needs (mc-preflight --for backup); makes n… │                                     │
 │                                     │ 7  whitelist         let a player in: type their name (RCON)                     │                                     │
 │ ▸ Services  4 running               │                                                                                  │                                     │
 │                                     │ boot it                                                                          │                                     │

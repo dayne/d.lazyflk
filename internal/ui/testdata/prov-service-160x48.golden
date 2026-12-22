@@ -1,16 +1,17 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
-│   ◇ 4e0f366f0252 (untagged) 7.7M       │ service ssh.service ─  Overview                                                                                     │
-│   ◇ 409edcf49243 (untagged) 7.7M       │                                                                                                                     │
-│   ◇ fea3d4579aff (untagged) 7.7M       │ $ systemctl show --timestamp=utc -p ... UNIT... · journalctl -u UNIT                                                │
-│   ◇ 4ab2b2dd4593 (untagged) 7.7M       │                                                                                                                     │
-│   ◇ 09aeda499e81 (untagged) 7.7M       │ unit      ssh.service                                                                                               │
-│   ◇ 59282e806fa3 (untagged) 7.7M       │ what      OpenBSD Secure Shell server                                                                               │
-│   ◇ 2bc907237930 (untagged) 7.7M       │ state     active (running)                                                                                          │
-│   ◇ 40a1a2eb9a5c (untagged) 7.7M       │ enabled   disabled                                                                                                  │
-│   ◇ 031f5968f814 (untagged) 7.7M       │ since     Tue 2026-12-22 15:07:01 UTC                                                                               │
-│   ◇ b9fa1146e5c3 (untagged) 7.7M       │ pid       939635                                                                                                    │
-│   ◇ 52637fcb598d (untagged) 7.7M       │                                                                                                                     │
-│   ◇ d097b81db4e2 (untagged) 7.7M       │ pinned by default                                                                                                   │
+│   ◇ 62d4a8bca1b9 (untagged) 7.7M       │ service ssh.service ─  Overview                                                                                     │
+│   ◇ 4e0f366f0252 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 409edcf49243 (untagged) 7.7M       │ $ systemctl show --timestamp=utc -p ... UNIT... · journalctl -u UNIT                                                │
+│   ◇ fea3d4579aff (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 4ab2b2dd4593 (untagged) 7.7M       │ unit      ssh.service                                                                                               │
+│   ◇ 09aeda499e81 (untagged) 7.7M       │ what      OpenBSD Secure Shell server                                                                               │
+│   ◇ 59282e806fa3 (untagged) 7.7M       │ state     active (running)                                                                                          │
+│   ◇ 2bc907237930 (untagged) 7.7M       │ enabled   disabled                                                                                                  │
+│   ◇ 40a1a2eb9a5c (untagged) 7.7M       │ since     Tue 2026-12-22 15:07:01 UTC                                                                               │
+│   ◇ 031f5968f814 (untagged) 7.7M       │ pid       939635                                                                                                    │
+│   ◇ b9fa1146e5c3 (untagged) 7.7M       │                                                                                                                     │
+│   ◇ 52637fcb598d (untagged) 7.7M       │ pinned by default                                                                                                   │
+│   ◇ d097b81db4e2 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ ab5b427119fa (untagged) 7.7M       │                                                                                                                     │
 │   ◇ f6a74b092bc6 (untagged) 7.7M       │                                                                                                                     │
 │   ◇ 6fb32f3980a1 (untagged) 7.7M       │                                                                                                                     │
@@ -32,10 +33,9 @@
 │   ◇ ubuntu:24.04 77M                   │                                                                                                                     │
 │   ◇ ruby:3.3-alpine 69M                │                                                                                                                     │
 │   ◇ eclipse-mosquitto:2.1.2-alpine 25M │                                                                                                                     │
-│   ◇ alpine:3.20 7.7M                   │                                                                                                                     │
 │   ◇ distroless/static-debian12:nonroo… │                                                                                                                     │
 │   ◇ ubuntu:26.04 108M                  │                                                                                                                     │
-│   21 flk images: host Images tab       │                                                                                                                     │
+│   22 flk images: host Images tab       │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▾ Services                             │                                                                                                                     │
 │   ● flk-net                            │                                                                                                                     │

@@ -12,8 +12,8 @@
 │ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
 │ ▸ redditp  stopped         │ kernel    6.18.62+                              │
 │ ▸ valheim-flk  stopped     │ cpu       2% (100% = one host CPU; it has 4)    │
-│                            │ memory    9527MB used of 11264MB                │
-│ Host                       │ up        54m                                   │
+│                            │ memory    9764MB used of 11264MB                │
+│ Host                       │ up        2h 47m                                │
 │   health ✔                 │ pid       1255293 (firecracker)                 │
 │                            │ restart   on-failure · 1 retry                  │
 │ ▸ Storage  fullest 67%     │ … 17 more (pgdn)                                │

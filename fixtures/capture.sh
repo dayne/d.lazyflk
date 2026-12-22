@@ -79,6 +79,9 @@ F machine stats --all --json > machine-stats.json
 F disk --json > disk.json
 F images --json > images.json
 F images prune --dry-run > images-prune-dry-run.txt # a dry run: it only reads
+# stops nothing: runs each running app's own [flk] before_host_stop, which
+# only answers (flk 0.17.0); exit 2 when an app objects
+F stop-all --check --json > stop-check.json || [ $? -eq 2 ]
 
 # each app's own actions (.lazyflk.toml next to its flk.toml), when it has them
 python3 -c "

@@ -15,7 +15,7 @@
 │                            │ [11:30:04] [RCON Listener #1/INFO]: Thread RCO… │
 │ ▸ Storage  fullest 67%     │ [11:30:04] [RCON Client /172.30.0.1 #9/INFO]: … │
 │                            │ [11:30:06] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ Podman  48 images        │ [11:30:06] [RCON Client /172.30.0.1 #10/INFO]:… │
+│ ▸ Podman  47 images        │ [11:30:06] [RCON Client /172.30.0.1 #10/INFO]:… │
 │                            │ l: follow, search, wrap (full screen)           │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

@@ -579,6 +579,9 @@ type ConfigShow struct {
 	// deploy is typed at, around the whole deploy (flk 14d3109).
 	LocalBefore any `json:"local_before"`
 	LocalAfter  any `json:"local_after"`
+	// BeforeHostStop is [flk] before_host_stop (flk 0.17.0): the app's
+	// answer to flk stop-all --check. nil when it has none.
+	BeforeHostStop any `json:"before_host_stop"`
 }
 
 // Help is `flk help --all --json`: the command table.
@@ -983,4 +986,14 @@ func (p Port) Shown() string {
 		return *p.Bind + ":" + p.Key
 	}
 	return p.Key
+}
+
+// StopAnswer is one app's answer to flk stop-all --check (flk 0.17.0):
+// whether a stop of the host suits it now.
+type StopAnswer struct {
+	App      string   `json:"app"`
+	Machines []string `json:"machines"` // its running machines
+	Command  any      `json:"command"`  // [flk] before_host_stop; nil when it has none
+	OK       *bool    `json:"ok"`       // nil: not asked
+	Detail   string   `json:"detail"`   // the command's last line
 }

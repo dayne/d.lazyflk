@@ -102,6 +102,9 @@ type Command struct {
 	// Exits says what a non-zero exit status means when it isn't the
 	// command breaking (flk check exits 2 when a check fails).
 	Exits map[int]string
+	// Shape names JSON output the UI draws itself once the command is
+	// over ("stop-check": flk stop-all --check --json); "" for text.
+	Shape string
 }
 
 // Line is the command as the admin would type it.
@@ -323,6 +326,13 @@ func unmount(t Target) []Action {
 			return Command{Args: args, Warn: "Unmounts " + what + ". Nothing in the machine changes; whatever has files open there loses them."}
 		}}}
 }
+
+// ShapeStopCheck is the JSON of flk stop-all --check --json.
+const ShapeStopCheck = "stop-check"
+
+// StopCheckExits is what flk stop-all --check's exit status 2 means: it
+// asked, and an app objects.
+var StopCheckExits = map[int]string{2: "an app objects to a stop"}
 
 // CheckExits is what flk check's exit status 2 means: it ran, and a check
 // fails. Not the command breaking.
@@ -1348,14 +1358,26 @@ func hostActions(t Target) []Action {
 				Warn: "Only lists the images destroyed apps left, with sizes. Nothing is removed."}
 		}
 	}
-	acts := []Action{resume, stop, portsSync(), pruneImages,
-		{Key: "B", Label: "prune backups", Help: "delete the backups of apps that no longer exist",
+	acts := []Action{resume, stop}
+	if t.has("--check", "stop-all") { // flk 0.17.0
+		ask := Action{Key: "R", Label: "safe to reboot?", Help: "ask each running app whether a stop suits it now; stops nothing (flk stop-all --check)",
+			Confirm: Ask, Long: true, Read: true, build: func(map[string]string) Command {
+				return Command{Args: []string{"stop-all", "--check", "--json"}, Read: true, Exits: StopCheckExits, Shape: ShapeStopCheck,
+					Warn: "Stops nothing. Runs the [flk] before_host_stop command of each app with a running machine: on this host, in the app's directory, 60s at most each. An app without the key isn't asked."}
+			}}
+		if running == 0 {
+			ask.Disabled = "nothing running: no app to ask"
+		}
+		acts = append(acts, ask)
+	}
+	acts = append(acts, portsSync(), pruneImages,
+		Action{Key: "B", Label: "prune backups", Help: "delete the backups of apps that no longer exist",
 			Confirm: Type, TypeName: "backups", build: func(map[string]string) Command {
 				return Command{Args: []string{"apps", "prune", "--backups"},
 					Warn: "Deletes the per-app backup dirs of apps that no longer exist (only dirs holding nothing but flk's backups), and images of destroyed apps. Restoring a destroyed app's volume needs those backups. This can't be undone."}
 			}},
-		{Key: "h", Label: "health", Help: "flk doctor: every host check", View: ViewHealth},
-	}
+		Action{Key: "h", Label: "health", Help: "flk doctor: every host check", View: ViewHealth},
+	)
 	if t.Help != nil && t.Help.HasCommand("images", "prune") { // flk R1
 		acts = append(acts, Action{Key: "F", Label: "free space", Help: "remove images flk doesn't keep: past keep_releases, of destroyed apps, dangling (flk images prune)",
 			Confirm: Ask, Long: true, Looks: true,

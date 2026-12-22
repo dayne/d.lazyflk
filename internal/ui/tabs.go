@@ -821,6 +821,9 @@ func configLines(text string, w int) []string {
 			}
 			out = append(out, field("host stop", v))
 		}
+		if cmd := commandText(cs.BeforeHostStop); cmd != "" {
+			out = append(out, field("reboot?", cmd+styleDim.Render(" (what safe to reboot? on the host's menu asks; it can object: [flk] before_host_stop)")))
+		}
 		out = append(out, "")
 	}
 	return append(out, strings.Split(strings.TrimRight(cleanText(text), "\n"), "\n")...)

@@ -2,23 +2,23 @@
 │ Apps                       │ Host ─  Health  Events  Services  Ports  Disk › │
 │ ▸ enshrouded-flk  1/1 ●    │                                                 │
 │ ┌ host ─ actions ──────────────────────────────────────────────────────────┐ │
-│ │ u  resume all     nothing to resume                                      │ │
-│ │ S  stop all       stop every running machine, remembering to resume them │ │
-│ │ p  sync ports     rewrite the host's port map from the running machines  │ │
-│ │ P  prune images   remove container images of apps that no longer exist   │ │
-│ │ B  prune backups  delete the backups of apps that no longer exist        │ │
-│ │ h  health         flk doctor: every host check                           │ │
-│ │ F  free space     remove images flk doesn't keep: past keep_releases, o… │ │
-│ │ c  settings       host.toml: backup dir and how many to keep, address, … │ │
-│ │ f  fix setup      the fixes that need no root: firecracker and the gues… │ │
-│ │ C  check now      run the host's own checks now (what Health shows; flk… │ │
+│ │ u  resume all       nothing to resume                                    │ │
+│ │ S  stop all         stop every running machine, remembering to resume t… │ │
+│ │ R  safe to reboot?  ask each running app whether a stop suits it now; s… │ │
+│ │ p  sync ports       rewrite the host's port map from the running machin… │ │
+│ │ P  prune images     remove container images of apps that no longer exist │ │
+│ │ B  prune backups    delete the backups of apps that no longer exist      │ │
+│ │ h  health           flk doctor: every host check                         │ │
+│ │ F  free space       remove images flk doesn't keep: past keep_releases,… │ │
+│ │ c  settings         host.toml: backup dir and how many to keep, address… │ │
+│ │ f  fix setup        the fixes that need no root: firecracker and the gu… │ │
+│ │ C  check now        run the host's own checks now (what Health shows; f… │ │
 │ │                                                                          │ │
 │ │ start every machine that should be running                               │ │
 │ │ not now: nothing to resume                                               │ │
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
-│ │ ↑↓ enter choose (or press its key)  esc close                            │ │
-├ └──────────────────────────────────────────────────────────────────────────┘─┤
-│ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
+├ │ ↑↓ enter choose (or press its key)  esc close                            │─┤
+│ └──────────────────────────────────────────────────────────────────────────┘ │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ ↑↓ move  tab tabs  enter actions  l logs  L cmd log  ? help  q quit  ←→ fold │
 └──────────────────────────────────────────────────────────────────────────────┘

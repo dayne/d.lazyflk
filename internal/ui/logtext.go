@@ -17,6 +17,8 @@ const (
 	logBanner         // flk's own "--- flk: ..." lines and log rotation
 	logHeader         // tail's "==> FILE <==" when following several machines
 	logError          // anything else on stderr
+	logDim            // what matters least (lazyflk's own lines)
+	logOK             // a good answer (lazyflk's own lines)
 )
 
 type logLine struct {
@@ -86,6 +88,10 @@ func (l logLine) styled() string {
 		return styleTitle.Render(l.text)
 	case logError:
 		return styleBad.Render(l.text)
+	case logDim:
+		return styleDim.Render(l.text)
+	case logOK:
+		return styleOK.Render(l.text)
 	}
 	return l.text
 }

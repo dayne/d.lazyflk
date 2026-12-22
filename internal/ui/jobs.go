@@ -38,6 +38,7 @@ type job struct {
 	quiet   bool           // runs without the job view (a console line); ends in a note
 	exits   map[int]string // exit statuses that aren't the command breaking, and what they mean
 	nowrap  bool           // cut long lines (tables) instead of wrapping them
+	shape   string         // JSON output lazyflk draws once it is over (actions.Shape*)
 }
 
 func (j *job) running() bool { return j.ended.IsZero() }
@@ -65,7 +66,7 @@ func (m *Model) runJob(title string, c actions.Command) tea.Cmd {
 		return nil
 	}
 	m.jobSeq++
-	j := &job{id: m.jobSeq, title: title, args: c.Args, line: c.Line(), started: m.now(), exits: c.Exits}
+	j := &job{id: m.jobSeq, title: title, args: c.Args, line: c.Line(), started: m.now(), exits: c.Exits, shape: c.Shape}
 	m.addJob(j)
 	m.shown = j
 	client, args, stdin := m.runnerFor(c.Program), c.Args, c.Stdin
@@ -129,6 +130,9 @@ func (m *Model) jobChunk(msg jobChunkMsg) tea.Cmd {
 		return readLines(j.stream, func(lines []flk.Line, done bool) tea.Msg { return jobChunkMsg{j, lines, done} })
 	}
 	j.err = j.stream.Err()
+	if j.shape == actions.ShapeStopCheck {
+		j.lines = stopCheckLines(j.lines)
+	}
 	return m.jobEnded(j)
 }
 

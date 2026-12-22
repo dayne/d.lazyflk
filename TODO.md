@@ -402,6 +402,47 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 13 (lazyflk 0.13.0; agreed 2026-12-22; done 2026-12-22)
+
+"Safe to reboot?", on flk 0.17.0's `stop-all --check`. Decided by
+Dayne, 2026-12-22: the check runs under `--test-apps` and
+`--read-only` too (it stops nothing; it does run the apps' own
+`before_host_stop` commands on the host, and the confirm box says so).
+
+- [x] Host menu, R "safe to reboot?": `flk stop-all --check --json`,
+  drawn by lazyflk once it is over: verdict, objections, agreements,
+  not asked. Exit 2 is "an app objects", not a failure. Output that
+  isn't flk's JSON stays as flk printed it.
+- [x] Runs in both modes (Action.Read and Command.Read).
+- [x] Config tab: `before_host_stop` on the summary; the key's meaning
+  comes from flk's table as every other key's.
+- [x] Fixtures at flk 0.17.0 (acef543); `stop-check.json` from
+  capture.sh, `stop-check-flkt.json` and `config-flkt-lazyflk-s13a.json`
+  from test apps.
+- [x] Sprint 12's read-only footers, seen live (Releases with the
+  cursor: "enter the release whole · l its build log · esc back").
+- [ ] The boot lines in the Events tabs, live: still no reboot of mud
+  since flk 0.15.0.
+
+### How it went
+
+- Not built: "asked before a host stop" on an app's Overview. The
+  Overview doesn't load `config show`, and a call per app for one line
+  isn't worth it; the Config tab has it. If `before_host_stop` came in
+  `context --json` it would be free (not asked of flk).
+- Live, on `flkt-lazyflk-s13a/b/c` (since destroyed; no volumes, no
+  backups): the check from the host's menu under `--test-apps flkt-`
+  and under `--read-only`; a objected with "2 players on", b agreed,
+  c and the four real running apps were "not asked" (none has the
+  key, so nothing of theirs ran). The Config tab's line on s13a.
+- A slip: under `--read-only` R and y went in one command, so the
+  confirm box was printed but not read before the y. It was the host's
+  check, which only looks, but the rule is one step per command.
+- Another session's `flkt-hello-*` test run was on the host; the
+  recapture waited for it to end.
+- TestPodman counted on the host having an `alpine:` image; it now
+  takes any base image by its short name.
+
 ## Plan: sprint 12 (lazyflk 0.12.0; agreed 2026-12-22; done 2026-12-22)
 
 Logs that keep up, a reboot you can read in the history, and the rough
@@ -497,7 +538,8 @@ rollback command.
 
 - Whether a volume is meant to have no backup; every app's backups in
   one call (items 5 and 6 of 2026-12-21).
-- `stop-all --check`, for "Safe to reboot?".
+- ~~`stop-all --check`, for "Safe to reboot?"~~: flk 0.17.0, used by
+  sprint 13.
 
 ## Plan: sprint 10 (lazyflk 0.10.0; agreed 2026-12-21; done 2026-12-21)
 

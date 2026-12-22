@@ -1,0 +1,65 @@
+[
+  {
+    "app": "enshrouded-flk",
+    "machines": [
+      "9c0506c2b04571"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "flkt-lazyflk-s13a",
+    "machines": [
+      "74e2d4c0f05a0b"
+    ],
+    "command": "echo checking players; echo 2 players on; exit 1",
+    "ok": false,
+    "detail": "2 players on"
+  },
+  {
+    "app": "flkt-lazyflk-s13b",
+    "machines": [
+      "e363aa2f28031a"
+    ],
+    "command": "echo nobody on",
+    "ok": true,
+    "detail": "nobody on"
+  },
+  {
+    "app": "flkt-lazyflk-s13c",
+    "machines": [
+      "bc55878eee9fe8"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "minecraft-flk",
+    "machines": [
+      "225d58f615e7e6"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "mqtt-flk",
+    "machines": [
+      "3b94db4908c652"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "vintagestory-flk",
+    "machines": [
+      "f8f979ffff11cf"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  }
+]

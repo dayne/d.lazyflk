@@ -27,7 +27,7 @@
 │                                        │ v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                          │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │ kept: can be rolled back to (enter, r) · pruned: its image is gone · i: go through them                             │
-│ ▸ Podman  48 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

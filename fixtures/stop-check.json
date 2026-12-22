@@ -1,0 +1,38 @@
+[
+  {
+    "app": "enshrouded-flk",
+    "machines": [
+      "9c0506c2b04571"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "minecraft-flk",
+    "machines": [
+      "225d58f615e7e6"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "mqtt-flk",
+    "machines": [
+      "3b94db4908c652"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  },
+  {
+    "app": "vintagestory-flk",
+    "machines": [
+      "f8f979ffff11cf"
+    ],
+    "command": null,
+    "ok": null,
+    "detail": null
+  }
+]

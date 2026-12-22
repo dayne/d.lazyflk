@@ -27,7 +27,7 @@
 │                                     │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
 │ ▸ Storage  fullest 67%              │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
 │                                     │                                                                                  │                                     │
-│ ▸ Podman  48 images                 │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
+│ ▸ Podman  47 images                 │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
 │                                     │ opens in lazyflk                                                                 │                                     │
 │ ▸ Services  4 running               ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │

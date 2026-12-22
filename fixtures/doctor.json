@@ -109,7 +109,7 @@
     },
     {
       "id": "memory",
-      "label": "memory: 30.6G, 13.3G available; machines are set to use 23.2G",
+      "label": "memory: 30.6G, 12.1G available; machines are set to use 23.2G",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -151,7 +151,7 @@
     },
     {
       "id": "backup_space",
-      "label": "backups go to /data/flk-backups: 216.6GB now, about 286.5GB at their keep counts; 155.2GB free; full copies (ext4 has no reflinks)",
+      "label": "backups go to /data/flk-backups: 216.6GB now, about 286.6GB at their keep counts; 155.2GB free; full copies (ext4 has no reflinks)",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -232,18 +232,18 @@
       "installed": true,
       "enabled": true,
       "active": "active",
-      "sub": "running",
+      "sub": "waiting",
       "result": "success",
-      "since": "2026-12-22T20:54:01Z"
+      "since": "2026-12-22T22:47:00Z"
     },
     {
       "unit": "flk-check.service",
       "installed": true,
       "enabled": false,
-      "active": "activating",
-      "sub": "start",
+      "active": "inactive",
+      "sub": "dead",
       "result": "success",
-      "since": "2026-12-22T20:54:01Z"
+      "since": "2026-12-22T22:47:00Z"
     }
   ],
   "kernel": {
@@ -253,7 +253,7 @@
   },
   "memory": {
     "total_mb": 31364,
-    "available_mb": 13589,
+    "available_mb": 12416,
     "machines_mb": 23808,
     "running_mb": 23808
   },

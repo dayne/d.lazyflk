@@ -3,7 +3,7 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk doctor --json                                                                                                 │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ flk       0.16.1                                                                                                    │
+│   ⇄ 10.47.11.3: udp/15637              │ flk       0.17.0                                                                                                    │
 │ ▾ minecraft-flk  1/1 ●                 │ state     /home/dayne/.local/share/flk                                                                              │
 │   ● mellow-aurora-7882 ✔               │ source    /home/dayne/flk                                                                                           │
 │   ▢ world 40GB (external)              │ LAN IP    10.47.11.110                                                                                              │
@@ -11,35 +11,35 @@
 │ ▾ mqtt-flk  1/1 ●                      │ boot      installed                                                                                                 │
 │   ● hidden-comet-2020                  │ health    ✔ ready                                                                                                   │
 │   ▢ mqttdata 1GB                       │ up since  2026-12-11 01:26Z (0s ago: the host's boot)                                                               │
-│   ⇄ 10.47.11.3: tcp/1883               │ memory    13.3G available of 30.6G · machines are set to use 23.2G                                                  │
+│   ⇄ 10.47.11.3: tcp/1883               │ memory    12.1G available of 30.6G · machines are set to use 23.2G                                                  │
 │ ▾ vintagestory-flk  1/1 ●              │ data dirs /home/dayne/.local/share/flk                                                                              │
 │   ● frosty-river-2714               ┌ host ─ actions ──────────────────────────────────────────────────────────────────┐                                     │
-│   ▢ vsdata 40GB (external)          │ u  resume all     nothing to resume                                              │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ S  stop all       stop every running machine, remembering to resume them         │                                     │
-│ ▸ gate-flk  stopped                 │ p  sync ports     rewrite the host's port map from the running machines          │                                     │
-│ ▸ ncm  stopped                      │ P  prune images   remove container images of apps that no longer exist           │                                     │
-│ ▸ opencode-sandbox  stopped         │ B  prune backups  delete the backups of apps that no longer exist                │                                     │
-│ ▸ redditp  stopped                  │ h  health         flk doctor: every host check                                   │                                     │
-│ ▸ valheim-flk  stopped              │ F  free space     remove images flk doesn't keep: past keep_releases, of destro… │                                     │
-│                                     │ c  settings       host.toml: backup dir and how many to keep, address, copies (… │                                     │
-│ Host                                │ f  fix setup      the fixes that need no root: firecracker and the guest kernel… │                                     │
-│   health ✔                          │ C  check now      run the host's own checks now (what Health shows; flk check -… │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Storage  fullest 67%              │ start every machine that should be running                                       │                                     │
-│                                     │ not now: nothing to resume                                                       │                                     │
-│ ▸ Podman  48 images                 ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
-│                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
-│ ▸ Services  4 running               └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │ ✔ boot service (machines come back after a reboot)                                                                  │
+│   ▢ vsdata 40GB (external)          │ u  resume all       nothing to resume                                            │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ S  stop all         stop every running machine, remembering to resume them       │                                     │
+│ ▸ gate-flk  stopped                 │ R  safe to reboot?  ask each running app whether a stop suits it now; stops not… │                                     │
+│ ▸ ncm  stopped                      │ p  sync ports       rewrite the host's port map from the running machines        │                                     │
+│ ▸ opencode-sandbox  stopped         │ P  prune images     remove container images of apps that no longer exist         │                                     │
+│ ▸ redditp  stopped                  │ B  prune backups    delete the backups of apps that no longer exist              │                                     │
+│ ▸ valheim-flk  stopped              │ h  health           flk doctor: every host check                                 │                                     │
+│                                     │ F  free space       remove images flk doesn't keep: past keep_releases, of dest… │                                     │
+│ Host                                │ c  settings         host.toml: backup dir and how many to keep, address, copies… │                                     │
+│   health ✔                          │ f  fix setup        the fixes that need no root: firecracker and the guest kern… │                                     │
+│                                     │ C  check now        run the host's own checks now (what Health shows; flk check… │                                     │
+│ ▸ Storage  fullest 67%              │                                                                                  │                                     │
+│                                     │ start every machine that should be running                                       │                                     │
+│ ▸ Podman  47 images                 │ not now: nothing to resume                                                       │                                     │
+│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│ ▸ Services  4 running               │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
+│                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
 │                                        │ ✔ exit hook (/home/dayne/flk/bin/flk)                                                                               │
 │                                        │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
-│                                        │ ✔ memory: 30.6G, 13.3G available; machines are set to use 23.2G                                                     │
+│                                        │ ✔ memory: 30.6G, 12.1G available; machines are set to use 23.2G                                                     │
 │                                        │ ✔ disk / (flk's state): 65% used, 69.9GB free                                                                       │
 │                                        │ ✔ disk /data/enshrouded (volumes in /data/enshrouded): 6% used, 18.3GB free                                         │
 │                                        │ ✔ disk /data/minecraft (volumes in /data/minecraft/flk): 68% used, 31.4GB free                                      │
 │                                        │ ✔ disk /data/valheim (volumes in /data/valheim): 6% used, 18.4GB free                                               │
 │                                        │ ✔ disk /data/vintagestory (volumes in /data/vintagestory/flk): 36% used, 93.4GB free                                │
-│                                        │ ✔ backups go to /data/flk-backups: 216.6GB now, about 286.5GB at their keep counts; 155.2GB free; full copies (ext4 │
+│                                        │ ✔ backups go to /data/flk-backups: 216.6GB now, about 286.6GB at their keep counts; 155.2GB free; full copies (ext4 │
 │                                        │ … 13 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │

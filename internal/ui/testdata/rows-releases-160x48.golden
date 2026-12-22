@@ -27,7 +27,7 @@
 │                                        │   v1   2026-10-12 05:01Z  Dockerfile  pruned                                                                        │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │ enter the release whole · l its build log · r roll back to it · esc back                                            │
-│ ▸ Podman  48 images                    │                                                                                                                     │
+│ ▸ Podman  47 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

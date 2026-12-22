@@ -27,7 +27,7 @@
 │                             │ build log /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.log                         │                             │
 │ ▸ Storage  fullest 67%      ├──────────────────────────────────────────────────────────────────────────────────────────────────┤                             │
 │                             │ esc close  l build log  r roll back to it  c copy the rollback command                           │                             │
-│ ▸ Podman  48 images         └──────────────────────────────────────────────────────────────────────────────────────────────────┘                             │
+│ ▸ Podman  47 images         └──────────────────────────────────────────────────────────────────────────────────────────────────┘                             │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │
