@@ -369,7 +369,9 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 				m.addRow(tabRow{id: "backup " + b.File, bak: &b}, base+line)
 			})
 			lines = m.markRows(lines, base, len(volumeBackups(a.Volumes[n.volume], v)))
-			if m.rowsOn && len(lines) > 0 {
+			if m.rowsOn && len(lines) > 0 && m.opt.ReadOnly {
+				lines[len(lines)-1] = styleDim.Render("f its files: in the backup under the cursor · esc back")
+			} else if m.rowsOn && len(lines) > 0 {
 				lines[len(lines)-1] = styleDim.Render("t restore · a restore as new · v verify · c copy · f its files: from the backup under the cursor · esc back")
 			}
 			return append(out, lines...)
@@ -698,7 +700,13 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 	out = m.markRows(out, base, len(sorted))
 	switch {
 	case m.rowsOn:
-		out = append(out, "", styleDim.Render("enter the release whole · l its build log · r roll back to it · esc back"))
+		hint := "enter the release whole · l its build log · r roll back to it · esc back"
+		if m.opt.ReadOnly {
+			hint = "enter the release whole · l its build log · esc back"
+		}
+		out = append(out, "", styleDim.Render(hint))
+	case kept > 0 && m.opt.ReadOnly:
+		out = append(out, "", styleDim.Render("kept: its image is there · pruned: its image is gone · i: go through them"))
 	case kept > 0:
 		out = append(out, "", styleDim.Render("kept: can be rolled back to (enter, r) · pruned: its image is gone · i: go through them"))
 	default:

@@ -4,19 +4,19 @@
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
 │   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk volumes backups --json   │
 │   ▢ world 40GB (external)  │                                                 │
-│   ⇄ tcp/25565 udp/19132 t… │ world-20261221T110005Z.ext4                     │
-│ ▸ mqtt-flk  1/1 ●          │   2026-12-21 11:00Z · 21G used · checked clean  │
+│   ⇄ tcp/25565 udp/19132 t… │ world-20261222T194704Z.ext4                     │
+│ ▸ mqtt-flk  1/1 ●          │   2026-12-22 19:47Z · 20G used · checked clean  │
 │ ▸ vintagestory-flk  1/1 ●  │     (journal replayed)                          │
-│ ▸ gate-flk  stopped        │   mode live · release v14 · took 27s            │
-│ ▸ ncm  stopped             │   kept as last, daily                           │
-│ ▸ opencode-sandbox  stopp… │   current as of 2026-12-22 11:00Z: changed      │
-│ ▸ redditp  stopped         │     hook: nothing new since then (checked:      │
-│ ▸ valheim-flk  stopped     │     server start, players online, player data,  │
-│                            │     admin files, gamebus ledger): no backup     │
-│ Host                       │     needed                                      │
-│   health ✔                 │   verified clean 2026-12-21 11:00Z              │
-│                            │   copied to /data/backup/flk 2026-12-21 11:13Z  │
-│ ▸ Storage  fullest 67%     │ … 66 more (pgdn)                                │
+│ ▸ gate-flk  stopped        │   mode live · release v14 · copied live 22s of  │
+│ ▸ ncm  stopped             │     27s                                         │
+│ ▸ opencode-sandbox  stopp… │   kept as last, daily                           │
+│ ▸ redditp  stopped         │   verified clean 2026-12-22 19:47Z              │
+│ ▸ valheim-flk  stopped     │   copied to /data/backup/flk 2026-12-22 19:59Z  │
+│                            │                                                 │
+│ Host                       │ world-20261221T110005Z.ext4                     │
+│   health ✔                 │   2026-12-21 11:00Z · 21G used · checked clean  │
+│                            │     (journal replayed)                          │
+│ ▸ Storage  fullest 67%     │ … 67 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

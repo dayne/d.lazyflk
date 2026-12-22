@@ -1,8 +1,8 @@
 {
   "state_dir": {
     "path": "/home/dayne/.local/share/flk",
-    "bytes": 58901155840,
-    "apparent": 181280161762
+    "bytes": 58902392832,
+    "apparent": 181280587681
   },
   "apps": [
     {
@@ -20,8 +20,8 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 12918784,
-        "apparent": 12905542
+        "bytes": 12922880,
+        "apparent": 12906784
       },
       "snapshots": {
         "bytes": 0,
@@ -37,8 +37,8 @@
         "count": 0
       },
       "total": {
-        "bytes": 30816210944,
-        "apparent": 39858793542
+        "bytes": 30816215040,
+        "apparent": 39858794784
       }
     },
     {
@@ -84,7 +84,7 @@
         "apparent": 3001024512
       },
       "rootfs": {
-        "bytes": 402632704,
+        "bytes": 402894848,
         "apparent": 1008730112
       },
       "volumes": {
@@ -92,8 +92,8 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 9895936,
-        "apparent": 9886750
+        "bytes": 9940992,
+        "apparent": 9932870
       },
       "snapshots": {
         "bytes": 0,
@@ -109,8 +109,8 @@
         "count": 0
       },
       "total": {
-        "bytes": 1581793280,
-        "apparent": 4019641374
+        "bytes": 1582100480,
+        "apparent": 4019687494
       }
     },
     {
@@ -120,7 +120,7 @@
         "apparent": 1724907520
       },
       "rootfs": {
-        "bytes": 47374336,
+        "bytes": 47906816,
         "apparent": 584056832
       },
       "volumes": {
@@ -128,8 +128,8 @@
         "apparent": 1073741824
       },
       "logs": {
-        "bytes": 12390400,
-        "apparent": 12373749
+        "bytes": 12406784,
+        "apparent": 12392438
       },
       "snapshots": {
         "bytes": 0,
@@ -145,8 +145,8 @@
         "count": 0
       },
       "total": {
-        "bytes": 279957504,
-        "apparent": 3395079925
+        "bytes": 280506368,
+        "apparent": 3395098614
       }
     },
     {
@@ -300,7 +300,7 @@
         "apparent": 4156555264
       },
       "rootfs": {
-        "bytes": 722001920,
+        "bytes": 722018304,
         "apparent": 1394606080
       },
       "volumes": {
@@ -308,15 +308,15 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 19628032,
-        "apparent": 19611151
+        "bytes": 19779584,
+        "apparent": 19763540
       },
       "snapshots": {
         "bytes": 0,
         "apparent": 0
       },
       "external_volumes": {
-        "bytes": 10328240128,
+        "bytes": 10374975488,
         "apparent": 42949672960
       },
       "restore_leftovers": {
@@ -325,8 +325,8 @@
         "count": 0
       },
       "total": {
-        "bytes": 2893049856,
-        "apparent": 5570772495
+        "bytes": 2893217792,
+        "apparent": 5570924884
       }
     }
   ],
@@ -336,7 +336,7 @@
       "apparent": 66942140416
     },
     "rootfs": {
-      "bytes": 18901536768,
+      "bytes": 18902347776,
       "apparent": 32635879424
     },
     "volumes": {
@@ -344,15 +344,15 @@
       "apparent": 81604378624
     },
     "logs": {
-      "bytes": 55746560,
-      "apparent": 55661958
+      "bytes": 55963648,
+      "apparent": 55880398
     },
     "snapshots": {
       "bytes": 0,
       "apparent": 0
     },
     "external_volumes": {
-      "bytes": 33048182784,
+      "bytes": 33094918144,
       "apparent": 107374182400
     }
   },
@@ -382,12 +382,12 @@
         }
       },
       "minecraft-flk": {
-        "bytes": 157554016256,
-        "apparent": 301528606090,
+        "bytes": 157039419392,
+        "apparent": 301576831567,
         "volumes": {
           "world": {
-            "bytes": 156672892928,
-            "apparent": 300647716287,
+            "bytes": 156110057472,
+            "apparent": 300647716313,
             "count": 7
           }
         }
@@ -459,8 +459,8 @@
         }
       }
     },
-    "bytes": 233971417088,
-    "apparent": 985502171179
+    "bytes": 233456820224,
+    "apparent": 985550396656
   },
   "engine_store": {
     "engine": "podman",
@@ -471,28 +471,28 @@
     "freeable_images": 41,
     "estimate": "layers",
     "prune": "flk images prune",
-    "at": "2026-12-22T19:46:16Z"
+    "at": "2026-12-22T20:54:09Z"
   },
   "filesystems": {
     "state_dir": {
       "path": "/home/dayne/.local/share/flk",
       "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
       "fstype": "ext4",
-      "free_bytes": 75324829696,
+      "free_bytes": 75090702336,
       "reflink": false
     },
     "backup_dir": {
       "path": "/data/flk-backups",
       "device": "/dev/mapper/ubuntu--vg-flk--backups",
       "fstype": "ext4",
-      "free_bytes": 166141263872,
+      "free_bytes": 166655848448,
       "reflink": false
     },
     "backup_copy_to": {
       "path": "/data/backup/flk",
       "device": "/dev/mapper/backup--vg-backup",
       "fstype": "ext4",
-      "free_bytes": 408711262208,
+      "free_bytes": 407824080896,
       "reflink": false
     }
   }

@@ -1084,15 +1084,15 @@ func TestPruneLooksFirstAndDiscardPrevious(t *testing.T) {
 	}
 
 	var vols []flk.Volume
-	b, _ = fixtures.FS.ReadFile("volumes-flkt-lazyflk-s11.json")
+	b, _ = fixtures.FS.ReadFile("volumes-flkt-lazyflk-s12.json")
 	if err := json.Unmarshal(b, &vols); err != nil {
 		t.Fatal(err)
 	}
-	a := flk.App{Name: "flkt-lazyflk-s11", Volumes: vols}
+	a := flk.App{Name: "flkt-lazyflk-s12", Volumes: vols}
 	d := find(t, For(Target{Kind: Volume, App: a, Volume: vols[0], Help: &help}), "delete kept images")
 	c := d.Command(nil)
-	if c.Line() != "flk -a flkt-lazyflk-s11 volumes restore world --discard-previous" || d.Confirm != Type || d.TypeName != "world" ||
-		!strings.Contains(c.Warn, ".before-restore-20261222T195122Z") || !strings.Contains(d.Help, "1 image, 33M") {
+	if c.Line() != "flk -a flkt-lazyflk-s12 volumes restore world --discard-previous" || d.Confirm != Type || d.TypeName != "world" ||
+		!strings.Contains(c.Warn, ".before-restore-20261222T205134Z") || !strings.Contains(d.Help, "1 image, 33M") {
 		t.Errorf("%s / %s / %s", c.Line(), c.Warn, d.Help)
 	}
 	plain := vols[0]

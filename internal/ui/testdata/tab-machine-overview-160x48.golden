@@ -9,22 +9,22 @@
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
-│   ● hidden-comet-2020                  │ cpu       4% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    10854MB used of 11264MB                                                                                   │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        41h 46m                                                                                                   │
-│ ▾ vintagestory-flk  1/1 ●              │ pid       1358168 (firecracker)                                                                                     │
+│   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
+│   ▢ mqttdata 1GB                       │ memory    9527MB used of 11264MB                                                                                    │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        54m                                                                                                       │
+│ ▾ vintagestory-flk  1/1 ●              │ pid       1255293 (firecracker)                                                                                     │
 │   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 41h 45m · tcp · every 5m, last 1m ago                                              │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 41h 45m · disk · every 1h, last 46m ago                                            │
-│ ▸ gate-flk  stopped                    │           ✔ port     passing for 41h 45m · tcp · every 5m, last 1m ago                                              │
-│ ▸ ncm  stopped                         │           ✔ ready    passed 41h 45m ago · log · at deploys and check now (C)                                        │
+│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 51m · tcp · every 5m, last 1m ago                                                  │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 51m · disk · every 1h, last 51m ago                                                │
+│ ▸ gate-flk  stopped                    │           ✔ port     passing for 51m · tcp · every 5m, last 1m ago                                                  │
+│ ▸ ncm  stopped                         │           ✔ ready    passed 51m ago · log · at deploys and check now (C)                                            │
 │ ▸ opencode-sandbox  stopped            │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
 │ ▸ redditp  stopped                     │           udp/19132 → 10.47.11.3:19132                                                                              │
 │ ▸ valheim-flk  stopped                 │           tcp/19132 → 10.47.11.3:19132                                                                              │
 │                                        │ names     none: [flk] internal_hosts = true gives minecraft-flk.internal and per-machine names                      │
 │ Host                                   │ volumes   world → /server                                                                                           │
 │   health ✔                             │ created   2026-10-12 05:01Z                                                                                         │
-│                                        │ updated   2026-12-21 01:59Z                                                                                         │
+│                                        │ updated   2026-12-22 20:00Z                                                                                         │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Podman  48 images                    │                                                                                                                     │

@@ -2,9 +2,12 @@ package ui
 
 import (
 	"encoding/json"
+	"sort"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/flk"
@@ -185,5 +188,79 @@ func TestHostStartSaysBootOrUnits(t *testing.T) {
 	if !eventOfKind("machines", boot) || !eventOfKind("machines", stopping) || eventOfKind("checks", boot) ||
 		!eventOfKind("checks", flk.Event{Type: "host.problem"}) {
 		t.Error("host.started and host.stopping belong to the machines kind")
+	}
+}
+
+// On the Events tabs a boot and a shutdown are lines across the history,
+// also in an app's, and a machine's "host" reason says which it was.
+func TestHostMarksInEvents(t *testing.T) {
+	m := demoModel(t, 160, 48)
+	send(m, runCmd(m.startEvents())...)
+	ev := func(line string) flk.Event {
+		var e flk.Event
+		if err := json.Unmarshal([]byte(line), &e); err != nil {
+			t.Fatal(err)
+		}
+		e.Raw = line
+		return e
+	}
+	evs := hostStartEvents(t)
+	evs = append(evs,
+		ev(`{"at":"2026-12-11T01:26:05.100Z","app":null,"machine":null,"type":"host.stopping","detail":"the host is shutting down","shutdown":true,"machines":5}`),
+		ev(`{"at":"2026-12-11T01:26:30.000Z","app":null,"machine":null,"type":"host.started","detail":"the host booted","boot":true,"booted_at":"2026-12-11T01:26:26Z","machines":5}`))
+	sort.SliceStable(evs, func(i, j int) bool { return evs[i].At < evs[j].At })
+	at := time.Date(2026, 12, 11, 4, 0, 0, 0, time.UTC)
+	m.now = func() time.Time { return at }
+	m.ev.list = evs
+
+	openTab(m, kindApp, "Events") // minecraft-flk's
+	s := screen(m)
+	for _, want := range []string{"── the host is going down ──  5 machines to stop", "── the host booted ──  5 machines to start"} {
+		if !strings.Contains(s, want) {
+			t.Errorf("minecraft-flk's Events lack %q:\n%s", want, s)
+		}
+	}
+	for _, r := range m.tabRows {
+		if r.event == nil || (r.event.App != "minecraft-flk" && hostMarkWords(*r.event) == "") {
+			t.Errorf("other apps stay out of an app's Events: %+v", r.event)
+		}
+	}
+	// a machine's "host" reason says which it was, on its row and in its box
+	var down, up flk.Event
+	for _, e := range evs {
+		switch {
+		case e.App == "mqtt-flk" && e.Type == "machine.stopped" && e.Reason == "host":
+			down = e
+		case e.App == "mqtt-flk" && e.Type == "machine.started" && e.Reason == "host":
+			up = e
+		}
+	}
+	if l := ansi.Strip(m.eventLine(down, true)); !strings.Contains(l, "(the host was going down)") {
+		t.Errorf("mqtt-flk's stop: %s", l)
+	}
+	if l := ansi.Strip(m.eventLine(up, true)); !strings.Contains(l, "(the host booted)") {
+		t.Errorf("mqtt-flk's start: %s", l)
+	}
+	m.eventBox = &up
+	if s = screen(m); !strings.Contains(s, "the host booted") || strings.Contains(s, "or flk's services were restarted") {
+		t.Errorf("the event's box:\n%s", s)
+	}
+	m.eventBox = nil
+
+	// without flk's marks (flk before 0.15.0), as before
+	m.ev.list = hostStartEvents(t)
+	if s = screen(m); strings.Contains(s, "──  5 machines") {
+		t.Errorf("an older flk's history has no such lines:\n%s", s)
+	}
+	if l := ansi.Strip(m.eventLine(up, true)); !strings.Contains(l, "(the host came up, or flk's services were restarted)") {
+		t.Errorf("an older flk's start: %s", l)
+	}
+	// a mark long before doesn't explain a later machine event
+	old := ev(`{"at":"2026-12-10T20:00:00.000Z","app":null,"machine":null,"type":"host.started","boot":true,"machines":5}`)
+	if got := hostReason(up, hostMarks([]flk.Event{old})); got != "" {
+		t.Errorf("hours apart: %q", got)
+	}
+	if got := hostReason(flk.Event{At: up.At, Type: "machine.started", Reason: "deploy"}, hostMarks(evs)); got != "" {
+		t.Errorf("another reason: %q", got)
 	}
 }

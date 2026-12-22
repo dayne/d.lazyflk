@@ -21,6 +21,39 @@ How versions work:
 
 ## Unreleased
 
+## 0.12.0 (2026-12-22)
+
+Logs that keep up through flk, a reboot you can read in the history,
+and looking allowed everywhere. TODO.md, sprint 12.
+
+### Added
+
+- On the Events tabs, a boot and a shutdown are lines across the
+  history: "the host booted", "flk's units were restarted", "the host
+  is going down", with how many machines flk set out to start or stop
+  (flk 0.15.0). They show in every app's and machine's Events too.
+- A machine event with the reason `host` says which it was ("the host
+  booted", "the host was going down", "flk's units were restarted"),
+  on its row and in its box, when flk sent the line before it. From an
+  older flk it says "the host came up, or flk's services were
+  restarted" as before.
+- Under `--test-apps` and `--read-only`, the host menu's prune images
+  and free space stay on the menu: their "look first" (a dry run) runs,
+  and the removal in the same form is refused with the reason.
+
+### Changed
+
+- An app's log follows a new machine through flk (flk 0.16.0): `flk
+  logs -f` goes on to it by itself, under a line with the machine's
+  name, and the view no longer starts over and loses what it showed.
+  With an older flk, lazyflk waits 3 seconds for that line and then
+  follows again as before.
+- A log that flk ends because the app, or the one machine followed, was
+  destroyed says "ended: it is gone", not "ended with an error" (flk
+  0.16.0).
+- Under `--read-only`, the footers and hint lines of the Releases,
+  Backups and Events rows name only the keys that work there (no `r
+  roll back`, `t restore`, `f fix`).
 ## 0.11.0 (2026-12-22)
 
 What flk 0.14.0 and 0.15.0 brought: a boot told from a restart of

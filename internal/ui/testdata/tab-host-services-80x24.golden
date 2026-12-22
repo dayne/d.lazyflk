@@ -15,7 +15,7 @@
 │                            │ ✔ flk-tmux.service  active (running)            │
 │ Host                       │   enabled · since 2026-12-11 01:26Z             │
 │   health ✔                 │                                                 │
-│                            │ ✔ flk-check.timer  active (waiting)             │
+│                            │ ✔ flk-check.timer  active (running)             │
 │ ▸ Storage  fullest 67%     │ … 7 more (pgdn)                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

@@ -10,8 +10,8 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │             external: outside flk's state dir                                                                       │
 │ ▾ mqtt-flk  1/1 ●                      │   attached  mellow-aurora-7882 (225d58f615e7e6)                                                                     │
 │   ● hidden-comet-2020                  │   created   2026-10-12 05:01Z                                                                                       │
-│   ▢ mqttdata 1GB                       │   backup    2026-12-21 11:00Z (checked clean (journal replayed), 7 kept)                                            │
-│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-21 11:00Z                                                                        │
+│   ▢ mqttdata 1GB                       │   backup    2026-12-22 19:47Z (checked clean (journal replayed), 7 kept)                                            │
+│   ⇄ 10.47.11.3: tcp/1883               │             verified clean 2026-12-22 19:47Z                                                                        │
 │ ▾ vintagestory-flk  1/1 ●              │                                                                                                                     │
 │   ● frosty-river-2714                  │ enter on a volume: back up, restore, extend                                                                         │
 │   ▢ vsdata 40GB (external)             │                                                                                                                     │

@@ -1,9 +1,12 @@
 package ui
 
 import (
+	"errors"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/actions"
@@ -329,10 +332,11 @@ func TestVolumeTrim(t *testing.T) {
 	}
 }
 
-// A followed app log goes on to the app's new machine: flk logs -f lists
-// the consoles once (seen live: the view stayed on a destroyed machine's
-// console), so a live machine.started of a machine the view doesn't know
-// starts the stream again once the app's machines are loaded.
+// A followed app log goes on to the app's new machine. A flk before
+// 0.16.0 lists the consoles once (seen live: the view stayed on a
+// destroyed machine's console), so a live machine.started of a machine
+// the view doesn't know starts the stream again once the app's machines
+// are loaded, when flk hasn't followed it by itself within the grace.
 func TestLogsFollowNewMachine(t *testing.T) {
 	m := demoModel(t, 160, 48)
 	press(m, "l") // the app's logs
@@ -342,6 +346,8 @@ func TestLogsFollowNewMachine(t *testing.T) {
 	v := m.logs
 	v.sel = -1 // all of the app's machines
 	gen := v.gen
+	clock := time.Date(2026, 12, 22, 12, 0, 0, 0, time.UTC)
+	v.now = func() time.Time { return clock }
 	// a machine it knows starting again (a deploy's update) changes nothing
 	v.machineEvent(flk.Event{Type: "machine.started", App: v.app, Machine: v.machines[0].ID})
 	if v.renew {
@@ -352,9 +358,14 @@ func TestLogsFollowNewMachine(t *testing.T) {
 		t.Fatal("another app's machine shouldn't renew the stream")
 	}
 	v.machineEvent(flk.Event{Type: "machine.created", App: v.app, Machine: "eb1bb25e189941"}) // a new machine's first boot
-	if !v.renew {
-		t.Fatal("a new machine of the app should renew the stream")
+	if !v.renew || v.renewDue() {
+		t.Fatal("a new machine of the app should renew the stream, after the grace")
 	}
+	withState(t, m, func(*flk.HostContext) {}) // a reload within the grace: flk may still follow it itself
+	if !v.renew || v.gen != gen {
+		t.Fatalf("within the grace nothing restarts: renew %v, gen %d (was %d)", v.renew, v.gen, gen)
+	}
+	clock = clock.Add(logRenewGrace)
 	withState(t, m, func(hc *flk.HostContext) { // the reload that has the new machine
 		for i := range hc.Apps {
 			if hc.Apps[i].Name == v.app {
@@ -372,3 +383,68 @@ func TestLogsFollowNewMachine(t *testing.T) {
 		t.Errorf("a destroyed machine's view: note %q, renew %v", v.note, v.renew)
 	}
 }
+
+// flk 0.16.0 follows an app's new machine by itself, under a "==> FILE
+// <==" line (as seen live on a test app): the view doesn't restart, and
+// the line gets the machine's name once the app's machines are loaded.
+// A follow that flk ends because the app is gone is no failure.
+func TestLogsFlkFollowsNewMachine(t *testing.T) {
+	m := demoModel(t, 160, 48)
+	press(m, "l")
+	v := m.logs
+	if v == nil {
+		t.Fatal("no app log view")
+	}
+	v.sel = -1
+	clock := time.Date(2026, 12, 22, 12, 0, 0, 0, time.UTC)
+	v.now = func() time.Time { return clock }
+	v.stream = &flk.Stream{}
+	gen := v.gen
+	v.machineEvent(flk.Event{Type: "machine.created", App: v.app, Machine: "f86e4b46eb2244"})
+	v.handleChunk(logChunkMsg{v, v.gen, []flk.Line{{Text: ""},
+		{Text: "==> /home/dayne/.local/share/flk/apps/" + v.app + "/machines/f86e4b46eb2244/console.log <=="}, {Text: ""},
+		{Text: "--- flk: booting f86e4b46eb2244 (release v2) at 2026-12-22T20:46:28Z ---"}}, false})
+	if v.renew || !v.fresh || !strings.Contains(v.note, "flk follows it") {
+		t.Fatalf("flk's own line: renew %v fresh %v note %q", v.renew, v.fresh, v.note)
+	}
+	clock = clock.Add(time.Minute)
+	withState(t, m, func(hc *flk.HostContext) {
+		for i := range hc.Apps {
+			if hc.Apps[i].Name == v.app {
+				hc.Apps[i].Machines = []flk.Machine{{ID: "f86e4b46eb2244", Name: "quiet-canyon-4963", State: "started"}}
+			}
+		}
+	})
+	var header string
+	for _, l := range v.lines {
+		if l.kind == logHeader {
+			header = l.text
+		}
+	}
+	if v.gen != gen || v.fresh || header != "── quiet-canyon-4963 (f86e4b46eb2244) ──" {
+		t.Errorf("no restart, and the name: gen %d (was %d), fresh %v, header %q", v.gen, gen, v.fresh, header)
+	}
+	// a header of a machine the view knows (several machines at the start) is nothing new
+	v.note = ""
+	v.handleChunk(logChunkMsg{v, v.gen, []flk.Line{{Text: "==> /s/apps/a/machines/f86e4b46eb2244/console.log <=="}}, false})
+	if v.fresh || v.note != "" {
+		t.Errorf("a known machine's header: fresh %v note %q", v.fresh, v.note)
+	}
+}
+
+func TestLogsEndWhenGone(t *testing.T) {
+	m := demoModel(t, 160, 48)
+	press(m, "l")
+	v := m.logs
+	v.stream = &flk.Stream{}
+	v.handleChunk(logChunkMsg{v, v.gen, []flk.Line{{Text: "Error: app " + v.app + " is gone: nothing left to follow", Stderr: true}}, false})
+	v.finish(errors.New("exit status 1"))
+	if !v.ended || !v.gone || v.err != nil {
+		t.Fatalf("gone is an ending, no failure: ended %v gone %v err %v", v.ended, v.gone, v.err)
+	}
+	if out := stripANSI(v.render(120, 30)); !strings.Contains(out, "ended: it is gone") || strings.Contains(out, "ended with an error") {
+		t.Errorf("%s", out)
+	}
+}
+
+func stripANSI(s string) string { return ansi.Strip(s) }

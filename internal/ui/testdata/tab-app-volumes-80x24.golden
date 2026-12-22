@@ -11,9 +11,9 @@
 │ ▸ valheim-flk  stopped     │             external: outside flk's state dir   │
 │                            │   attached  mellow-aurora-7882 (225d58f615e7e6) │
 │ Host                       │   created   2026-10-12 05:01Z                   │
-│   health ✔                 │   backup    2026-12-21 11:00Z (checked clean    │
+│   health ✔                 │   backup    2026-12-22 19:47Z (checked clean    │
 │                            │     (journal replayed), 7 kept)                 │
-│ ▸ Storage  fullest 67%     │             verified clean 2026-12-21 11:00Z    │
+│ ▸ Storage  fullest 67%     │             verified clean 2026-12-22 19:47Z    │
 │                            │                                                 │
 │ ▸ Podman  48 images        │ enter on a volume: back up, restore, extend     │
 │                            │                                                 │

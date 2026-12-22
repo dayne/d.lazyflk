@@ -376,7 +376,7 @@ func (m *Model) eventBoxLines() []string {
 		at = t.Local().Format("2006-01-02 15:04:05.000") + styleDim.Render("  ("+span(m.now().Sub(t))+" ago; "+t.UTC().Format("15:04:05Z")+")")
 	}
 	body = append(body, field("at", at), field("type", eventStyle(e.Type)))
-	if words := reasonWords(e); words != "" {
+	if words := or(hostMarkWords(e), or(hostReason(e, m.evMarks), reasonWords(e))); words != "" {
 		add("", words)
 	}
 	if e.Host() {
@@ -711,6 +711,10 @@ func (m *Model) relBoxLines() []string {
 func (m *Model) backupKey(b flk.Backup, k string) tea.Cmd {
 	switch k {
 	case "enter":
+		if m.opt.ReadOnly {
+			m.note = "f its files: in " + b.File
+			return nil
+		}
 		m.note = "t restore · a restore as new · v verify · c copy · f its files: each starts from " + b.File
 		return nil
 	case "f": // the files in this backup, not in the volume as it is now

@@ -62,10 +62,18 @@ type logsView struct {
 	line    string // what's typed at it
 
 	// renew: the app got a machine this view doesn't know (an event said
-	// so): follow again once the app's machines are loaded. flk logs -f
-	// lists the consoles once and would stay on the ones it began with
-	// (flk's spaceengineers #8).
-	renew bool
+	// so). Since flk 0.16.0 flk logs -f follows it by itself, under a
+	// "==> FILE <==" line: when that line comes, the view only learns the
+	// machine's name (fresh). An older flk lists the consoles once and
+	// would stay on the ones it began with (flk's spaceengineers #8): with
+	// no such line by renewAt, the view follows again once the app's
+	// machines are loaded.
+	renew   bool
+	renewAt time.Time
+	fresh   bool
+	// gone: flk ended the follow because the app, or the one machine
+	// followed, is gone (flk 0.16.0: exit 1). No failure to show.
+	gone bool
 
 	gen    int // bumped per stream so late chunks from an old one are dropped
 	stream *flk.Stream
@@ -152,6 +160,7 @@ func (v *logsView) start() tea.Cmd {
 	v.stop()
 	v.gen++
 	v.lines, v.top, v.follow, v.match, v.ended, v.err, v.note = nil, 0, true, -1, false, nil, ""
+	v.gone, v.fresh = false, false
 	v.banner, v.started, v.cut = "", v.clock(), 0
 	if _, one := v.sendTarget(); !one {
 		v.boot = false // a boot is one machine's
@@ -189,11 +198,57 @@ func (v *logsView) machineEvent(e flk.Event) {
 		e.Type == "machine.restarted" || e.Type == "machine.rolled_back" || e.Type == "machine.resumed"
 	switch {
 	case boot && !known && v.sel < 0:
-		v.renew = true
+		if !v.renew {
+			v.renew, v.renewAt = true, v.clock().Add(logRenewGrace)
+		}
 	case boot && !known:
 		v.note = "the app has a new machine (" + e.Machine + "): esc, then l on the app follows it"
 	case e.Type == "machine.destroyed" && v.sel >= 0 && v.machines[v.sel].ID == e.Machine:
 		v.note = "this machine is gone (destroyed): its log ends here"
+	}
+}
+
+// logRenewGrace is how long a view waits for flk to follow a new machine
+// by itself before it follows again (flk 0.16.0 does within a second).
+const logRenewGrace = 3 * time.Second
+
+// renewDue reports a new machine flk hasn't followed by itself in time.
+func (v *logsView) renewDue() bool {
+	return v.renew && !v.clock().Before(v.renewAt)
+}
+
+func (v *logsView) knows(id string) bool {
+	for _, mc := range v.machines {
+		if mc.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+// adopt takes the app's machines as they are now, after flk followed a
+// new one by itself: its header gets the machine's name.
+func (v *logsView) adopt(machines []flk.Machine) {
+	v.fresh = false
+	if v.sel >= 0 || len(machines) == 0 {
+		return
+	}
+	old := v.machines
+	v.machines = machines
+	for _, mc := range machines {
+		known := false
+		for _, o := range old {
+			known = known || o.ID == mc.ID
+		}
+		if known {
+			continue
+		}
+		for i, l := range v.lines {
+			if l.kind == logHeader && l.text == "── "+mc.ID+" ──" {
+				v.lines[i].text = "── " + v.machineName(mc.ID) + " ──"
+				v.lines[i].lower = strings.ToLower(v.lines[i].text)
+			}
+		}
 	}
 }
 
@@ -262,6 +317,11 @@ func (v *logsView) handleChunk(msg logChunkMsg) tea.Cmd {
 	for _, l := range msg.lines {
 		ll := classifyLog(l, v.machineName)
 		v.lines = append(v.lines, ll)
+		if id := tailMachine(cleanLog(l.Text)); ll.kind == logHeader && v.fixed == nil && !v.knows(id) {
+			// flk follows the app's new machine by itself (flk 0.16.0)
+			v.renew, v.fresh = false, true
+			v.note = "the app has a new machine (" + id + "): flk follows it from its first line"
+		}
 		if live && ll.kind == logBanner {
 			v.banner = v.clock().Format("15:04") + "  " + ll.text
 		}
@@ -290,11 +350,22 @@ func (v *logsView) handleChunk(msg logChunkMsg) tea.Cmd {
 		}
 	}
 	if msg.done {
-		v.ended, v.err = true, v.stream.Err()
+		v.finish(v.stream.Err())
 		v.stream = nil
 		return nil
 	}
 	return readChunk(v, v.gen, v.stream)
+}
+
+// finish ends the view's stream with why the command ended. flk 0.16.0
+// ends a follow with "Error: ... is gone" and exit 1 when the app, or the
+// one machine followed, is destroyed: that is an ending, no failure.
+func (v *logsView) finish(err error) {
+	v.ended, v.err = true, err
+	if n := len(v.lines); err != nil && v.fixed == nil && n > 0 && v.lines[n-1].kind == logError && strings.Contains(v.lines[n-1].text, " is gone") {
+		v.err, v.gone = nil, true
+		v.lines[n-1].kind = logBanner
+	}
 }
 
 // rows renders line i as screen rows of width w.
@@ -540,6 +611,8 @@ func (v *logsView) render(w, h int) string {
 	switch {
 	case v.err != nil:
 		status = append(status, "ended with an error")
+	case v.gone:
+		status = append(status, "ended: it is gone")
 	case v.ended:
 		status = append(status, "ended")
 	case v.follow:

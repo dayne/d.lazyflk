@@ -126,6 +126,9 @@ func (m *Model) eventChunk(msg eventChunkMsg) tea.Cmd {
 			// host's health that changed
 			if m.logs != nil {
 				m.logs.machineEvent(e)
+				if m.opt.Refresh <= 0 {
+					m.logs.renewAt = time.Time{} // no tick to come back on: don't wait for flk
+				}
 			}
 			if e.Host() {
 				host = true
@@ -223,10 +226,15 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 	out = append(out, "", "")
 	list, why := m.eventList()
 	kind := m.eventKind()
+	m.evMarks = hostMarks(list)
 	n, older := 0, 0
 	for i := len(list) - 1; i >= 0; i-- {
 		e := list[i]
-		if (app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) || !eventOfKind(kind, e) {
+		// a boot or a shutdown (flk 0.15.0) is part of every app's and
+		// machine's history: it says why theirs stopped and started
+		if mark := hostMarkWords(e) != ""; mark && !eventOfKind(kind, e) {
+			continue
+		} else if !mark && ((app != "" && (e.App != app || e.Host())) || (machine != "" && e.Machine != machine) || !eventOfKind(kind, e)) {
 			continue
 		}
 		if n >= eventShownMax {
@@ -254,7 +262,11 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 	case n == 0:
 		out = append(out, styleDim.Render("no events yet"))
 	case m.rowsOn:
-		out[1] = styleDim.Render("enter the event whole · g go to its app or machine · l a deploy's build log · f a host problem's fix · esc back")
+		hint := "enter the event whole · g go to its app or machine · l a deploy's build log · f a host problem's fix · esc back"
+		if m.opt.ReadOnly {
+			hint = "enter the event whole · g go to its app or machine · l a deploy's build log · esc back"
+		}
+		out[1] = styleDim.Render(hint)
 	default:
 		out[1] = styleDim.Render("i: go through them (the event whole, its build log, its app)")
 	}
@@ -268,6 +280,17 @@ func (m *Model) eventLine(e flk.Event, withApp bool) string {
 		if m.now().Sub(t) < 20*time.Hour {
 			at = t.Local().Format("15:04:05")
 		}
+	}
+	if words := hostMarkWords(e); words != "" { // a line across the history
+		s := fmt.Sprintf("%-8s  ", at) + styleTitle.Render("── "+words+" ──")
+		if e.Machines != nil {
+			verb := "to start"
+			if e.Type == "host.stopping" {
+				verb = "to stop"
+			}
+			s += styleDim.Render(fmt.Sprintf("  %s %s", plural(*e.Machines, "machine"), verb))
+		}
+		return s
 	}
 	who := ""
 	if withApp {
@@ -297,7 +320,7 @@ func (m *Model) eventLine(e flk.Event, withApp bool) string {
 	if d := oneLine(e.Detail); d != "" {
 		s += "  " + d
 	}
-	if why := reasonWords(e); why != "" {
+	if why := or(hostReason(e, m.evMarks), reasonWords(e)); why != "" {
 		s += "  " + styleDim.Render("("+why+")") // a stop says why (flk after 0.8.0)
 	}
 	if e.Log != "" {

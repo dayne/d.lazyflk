@@ -142,8 +142,13 @@ type Action struct {
 	Notes    []string // flk's notes on the command, shown in its form
 	Logs     *Command // for ViewLogs from a provider: the command to follow
 	Read     bool     // it only looks: offered on any app under --test-apps
-	check    func(vals map[string]string) string
-	build    func(vals map[string]string) Command
+	// Looks: its form can only look (a dry run, the default) or change
+	// something. It stays on the menu under --test-apps and --read-only,
+	// where the command that only looks (Command.Read) runs and the other
+	// is refused.
+	Looks bool
+	check func(vals map[string]string) string
+	build func(vals map[string]string) Command
 }
 
 // Command builds the command from the form's values (defaults filled in).
@@ -1328,6 +1333,7 @@ func hostActions(t Target) []Action {
 			return Command{Args: []string{"apps", "prune"}, Warn: "Removes image tags of destroyed apps."}
 		}}
 	if t.has("--dry-run", "apps", "prune") { // flk 0.14.0
+		pruneImages.Looks = true
 		pruneImages.Fields = []Field{{Name: "how", Label: "do", Choices: []string{"look first", "look first, backups too", "remove the images"},
 			Help: "look first: only says what would go, with sizes (--dry-run); backups too: also what prune backups (B) would delete"}}
 		pruneImages.build = func(v map[string]string) Command {
@@ -1352,7 +1358,7 @@ func hostActions(t Target) []Action {
 	}
 	if t.Help != nil && t.Help.HasCommand("images", "prune") { // flk R1
 		acts = append(acts, Action{Key: "F", Label: "free space", Help: "remove images flk doesn't keep: past keep_releases, of destroyed apps, dangling (flk images prune)",
-			Confirm: Ask, Long: true,
+			Confirm: Ask, Long: true, Looks: true,
 			Fields: []Field{{Name: "how", Label: "do", Choices: []string{"look first", "remove them"},
 				Help: "look first: only says what would go (--dry-run)"}},
 			build: func(v map[string]string) Command {

@@ -41,7 +41,7 @@ func TestDiskStoreFilesystemsLeftovers(t *testing.T) {
 	s := flat(m.diskUseLines(du, 140))
 	for _, want := range []string{
 		"in podman's store, ", "of podman's store: ", " flk doesn't keep", "host menu: F, free space (flk images prune)",
-		"1 image kept aside by restores of flkt-lazyflk-s11's volumes", "flk -a flkt-lazyflk-s11 volumes restore NAME --discard-previous",
+		"1 image kept aside by restores of flkt-lazyflk-s12's volumes", "flk -a flkt-lazyflk-s12 volumes restore NAME --discard-previous",
 		"Where it lives", "state /home/dayne/.local/share/flk ext4 on /dev/mapper/", "backups /data/flk-backups ext4 on ", "copies /data/backup/flk ext4 on ",
 		"ext4 can't reflink",
 	} {
@@ -78,7 +78,7 @@ func TestDiskStoreFilesystemsLeftovers(t *testing.T) {
 }
 
 // A volume says what its restores kept aside, and its menu deletes it
-// (volumes-flkt-lazyflk-s11.json: flk volumes list after a restore).
+// (volumes-flkt-lazyflk-s12.json: flk volumes list after a restore).
 func TestVolumeRestoreLeftovers(t *testing.T) {
 	m := demoModel(t, 160, 48)
 	goTo(m, kindVolume)
@@ -88,8 +88,8 @@ func TestVolumeRestoreLeftovers(t *testing.T) {
 	if s := screen(m); strings.Contains(s, "kept ") || strings.Contains(s, "delete kept images") {
 		t.Fatalf("nothing kept aside in the demo:\n%s", s)
 	}
-	vols := readFixture[[]flk.Volume](t, "volumes-flkt-lazyflk-s11.json")
-	if len(vols) != 1 || len(vols[0].RestoreLeftovers) != 1 || vols[0].LeftoverBytes() != 34529280 {
+	vols := readFixture[[]flk.Volume](t, "volumes-flkt-lazyflk-s12.json")
+	if len(vols) != 1 || len(vols[0].RestoreLeftovers) != 1 || vols[0].LeftoverBytes() != 34549760 {
 		t.Fatalf("the fixture has one leftover: %+v", vols)
 	}
 	vols[0].ID = vol.ID
@@ -99,7 +99,7 @@ func TestVolumeRestoreLeftovers(t *testing.T) {
 	m.now = func() time.Time { return at.Add(time.Hour) }
 	m.cache[src.cmd].at = m.now()
 	s := screen(m)
-	for _, want := range []string{"kept      33M from before a restore of 2026-12-23 04:51Z", "ext4.before-restore-20261222T195122Z", "delete once the restore proved right (menu: d)"} {
+	for _, want := range []string{"kept      33M from before a restore of 2026-12-22 20:51Z", "ext4.before-restore-20261222T205134Z", "delete once the restore proved right (menu: d)"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("the volume's overview lacks %q:\n%s", want, s)
 		}

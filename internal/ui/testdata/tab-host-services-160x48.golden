@@ -14,11 +14,11 @@
 │   ⇄ 10.47.11.3: tcp/1883               │ ✔ flk-tmux.service  active (running)                                                                                │
 │ ▾ vintagestory-flk  1/1 ●              │   enabled · since 2026-12-11 01:26Z                                                                                 │
 │   ● frosty-river-2714                  │                                                                                                                     │
-│   ▢ vsdata 40GB (external)             │ ✔ flk-check.timer  active (waiting)                                                                                 │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   enabled · since 2026-12-22 19:46Z                                                                                 │
+│   ▢ vsdata 40GB (external)             │ ✔ flk-check.timer  active (running)                                                                                 │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   enabled · since 2026-12-22 20:54Z                                                                                 │
 │ ▸ gate-flk  stopped                    │                                                                                                                     │
-│ ▸ ncm  stopped                         │ ! flk-check.service  inactive (dead)                                                                                │
-│ ▸ opencode-sandbox  stopped            │   disabled (won't run at boot) · since 2026-12-22 19:46Z                                                            │
+│ ▸ ncm  stopped                         │ ! flk-check.service  activating (start)                                                                             │
+│ ▸ opencode-sandbox  stopped            │   disabled (won't run at boot) · since 2026-12-22 20:54Z                                                            │
 │ ▸ redditp  stopped                     │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │ oneshot units: healthy is active (exited)                                                                           │
 │                                        │                                                                                                                     │

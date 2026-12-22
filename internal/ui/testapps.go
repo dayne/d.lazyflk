@@ -43,7 +43,7 @@ func looks(a actions.Action) bool {
 	case actions.ViewLogs, actions.ViewRecord, actions.ViewHealth, actions.ViewCopy, actions.ViewFiles:
 		return true
 	}
-	return a.Read
+	return a.Read || a.Looks // Looks: its dry run; what changes is refused where it runs
 }
 
 // lookOnly is the menu under --read-only: the actions that only look.
@@ -74,7 +74,7 @@ func (m *Model) testOnly(acts []actions.Action, app string) []actions.Action {
 	out := make([]actions.Action, len(acts))
 	for i, a := range acts {
 		switch {
-		case a.Read: // it only looks (check now)
+		case a.Read, a.Looks: // it only looks (check now), or can: its dry run runs, the rest is refused
 		case a.View == actions.ViewLogs, a.View == actions.ViewRecord, a.View == actions.ViewHealth,
 			a.View == actions.ViewCopy, a.View == actions.ViewFiles:
 		case a.View == actions.ViewEdit && app == "": // lazyflk's own files (pins), no app's

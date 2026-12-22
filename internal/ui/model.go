@@ -67,6 +67,7 @@ type Model struct {
 	evKind       int         // which events the Events tabs show (eventKinds)
 	evSpan       int         // and how far back (eventSpans)
 	evMerged     []flk.Event // the stream's events and the span's, merged
+	evMarks      []flk.Event // host.started and host.stopping of the list last drawn, oldest first
 	evMergedAt   time.Time
 	evMergedLen  int
 	evMergedLast string
@@ -251,9 +252,13 @@ func (m *Model) update(msg tea.Msg) tea.Cmd {
 			return m.reload()
 		}
 		var renew tea.Cmd
-		if v := m.logs; v != nil && v.renew && msg.err == nil { // the app's new machine is in: follow it
+		if v := m.logs; v != nil && msg.err == nil && (v.fresh || v.renewDue()) {
 			for _, a := range m.apps {
-				if a.Name == v.app {
+				switch {
+				case a.Name != v.app:
+				case v.fresh: // flk follows the new machine itself (flk 0.16.0): its name
+					v.adopt(append([]flk.Machine(nil), a.Machines...))
+				default: // an older flk: follow again, with the new machine
 					renew = v.renewed(append([]flk.Machine(nil), a.Machines...))
 				}
 			}
@@ -264,6 +269,9 @@ func (m *Model) update(msg tea.Msg) tea.Cmd {
 		}
 		return renew
 	case tickMsg:
+		if v := m.logs; v != nil && v.renewDue() && !m.loading {
+			return tea.Batch(m.load(), m.tick()) // an older flk didn't follow the new machine: load it, then follow again
+		}
 		if m.loading || (m.eventsLive() && m.now().Sub(m.lastLoad) < eventBackstop) {
 			return m.tick() // events say when something changes
 		}
@@ -1181,6 +1189,25 @@ func fitPairs(pairs []string, w int) []string {
 	return out
 }
 
+// runnable is key/label pairs without the keys that change something,
+// under --read-only: a footer names only what works there.
+func (m *Model) runnable(pairs []string, changing ...string) []string {
+	if !m.opt.ReadOnly {
+		return pairs
+	}
+	var out []string
+	for i := 0; i+1 < len(pairs); i += 2 {
+		drop := false
+		for _, k := range changing {
+			drop = drop || pairs[i] == k
+		}
+		if !drop {
+			out = append(out, pairs[i], pairs[i+1])
+		}
+	}
+	return out
+}
+
 // footerKeys are the main view's key hints, as key/label pairs.
 func (m *Model) footerKeys() []string {
 	if m.attn {
@@ -1188,13 +1215,13 @@ func (m *Model) footerKeys() []string {
 	}
 	if r, ok := m.row(); ok {
 		if r.event != nil {
-			return []string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "t", "kind", "b", "further back", "esc", "back", "tab", "tabs", "?", "help"}
+			return m.runnable([]string{"↑↓", "move", "enter", "the event", "g", "go to it", "l", "build log", "f", "fix", "t", "kind", "b", "further back", "esc", "back", "tab", "tabs", "?", "help"}, "f")
 		}
 		if r.rel != nil {
-			return []string{"↑↓", "move", "enter", "the release", "l", "build log", "r", "roll back to it", "esc", "back", "tab", "tabs", "?", "help"}
+			return m.runnable([]string{"↑↓", "move", "enter", "the release", "l", "build log", "r", "roll back to it", "esc", "back", "tab", "tabs", "?", "help"}, "r")
 		}
 		if r.bak != nil {
-			return []string{"↑↓", "move", "t", "restore", "a", "restore as new", "v", "verify", "c", "copy", "f", "files", "esc", "back", "?", "help"}
+			return m.runnable([]string{"↑↓", "move", "t", "restore", "a", "restore as new", "v", "verify", "c", "copy", "f", "files", "esc", "back", "?", "help"}, "t", "a", "v", "c")
 		}
 		if r.cfg != nil {
 			return []string{"↑↓", "move", "enter", "the key in flk's table", "K", "every key", "esc", "back", "tab", "tabs", "?", "help"}

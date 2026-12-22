@@ -1,6 +1,6 @@
 # Fixtures
 
-Real output from the reference host (flk 0.15.0, commit 5c7aa24, 2026-12-22:
+Real output from the reference host (flk 0.16.1, commit 30fa3c4, 2026-12-22:
 nine apps, some of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
@@ -63,7 +63,7 @@ digests only.
 | df.txt | `df -k --output=target,size,used,avail,pcent MOUNT_DIRS...` (the `mount_dirs` of context-all.json, which start with the state dir) |
 | machine-stats.json | `flk machine stats --all --json` |
 | disk.json | `flk disk --json` |
-| volumes-flkt-lazyflk-s11.json, disk-leftovers.json | `flk -a flkt-lazyflk-s11 volumes list --json` and `flk disk --json` (flk 0.15.0) after one `volumes restore world` on a test app (since destroyed): `restore_leftovers`. The leftover's `at` is nine hours ahead of the time in its file name: a flk bug, reported 2026-12-22, kept as flk gave it. Not recaptured by capture.sh |
+| volumes-flkt-lazyflk-s12.json, disk-leftovers.json | `flk -a flkt-lazyflk-s12 volumes list --json` and `flk disk --json` (flk 0.16.0) after one `volumes restore world` on a test app (since destroyed): `restore_leftovers`. Not recaptured by capture.sh |
 | images.json | `flk images --json` |
 
 Host commands for the providers (SPEC 10), as run by lazyflk:

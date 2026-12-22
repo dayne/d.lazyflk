@@ -21,7 +21,7 @@
 │ ▸ opencode-sandbox  stopped            │      holds /data/valheim                                                                                            │
 │ ▸ redditp  stopped                     │                                                                                                                     │
 │ ▸ valheim-flk  stopped                 │  33% ███░░░░░░░ /data/vintagestory                                                                                  │
-│                                        │      94G free of 147G                                                                                               │
+│                                        │      93G free of 147G                                                                                               │
 │ Host                                   │      holds /data/vintagestory/flk                                                                                   │
 │   health ✔                             │                                                                                                                     │
 │                                        │  59% █████░░░░░ /data/flk-backups                                                                                   │
@@ -29,13 +29,13 @@
 │                                        │      holds /data/flk-backups                                                                                        │
 │ ▸ Podman  48 images                    │                                                                                                                     │
 │                                        │  35% ███░░░░░░░ /data/backup                                                                                        │
-│ ▸ Services  4 running                  │      381G free of 590G                                                                                              │
+│ ▸ Services  4 running                  │      380G free of 590G                                                                                              │
 │                                        │      holds /data/backup/flk                                                                                         │
 │                                        │                                                                                                                     │
 │                                        │ $ flk disk --json                                                                                                   │
 │                                        │ What flk uses  (allocated; sparse files count what's written)                                                       │
 │                                        │ state     55G in /home/dayne/.local/share/flk                                                                       │
-│                                        │ images    24G in podman's store, 228 images  measured 2026-12-22 19:46Z                                             │
+│                                        │ images    24G in podman's store, 228 images  measured 2026-12-22 20:54Z                                             │
 │                                        │                                                                                                                     │
 │                                        │ Can be freed                                                                                                        │
 │                                        │   about 335M of podman's store: 41 images flk doesn't keep                                                          │

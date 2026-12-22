@@ -402,6 +402,50 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 12 (lazyflk 0.12.0; agreed 2026-12-22; done 2026-12-22)
+
+Logs that keep up, a reboot you can read in the history, and the rough
+edges sprint 11 turned up. Decided by Dayne, 2026-12-22: go now,
+against flk's main (flk released it as 0.16.0 during the sprint).
+
+- [x] Logs follow new machines through flk (0.16.0): the view takes
+  flk's `==> FILE <==` line for a machine it doesn't know as "flk
+  follows it", learns the name at the next load and doesn't restart.
+  For an older flk the restart stays, after a grace of 3 seconds
+  (flk's line came 60ms after `machine.created` when measured).
+  flk's "is gone" ending (exit 1) is an ending, not a failure.
+- [x] `host.started` and `host.stopping` as lines across the Events
+  tabs, also an app's and a machine's; a machine's reason `host` says
+  which it was, from the newest such line within 30 minutes before it.
+- [x] `--test-apps` and `--read-only`: an action whose form can only
+  look (`Looks`: prune images, free space) stays on the menu; the
+  guard where commands run lets the dry run through and refuses the
+  rest. Read-only footers name what runs.
+- [x] Fixtures recaptured at flk 0.16.1 (30fa3c4); the leftover
+  fixtures from a new test app, with flk's fixed time
+  (`volumes-flkt-lazyflk-s12.json`).
+
+### How it went
+
+- No way to ask flk "do you follow new machines?": it is a fix, not an
+  option in the command table. So the view goes by what flk does (its
+  line), not by a version.
+- Still no `host.started` in the reference host's history: the Events
+  lines are tested with events written as `flk help --all` gives
+  them. To see live at mud's next reboot.
+- Live, with `--test-apps flkt-`, on `flkt-lazyflk-s12` (mcshadow,
+  since destroyed, its backups pruned with `--only`): the app's log
+  open while its machine was destroyed and a deploy made a new one
+  (the title took the new name, nothing restarted, the footer said
+  flk follows it); the log open while the app was destroyed ("ended:
+  it is gone"); the leftover's time right on the volume's Overview;
+  prune images' look first from the host menu (confirm read: `flk
+  apps prune --dry-run`, answered y) and its removal refused. Twice
+  the cursor was not where I took it to be after the tree's filter
+  cleared (on Host, once): each time seen in the title before a key
+  that acts; one `l` went to the host, which has no log. Not seen
+  live: the read-only footers (tests only).
+
 ## Plan: sprint 11 (lazyflk 0.11.0; agreed 2026-12-22; done 2026-12-22)
 
 Catching up with flk: 0.14.0 and 0.15.0 answered what lazyflk asked on
@@ -1138,3 +1182,42 @@ an older flk still works.
   whose `kernel.sha256` isn't the host's boots the newer kernel at its
   next start; `flk status` says so in text.
   Details in flk's TODO.md "For lazyflk" and CHANGELOG.md "Unreleased".
+
+## From flk 0.16.0 (2026-12-22; nothing asked; noted by the flk side)
+
+flk's TODO.md "For lazyflk" was checked against your code today (at
+f241cc0): everything it listed as "to tell lazyflk" up to 0.15.0 you
+already read, and it is ticked there. What is new since:
+
+- [x] **`flk logs -f` follows the app's machines** (used since
+  lazyflk 0.12.0, sprint 12; flk 3a7e60c,
+  0.16.0; spaceengineers #8). The follower is flk's own, no `tail -F`.
+  A machine made while it runs is followed from its first line, a
+  destroyed one is dropped, and with no machine left it waits for the
+  next. It ends with `Error: ...is gone` and exit 1 when the app is
+  destroyed, or with `-i ID` when that machine is. When the output
+  changes file it prints an empty line and `==> FILE <==`, as tail
+  did for an app with several machines; an app with one machine now
+  gets that line once, at a replacement. A log viewer that follows an
+  app without `-i` needn't restart its follower after a deploy that
+  made new machines; one that follows with `-i` should take exit 1 as
+  "this machine is gone", not as a failure to show.
+- [ ] **`flk files cp` across hosts** (flk 3a7e60c, 0.16.0;
+  spaceengineers #5). For an app on another host (`[flk] host`, `-H`)
+  the side that isn't `VOL:PATH` is a path on the host the command is
+  typed at. Nothing for lazyflk until it shows a peer's apps.
+- [x] **A restore leftover's `at`** (flk 7d73e00, 0.16.0): your report;
+  it is the time in the file's name now. Your fixture
+  `volumes-flkt-lazyflk-s11.json` has the old, wrong time.
+- [ ] **`flk exec -- CMD -h` on a peer** (flk e7901c9, 0.16.1;
+  spaceengineers #7): the command's own `-h`,
+  `--help`, `--all` or `--host` no longer keeps the exec on this host.
+  Nothing for lazyflk.
+- Not used by lazyflk yet, for when it shows a second host: `flk peers
+  --json`, `-H HOST` / `FLK_HOST` on every command, `host` in `flk
+  version --json`, `origin` on a release (flk 0.8.0). One list over
+  both hosts is flk's R5 (`docs/remote-design.md`), not built: your
+  wishes for its shape go in flk's TODO.md.
+- Still open on the flk side from your sprint 7: item 5 (a volume
+  meant to have no backups) and item 6 (`volumes backups --all
+  --json`).

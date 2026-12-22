@@ -27,6 +27,15 @@ type logLine struct {
 
 var tailHeader = regexp.MustCompile(`^==> (.*) <==$`)
 
+// tailMachine is the machine a "==> FILE <==" line names
+// (.../apps/APP/machines/ID/console.log), "" for any other line.
+func tailMachine(text string) string {
+	if m := tailHeader.FindStringSubmatch(text); m != nil {
+		return filepath.Base(filepath.Dir(m[1]))
+	}
+	return ""
+}
+
 // cleanLog makes console output safe to draw: the serial console ends
 // lines with \r\r\n, progress bars redraw with \r, and apps print their
 // own colors and control codes. After a \r the last text written wins,
@@ -62,9 +71,8 @@ func classifyLog(l flk.Line, name func(id string) string) logLine {
 	case strings.HasPrefix(text, "--- flk:"):
 		kind = logBanner
 	default:
-		if m := tailHeader.FindStringSubmatch(text); m != nil {
-			// .../apps/APP/machines/ID/console.log
-			text, kind = "── "+name(filepath.Base(filepath.Dir(m[1])))+" ──", logHeader
+		if id := tailMachine(text); id != "" {
+			text, kind = "── "+name(id)+" ──", logHeader
 		}
 	}
 	return logLine{text: text, lower: strings.ToLower(text), kind: kind}

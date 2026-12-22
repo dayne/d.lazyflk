@@ -125,6 +125,82 @@ func lastHostStart(evs []flk.Event, apps []flk.App) *hostStart {
 	return hs
 }
 
+// hostMarkWords says what a host.started or host.stopping event (flk
+// 0.15.0) was: a boot or a shutdown of the host, or only flk's units.
+// "" for any other event.
+func hostMarkWords(e flk.Event) string {
+	switch {
+	case e.Type == "host.started" && e.Boot != nil && *e.Boot:
+		return "the host booted"
+	case e.Type == "host.started" && e.Boot != nil:
+		return "flk's units were restarted"
+	case e.Type == "host.started":
+		return "flk's services started the machines"
+	case e.Type == "host.stopping" && e.Shutdown != nil && *e.Shutdown:
+		return "the host is going down"
+	case e.Type == "host.stopping" && e.Shutdown != nil:
+		return "flk's units are stopping"
+	case e.Type == "host.stopping":
+		return "flk's services are stopping the machines"
+	}
+	return ""
+}
+
+// hostMarkSpan is how long after a host.started or host.stopping a
+// machine event with reason "host" is taken to belong to it.
+const hostMarkSpan = 30 * time.Minute
+
+// hostMarks are the host.started and host.stopping events of a list,
+// oldest first.
+func hostMarks(evs []flk.Event) []flk.Event {
+	var out []flk.Event
+	for _, e := range evs {
+		if e.App == "" && (e.Type == "host.started" || e.Type == "host.stopping") {
+			out = append(out, e)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i].At < out[j].At })
+	return out
+}
+
+// hostReason says which it was for a machine event with reason "host":
+// the newest mark of its side (started for a machine coming up, stopping
+// for one going down) not long before it. "" when flk sent none.
+func hostReason(e flk.Event, marks []flk.Event) string {
+	if e.Reason != "host" || !strings.HasPrefix(e.Type, "machine.") {
+		return ""
+	}
+	want := "host.started"
+	if strings.HasSuffix(e.Type, ".stopped") || strings.HasSuffix(e.Type, ".suspended") {
+		want = "host.stopping"
+	}
+	at, err := time.Parse(time.RFC3339, e.At)
+	if err != nil {
+		return ""
+	}
+	for i := len(marks) - 1; i >= 0; i-- {
+		mk := marks[i]
+		if mk.Type != want || mk.At > e.At {
+			continue
+		}
+		if t, err := time.Parse(time.RFC3339, mk.At); err != nil || at.Sub(t) > hostMarkSpan {
+			return ""
+		}
+		switch {
+		case want == "host.started" && mk.Boot != nil && *mk.Boot:
+			return "the host booted"
+		case want == "host.started" && mk.Boot != nil:
+			return "flk's units were restarted"
+		case want == "host.stopping" && mk.Shutdown != nil && *mk.Shutdown:
+			return "the host was going down"
+		case want == "host.stopping" && mk.Shutdown != nil:
+			return "flk's units were being stopped"
+		}
+		return ""
+	}
+	return ""
+}
+
 // hostStartLines is that start on the host's Health tab, while it is
 // within the span; nil when there was none.
 func (m *Model) hostStartLines(w int) []string {
