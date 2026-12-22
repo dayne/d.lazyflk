@@ -9,14 +9,14 @@
 │ ▸ vintagestory-flk  1/1 ●  │     (journal replayed)                          │
 │ ▸ gate-flk  stopped        │   mode live · release v14 · took 27s            │
 │ ▸ ncm  stopped             │   kept as last, daily                           │
-│ ▸ opencode-sandbox  stopp… │   verified clean 2026-12-21 11:00Z              │
-│ ▸ redditp  stopped         │   copied to /data/backup/flk 2026-12-21 11:13Z  │
-│ ▸ valheim-flk  stopped     │                                                 │
-│                            │ world-20261221T014603Z.ext4                     │
-│ Host                       │   2026-12-21 01:46Z · 21G used · checked clean  │
-│   health ✔                 │     (journal replayed)                          │
-│                            │   mode live · release v14 · took 28s            │
-│ ▸ Storage  fullest 67%     │ … 61 more (pgdn)                                │
+│ ▸ opencode-sandbox  stopp… │   current as of 2026-12-22 11:00Z: changed      │
+│ ▸ redditp  stopped         │     hook: nothing new since then (checked:      │
+│ ▸ valheim-flk  stopped     │     server start, players online, player data,  │
+│                            │     admin files, gamebus ledger): no backup     │
+│ Host                       │     needed                                      │
+│   health ✔                 │   verified clean 2026-12-21 11:00Z              │
+│                            │   copied to /data/backup/flk 2026-12-21 11:13Z  │
+│ ▸ Storage  fullest 67%     │ … 66 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/dayne/d.lazyflk/internal/flk"
+	"github.com/dayne/d.lazyflk/internal/host"
 )
 
 // Kind is what's selected.
@@ -1249,6 +1250,20 @@ func volumeActions(t Target) []Action {
 		}
 		acts = append(acts, trim)
 	}
+	// the images earlier restores kept aside (flk 0.14.0): offered while there are any
+	if n := len(v.RestoreLeftovers); n > 0 && t.has("--discard-previous", "volumes", "restore") {
+		acts = append(acts, Action{Key: "d", Label: "delete kept images", Help: fmt.Sprintf("delete what restores kept aside: %s, %s (restore --discard-previous; restores nothing)", plural(n, "image"), host.Human(v.LeftoverBytes()/1024)),
+			Confirm: Type, TypeName: v.Name,
+			build: func(map[string]string) Command {
+				var files []string
+				for _, l := range v.RestoreLeftovers {
+					files = append(files, l.Path)
+				}
+				return Command{Args: app(a, "volumes", "restore", v.Name, "--discard-previous"),
+					Warn: fmt.Sprintf("Deletes %s's data from before %s: %s. The volume as it is now and its backups stay; nothing is restored and nothing stops. This can't be undone.",
+						v.Name, plural(n, "earlier restore"), strings.Join(files, ", "))}
+			}})
+	}
 	attached := ""
 	if v.AttachedMachine != "" {
 		attached = "attached to machine " + v.AttachedMachine + ": destroy that machine (or scale down) first"
@@ -1308,11 +1323,26 @@ func hostActions(t Target) []Action {
 	if running == 0 {
 		stop.Disabled = "nothing running"
 	}
-	acts := []Action{resume, stop, portsSync(),
-		{Key: "P", Label: "prune images", Help: "remove container images of apps that no longer exist",
-			Confirm: Ask, build: func(map[string]string) Command {
-				return Command{Args: []string{"apps", "prune"}, Warn: "Removes image tags of destroyed apps."}
-			}},
+	pruneImages := Action{Key: "P", Label: "prune images", Help: "remove container images of apps that no longer exist",
+		Confirm: Ask, build: func(map[string]string) Command {
+			return Command{Args: []string{"apps", "prune"}, Warn: "Removes image tags of destroyed apps."}
+		}}
+	if t.has("--dry-run", "apps", "prune") { // flk 0.14.0
+		pruneImages.Fields = []Field{{Name: "how", Label: "do", Choices: []string{"look first", "look first, backups too", "remove the images"},
+			Help: "look first: only says what would go, with sizes (--dry-run); backups too: also what prune backups (B) would delete"}}
+		pruneImages.build = func(v map[string]string) Command {
+			switch v["how"] {
+			case "remove the images":
+				return Command{Args: []string{"apps", "prune"}, Warn: "Removes image tags of destroyed apps. Look first shows which."}
+			case "look first, backups too":
+				return Command{Args: []string{"apps", "prune", "--backups", "--dry-run"}, Read: true,
+					Warn: "Only lists the images and the backups destroyed apps left, with sizes. Nothing is removed."}
+			}
+			return Command{Args: []string{"apps", "prune", "--dry-run"}, Read: true,
+				Warn: "Only lists the images destroyed apps left, with sizes. Nothing is removed."}
+		}
+	}
+	acts := []Action{resume, stop, portsSync(), pruneImages,
 		{Key: "B", Label: "prune backups", Help: "delete the backups of apps that no longer exist",
 			Confirm: Type, TypeName: "backups", build: func(map[string]string) Command {
 				return Command{Args: []string{"apps", "prune", "--backups"},
@@ -1330,7 +1360,7 @@ func hostActions(t Target) []Action {
 					return Command{Args: []string{"images", "prune"},
 						Warn: "Removes image tags past each app's keep_releases (not a release a machine is on), images of destroyed apps and dangling images. Base images and build caches stay. Look first shows which."}
 				}
-				return Command{Args: []string{"images", "prune", "--dry-run"}, Warn: "Only lists what flk images prune would remove. Nothing is removed."}
+				return Command{Args: []string{"images", "prune", "--dry-run"}, Read: true, Warn: "Only lists what flk images prune would remove. Nothing is removed."}
 			}})
 	}
 	if set, ok := HostSettings(t, ""); ok {

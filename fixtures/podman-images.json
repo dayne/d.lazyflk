@@ -1,5 +1,61 @@
 [
     {
+        "Id": "4e25c74cce8963e2cd99f50b3b6c76bd825914599db4f3e4b3e4d21ac23baa28",
+        "ParentId": "044f8798358779e2e4c7ba93d5831cc93d587b85d73113e436bf7f7441a5cfe3",
+        "RepoTags": null,
+        "RepoDigests": [
+            "flk.local/mqtt-flk@sha256:658590a7344fc5e8e0d515244c4b514916b4fe63e45966fce96f55272b955c21"
+        ],
+        "Size": 26433805,
+        "SharedSize": 0,
+        "VirtualSize": 26433805,
+        "Labels": {
+            "flk.app": "mqtt-flk",
+            "flk.release": "4",
+            "io.buildah.version": "1.42.1",
+            "org.opencontainers.image.authors": "Roger Light \u003croger@atchoo.org\u003e",
+            "org.opencontainers.image.description": "Eclipse Mosquitto MQTT Broker",
+            "org.opencontainers.image.documentation": "https://mosquitto.org/documentation/",
+            "org.opencontainers.image.licenses": "EPL-2.0 OR BSD-3-Clause",
+            "org.opencontainers.image.source": "https://github.com/eclipse-mosquitto/mosquitto",
+            "org.opencontainers.image.title": "eclipse-mosquitto",
+            "org.opencontainers.image.url": "https://mosquitto.org/",
+            "org.opencontainers.image.version": "2.1.2"
+        },
+        "Containers": 0,
+        "Digest": "sha256:658590a7344fc5e8e0d515244c4b514916b4fe63e45966fce96f55272b955c21",
+        "History": [
+            "flk.local/mqtt-flk:v4"
+        ],
+        "Names": [
+            "flk.local/mqtt-flk:v4"
+        ],
+        "Created": 1797889447,
+        "CreatedAt": "2026-12-21T21:44:07Z"
+    },
+    {
+        "Id": "90b644e773596f8b50024fff55d9f12a3951534d14dc219c3a49abc3ca83b7c9",
+        "ParentId": "6ad22e0dddbe1a7333412c3f97ec67fecce869a300216814af414c69bf15386a",
+        "RepoTags": null,
+        "RepoDigests": [],
+        "Size": 8106278,
+        "SharedSize": 0,
+        "VirtualSize": 8106278,
+        "Labels": {
+            "flk.app": "flkt-hello-43-7b15",
+            "flk.build": "1",
+            "io.buildah.version": "1.42.1"
+        },
+        "Containers": 0,
+        "Dangling": true,
+        "Digest": "sha256:a626fa27410cb22bd98eaa39026f67b0a28befbc10ade32c318533b666502fc3",
+        "History": [
+            "flk.local/flkt-hello-43-7b15:build"
+        ],
+        "Created": 1797888446,
+        "CreatedAt": "2026-12-21T21:27:26Z"
+    },
+    {
         "Id": "d939ca00355076deeb744da0808a1c879c7d2d55c1b4a3503a3cecebac448021",
         "ParentId": "6ad22e0dddbe1a7333412c3f97ec67fecce869a300216814af414c69bf15386a",
         "RepoTags": null,
@@ -1639,6 +1695,16 @@
         "Digest": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
         "History": [
             "docker.io/library/alpine:3.20",
+            "flk.local/flkt-remote-44c6:build",
+            "flk.local/flkt-remote-5ffa:build",
+            "flk.local/flkt-remote-0438:build",
+            "flk.local/flkt-remote-0db9:build",
+            "flk.local/flkt-remote-2c7b:build",
+            "flk.local/flkt-remote-53a8:build",
+            "flk.local/flkt-remote-5952:build",
+            "flk.local/flkt-remote-355e:build",
+            "flk.local/flkt-remote-129e:build",
+            "flk.local/flkt-remote-7b15:build",
             "flk.local/flkt-remote-3360:build",
             "flk.local/flkt-remote-3b62:build",
             "flk.local/flkt-remote-18b6:build",

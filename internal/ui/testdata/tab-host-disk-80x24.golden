@@ -9,14 +9,14 @@
 │ ▸ vintagestory-flk  1/1 ●  │   /data/backup/flk                              │
 │ ▸ gate-flk  stopped        │                                                 │
 │ ▸ ncm  stopped             │  64% ██████░░░░ /                               │
-│ ▸ opencode-sandbox  stopp… │      69G free of 199G                           │
+│ ▸ opencode-sandbox  stopp… │      70G free of 199G                           │
 │ ▸ redditp  stopped         │      holds /home/dayne/.local/share/flk         │
 │ ▸ valheim-flk  stopped     │                                                 │
 │                            │   2% ░░░░░░░░░░ /data/enshrouded                │
 │ Host                       │      18G free of 20G                            │
 │   health ✔                 │      holds /data/enshrouded                     │
 │                            │                                                 │
-│ ▸ Storage  fullest 67%     │ … 88 more (pgdn)                                │
+│ ▸ Storage  fullest 67%     │ … 103 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

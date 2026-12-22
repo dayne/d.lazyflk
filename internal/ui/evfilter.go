@@ -50,10 +50,10 @@ func eventOfKind(kind string, e flk.Event) bool {
 		return group == "deploy"
 	case "backups":
 		return group == "backup" || e.Type == "volume.restored"
-	case "machines":
-		return group == "machine"
+	case "machines": // and what brought them up or down together (flk 0.15.0)
+		return group == "machine" || e.Type == "host.started" || e.Type == "host.stopping"
 	case "checks":
-		return group == "check" || group == "host"
+		return group == "check" || e.Type == "host.problem" || e.Type == "host.recovered"
 	}
 	return true
 }

@@ -27,7 +27,7 @@
 │                                        │     0.0s                                                                                                            │
 │ ▸ Storage  fullest 67%                 │   12-06 05:02:27  machine.stopped v1  flkt-lazyflk-s1 / 9f9dbafde59289  (someone asked: flk machine stop)           │
 │                                        │   12-06 05:02:06  check.failed v1  flkt-lazyflk-s1 / 9f9dbafde59289  well (exec sh -c test\ \!\ -e\ /tmp/sick):     │
-│ ▸ Podman  47 images                    │     exit 1                                                                                                          │
+│ ▸ Podman  48 images                    │     exit 1                                                                                                          │
 │                                        │   12-06 05:01:58  deploy.succeeded v1  flkt-lazyflk-s1  deploy                                                      │
 │ ▸ Services  4 running                  │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  once (log /^up$/) in 0s                        │
 │                                        │   12-06 05:01:58  check.passed v1  flkt-lazyflk-s1 / 9f9dbafde59289  room (disk /data under 90%) in 0s              │

@@ -29,7 +29,7 @@
                      "size": 644245094400,
                      "fstype": "ext4",
                      "fssize": 632984600576,
-                     "fsavail": 431256072192,
+                     "fsavail": 408711262208,
                      "mountpoints": [
                          "/data/backup"
                      ],
@@ -91,7 +91,7 @@
                      "size": 217969590272,
                      "fstype": "ext4",
                      "fssize": 213949865984,
-                     "fsavail": 74338701312,
+                     "fsavail": 75324772352,
                      "mountpoints": [
                          "/"
                      ],
@@ -103,7 +103,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157396975616,
-                     "fsavail": 99541340160,
+                     "fsavail": 100449837056,
                      "mountpoints": [
                          "/data/vintagestory"
                      ],
@@ -115,7 +115,7 @@
                      "size": 107374182400,
                      "fstype": "ext4",
                      "fssize": 105089261568,
-                     "fsavail": 33704816640,
+                     "fsavail": 33704812544,
                      "mountpoints": [
                          "/data/minecraft"
                      ],
@@ -127,7 +127,7 @@
                      "size": 429496729600,
                      "fstype": "ext4",
                      "fssize": 421606629376,
-                     "fsavail": 165316984832,
+                     "fsavail": 166141263872,
                      "mountpoints": [
                          "/data/flk-backups"
                      ],
@@ -151,7 +151,7 @@
                      "size": 21474836480,
                      "fstype": "ext4",
                      "fssize": 20957446144,
-                     "fsavail": 19617169408,
+                     "fsavail": 19617062912,
                      "mountpoints": [
                          "/data/enshrouded"
                      ],

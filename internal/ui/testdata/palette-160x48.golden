@@ -27,7 +27,7 @@
 │                             │ apps list           All apps on this host                                                        │                             │
 │ ▸ Storage  fullest 67%      │ apps destroy        Destroy an app, its machines and volumes                                     │                             │
 │                             │ apps prune          Remove container images (and with --backups, backups) left behind by apps t… │                             │
-│ ▸ Podman  47 images         │ config show         Print the parsed flk.toml / fly.toml (or host config with --host)            │                             │
+│ ▸ Podman  48 images         │ config show         Print the parsed flk.toml / fly.toml (or host config with --host)            │                             │
 │                             │ config set          Set host-level config values in /home/dayne/.config/flk/host.toml            │                             │
 │ ▸ Services  4 running       │ config unset        Remove host-level config values from /home/dayne/.config/flk/host.toml (flk… │                             │
 │                             │ machine list        Machines of the app                                                          │                             │

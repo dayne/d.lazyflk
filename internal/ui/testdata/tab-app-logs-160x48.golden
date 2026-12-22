@@ -4,42 +4,42 @@
 │   ● polar-river-2416 ✔                 │ $ flk -a minecraft-flk logs -n 200 --no-tail                                                                        │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │     at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)           │
-│ ▾ minecraft-flk  1/1 ●                 │     at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:737)           │
-│   ● mellow-aurora-7882 ✔               │     at knot//io.netty.channel.ChannelOutboundHandlerAdapter.write(ChannelOutboundHandlerAdapter.java:113)           │
-│   ▢ world 40GB (external)              │     at knot//net.minecraft.network.Connection$2.write(Connection.java:487)                                          │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │     at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)           │
-│ ▾ mqtt-flk  1/1 ●                      │     at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:776)   │
-│   ● hidden-comet-2020                  │     at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:859)   │
-│   ▢ mqttdata 1GB                       │     at knot//io.netty.channel.DefaultChannelPipeline.writeAndFlush(DefaultChannelPipeline.java:1046)                │
-│   ⇄ 10.47.11.3: tcp/1883               │     at knot//io.netty.channel.Channel.writeAndFlush(Channel.java:257)                                               │
-│ ▾ vintagestory-flk  1/1 ●              │     at knot//net.minecraft.network.Connection.doSendPacket(Connection.java:323)                                     │
-│   ● frosty-river-2714                  │     at knot//net.minecraft.network.Connection.sendPacket(Connection.java:315)                                       │
-│   ▢ vsdata 40GB (external)             │     at knot//net.minecraft.network.Connection.send(Connection.java:297)                                             │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     at knot//net.minecraft.network.Connection.send(Connection.java:291)                                             │
-│ ▸ gate-flk  stopped                    │     at knot//net.minecraft.network.Connection.exceptionCaught(Connection.java:142)                                  │
-│ ▸ ncm  stopped                         │     at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.ja… │
-│ ▸ opencode-sandbox  stopped            │     at knot//io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java… │
-│ ▸ redditp  stopped                     │     at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1396)  │
-│ ▸ valheim-flk  stopped                 │     at knot//io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:890)           │
-│                                        │     at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.handleReadException(AbstractEpoll… │
-│ Host                                   │     at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamC… │
-│   health ✔                             │     at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:487)  │
-│                                        │     at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)       │
-│ ▸ Storage  fullest 67%                 │     at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)                            │
-│                                        │     at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)                                     │
-│ ▸ Podman  47 images                    │     at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)                       │
+│ ▾ minecraft-flk  1/1 ●                 │     at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:776)   │
+│   ● mellow-aurora-7882 ✔               │     at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:859)   │
+│   ▢ world 40GB (external)              │     at knot//io.netty.channel.DefaultChannelPipeline.writeAndFlush(DefaultChannelPipeline.java:1046)                │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │     at knot//io.netty.channel.Channel.writeAndFlush(Channel.java:257)                                               │
+│ ▾ mqtt-flk  1/1 ●                      │     at knot//net.minecraft.network.Connection.doSendPacket(Connection.java:323)                                     │
+│   ● hidden-comet-2020                  │     at knot//net.minecraft.network.Connection.sendPacket(Connection.java:315)                                       │
+│   ▢ mqttdata 1GB                       │     at knot//net.minecraft.network.Connection.send(Connection.java:297)                                             │
+│   ⇄ 10.47.11.3: tcp/1883               │     at knot//net.minecraft.network.Connection.send(Connection.java:291)                                             │
+│ ▾ vintagestory-flk  1/1 ●              │     at knot//net.minecraft.network.Connection.exceptionCaught(Connection.java:142)                                  │
+│   ● frosty-river-2714                  │     at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.ja… │
+│   ▢ vsdata 40GB (external)             │     at knot//io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java… │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │     at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1396)  │
+│ ▸ gate-flk  stopped                    │     at knot//io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:890)           │
+│ ▸ ncm  stopped                         │     at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.handleReadException(AbstractEpoll… │
+│ ▸ opencode-sandbox  stopped            │     at knot//io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamC… │
+│ ▸ redditp  stopped                     │     at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:487)  │
+│ ▸ valheim-flk  stopped                 │     at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)       │
+│                                        │     at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)                            │
+│ Host                                   │     at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)                                     │
+│   health ✔                             │     at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)                       │
 │                                        │     at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)                         │
-│ ▸ Services  4 running                  │     at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)          │
+│ ▸ Storage  fullest 67%                 │     at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)          │
 │                                        │     at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)                              │
-│                                        │     at java.base/java.lang.Thread.run(Unknown Source)                                                               │
-│                                        │ [11:48:23] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
-│                                        │ [11:48:23] [RCON Client /172.30.0.1 #23/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
-│                                        │ [11:49:05] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
-│                                        │ [11:49:05] [RCON Client /172.30.0.1 #24/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
-│                                        │ [11:49:05] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
-│                                        │ [11:49:05] [RCON Client /172.30.0.1 #25/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
-│                                        │ [11:49:07] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
-│                                        │ [11:49:07] [RCON Client /172.30.0.1 #26/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│ ▸ Podman  48 images                    │     at java.base/java.lang.Thread.run(Unknown Source)                                                               │
+│                                        │ [05:25:05] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│ ▸ Services  4 running                  │ [05:25:05] [RCON Client /172.30.0.1 #36/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│                                        │ [05:25:05] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│                                        │ [05:25:05] [RCON Client /172.30.0.1 #37/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│                                        │ [05:25:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│                                        │ [05:25:06] [RCON Client /172.30.0.1 #38/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│                                        │ [10:45:37] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│                                        │ [10:45:37] [RCON Client /172.30.0.1 #39/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│                                        │ [10:45:37] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│                                        │ [10:45:37] [RCON Client /172.30.0.1 #40/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
+│                                        │ [10:45:39] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                          │
+│                                        │ [10:45:39] [RCON Client /172.30.0.1 #41/INFO]: Thread RCON Client /172.30.0.1 shutting down                         │
 │                                        │ l: follow, search, wrap (full screen)                                                                               │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │

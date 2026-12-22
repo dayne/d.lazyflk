@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/dayne/d.lazyflk/internal/actions"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -261,6 +262,24 @@ func (m *Model) volumeOverview(a flk.App, v flk.Volume) []string {
 	case v.RestoredFrom != "":
 		out = append(out, field("restored", "from "+v.RestoredFrom))
 	}
+	if v.RestoreLeftovers == nil {
+		v.RestoreLeftovers = m.leftovers(a.Name, v.ID)
+	}
+	for i, l := range v.RestoreLeftovers { // flk 0.14.0
+		label := ""
+		if i == 0 {
+			label = "kept"
+		}
+		what := human(l.Bytes) + " from before a restore"
+		// a time ahead of now isn't one (flk 0.15.0 reads the file's UTC stamp as local time)
+		if t, err := time.Parse(time.RFC3339, l.At); err == nil && !t.After(m.now()) {
+			what += " of " + when(l.At)
+		}
+		out = append(out, field(label, what+styleDim.Render("  "+filepath.Base(l.Path))))
+	}
+	if len(v.RestoreLeftovers) > 0 {
+		out = append(out, field("", styleDim.Render(fmt.Sprintf("%s kept aside beside the volume: delete once the restore proved right (menu: d)", human(v.LeftoverBytes())))))
+	}
 	if v.OwnerFromImage {
 		out = append(out, field("owner", styleDim.Render("not set yet: its root takes the image's owner of the mount point when a machine first uses it")))
 	}
@@ -297,6 +316,9 @@ func (m *Model) hostOverview() []string {
 		field("address", or(h.Address, or(h.LanIP, "?"))+styleDim.Render(" (advertised; host.toml address)")),
 		field("boot", boot),
 		field("health", health),
+	}
+	if t, err := time.Parse(time.RFC3339, h.BootedAt); err == nil { // flk 0.15.0
+		out = append(out, field("up since", when(h.BootedAt)+styleDim.Render(" ("+span(m.now().Sub(t))+" ago: the host's boot)")))
 	}
 	if d, ok := m.doctor(); ok {
 		if mem := memoryLine(d.Memory); mem != "" {

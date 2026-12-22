@@ -1,8 +1,8 @@
 {
   "state_dir": {
     "path": "/home/dayne/.local/share/flk",
-    "bytes": 58877845504,
-    "apparent": 181274817629
+    "bytes": 58901155840,
+    "apparent": 181280161762
   },
   "apps": [
     {
@@ -20,20 +20,25 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 12902400,
-        "apparent": 12885964
+        "bytes": 12918784,
+        "apparent": 12905542
       },
       "snapshots": {
         "bytes": 0,
         "apparent": 0
       },
       "external_volumes": {
-        "bytes": 247635968,
+        "bytes": 247742464,
         "apparent": 10737418240
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
-        "bytes": 30816194560,
-        "apparent": 39858773964
+        "bytes": 30816210944,
+        "apparent": 39858793542
       }
     },
     {
@@ -62,6 +67,11 @@
         "bytes": 0,
         "apparent": 0
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
         "bytes": 880799744,
         "apparent": 3693230784
@@ -82,39 +92,44 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 9871360,
-        "apparent": 9862215
+        "bytes": 9895936,
+        "apparent": 9886750
       },
       "snapshots": {
         "bytes": 0,
         "apparent": 0
       },
       "external_volumes": {
-        "bytes": 22390898688,
+        "bytes": 22390902784,
         "apparent": 42949672960
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
-        "bytes": 1581768704,
-        "apparent": 4019616839
+        "bytes": 1581793280,
+        "apparent": 4019641374
       }
     },
     {
       "app": "mqtt-flk",
       "images": {
-        "bytes": 145739776,
-        "apparent": 1723858944
+        "bytes": 145731584,
+        "apparent": 1724907520
       },
       "rootfs": {
-        "bytes": 53223424,
-        "apparent": 583008256
+        "bytes": 47374336,
+        "apparent": 584056832
       },
       "volumes": {
         "bytes": 74461184,
         "apparent": 1073741824
       },
       "logs": {
-        "bytes": 11968512,
-        "apparent": 11954803
+        "bytes": 12390400,
+        "apparent": 12373749
       },
       "snapshots": {
         "bytes": 0,
@@ -124,9 +139,14 @@
         "bytes": 0,
         "apparent": 0
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
-        "bytes": 285392896,
-        "apparent": 3392563827
+        "bytes": 279957504,
+        "apparent": 3395079925
       }
     },
     {
@@ -154,6 +174,11 @@
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
       },
       "total": {
         "bytes": 5065535488,
@@ -186,6 +211,11 @@
         "bytes": 0,
         "apparent": 0
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
         "bytes": 4713963520,
         "apparent": 48871281977
@@ -216,6 +246,11 @@
       "external_volumes": {
         "bytes": 0,
         "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
       },
       "total": {
         "bytes": 3191648256,
@@ -248,6 +283,11 @@
         "bytes": 81297408,
         "apparent": 10737418240
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
         "bytes": 9435836416,
         "apparent": 13640194315
@@ -260,7 +300,7 @@
         "apparent": 4156555264
       },
       "rootfs": {
-        "bytes": 696090624,
+        "bytes": 722001920,
         "apparent": 1394606080
       },
       "volumes": {
@@ -268,8 +308,8 @@
         "apparent": 0
       },
       "logs": {
-        "bytes": 17575936,
-        "apparent": 17560973
+        "bytes": 19628032,
+        "apparent": 19611151
       },
       "snapshots": {
         "bytes": 0,
@@ -279,35 +319,40 @@
         "bytes": 10328240128,
         "apparent": 42949672960
       },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
       "total": {
-        "bytes": 2865086464,
-        "apparent": 5568722317
+        "bytes": 2893049856,
+        "apparent": 5570772495
       }
     }
   ],
   "totals": {
     "images": {
-      "bytes": 38291816448,
-      "apparent": 66941091840
+      "bytes": 38291808256,
+      "apparent": 66942140416
     },
     "rootfs": {
-      "bytes": 18881474560,
-      "apparent": 32634830848
+      "bytes": 18901536768,
+      "apparent": 32635879424
     },
     "volumes": {
       "bytes": 1609703424,
       "apparent": 81604378624
     },
     "logs": {
-      "bytes": 53231616,
-      "apparent": 53148721
+      "bytes": 55746560,
+      "apparent": 55661958
     },
     "snapshots": {
       "bytes": 0,
       "apparent": 0
     },
     "external_volumes": {
-      "bytes": 33048072192,
+      "bytes": 33048182784,
       "apparent": 107374182400
     }
   },
@@ -338,22 +383,22 @@
       },
       "minecraft-flk": {
         "bytes": 157554016256,
-        "apparent": 301528605890,
+        "apparent": 301528606090,
         "volumes": {
           "world": {
             "bytes": 156672892928,
-            "apparent": 300647716087,
+            "apparent": 300647716287,
             "count": 7
           }
         }
       },
       "mqtt-flk": {
-        "bytes": 520732672,
-        "apparent": 7516196475,
+        "bytes": 441069568,
+        "apparent": 7516196563,
         "volumes": {
           "mqttdata": {
-            "bytes": 520732672,
-            "apparent": 7516196475,
+            "bytes": 441069568,
+            "apparent": 7516196563,
             "count": 7
           }
         }
@@ -370,12 +415,12 @@
         }
       },
       "opencode-sandbox": {
-        "bytes": 3476824064,
-        "apparent": 225485786873,
+        "bytes": 3379007488,
+        "apparent": 225485786896,
         "volumes": {
           "code_workspace": {
-            "bytes": 3476824064,
-            "apparent": 225485786873,
+            "bytes": 3379007488,
+            "apparent": 225485786896,
             "count": 7
           }
         }
@@ -392,29 +437,63 @@
         }
       },
       "valheim-flk": {
-        "bytes": 292454400,
-        "apparent": 75161932542,
+        "bytes": 288526336,
+        "apparent": 75161932565,
         "volumes": {
           "vhdata": {
-            "bytes": 292454400,
-            "apparent": 75161932542,
+            "bytes": 288526336,
+            "apparent": 75161932565,
             "count": 7
           }
         }
       },
       "vintagestory-flk": {
-        "bytes": 71221088256,
-        "apparent": 300647715852,
+        "bytes": 70578216960,
+        "apparent": 300647715878,
         "volumes": {
           "vsdata": {
-            "bytes": 71221088256,
-            "apparent": 300647715852,
+            "bytes": 70578216960,
+            "apparent": 300647715878,
             "count": 7
           }
         }
       }
     },
-    "bytes": 234795696128,
-    "apparent": 985502170819
+    "bytes": 233971417088,
+    "apparent": 985502171179
+  },
+  "engine_store": {
+    "engine": "podman",
+    "path": "/home/dayne/.local/share/containers/storage",
+    "bytes": 25799221443,
+    "images": 228,
+    "freeable_bytes": 351651328,
+    "freeable_images": 41,
+    "estimate": "layers",
+    "prune": "flk images prune",
+    "at": "2026-12-22T19:46:16Z"
+  },
+  "filesystems": {
+    "state_dir": {
+      "path": "/home/dayne/.local/share/flk",
+      "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
+      "fstype": "ext4",
+      "free_bytes": 75324829696,
+      "reflink": false
+    },
+    "backup_dir": {
+      "path": "/data/flk-backups",
+      "device": "/dev/mapper/ubuntu--vg-flk--backups",
+      "fstype": "ext4",
+      "free_bytes": 166141263872,
+      "reflink": false
+    },
+    "backup_copy_to": {
+      "path": "/data/backup/flk",
+      "device": "/dev/mapper/backup--vg-backup",
+      "fstype": "ext4",
+      "free_bytes": 408711262208,
+      "reflink": false
+    }
   }
 }

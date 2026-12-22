@@ -1,6 +1,6 @@
 # flk host overview
 
-flk 0.13.0  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
+flk 0.15.0  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
 host: ready, address 10.47.11.3, boot service installed
 
 ## enshrouded-flk  (v14, 1/1 started)
@@ -19,7 +19,7 @@ host: ready, address 10.47.11.3, boot service installed
   port 10.47.11.3:tcp/19132 -> 10.47.11.3:19132
   volumes: world 40GB
 
-## mqtt-flk  (v3, 1/1 started)
+## mqtt-flk  (v4, 1/1 started)
   3b94db4908c652 [hidden-comet-2020] started 172.30.0.15:1883
   port 10.47.11.3:tcp/1883 -> 10.47.11.3:1883
   volumes: mqttdata 1GB

@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │                                                                                                                     │
 │   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10 ✔                                                                      │
 │ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v14                                                                       │
-│   ● mellow-aurora-7882 ✔               │   cpu 2% · 10467MB used · up 18h 52m                                                                                │
+│   ● mellow-aurora-7882 ✔               │   cpu 4% · 10854MB used · up 41h 46m                                                                                │
 │   ▢ world 40GB (external)              │                                                                                                                     │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ ports  tcp/25565 → 10.47.11.3:25565                                                                                 │
 │ ▾ mqtt-flk  1/1 ●                      │        udp/19132 → 10.47.11.3:19132                                                                                 │
@@ -27,7 +27,7 @@
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  47 images                    │                                                                                                                     │
+│ ▸ Podman  48 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

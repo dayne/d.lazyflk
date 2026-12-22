@@ -14,7 +14,7 @@
 │                                                                              │
 │ ↑ ↓  k j           move in the tree                                          │
 │ ← →                fold or unfold an app or a section (enter opens a sectio… │
-│ c                  in a confirm box, a command's output, the command log an… │
+│ c                  in a confirm box, a command's output, the command log, a… │
 │ t  b               on an Events tab: t goes through the kinds of event show… │
 │ /                  filter the tree: type part of an app's, machine's or vol… │
 │ tab  shift+tab     next or previous tab                                      │

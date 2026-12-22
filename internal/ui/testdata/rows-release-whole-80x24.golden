@@ -15,7 +15,7 @@
 │ │ build log /home/dayne/.local/share/flk/apps/minecraft-flk/builds/v13.l   │ │
 │ │           og                                                             │ │
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
-│ │ esc close  l build log  r roll back to it                                │ │
+│ │ esc close  l build log  r roll back to it  c copy the rollback command   │ │
 │ └──────────────────────────────────────────────────────────────────────────┘ │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

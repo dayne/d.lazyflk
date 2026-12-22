@@ -8,10 +8,10 @@
 │   ◇ ubuntu:24.04 77M       │ what      OpenBSD Secure Shell server           │
 │   ◇ ruby:3.3-alpine 69M    │ state     active (running)                      │
 │   ◇ eclipse-mosquitto:2.1… │ enabled   disabled                              │
-│   ◇ alpine:3.20 7.7M       │ since     Fri 2026-12-11 01:27:30 UTC           │
-│   ◇ distroless/static-deb… │ pid       2619                                  │
+│   ◇ alpine:3.20 7.7M       │ since     Tue 2026-12-22 15:07:01 UTC           │
+│   ◇ distroless/static-deb… │ pid       939635                                │
 │   ◇ ubuntu:26.04 108M      │                                                 │
-│   20 flk images: host Ima… │ pinned by default                               │
+│   21 flk images: host Ima… │ pinned by default                               │
 │                            │                                                 │
 │ ▾ Services                 │                                                 │
 │   ● flk-net                │                                                 │

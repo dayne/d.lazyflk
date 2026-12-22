@@ -8,7 +8,7 @@
 │                                                                                                                                                              │
 │ ↑ ↓  k j           move in the tree                                                                                                                          │
 │ ← →                fold or unfold an app or a section (enter opens a section too)                                                                            │
-│ c                  in a confirm box, a command's output, the command log and an event's box: copy the flk command shown (or the event as flk sent it) to th… │
+│ c                  in a confirm box, a command's output, the command log, an event's box and a release's box: copy the flk command shown (the event as flk … │
 │ t  b               on an Events tab: t goes through the kinds of event shown (all, problems, deploys, backups, machines, checks), b how far back (the newes… │
 │ /                  filter the tree: type part of an app's, machine's or volume's name, a machine's id, or a state (problem, stopped, suspended, running). e… │
 │ tab  shift+tab     next or previous tab                                                                                                                      │

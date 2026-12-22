@@ -64,7 +64,9 @@ type Host struct {
 	LanIP       string        `json:"lan_ip"`
 	Address     string        `json:"address"` // the address to advertise (host.toml), else lan_ip
 	BootService bool          `json:"boot_service"`
-	Services    []Service     `json:"services"`
+	// BootedAt is when the host booted (flk 0.15.0); "" from an older flk.
+	BootedAt string    `json:"booted_at"`
+	Services []Service `json:"services"`
 }
 
 // Service is one of flk's systemd units (flk-net, flk-machines). Both are
@@ -350,6 +352,25 @@ type Volume struct {
 	// OwnerFromImage: its root takes the owner of the mount point in the
 	// image when a machine first uses it (flk a6c6975, G14).
 	OwnerFromImage bool `json:"owner_from_image"`
+	// RestoreLeftovers are the images earlier restores kept aside
+	// (FILE.before-restore-TIME; flk 0.14.0), deleted with `volumes
+	// restore NAME --discard-previous`.
+	RestoreLeftovers []RestoreLeftover `json:"restore_leftovers"`
+}
+
+// RestoreLeftover is one image a restore kept aside.
+type RestoreLeftover struct {
+	Path  string `json:"path"`
+	Bytes int64  `json:"bytes"`
+	At    string `json:"at"`
+}
+
+// LeftoverBytes is what the volume's restore leftovers hold.
+func (v Volume) LeftoverBytes() (n int64) {
+	for _, l := range v.RestoreLeftovers {
+		n += l.Bytes
+	}
+	return n
 }
 
 // PortTable is the active/waiting/blocked split flk uses everywhere.
@@ -799,6 +820,15 @@ type Event struct {
 	Volume string `json:"volume"`
 	File   string `json:"file"`
 	Why    string `json:"why"`
+	// On host.started (flk 0.15.0): Boot is true at a boot of the host,
+	// false at a restart of flk's units, nil when flk couldn't tell;
+	// BootedAt is when the host booted. On host.stopping: Shutdown is
+	// true when the host is going down, false when only the units stop.
+	// Machines is how many flk set out to start or stop.
+	Boot     *bool  `json:"boot"`
+	BootedAt string `json:"booted_at"`
+	Shutdown *bool  `json:"shutdown"`
+	Machines *int   `json:"machines"`
 	// Raw is the line as flk printed it: every field, also those a newer
 	// flk adds. Set by who reads the stream.
 	Raw string `json:"-"`
@@ -870,6 +900,37 @@ type DiskUse struct {
 		Size
 		Apps map[string]BackupUse `json:"apps"`
 	} `json:"backups"` // null without a backup_dir
+	// EngineStore is the container engine's image store and what flk
+	// images prune would free of it; Filesystems is where the state dir,
+	// the backups and their copies live (both flk 0.14.0, nil before).
+	EngineStore *EngineStore          `json:"engine_store"`
+	Filesystems map[string]Filesystem `json:"filesystems"` // state_dir, backup_dir, backup_copy_to
+}
+
+// EngineStore is podman's (or docker's) image store. Estimate says how
+// FreeableBytes was counted: "layers" (shared layers left out) or
+// "sizes" (whole image sizes, an upper bound). At is when flk measured.
+type EngineStore struct {
+	Engine         string `json:"engine"`
+	Path           string `json:"path"`
+	Bytes          int64  `json:"bytes"`
+	Images         int    `json:"images"`
+	FreeableBytes  int64  `json:"freeable_bytes"`
+	FreeableImages int    `json:"freeable_images"`
+	Estimate       string `json:"estimate"`
+	Prune          string `json:"prune"`
+	At             string `json:"at"`
+}
+
+// Filesystem is where one of flk's directories lives. A remote copy
+// destination has only Path and Remote.
+type Filesystem struct {
+	Path      string `json:"path"`
+	Remote    any    `json:"remote"`
+	Device    string `json:"device"`
+	FSType    string `json:"fstype"`
+	FreeBytes int64  `json:"free_bytes"`
+	Reflink   *bool  `json:"reflink"`
 }
 
 // BackupUse is one app's backups; Volumes is per volume name (flk 4b26b65).
@@ -892,6 +953,11 @@ type AppDisk struct {
 	Snapshots       Size   `json:"snapshots"`
 	ExternalVolumes Size   `json:"external_volumes"`
 	Total           Size   `json:"total"`
+	// RestoreLeftovers: the images restores kept aside (flk 0.14.0).
+	RestoreLeftovers struct {
+		Size
+		Count int `json:"count"`
+	} `json:"restore_leftovers"`
 }
 
 // Image is a row of `flk images --json`, one per tag (two tags of one

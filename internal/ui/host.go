@@ -113,16 +113,17 @@ func (m *Model) loadContext(c *flk.Client, quick bool) func(context.Context) (fl
 // loaded, else from the last full one. flk's own rule for the host's
 // next_steps is "fix:"/"optional:" LABEL -> HINT, first.
 func (m *Model) withHost(hc flk.HostContext) flk.HostContext {
-	lan, addr := hc.Host.LanIP, hc.Host.Address
+	lan, addr, booted := hc.Host.LanIP, hc.Host.Address, hc.Host.BootedAt
 	if m.hc != nil {
 		hc.Host = m.hc.Host
 	}
-	hc.Host.LanIP, hc.Host.Address = lan, addr
+	hc.Host.LanIP, hc.Host.Address, hc.Host.BootedAt = lan, addr, or(booted, hc.Host.BootedAt)
 	var hostSteps []string
 	if f := m.cache[m.doctorSource().cmd]; f != nil {
 		if d, ok := f.val.(flk.Doctor); ok {
+			booted = hc.Host.BootedAt
 			hc.Host = hostFromDoctor(d, lan)
-			hc.Host.Address = addr
+			hc.Host.Address, hc.Host.BootedAt = addr, booted
 		}
 	}
 	for _, p := range hc.Host.Problems {
@@ -371,12 +372,36 @@ type freeable struct {
 	what, how string
 }
 
+// hasEngineStore reports whether flk disk --json has the engine's image
+// store (flk 0.14.0). Until flk disk has loaded: whether this flk's
+// images prune takes --json, which came with it.
+func (m *Model) hasEngineStore() bool {
+	if f := m.cache[m.diskUseSource().cmd]; f != nil {
+		if du, ok := f.val.(flk.DiskUse); ok {
+			return du.EngineStore != nil
+		}
+	}
+	h, ok := m.flkHelp()
+	return ok && h.HasOption([]string{"images", "prune"}, "--json")
+}
+
 // freeables lists what lazyflk knows can be freed: what a prune of the
-// images would take (flk's dry run, in its words: it gives counts, no
-// sizes), images of apps that are gone, and backups no keep rule holds.
-func (m *Model) freeables() []freeable {
+// images would take (flk disk's figure for the engine's store since flk
+// 0.14.0; before it flk's dry run, in its words: counts, no sizes),
+// images of apps that are gone, what restores kept aside, and backups no
+// keep rule holds.
+func (m *Model) freeables(du flk.DiskUse) []freeable {
 	var out []freeable
-	if f := m.cache[m.pruneLookSource().cmd]; f != nil {
+	if es := du.EngineStore; es != nil {
+		if es.FreeableImages > 0 || es.FreeableBytes > 0 {
+			about := "about " // layers: shared layers left out
+			if es.Estimate == "sizes" {
+				about = "at most " // whole image sizes: shared layers counted twice
+			}
+			out = append(out, freeable{fmt.Sprintf("%s%s of %s's store: %s flk doesn't keep", about, human(es.FreeableBytes), or(es.Engine, "the engine"), plural(es.FreeableImages, "image")),
+				"host menu: F, free space (" + or(es.Prune, "flk images prune") + ")"})
+		}
+	} else if f := m.cache[m.pruneLookSource().cmd]; f != nil {
 		text, _ := f.val.(string)
 		for _, l := range strings.Split(text, "\n") {
 			l = strings.TrimSuffix(strings.TrimSpace(l), ":")
@@ -399,6 +424,12 @@ func (m *Model) freeables() []freeable {
 			out = append(out, freeable{human(orphan) + " of images of apps that are gone", "host menu: P, prune images (flk apps prune)"})
 		}
 	}
+	for _, a := range du.Apps { // flk 0.14.0
+		if l := a.RestoreLeftovers; l.Count > 0 {
+			out = append(out, freeable{fmt.Sprintf("%s: %s kept aside by restores of %s's volumes", human(l.Bytes), plural(l.Count, "image"), a.App),
+				"once the restore proved right: its volume's menu, d (flk -a " + a.App + " volumes restore NAME --discard-previous)"})
+		}
+	}
 	var n int
 	var bytes int64
 	for _, a := range m.apps {
@@ -412,6 +443,51 @@ func (m *Model) freeables() []freeable {
 	}
 	if n > 0 {
 		out = append(out, freeable{fmt.Sprintf("%s in %s no keep rule holds", human(bytes), plural(n, "backup")), "they go at the volume's next backup"})
+	}
+	return out
+}
+
+// filesystemLines says where flk's state, its backups and their copies
+// live (flk 0.14.0: flk disk --json's filesystems), and what follows
+// from it: two of them on one filesystem, and a state dir that can't
+// reflink.
+func filesystemLines(du flk.DiskUse, w int) []string {
+	if len(du.Filesystems) == 0 {
+		return nil
+	}
+	names := []struct{ key, label string }{{"state_dir", "state"}, {"backup_dir", "backups"}, {"backup_copy_to", "copies"}}
+	out := []string{"", styleTitle.Render("Where it lives")}
+	for _, n := range names {
+		fs, ok := du.Filesystems[n.key]
+		if !ok || fs.Path == "" {
+			continue
+		}
+		if fs.Device == "" { // a remote destination: flk gives its path only
+			out = append(out, field(n.label, fs.Path+styleDim.Render("  on another host")))
+			continue
+		}
+		out = append(out, field(n.label, fmt.Sprintf("%s  %s on %s, %s free", fs.Path, or(fs.FSType, "?"), fs.Device, human(fs.FreeBytes))))
+	}
+	note := func(render func(...string) string, s string) {
+		for _, l := range wrap(s, w-2) {
+			out = append(out, render(l))
+		}
+	}
+	same := func(a, b string) bool {
+		x, y := du.Filesystems[a], du.Filesystems[b]
+		return x.Device != "" && x.Device == y.Device
+	}
+	switch {
+	case same("backup_dir", "backup_copy_to"):
+		note(styleWarn.Render, "The copies are on the same filesystem as the backups: losing it loses both. Point backup_copy_to at another disk or host (host menu: settings).")
+	case same("state_dir", "backup_copy_to"):
+		note(styleWarn.Render, "The copies are on the same filesystem as flk's state: losing it loses the volumes and the copies.")
+	}
+	if same("state_dir", "backup_dir") {
+		note(styleWarn.Render, "The backups are on the same filesystem as flk's state: a full or lost disk takes the volumes and their backups together.")
+	}
+	if fs := du.Filesystems["state_dir"]; fs.Reflink != nil && !*fs.Reflink {
+		note(styleDim.Render, fmt.Sprintf("%s can't reflink: a backup that stops or pauses its machine holds it for the whole copy of a volume kept there (on XFS or btrfs, only for an instant).", or(fs.FSType, "this filesystem")))
 	}
 	return out
 }
@@ -455,9 +531,13 @@ func (m *Model) diskUseLines(du flk.DiskUse, w int) []string {
 	}
 	out := []string{styleTitle.Render("What flk uses") + styleDim.Render("  (allocated; sparse files count what's written)"),
 		field("state", fmt.Sprintf("%s in %s", human(du.StateDir.Bytes), du.StateDir.Path)),
-		"", styleTitle.Render("Can be freed"),
 	}
-	if fr := m.freeables(); len(fr) == 0 {
+	if es := du.EngineStore; es != nil { // flk 0.14.0
+		out = append(out, field("images", fmt.Sprintf("%s in %s's store, %s", human(es.Bytes), or(es.Engine, "the engine"), plural(es.Images, "image"))+
+			styleDim.Render("  measured "+when(es.At))))
+	}
+	out = append(out, "", styleTitle.Render("Can be freed"))
+	if fr := m.freeables(du); len(fr) == 0 {
 		out = append(out, styleDim.Render("  nothing flk knows of"))
 	} else {
 		for _, f := range fr {
@@ -545,7 +625,8 @@ func (m *Model) diskUseLines(du flk.DiskUse, w int) []string {
 			}
 		}
 	}
-	return append(out, "", styleDim.Render("images: release rootfs · rootfs: each machine's copy · external: volumes outside the state dir"))
+	out = append(out, "", styleDim.Render("images: release rootfs · rootfs: each machine's copy · external: volumes outside the state dir"))
+	return append(out, filesystemLines(du, w)...)
 }
 
 // newestBackupBytes is what the newest backup of an app's volume holds,

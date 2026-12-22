@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.13.0",
+  "version": "0.15.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -161,6 +161,7 @@
       "notes": [
         "Should be running: started, restarted, deployed or scaled, and not stopped with `flk machine stop` since. A machine whose app exited counts too.",
         "flk-machines.service runs it at boot (sudo /home/dayne/flk/setup-host.sh).",
+        "Run by a unit, it sends a host.started event first (boot: true at a boot of the host, false at a restart of flk's units).",
         "-a APP limits it to one app."
       ]
     },
@@ -179,6 +180,7 @@
       "json": false,
       "notes": [
         "What the host does at shutdown (flk-machines.service): all machines stop in parallel, each with its kill_timeout, and `flk resume` brings them back.",
+        "Run by a unit, it sends a host.stopping event first (shutdown: true when the host is going down, false when only flk's units stop).",
         "Machines of an app with [flk] on_host_stop = \"suspend\" are suspended instead (flk machine suspend): their memory goes to disk and flk resume goes on from it, so the app doesn't start again. One that can't be suspended (its release is from before flk 0.11, no room on disk) is stopped the usual way, and the output says why. --suspend does that for every machine this once: before host maintenance, say.",
         "To stop a machine for good, use `flk machine stop`.",
         "-a APP limits it to one app."
@@ -487,7 +489,8 @@
       "json": true,
       "notes": [
         "Sizes are allocated bytes (sparse files count only what they use); --json also gives apparent sizes.",
-        "External volumes (--path / import) are counted apart: they're on other disks."
+        "External volumes (--path / import) are counted apart: they're on other disks.",
+        "Also: the container engine's image store and what flk images prune would free of it (--json: engine_store), the images flk volumes restore kept aside (restore_leftovers, per app), and where the state dir, the backup dir and backup_copy_to live (filesystems: device, fstype, free_bytes, reflink)."
       ]
     },
     {
@@ -522,17 +525,23 @@
         },
         {
           "name": "prune",
-          "usage": "flk images prune [--dry-run]",
+          "usage": "flk images prune [--dry-run] [--json]",
           "summary": "Free podman's (or docker's) store of what flk doesn't keep",
           "options": [
             {
               "switches": [
                 "--dry-run"
               ],
-              "description": "Only say what would go"
+              "description": "Only say what would go, and about how much that frees"
+            },
+            {
+              "switches": [
+                "--json"
+              ],
+              "description": "Print JSON instead of a table"
             }
           ],
-          "json": false,
+          "json": true,
           "notes": [
             "Removes the image tags a deploy would prune (past [flk] keep_releases, except releases a machine is on), the images of destroyed apps, flk build's images (APP:build; and its logs, for apps that aren't registered), and dangling images (no tag, no child). Base images and build caches stay, so the next deploy doesn't download or rebuild everything.",
             "Use it instead of podman image prune -a, which also removes flk's kept images (rollback) and every base image. To prune the rest of the store and spare flk's: podman image prune -a --filter label!=flk.app (images flk built since it labels them: flk.app, flk.release; [build] image apps aren't labelled)."
@@ -595,7 +604,7 @@
         },
         {
           "name": "prune",
-          "usage": "flk apps prune [--backups] [--to DIR]",
+          "usage": "flk apps prune [--backups] [--to DIR] [--dry-run] [--only APP]",
           "summary": "Remove container images (and with --backups, backups) left behind by apps that no longer exist",
           "options": [
             {
@@ -609,6 +618,18 @@
                 "--to DIR"
               ],
               "description": "Backup dir (default: backup_dir in ~/.config/flk/host.toml)"
+            },
+            {
+              "switches": [
+                "--dry-run"
+              ],
+              "description": "Only say what would go, with sizes"
+            },
+            {
+              "switches": [
+                "--only APP"
+              ],
+              "description": "Only what these destroyed apps left (several: --only A,B)"
             }
           ],
           "json": false
@@ -658,7 +679,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
             "Examples: flk config set backup_dir=/mnt/backups   flk config set backup_keep=5   flk config set bind=10.0.0.5,10.0.0.6",
             "bind=A,B (a comma) writes a list; one address stays a string.",
             "For flk doctor and the host checks: disk_warn_percent (default 90) warns when a disk under flk's state or volumes is that full; backup_warn_days (unset: not checked) warns when a volume that has backups has none that recent, which is how a backup job that stopped shows.",
@@ -675,7 +696,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. A key that isn't set is reported, not an error.",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. A key that isn't set is reported, not an error.",
             "Checked like set before the file is replaced."
           ]
         }
@@ -1444,7 +1465,7 @@
       "notes": [
         "--json prints one object per line: { at, app, machine, type, release?, detail? }; at is UTC with milliseconds, and --since TIME includes events at TIME (so a reconnecting reader may see one twice).",
         "--follow --json prints one line that is no event, { at, type: \"follow.live\" }, after the history it starts with (--since, -n) and before the first new event, also when there is no history: what comes before it already happened, what comes after is happening now.",
-        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.suspended, machine.resume_failed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
+        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.suspended, machine.resume_failed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, host.started, host.stopping, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restore_leftovers_deleted, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
         "Kept in STATE/events.jsonl (rotated at 4MB to events.jsonl.1). --follow blocks by design; stop it with Ctrl-C."
       ]
     },
@@ -1632,7 +1653,10 @@
               "description": "Print JSON instead of a table"
             }
           ],
-          "json": true
+          "json": true,
+          "notes": [
+            "A volume with images kept from before a restore says so (--json: restore_leftovers, with path, bytes and at); flk volumes restore NAME --discard-previous deletes them."
+          ]
         },
         {
           "name": "create",
@@ -1841,7 +1865,7 @@
         },
         {
           "name": "restore",
-          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE] [--from-app APP]",
+          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE] [--from-app APP] [--discard-previous]",
           "summary": "Replace a volume's data with a backup (default: the latest); its machine must be stopped",
           "args": "ID|NAME [BACKUP]",
           "options": [
@@ -1868,11 +1892,17 @@
                 "--from-app APP"
               ],
               "description": "Take the backup from APP's volume NAME, as a new volume of this app (named NAME, or --as NEW)"
+            },
+            {
+              "switches": [
+                "--discard-previous"
+              ],
+              "description": "Restore nothing: delete the images earlier restores of this volume kept aside (FILE.before-restore-TIME)"
             }
           ],
           "json": false,
           "notes": [
-            "BACKUP is a file name from flk volumes backups, or part of it (e.g. its date). The current image is kept beside it as FILE.before-restore-TIME, not deleted.",
+            "BACKUP is a file name from flk volumes backups, or part of it (e.g. its date). The current image is kept beside it as FILE.before-restore-TIME, not deleted: flk volumes list shows what is kept, and flk volumes restore NAME --discard-previous deletes it (and restores nothing).",
             "--as NEW copies the backup into a new, unattached volume while everything keeps running: to test a restore or look inside (flk files ls NEW:/). NAME may be a volume that's gone (its backups remain). If NEW is a [[mounts]] source, the next machine that needs one may attach it.",
             "--from-app APP is how a backup gets into another app: flk -a TRIAL volumes restore NAME --from-app APP copies APP's backup of NAME into a new volume of TRIAL (named NAME unless --as), on the same host. Nothing of APP is stopped or changed, APP may be an app that's gone, and the volume is TRIAL's own: flk apps destroy TRIAL removes it. For a restore drill: a trial app whose [[mounts]] source is that name, this command, then flk deploy."
           ]
@@ -3368,6 +3398,13 @@
       "settable": true,
       "min": 1,
       "max": 100
+    },
+    {
+      "name": "image_store_warn_gb",
+      "type": "number",
+      "settable": true,
+      "min": 1,
+      "max": 100000
     },
     {
       "name": "name",

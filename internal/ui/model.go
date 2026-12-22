@@ -187,13 +187,19 @@ func (m *Model) sync() tea.Cmd {
 	}
 	if tab == "Overview" && n.kind == kindVolume {
 		cmds = append(cmds, m.want(m.configSource(m.apps[n.app].Name))) // whether its mount has discard
+		if m.canDiscardLeftovers() {
+			cmds = append(cmds, m.want(m.volumesSource(m.apps[n.app].Name))) // what restores kept aside
+		}
 	}
 	if tab == "Overview" && (n.kind == kindMachine || n.kind == kindApp) && m.hc.Schema >= 1 {
 		cmds = append(cmds, m.want(m.statsSource()), m.want(m.mountsSource()))
 	}
 	if n.kind == kindHost && tab == "Disk" && m.hc.Schema >= 1 {
 		// and what can be freed, what each volume's backups hold, doctor's sum
-		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.pruneLookSource()), m.want(m.imagesSource()), m.want(m.doctorSource()),
+		if !m.hasEngineStore() { // an older flk: its dry run's counts instead
+			cmds = append(cmds, m.want(m.pruneLookSource()))
+		}
+		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.imagesSource()), m.want(m.doctorSource()),
 			m.want(m.hostConfigSource())) // where the backups go: the df view shows those disks too
 		for _, a := range m.apps {
 			if len(a.Volumes) > 0 {

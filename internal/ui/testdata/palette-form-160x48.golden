@@ -27,7 +27,7 @@
 │                                     │                 the app (-a); the selection's app by default                     │                                     │
 │ ▸ Storage  fullest 67%              │ ID|NAME...      [                                                              ] │                                     │
 │                                     │ --to DIR        [                                                              ] │                                     │
-│ ▸ Podman  47 images                 │ --keep N        [                                                              ] │                                     │
+│ ▸ Podman  48 images                 │ --keep N        [                                                              ] │                                     │
 │                                     │ --keep-daily N  [                                                              ] │                                     │
 │ ▸ Services  4 running               │ --keep-weekly N [                                                              ] │                                     │
 │                                     │ --mode MODE     [                                                              ] │                                     │

@@ -11,9 +11,9 @@
 │ ▸ ncm  stopped             │ root disk 954MB (g in its menu grows it, until  │
 │ ▸ opencode-sandbox  stopp… │   the next deploy)                              │
 │ ▸ redditp  stopped         │ kernel    6.18.62+                              │
-│ ▸ valheim-flk  stopped     │ cpu       2% (100% = one host CPU; it has 4)    │
-│                            │ memory    10467MB used of 11264MB               │
-│ Host                       │ up        18h 52m                               │
+│ ▸ valheim-flk  stopped     │ cpu       4% (100% = one host CPU; it has 4)    │
+│                            │ memory    10854MB used of 11264MB               │
+│ Host                       │ up        41h 46m                               │
 │   health ✔                 │ pid       1358168 (firecracker)                 │
 │                            │ restart   on-failure · 1 retry                  │
 │ ▸ Storage  fullest 67%     │ … 17 more (pgdn)                                │

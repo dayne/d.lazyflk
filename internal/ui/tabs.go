@@ -174,6 +174,36 @@ func (m *Model) backupSource(app string) *source {
 		func(ctx context.Context) ([]flk.Backup, error) { return c.Backups(ctx, app) })
 }
 
+// volumesSource is an app's volumes as `flk volumes list` gives them:
+// with what the context leaves out, the images restores kept aside (flk
+// 0.14.0).
+func (m *Model) volumesSource(app string) *source {
+	c := m.opt.Client
+	return flkSource([]string{"-a", app, "volumes", "list", "--json"}, 30*time.Second,
+		func(ctx context.Context) ([]flk.Volume, error) { return c.Volumes(ctx, app) })
+}
+
+// canDiscardLeftovers reports whether this flk lists and deletes what
+// restores kept aside (flk 0.14.0).
+func (m *Model) canDiscardLeftovers() bool {
+	h, ok := m.flkHelp()
+	return ok && h.HasOption([]string{"volumes", "restore"}, "--discard-previous")
+}
+
+// leftovers are the images restores of an app's volume kept aside, nil
+// when there are none or the list isn't loaded.
+func (m *Model) leftovers(app, volID string) []flk.RestoreLeftover {
+	if f := m.cache[m.volumesSource(app).cmd]; f != nil {
+		vols, _ := f.val.([]flk.Volume)
+		for _, v := range vols {
+			if v.ID == volID {
+				return v.RestoreLeftovers
+			}
+		}
+	}
+	return nil
+}
+
 // backups is an app's backups if loaded (nil if not), or why they can't be.
 func (m *Model) backups(app string) ([]flk.Backup, string) {
 	f := m.cache[m.backupSource(app).cmd]

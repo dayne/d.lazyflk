@@ -9,9 +9,9 @@
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
-│   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    10467MB used of 11264MB                                                                                   │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        18h 52m                                                                                                   │
+│   ● hidden-comet-2020                  │ cpu       4% (100% = one host CPU; it has 4)                                                                        │
+│   ▢ mqttdata 1GB                       │ memory    10854MB used of 11264MB                                                                                   │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        41h 46m                                                                                                   │
 │ ▾ vintagestory-flk  1/1 ●              │ pid       1358168 (firecracker)                                                                                     │
 │   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
 │   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 0s · tcp · every 5m, last 0s ago                                                   │
@@ -27,7 +27,7 @@
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │ ▸ Storage  fullest 67%              │ y run  n esc cancel  c copy command                                              │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│ ▸ Podman  47 images                    │                                                                                                                     │
+│ ▸ Podman  48 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

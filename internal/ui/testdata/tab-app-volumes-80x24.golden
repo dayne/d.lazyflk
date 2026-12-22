@@ -15,7 +15,7 @@
 │                            │     (journal replayed), 7 kept)                 │
 │ ▸ Storage  fullest 67%     │             verified clean 2026-12-21 11:00Z    │
 │                            │                                                 │
-│ ▸ Podman  47 images        │ enter on a volume: back up, restore, extend     │
+│ ▸ Podman  48 images        │ enter on a volume: back up, restore, extend     │
 │                            │                                                 │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

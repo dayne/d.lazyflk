@@ -7,4 +7,5 @@ Would remove 8 image tags:
   flk.local/flkt-forge-build2:build
   flk.local/flkt-forge-build:build
   flk.local/hello:build
-Would remove 32 dangling images (no tag, nothing uses them)
+Would remove 33 dangling images (no tag, nothing uses them)
+Would free about 0.3GB in podman's store

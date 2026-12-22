@@ -613,8 +613,23 @@ func (m *Model) relBoxKey(k string) tea.Cmd {
 		m.relBox = nil
 	case "l", "r":
 		return m.releaseKey(r, k)
+	case "c": // the command that goes back to it, for a ticket or another shell
+		if line := m.rollbackLine(r); line != "" {
+			return m.copy(line)
+		}
+		m.note = fmt.Sprintf("v%d can't be rolled back to: its image is gone, it failed, or it is the current release", r.Version)
 	}
 	return nil
+}
+
+// rollbackLine is the flk command that rolls the selected app back to a
+// release, "" when flk wouldn't (no image kept, failed, or current).
+func (m *Model) rollbackLine(r flk.Release) string {
+	n, ok := m.selected()
+	if !ok || n.kind != kindApp || !r.Image || r.Failed() || r.Current {
+		return ""
+	}
+	return flk.CommandLine("-a", m.apps[n.app].Name, "releases", "rollback", fmt.Sprintf("v%d", r.Version))
 }
 
 // relBoxLines is a release whole.
@@ -683,6 +698,9 @@ func (m *Model) relBoxLines() []string {
 	}
 	if !m.opt.ReadOnly && r.Image && !r.Failed() && !r.Current {
 		keys = append(keys, "r", "roll back to it")
+	}
+	if m.rollbackLine(r) != "" { // also read-only: copying runs nothing
+		keys = append(keys, "c", "copy the rollback command")
 	}
 	m.footPairs = keys
 	return box(fmt.Sprintf("release v%d", r.Version), body, hints(keys), w)

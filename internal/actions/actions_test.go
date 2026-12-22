@@ -1060,3 +1060,46 @@ func TestSecretOnSuspended(t *testing.T) {
 		t.Errorf("without a suspended machine: %q", c.Warn)
 	}
 }
+
+// flk 0.14.0: prune images can look first, and a volume with images
+// restores kept aside can delete them; both only where flk lists them.
+func TestPruneLooksFirstAndDiscardPrevious(t *testing.T) {
+	var help flk.Help
+	b, _ := fixtures.FS.ReadFile("help-all.json")
+	if err := json.Unmarshal(b, &help); err != nil {
+		t.Fatal(err)
+	}
+	p := find(t, For(Target{Kind: Host, Help: &help}), "prune images")
+	if c := p.Command(nil); c.Line() != "flk apps prune --dry-run" || !c.Read {
+		t.Errorf("default looks first: %s", c.Line())
+	}
+	if c := p.Command(map[string]string{"how": "look first, backups too"}); c.Line() != "flk apps prune --backups --dry-run" || !c.Read {
+		t.Errorf("backups too: %s", c.Line())
+	}
+	if c := p.Command(map[string]string{"how": "remove the images"}); c.Line() != "flk apps prune" || c.Read || p.Confirm != Ask {
+		t.Errorf("remove: %s", c.Line())
+	}
+	if old := find(t, For(Target{Kind: Host}), "prune images"); len(old.Fields) != 0 || old.Command(nil).Line() != "flk apps prune" {
+		t.Errorf("an older flk has no dry run: %s", old.Command(nil).Line())
+	}
+
+	var vols []flk.Volume
+	b, _ = fixtures.FS.ReadFile("volumes-flkt-lazyflk-s11.json")
+	if err := json.Unmarshal(b, &vols); err != nil {
+		t.Fatal(err)
+	}
+	a := flk.App{Name: "flkt-lazyflk-s11", Volumes: vols}
+	d := find(t, For(Target{Kind: Volume, App: a, Volume: vols[0], Help: &help}), "delete kept images")
+	c := d.Command(nil)
+	if c.Line() != "flk -a flkt-lazyflk-s11 volumes restore world --discard-previous" || d.Confirm != Type || d.TypeName != "world" ||
+		!strings.Contains(c.Warn, ".before-restore-20261222T195122Z") || !strings.Contains(d.Help, "1 image, 33M") {
+		t.Errorf("%s / %s / %s", c.Line(), c.Warn, d.Help)
+	}
+	plain := vols[0]
+	plain.RestoreLeftovers = nil
+	for _, x := range append(For(Target{Kind: Volume, App: a, Volume: plain, Help: &help}), For(Target{Kind: Volume, App: a, Volume: vols[0]})...) {
+		if x.Label == "delete kept images" {
+			t.Error("offered only with leftovers, on a flk that deletes them")
+		}
+	}
+}

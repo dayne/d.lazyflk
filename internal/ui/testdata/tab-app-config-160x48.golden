@@ -27,7 +27,7 @@
 │                                        │   -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90             │
 │ ▸ Storage  fullest 67%                 │   -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1    │
 │                                        │   -XX:+UseCompactObjectHeaders"                                                                                     │
-│ ▸ Podman  47 images                    │ env.RESTART_DELAY           = "10"                                                                                  │
+│ ▸ Podman  48 images                    │ env.RESTART_DELAY           = "10"                                                                                  │
 │                                        │ env.RESTART_WINDOW          = "600"                                                                                 │
 │ ▸ Services  4 running                  │ env.STOP_TIMEOUT            = "100"                                                                                 │
 │                                        │ env.TZ                      = "America/Anchorage"                                                                   │

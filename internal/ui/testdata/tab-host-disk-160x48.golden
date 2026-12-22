@@ -5,7 +5,7 @@
 │   ▢ endata 10GB (external)             │   /data/valheim /data/vintagestory/flk /data/flk-backups /data/backup/flk                                           │
 │   ⇄ 10.47.11.3: udp/15637              │                                                                                                                     │
 │ ▾ minecraft-flk  1/1 ●                 │  64% ██████░░░░ /                                                                                                   │
-│   ● mellow-aurora-7882 ✔               │      69G free of 199G                                                                                               │
+│   ● mellow-aurora-7882 ✔               │      70G free of 199G                                                                                               │
 │   ▢ world 40GB (external)              │      holds /home/dayne/.local/share/flk                                                                             │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │   2% ░░░░░░░░░░ /data/enshrouded                                                                                    │
@@ -20,27 +20,27 @@
 │ ▸ ncm  stopped                         │      18G free of 20G                                                                                                │
 │ ▸ opencode-sandbox  stopped            │      holds /data/valheim                                                                                            │
 │ ▸ redditp  stopped                     │                                                                                                                     │
-│ ▸ valheim-flk  stopped                 │  34% ███░░░░░░░ /data/vintagestory                                                                                  │
-│                                        │      93G free of 147G                                                                                               │
+│ ▸ valheim-flk  stopped                 │  33% ███░░░░░░░ /data/vintagestory                                                                                  │
+│                                        │      94G free of 147G                                                                                               │
 │ Host                                   │      holds /data/vintagestory/flk                                                                                   │
 │   health ✔                             │                                                                                                                     │
 │                                        │  59% █████░░░░░ /data/flk-backups                                                                                   │
-│ ▸ Storage  fullest 67%                 │      154G free of 393G                                                                                              │
+│ ▸ Storage  fullest 67%                 │      155G free of 393G                                                                                              │
 │                                        │      holds /data/flk-backups                                                                                        │
-│ ▸ Podman  47 images                    │                                                                                                                     │
-│                                        │  32% ███░░░░░░░ /data/backup                                                                                        │
-│ ▸ Services  4 running                  │      402G free of 590G                                                                                              │
+│ ▸ Podman  48 images                    │                                                                                                                     │
+│                                        │  35% ███░░░░░░░ /data/backup                                                                                        │
+│ ▸ Services  4 running                  │      381G free of 590G                                                                                              │
 │                                        │      holds /data/backup/flk                                                                                         │
 │                                        │                                                                                                                     │
 │                                        │ $ flk disk --json                                                                                                   │
 │                                        │ What flk uses  (allocated; sparse files count what's written)                                                       │
 │                                        │ state     55G in /home/dayne/.local/share/flk                                                                       │
+│                                        │ images    24G in podman's store, 228 images  measured 2026-12-22 19:46Z                                             │
 │                                        │                                                                                                                     │
 │                                        │ Can be freed                                                                                                        │
-│                                        │   8 image tags                                                                                                      │
+│                                        │   about 335M of podman's store: 41 images flk doesn't keep                                                          │
 │                                        │     host menu: F, free space (flk images prune)                                                                     │
-│                                        │   32 dangling images (no tag, nothing uses them)                                                                    │
-│                                        │ … 32 more (pgdn)                                                                                                    │
+│                                        │ … 38 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

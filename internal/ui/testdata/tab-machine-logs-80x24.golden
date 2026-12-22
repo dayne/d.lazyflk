@@ -5,17 +5,17 @@
 │   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk logs -i 225d58f615e7e6   │
 │   ▢ world 40GB (external)  │   -n 200 --no-tail                              │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │     at knot//io.netty.util.concurrent.SingleTh… │
-│ ▸ vintagestory-flk  1/1 ●  │     at knot//io.netty.util.internal.ThreadExec… │
-│ ▸ gate-flk  stopped        │     at java.base/java.lang.Thread.run(Unknown … │
-│ ▸ ncm  stopped             │ [11:48:23] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ opencode-sandbox  stopp… │ [11:48:23] [RCON Client /172.30.0.1 #23/INFO]:… │
-│ ▸ redditp  stopped         │ [11:49:05] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ valheim-flk  stopped     │ [11:49:05] [RCON Client /172.30.0.1 #24/INFO]:… │
-│                            │ [11:49:05] [RCON Listener #1/INFO]: Thread RCO… │
-│ Host                       │ [11:49:05] [RCON Client /172.30.0.1 #25/INFO]:… │
-│   health ✔                 │ [11:49:07] [RCON Listener #1/INFO]: Thread RCO… │
-│                            │ [11:49:07] [RCON Client /172.30.0.1 #26/INFO]:… │
+│ ▸ mqtt-flk  1/1 ●          │ [05:25:05] [RCON Client /172.30.0.1 #36/INFO]:… │
+│ ▸ vintagestory-flk  1/1 ●  │ [05:25:05] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ gate-flk  stopped        │ [05:25:05] [RCON Client /172.30.0.1 #37/INFO]:… │
+│ ▸ ncm  stopped             │ [05:25:06] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ opencode-sandbox  stopp… │ [05:25:06] [RCON Client /172.30.0.1 #38/INFO]:… │
+│ ▸ redditp  stopped         │ [10:45:37] [RCON Listener #1/INFO]: Thread RCO… │
+│ ▸ valheim-flk  stopped     │ [10:45:37] [RCON Client /172.30.0.1 #39/INFO]:… │
+│                            │ [10:45:37] [RCON Listener #1/INFO]: Thread RCO… │
+│ Host                       │ [10:45:37] [RCON Client /172.30.0.1 #40/INFO]:… │
+│   health ✔                 │ [10:45:39] [RCON Listener #1/INFO]: Thread RCO… │
+│                            │ [10:45:39] [RCON Client /172.30.0.1 #41/INFO]:… │
 │ ▸ Storage  fullest 67%     │ l: follow, search, wrap (full screen)           │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

@@ -27,7 +27,7 @@
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │ gate-flk                                                                                                            │
 │                                        │   v5     246M  in use · current                                                                                     │
-│ ▸ Podman  47 images                    │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
+│ ▸ Podman  48 images                    │               built 2026-11-18 21:28Z · 2a7872e14a47                                                                │
 │                                        │   v4     246M  older release                                                                                        │
 │ ▸ Services  4 running                  │               built 2026-11-18 21:18Z · 71df57ecc877                                                                │
 │                                        │   build   228M  older release                                                                                       │
@@ -40,7 +40,7 @@
 │                                        │ minecraft-flk                                                                                                       │
 │                                        │   v14    346M  running · current                                                                                    │
 │                                        │               built 2026-12-06 05:22Z · 7eccffb8a66a                                                                │
-│                                        │ … 26 more (pgdn)                                                                                                    │
+│                                        │ … 28 more (pgdn)                                                                                                    │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤

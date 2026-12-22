@@ -402,7 +402,60 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
-## Plan: sprint 10 (lazyflk 0.10.0; agreed 2026-12-21; done 2026-12-21, but for its open box)
+## Plan: sprint 11 (lazyflk 0.11.0; agreed 2026-12-22; done 2026-12-22)
+
+Catching up with flk: 0.14.0 and 0.15.0 answered what lazyflk asked on
+2026-12-21 (its sprints 7 and 10), and lazyflk read none of it.
+
+Decided by Dayne, 2026-12-22: `c` in a release's box copies the
+rollback command.
+
+- [x] Fixtures recaptured at flk 0.15.0 (5c7aa24); the masked log's
+  diff read (RCON lines only).
+- [x] Health: a boot or a restart of flk's units, from `host.started`
+  (`boot`, `machines`); the machines that went down are counted from
+  the `host.stopping` before it. "up since" from `host.booted_at`.
+- [x] Disk: the engine's store and what a prune frees (`engine_store`),
+  "Where it lives" (`filesystems`), restore leftovers per app.
+- [x] A volume's leftovers on its Overview (`volumes list --json`,
+  read only for a flk that has `--discard-previous`) and `d` in its
+  menu.
+- [x] `apps prune --dry-run` as prune images' "look first".
+- [x] `c` in a release's box.
+
+### How it went
+
+- No `host.started` is in the reference host's history yet (no boot
+  since flk 0.15.0), so its tests use events written as `flk help
+  --all` gives them, beside the real machine events of
+  `events-host-start.txt`. To see live at mud's next reboot: the
+  Health block's title.
+- "Where it lives" compares devices only: two logical volumes on one
+  disk look separate (mud: state and backups are both in `ubuntu-vg`).
+- A flk bug found and reported (flk `TODO.md`, "For lazyflk", and a
+  message to its session): a leftover's `at` is off by the host's UTC
+  offset. lazyflk leaves out a time that is ahead of now.
+- Under `--test-apps` the host menu stays greyed whole, also prune's
+  "look first": the guard goes by the action, not by the choice in its
+  form. Left as it is.
+- Live, with `--test-apps flkt-`, on `flkt-lazyflk-s11` (mcshadow,
+  since destroyed, its backups pruned with `--only`): the leftover on
+  the volume's Overview and on the Disk tab, `d` (confirm read: `flk
+  -a flkt-lazyflk-s11 volumes restore world --discard-previous`,
+  typed world; flk deleted it), the Disk tab's store and filesystems
+  on the real host, `c` in a kept release's box and in the current
+  one's. A wrong key sequence once put the cursor on valheim-flk
+  after the filter cleared; its menu was greyed and nothing ran. Not
+  seen live: "up since" and the Health block (snapshots and tests
+  only), prune's look first (greyed, above).
+
+### Still waiting on flk
+
+- Whether a volume is meant to have no backup; every app's backups in
+  one call (items 5 and 6 of 2026-12-21).
+- `stop-all --check`, for "Safe to reboot?".
+
+## Plan: sprint 10 (lazyflk 0.10.0; agreed 2026-12-21; done 2026-12-21)
 
 "What happened here?": the history answers questions, after a reboot
 or an incident. Checked against flk 0.13.1; none of the six things
@@ -451,8 +504,8 @@ alone says, or waits.
 
 ### Part 4: copy to the clipboard (the one to cut if the sprint runs long)
 
-- [ ] Not built: `c` in a release's box (it shows no command; what
-  to copy there is undecided).
+- [x] `c` in a release's box: the rollback command (sprint 11;
+  Dayne's decision of 2026-12-22).
 - [x] A key (`c` where it is free: the confirm box, the job view, an
   event's box, a release's box; never `y`) copies the shown
   `$ flk -a NAME ...` line, or the event's detail, with the

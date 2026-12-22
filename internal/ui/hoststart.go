@@ -10,9 +10,10 @@ import (
 )
 
 // What came back the last time flk's services brought the machines up:
-// a boot of the host, or a restart of flk's units. flk's events don't
-// tell the two apart (reason "host" is both, and there is no event for
-// the boot itself: asked of flk, 2026-12-21), so this says what it knows.
+// a boot of the host, or a restart of flk's units. flk 0.15.0 says which
+// with a host.started event before the machines' (boot: true or false);
+// from an older flk the machines' reason "host" is both, and this says
+// what it knows.
 
 const (
 	hostStartSpan  = "1d"             // how far back it looks, and how long it stays
@@ -20,7 +21,9 @@ const (
 )
 
 type hostStart struct {
-	at      time.Time // the newest machine brought up
+	at      time.Time // the host.started event, else the newest machine brought up
+	boot    *bool     // host.started's: a boot of the host, or only flk's units; nil when flk didn't say
+	set     *int      // how many machines flk set out to start, when it said
 	cold    []string  // started from nothing
 	resumed []string  // went on from a snapshot
 	failed  []string  // a snapshot that couldn't be used (then started cold, or not at all)
@@ -51,20 +54,46 @@ func lastHostStart(evs []flk.Event, apps []flk.App) *hostStart {
 	up := func(e flk.Event) bool {
 		return e.Type == "machine.started" || e.Type == "machine.resumed" || e.Type == "machine.created" || e.Type == "machine.updated"
 	}
+	const stamp = "2006-01-02T15:04:05.000Z"
 	newest := ""
-	for _, e := range evs {
+	var started *flk.Event // the newest host.started (flk 0.15.0)
+	for i, e := range evs {
 		if e.Reason == "host" && up(e) && machines[e.App+" "+e.Machine] != nil && e.At > newest {
 			newest = e.At
 		}
+		if e.Type == "host.started" && e.App == "" && (started == nil || e.At > started.At) {
+			started = &evs[i]
+		}
 	}
 	at, err := time.Parse(time.RFC3339, newest)
-	if err != nil {
+	if err != nil && started == nil {
 		return nil
 	}
-	from := at.Add(-hostStartBurst).UTC().Format("2006-01-02T15:04:05.000Z")
+	from, to := at.Add(-hostStartBurst).UTC().Format(stamp), newest
+	hs := &hostStart{at: at}
+	// flk's own event marks the start when it is the newest one: machines
+	// come up after it for as long as they take, and went down since the
+	// host.stopping before it (else within the burst before it)
+	if started != nil {
+		if sat, serr := time.Parse(time.RFC3339, started.At); serr == nil && (err != nil || !sat.Before(at.Add(-hostStartBurst))) {
+			hs.at, hs.boot, hs.set = sat, started.Boot, started.Machines
+			from, to = sat.Add(-hostStartBurst).UTC().Format(stamp), "9"
+			stopping := ""
+			for _, e := range evs {
+				if e.Type == "host.stopping" && e.App == "" && e.At < started.At && e.At > stopping {
+					stopping = e.At
+				}
+			}
+			if t, terr := time.Parse(time.RFC3339, stopping); terr == nil && stopping < from && sat.Sub(t) < time.Hour {
+				from = stopping // a slow reboot: the machines went down longer ago than the burst
+			}
+		} else if err != nil {
+			return nil
+		}
+	}
 	for _, e := range evs {
 		mc := machines[e.App+" "+e.Machine]
-		if mc == nil || e.At < from || e.At > newest {
+		if mc == nil || e.At < from || e.At > to {
 			continue
 		}
 		switch {
@@ -77,7 +106,6 @@ func lastHostStart(evs []flk.Event, apps []flk.App) *hostStart {
 			mc.downAt = max(mc.downAt, e.At)
 		}
 	}
-	hs := &hostStart{at: at}
 	for _, mc := range machines {
 		switch {
 		case mc.upAt != "" && mc.resumed:
@@ -109,7 +137,17 @@ func (m *Model) hostStartLines(w int) []string {
 	if hs == nil || m.now().Sub(hs.at) > 24*time.Hour {
 		return nil
 	}
-	out := []string{styleTitle.Render("Brought up by flk's services") + styleDim.Render(fmt.Sprintf("  %s (%s): a boot of the host, or a restart of flk's units", when(hs.at.Format(time.RFC3339)), span(m.now().Sub(hs.at))+" ago"))}
+	title, what := "Brought up by flk's services", ": a boot of the host, or a restart of flk's units"
+	switch {
+	case hs.boot != nil && *hs.boot:
+		title, what = "The host booted", ""
+	case hs.boot != nil:
+		title, what = "flk's units were restarted", ": the host itself stayed up"
+	}
+	out := []string{styleTitle.Render(title) + styleDim.Render(fmt.Sprintf("  %s (%s)%s", when(hs.at.Format(time.RFC3339)), span(m.now().Sub(hs.at))+" ago", what))}
+	if hs.set != nil {
+		out = append(out, styleDim.Render(fmt.Sprintf("  flk set out to start %s", plural(*hs.set, "machine"))))
+	}
 	row := func(label string, names []string, style func(...string) string) {
 		if len(names) == 0 {
 			return

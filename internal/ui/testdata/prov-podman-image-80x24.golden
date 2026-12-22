@@ -1,16 +1,16 @@
 ┌ lazyflk ─ host ready · 10.47.11.3 · boot ok ─────────────────────────── demo ┐
-│   health ✔                 │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
-│                            │  Overview                                       │
-│ ▾ Storage                  │                                                 │
-│   / 64%                    │ $ podman ps -a --external --format json ·       │
-│   /data/enshrouded 2%      │   podman images --format json                   │
-│   /data/minecraft 67%      │                                                 │
-│   /data/valheim 1%         │ id        8b5a5b3da715                          │
-│   /data/vintagestory 34%   │ size      355M                                  │
-│   /data/flk-backups 59%    │ created   2026-12-16T00:54:52Z                  │
-│   /data/backup 32%         │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
-│                            │ used      no container uses it                  │
-│ ▾ Podman                   │                                                 │
+│                            │ image docker.io/steamcmd/steamcmd:ubuntu-24     │
+│ ▾ Storage                  │  Overview                                       │
+│   / 64%                    │                                                 │
+│   /data/enshrouded 2%      │ $ podman ps -a --external --format json ·       │
+│   /data/minecraft 67%      │   podman images --format json                   │
+│   /data/valheim 1%         │                                                 │
+│   /data/vintagestory 33%   │ id        8b5a5b3da715                          │
+│   /data/flk-backups 59%    │ size      355M                                  │
+│   /data/backup 35%         │ created   2026-12-16T00:54:52Z                  │
+│                            │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
+│ ▾ Podman                   │ used      no container uses it                  │
+│   ◇ 90b644e77359 (untagge… │                                                 │
 │   ◇ d939ca003550 (untagge… │ Not one of flk's (flk.local/*). A Dockerfile's  │
 │   ◇ ec79a968c335 (untagge… │   FROM image stays here as                      │
 │   ◇ 928af77d6186 (untagge… │ the build cache, so later deploys don't         │

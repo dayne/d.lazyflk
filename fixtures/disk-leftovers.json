@@ -1,0 +1,546 @@
+{
+  "state_dir": {
+    "path": "/home/dayne/.local/share/flk",
+    "bytes": 59124781056,
+    "apparent": 184713259377
+  },
+  "apps": [
+    {
+      "app": "enshrouded-flk",
+      "images": {
+        "bytes": 20528705536,
+        "apparent": 26558332928
+      },
+      "rootfs": {
+        "bytes": 10274586624,
+        "apparent": 13287555072
+      },
+      "volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "logs": {
+        "bytes": 12918784,
+        "apparent": 12905649
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 247742464,
+        "apparent": 10737418240
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 30816210944,
+        "apparent": 39858793649
+      }
+    },
+    {
+      "app": "flkt-lazyflk-s11",
+      "images": {
+        "bytes": 100016128,
+        "apparent": 638582784
+      },
+      "rootfs": {
+        "bytes": 87973888,
+        "apparent": 646971392
+      },
+      "volumes": {
+        "bytes": 983040,
+        "apparent": 1073741824
+      },
+      "logs": {
+        "bytes": 49152,
+        "apparent": 43082
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 34529280,
+        "apparent": 1073741824,
+        "count": 1
+      },
+      "total": {
+        "bytes": 189022208,
+        "apparent": 2359339082
+      }
+    },
+    {
+      "app": "gate-flk",
+      "images": {
+        "bytes": 571654144,
+        "apparent": 1740636160
+      },
+      "rootfs": {
+        "bytes": 274100224,
+        "apparent": 878706688
+      },
+      "volumes": {
+        "bytes": 34893824,
+        "apparent": 1073741824
+      },
+      "logs": {
+        "bytes": 151552,
+        "apparent": 146112
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 880799744,
+        "apparent": 3693230784
+      }
+    },
+    {
+      "app": "minecraft-flk",
+      "images": {
+        "bytes": 1169264640,
+        "apparent": 3001024512
+      },
+      "rootfs": {
+        "bytes": 402632704,
+        "apparent": 1008730112
+      },
+      "volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "logs": {
+        "bytes": 9895936,
+        "apparent": 9887615
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 22390902784,
+        "apparent": 42949672960
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 1581793280,
+        "apparent": 4019642239
+      }
+    },
+    {
+      "app": "mqtt-flk",
+      "images": {
+        "bytes": 145731584,
+        "apparent": 1724907520
+      },
+      "rootfs": {
+        "bytes": 47415296,
+        "apparent": 584056832
+      },
+      "volumes": {
+        "bytes": 74461184,
+        "apparent": 1073741824
+      },
+      "logs": {
+        "bytes": 12390400,
+        "apparent": 12375398
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 279998464,
+        "apparent": 3395081574
+      }
+    },
+    {
+      "app": "ncm",
+      "images": {
+        "bytes": 3120947200,
+        "apparent": 4735369216
+      },
+      "rootfs": {
+        "bytes": 1504186368,
+        "apparent": 2376073216
+      },
+      "volumes": {
+        "bytes": 440352768,
+        "apparent": 42949672960
+      },
+      "logs": {
+        "bytes": 49152,
+        "apparent": 45463
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 5065535488,
+        "apparent": 50061160855
+      }
+    },
+    {
+      "app": "opencode-sandbox",
+      "images": {
+        "bytes": 2010804224,
+        "apparent": 10889461760
+      },
+      "rootfs": {
+        "bytes": 1844928512,
+        "apparent": 5769265152
+      },
+      "volumes": {
+        "bytes": 857923584,
+        "apparent": 32212254720
+      },
+      "logs": {
+        "bytes": 307200,
+        "apparent": 300345
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 4713963520,
+        "apparent": 48871281977
+      }
+    },
+    {
+      "app": "redditp",
+      "images": {
+        "bytes": 1479430144,
+        "apparent": 3912237056
+      },
+      "rootfs": {
+        "bytes": 1510064128,
+        "apparent": 3920625664
+      },
+      "volumes": {
+        "bytes": 202072064,
+        "apparent": 4294967296
+      },
+      "logs": {
+        "bytes": 81920,
+        "apparent": 75139
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 3191648256,
+        "apparent": 12127905155
+      }
+    },
+    {
+      "app": "valheim-flk",
+      "images": {
+        "bytes": 7113850880,
+        "apparent": 10223616000
+      },
+      "rootfs": {
+        "bytes": 2321661952,
+        "apparent": 3416260608
+      },
+      "volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "logs": {
+        "bytes": 323584,
+        "apparent": 317707
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 81297408,
+        "apparent": 10737418240
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 9435836416,
+        "apparent": 13640194315
+      }
+    },
+    {
+      "app": "vintagestory-flk",
+      "images": {
+        "bytes": 2151419904,
+        "apparent": 4156555264
+      },
+      "rootfs": {
+        "bytes": 722001920,
+        "apparent": 1394606080
+      },
+      "volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "logs": {
+        "bytes": 19636224,
+        "apparent": 19618139
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 10328240128,
+        "apparent": 42949672960
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 2893058048,
+        "apparent": 5570779483
+      }
+    }
+  ],
+  "totals": {
+    "images": {
+      "bytes": 38391824384,
+      "apparent": 67580723200
+    },
+    "rootfs": {
+      "bytes": 18989551616,
+      "apparent": 33282850816
+    },
+    "volumes": {
+      "bytes": 1610686464,
+      "apparent": 82678120448
+    },
+    "logs": {
+      "bytes": 55803904,
+      "apparent": 55714649
+    },
+    "snapshots": {
+      "bytes": 0,
+      "apparent": 0
+    },
+    "external_volumes": {
+      "bytes": 33048182784,
+      "apparent": 107374182400
+    }
+  },
+  "backups": {
+    "dir": "/data/flk-backups",
+    "apps": {
+      "enshrouded-flk": {
+        "bytes": 1730580480,
+        "apparent": 75161933187,
+        "volumes": {
+          "endata": {
+            "bytes": 1730580480,
+            "apparent": 75161933187,
+            "count": 7
+          }
+        }
+      },
+      "flkt-lazyflk-s11": {
+        "bytes": 987136,
+        "apparent": 1073742367,
+        "volumes": {
+          "world": {
+            "bytes": 987136,
+            "apparent": 1073742367,
+            "count": 1
+          }
+        }
+      },
+      "gate-flk": {
+        "bytes": 0,
+        "apparent": 0,
+        "volumes": {
+          "gate_tailscale": {
+            "bytes": 0,
+            "apparent": 0,
+            "count": 0
+          }
+        }
+      },
+      "minecraft-flk": {
+        "bytes": 157039419392,
+        "apparent": 301576831167,
+        "volumes": {
+          "world": {
+            "bytes": 156110057472,
+            "apparent": 300647716130,
+            "count": 7
+          }
+        }
+      },
+      "mqtt-flk": {
+        "bytes": 441069568,
+        "apparent": 7516196563,
+        "volumes": {
+          "mqttdata": {
+            "bytes": 441069568,
+            "apparent": 7516196563,
+            "count": 7
+          }
+        }
+      },
+      "ncm": {
+        "bytes": 0,
+        "apparent": 0,
+        "volumes": {
+          "ncm": {
+            "bytes": 0,
+            "apparent": 0,
+            "count": 0
+          }
+        }
+      },
+      "opencode-sandbox": {
+        "bytes": 3379007488,
+        "apparent": 225485786896,
+        "volumes": {
+          "code_workspace": {
+            "bytes": 3379007488,
+            "apparent": 225485786896,
+            "count": 7
+          }
+        }
+      },
+      "redditp": {
+        "bytes": 0,
+        "apparent": 0,
+        "volumes": {
+          "home": {
+            "bytes": 0,
+            "apparent": 0,
+            "count": 0
+          }
+        }
+      },
+      "valheim-flk": {
+        "bytes": 288526336,
+        "apparent": 75161932565,
+        "volumes": {
+          "vhdata": {
+            "bytes": 288526336,
+            "apparent": 75161932565,
+            "count": 7
+          }
+        }
+      },
+      "vintagestory-flk": {
+        "bytes": 70578216960,
+        "apparent": 300647715878,
+        "volumes": {
+          "vsdata": {
+            "bytes": 70578216960,
+            "apparent": 300647715878,
+            "count": 7
+          }
+        }
+      }
+    },
+    "bytes": 233457807360,
+    "apparent": 986624138623
+  },
+  "engine_store": {
+    "engine": "podman",
+    "path": "/home/dayne/.local/share/containers/storage",
+    "bytes": 25799269247,
+    "images": 232,
+    "freeable_bytes": 351651328,
+    "freeable_images": 41,
+    "estimate": "layers",
+    "prune": "flk images prune",
+    "at": "2026-12-22T19:51:27Z"
+  },
+  "filesystems": {
+    "state_dir": {
+      "path": "/home/dayne/.local/share/flk",
+      "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
+      "fstype": "ext4",
+      "free_bytes": 75028828160,
+      "reflink": false
+    },
+    "backup_dir": {
+      "path": "/data/flk-backups",
+      "device": "/dev/mapper/ubuntu--vg-flk--backups",
+      "fstype": "ext4",
+      "free_bytes": 166654853120,
+      "reflink": false
+    },
+    "backup_copy_to": {
+      "path": "/data/backup/flk",
+      "device": "/dev/mapper/backup--vg-backup",
+      "fstype": "ext4",
+      "free_bytes": 401696796672,
+      "reflink": false
+    }
+  }
+}

@@ -21,6 +21,49 @@ How versions work:
 
 ## Unreleased
 
+## 0.11.0 (2026-12-22)
+
+What flk 0.14.0 and 0.15.0 brought: a boot told from a restart of
+flk's units, a Disk tab with sizes for what can be freed, the images a
+restore keeps aside. TODO.md, sprint 11. All of it shows only where
+the flk in use has it.
+
+### Added
+
+- The host's Health tab says which it was the last time flk's services
+  brought the machines up: "The host booted" or "flk's units were
+  restarted", and how many machines flk set out to start (flk 0.15.0,
+  its `host.started` event). With an older flk, or the one time flk
+  can't tell, it says "a boot of the host, or a restart of flk's
+  units" as before.
+- The host's Health tab has "up since": when the host booted (flk
+  0.15.0).
+- On an Events tab, `host.started` and `host.stopping` are under the
+  kind "machines" (`t`), with the machines they brought up or down.
+- The host's Disk tab (flk 0.14.0): what the container engine's image
+  store holds, and under "Can be freed" how much `flk images prune`
+  would free of it ("about" when flk counted layers, "at most" when it
+  could only add whole image sizes). Before, lazyflk had flk's counts
+  and no sizes.
+- "Where it lives" on the Disk tab (flk 0.14.0): the filesystem and
+  device under flk's state, the backups and their copies, a warning
+  when two of them share one filesystem, and a note when the state's
+  filesystem can't reflink (a backup then holds its machine for the
+  whole copy).
+- The images a restore keeps aside (flk 0.14.0): a volume's Overview
+  lists them, the Disk tab counts them under "Can be freed", and the
+  volume's menu has `d`, delete kept images (`flk volumes restore NAME
+  --discard-previous`), confirmed by typing the volume's name.
+- Host menu, prune images (`P`): look first is the default (`flk apps
+  prune --dry-run`, flk 0.14.0), also with the backups `B` would
+  delete.
+- `c` in a release's box copies the command that rolls back to it
+  (`flk -a APP releases rollback vN`), also under `--read-only`.
+
+### Changed
+
+- With flk 0.14.0 the Disk tab no longer runs `flk images prune
+  --dry-run` for its counts: `flk disk --json` has the figure.
 - History rewritten on 2026-12-21 to mask a player's name, an account
   id and outside addresses in old versions of the minecraft log
   fixture and its snapshots. Every commit and tag has a new hash;

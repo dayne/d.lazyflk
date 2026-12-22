@@ -6,6 +6,66 @@
     "size_gb": 1,
     "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
     "machine": "3b94db4908c652",
+    "release": 4,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-22T10:15:06Z",
+    "seconds": 5.1,
+    "window_seconds": 0.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:15:07Z",
+        "ok": true,
+        "seconds": 1.2
+      }
+    ],
+    "file": "mqttdata-20261222T101501Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261222T101501Z.ext4",
+    "bytes_used": 34549760,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": null,
+    "release": 3,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T21:44:09Z",
+    "seconds": 0.1,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 4,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T21:44:15Z",
+        "ok": true,
+        "seconds": 4.7
+      }
+    ],
+    "file": "mqttdata-20261221T214409Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261221T214409Z.ext4",
+    "bytes_used": 34545664,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
     "release": 3,
     "mode": "pause",
     "check": "clean",
@@ -45,7 +105,8 @@
         "to": "/data/backup/flk",
         "at": "2026-12-20T10:15:09Z",
         "ok": true,
-        "seconds": 2.6
+        "seconds": 2.6,
+        "pruned_at": "2026-12-22T10:15:07Z"
       }
     ],
     "file": "mqttdata-20261220T101501Z.ext4",
@@ -73,7 +134,8 @@
         "to": "/data/backup/flk",
         "at": "2026-12-19T10:15:09Z",
         "ok": true,
-        "seconds": 2.6
+        "seconds": 2.6,
+        "pruned_at": "2026-12-21T21:44:15Z"
       }
     ],
     "file": "mqttdata-20261219T101501Z.ext4",
@@ -136,64 +198,6 @@
     ],
     "file": "mqttdata-20261217T101501Z.ext4",
     "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261217T101501Z.ext4",
-    "bytes_used": 74379264,
-    "kept_as": [
-      "last"
-    ]
-  },
-  {
-    "app": "mqtt-flk",
-    "volume_id": "vol_c08a914f1ed57c7e",
-    "volume": "mqttdata",
-    "size_gb": 1,
-    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
-    "machine": "3b94db4908c652",
-    "release": 3,
-    "mode": "pause",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-12-16T10:15:07Z",
-    "seconds": 5.1,
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-12-16T10:15:09Z",
-        "ok": true,
-        "seconds": 2.6,
-        "pruned_at": "2026-12-19T10:15:09Z"
-      }
-    ],
-    "file": "mqttdata-20261216T101502Z.ext4",
-    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261216T101502Z.ext4",
-    "bytes_used": 74379264,
-    "kept_as": [
-      "last"
-    ]
-  },
-  {
-    "app": "mqtt-flk",
-    "volume_id": "vol_c08a914f1ed57c7e",
-    "volume": "mqttdata",
-    "size_gb": 1,
-    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
-    "machine": "3b94db4908c652",
-    "release": 3,
-    "mode": "pause",
-    "check": "clean",
-    "journal_replayed": true,
-    "created_at": "2026-12-15T10:15:07Z",
-    "seconds": 5.1,
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-12-15T10:15:10Z",
-        "ok": true,
-        "seconds": 2.6,
-        "pruned_at": "2026-12-18T10:15:09Z"
-      }
-    ],
-    "file": "mqttdata-20261215T101502Z.ext4",
-    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261215T101502Z.ext4",
     "bytes_used": 74379264,
     "kept_as": [
       "last"

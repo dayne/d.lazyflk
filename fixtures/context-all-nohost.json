@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.13.0",
+    "version": "0.15.0",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "kernel": {
@@ -19,7 +19,8 @@
   ],
   "host": {
     "lan_ip": "10.47.11.110",
-    "address": "10.47.11.3"
+    "address": "10.47.11.3",
+    "booted_at": "2026-12-11T01:26:26Z"
   },
   "apps": [
     {
@@ -179,7 +180,7 @@
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-21T20:50:01Z",
+              "at": "2026-12-22T19:45:02Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             },
@@ -187,7 +188,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-21T20:05:00Z",
+              "at": "2026-12-22T19:05:01Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             }
@@ -557,7 +558,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-21T20:50:01Z",
+              "at": "2026-12-22T19:45:02Z",
               "since": "2026-12-21T02:00:12Z",
               "detail": null
             },
@@ -565,7 +566,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-21T20:50:01Z",
+              "at": "2026-12-22T19:45:02Z",
               "since": "2026-12-21T02:00:12Z",
               "detail": null
             },
@@ -573,7 +574,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-21T20:00:00Z",
+              "at": "2026-12-22T19:00:02Z",
               "since": "2026-12-21T02:00:12Z",
               "detail": null
             }
@@ -654,11 +655,11 @@
       "home": "/home/dayne/.local/share/flk/apps/mqtt-flk",
       "config_path": "/home/dayne/mqtt.flk/flk.toml",
       "release": {
-        "version": 3,
-        "tag": "flk.local/mqtt-flk:v3",
-        "path": "/home/dayne/.local/share/flk/apps/mqtt-flk/images/v3.ext4",
+        "version": 4,
+        "tag": "flk.local/mqtt-flk:v4",
+        "path": "/home/dayne/.local/share/flk/apps/mqtt-flk/images/v4.ext4",
         "source": "Dockerfile",
-        "created_at": "2026-10-27T01:31:40Z",
+        "created_at": "2026-12-21T21:44:08Z",
         "config": {
           "cpus": 1,
           "memory_mb": 256,
@@ -672,6 +673,7 @@
             }
           ],
           "internal_port": 1883,
+          "internal_protocol": "tcp",
           "ports": [
             {
               "proto": "tcp",
@@ -702,18 +704,27 @@
             }
           ],
           "huge_pages": null,
-          "internal_hosts": false
+          "internal_hosts": false,
+          "log_max_mb": null,
+          "on_host_stop": "stop"
+        },
+        "warnings": [
+
+        ],
+        "kernel": {
+          "version": "6.18.62+",
+          "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
         },
         "backups": [
           {
             "machine": "3b94db4908c652",
             "volume": "mqttdata",
             "volume_id": "vol_c08a914f1ed57c7e",
-            "file": "mqttdata-20261027T013141Z.ext4"
+            "file": "mqttdata-20261221T214409Z.ext4"
           }
         ]
       },
-      "releases": 3,
+      "releases": 4,
       "scale": null,
       "machines": [
         {
@@ -721,13 +732,13 @@
           "name": "hidden-comet-2020",
           "state": "started",
           "desired_state": "started",
-          "pid": 2436,
+          "pid": 3458184,
           "restart": {
             "policy": "always",
             "retries": 10
           },
           "restarts": null,
-          "release": 3,
+          "release": 4,
           "ip": "172.30.0.15",
           "cpus": 1,
           "memory_mb": 256,
@@ -746,7 +757,7 @@
               "destination": "/mosquitto/data"
             }
           ],
-          "root_disk_mb": 548,
+          "root_disk_mb": 549,
           "internal_names": [
 
           ],
@@ -755,16 +766,16 @@
               "type": "log",
               "interval": null,
               "ok": true,
-              "at": "2026-12-11T01:28:37Z",
-              "since": "2026-12-11T01:28:37Z",
+              "at": "2026-12-21T21:44:11Z",
+              "since": "2026-12-21T21:44:11Z",
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": null,
               "ok": true,
-              "at": "2026-12-11T01:28:37Z",
-              "since": "2026-12-11T01:28:37Z",
+              "at": "2026-12-21T21:44:11Z",
+              "since": "2026-12-21T21:44:11Z",
               "detail": null
             }
           },
@@ -775,7 +786,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-15T05:52:15Z",
-          "updated_at": "2026-12-11T01:26:49Z"
+          "updated_at": "2026-12-21T21:44:09Z"
         }
       ],
       "volumes": [
@@ -793,7 +804,8 @@
         "MQTT_PASSWORD_GAMES",
         "MQTT_PASSWORD_TELEMETRY",
         "MQTT_PASSWORD_GAMEBUS",
-        "MQTT_PASSWORD_GAMEVIEW"
+        "MQTT_PASSWORD_GAMEVIEW",
+        "MQTT_PASSWORD_VINTAGESTORY_RO"
       ],
       "ports": {
         "active": [
@@ -1456,7 +1468,7 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 2925965,
+          "pid": 950721,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -1494,17 +1506,17 @@
             "ready": {
               "type": "log",
               "interval": null,
-              "ok": true,
-              "at": "2026-12-21T18:10:37Z",
-              "since": "2026-12-21T18:10:37Z",
+              "ok": null,
+              "at": null,
+              "since": null,
               "detail": null
             },
             "port": {
               "type": "tcp",
               "interval": null,
-              "ok": true,
-              "at": "2026-12-21T18:10:37Z",
-              "since": "2026-12-21T18:10:37Z",
+              "ok": null,
+              "at": null,
+              "since": null,
               "detail": null
             }
           },
@@ -1515,7 +1527,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-21T18:10:02Z"
+          "updated_at": "2026-12-22T15:25:23Z"
         }
       ],
       "volumes": [

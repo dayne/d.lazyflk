@@ -71,6 +71,9 @@ func (m *Model) target(n node) (actions.Target, string, bool) {
 		title += " / " + or(t.Machine.Name, t.Machine.ID)
 	case kindVolume:
 		t.Kind, t.Volume = actions.Volume, t.App.Volumes[n.volume]
+		if t.Volume.RestoreLeftovers == nil {
+			t.Volume.RestoreLeftovers = m.leftovers(t.App.Name, t.Volume.ID)
+		}
 		title += " / volume " + t.Volume.Name
 		t.Backups, t.BackupsErr = m.backups(t.App.Name)
 	case kindPorts:

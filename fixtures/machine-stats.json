@@ -7,9 +7,9 @@
     "pid": 137298,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 56.0,
-    "rss_mb": 1514,
-    "uptime_s": 460099
+    "cpu_percent": 50.0,
+    "rss_mb": 1518,
+    "uptime_s": 542527
   },
   {
     "app": "gate-flk",
@@ -31,21 +31,21 @@
     "pid": 1358168,
     "cpus": 4,
     "memory_mb": 11264,
-    "cpu_percent": 2.0,
-    "rss_mb": 10467,
-    "uptime_s": 67974
+    "cpu_percent": 4.0,
+    "rss_mb": 10854,
+    "uptime_s": 150402
   },
   {
     "app": "mqtt-flk",
     "id": "3b94db4908c652",
     "name": "hidden-comet-2020",
     "state": "started",
-    "pid": 2436,
+    "pid": 3458184,
     "cpus": 1,
     "memory_mb": 256,
     "cpu_percent": 0.0,
-    "rss_mb": 70,
-    "uptime_s": 933934
+    "rss_mb": 82,
+    "uptime_s": 79322
   },
   {
     "app": "ncm",
@@ -100,11 +100,11 @@
     "id": "f8f979ffff11cf",
     "name": "frosty-river-2714",
     "state": "started",
-    "pid": 2925965,
+    "pid": 950721,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 42.0,
-    "rss_mb": 3407,
-    "uptime_s": 9742
+    "cpu_percent": 24.0,
+    "rss_mb": 4446,
+    "uptime_s": 15649
   }
 ]

@@ -15,7 +15,7 @@
 │                            │   whoever owns the checkout can edit. This flk  │
 │ ▸ Storage  fullest 67%     │   installs a root-owned copy instead -> sudo    │
 │                            │   /home/dayne/flk/setup-host.sh                 │
-│ ▸ Podman  47 images        │   --install-service                             │
+│ ▸ Podman  48 images        │   --install-service                             │
 │                            │ … 82 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

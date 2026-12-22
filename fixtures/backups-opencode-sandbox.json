@@ -10,6 +10,35 @@
     "mode": "offline",
     "check": "clean",
     "journal_replayed": false,
+    "created_at": "2026-12-22T10:45:03Z",
+    "seconds": 1.2,
+    "window_seconds": 0,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:45:18Z",
+        "ok": true,
+        "seconds": 15.1
+      }
+    ],
+    "file": "code_workspace-20261222T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261222T104501Z.ext4",
+    "bytes_used": 398868480,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
     "created_at": "2026-12-21T10:45:02Z",
     "seconds": 1.1,
     "copies": [
@@ -73,7 +102,8 @@
         "to": "/data/backup/flk",
         "at": "2026-12-19T10:45:21Z",
         "ok": true,
-        "seconds": 18.4
+        "seconds": 18.4,
+        "pruned_at": "2026-12-22T10:45:18Z"
       }
     ],
     "file": "code_workspace-20261219T104501Z.ext4",
@@ -165,35 +195,6 @@
     ],
     "file": "code_workspace-20261216T104502Z.ext4",
     "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261216T104502Z.ext4",
-    "bytes_used": 496685056,
-    "kept_as": [
-      "last"
-    ]
-  },
-  {
-    "app": "opencode-sandbox",
-    "volume_id": "vol_c8d59e9e3f493c50",
-    "volume": "code_workspace",
-    "size_gb": 30,
-    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
-    "machine": null,
-    "release": null,
-    "mode": "offline",
-    "check": "clean",
-    "journal_replayed": false,
-    "created_at": "2026-12-15T10:45:03Z",
-    "seconds": 1.1,
-    "copies": [
-      {
-        "to": "/data/backup/flk",
-        "at": "2026-12-15T10:45:21Z",
-        "ok": true,
-        "seconds": 18.3,
-        "pruned_at": "2026-12-18T10:45:21Z"
-      }
-    ],
-    "file": "code_workspace-20261215T104501Z.ext4",
-    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261215T104501Z.ext4",
     "bytes_used": 496685056,
     "kept_as": [
       "last"

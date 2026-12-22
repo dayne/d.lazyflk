@@ -16,7 +16,7 @@
 │ Host                       │   build    77M  older release                   │
 │   health ✔                 │               built 2026-11-11 00:36Z ·         │
 │                            │             84ca06f2df24                        │
-│ ▸ Storage  fullest 67%     │ … 71 more (pgdn)                                │
+│ ▸ Storage  fullest 67%     │ … 74 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

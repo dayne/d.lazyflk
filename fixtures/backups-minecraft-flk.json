@@ -23,6 +23,8 @@
         "seconds": 753.5
       }
     ],
+    "checked_at": "2026-12-22T11:00:05Z",
+    "checked_detail": "changed hook: nothing new since then (checked: server start, players online, player data, admin files, gamebus ledger): no backup needed",
     "file": "world-20261221T110005Z.ext4",
     "path": "/data/flk-backups/minecraft-flk/world/world-20261221T110005Z.ext4",
     "bytes_used": 22390816768,
