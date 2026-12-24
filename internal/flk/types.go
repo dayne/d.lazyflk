@@ -153,13 +153,15 @@ type ReleaseBackup struct {
 func (r Release) Failed() bool { return r.Status == "failed" }
 
 type Machine struct {
-	ID           string        `json:"id"`
-	Name         string        `json:"name"`
-	State        string        `json:"state"`
-	DesiredState string        `json:"desired_state"`
-	PID          *int          `json:"pid"` // firecracker's; null when not running
-	Restart      *Restart      `json:"restart"`
-	Restarts     *Restarts     `json:"restarts"`
+	ID           string    `json:"id"`
+	Name         string    `json:"name"`
+	State        string    `json:"state"`
+	DesiredState string    `json:"desired_state"`
+	PID          *int      `json:"pid"` // firecracker's; null when not running
+	Restart      *Restart  `json:"restart"`
+	Restarts     *Restarts `json:"restarts"`
+	// RestartLoop is set while the machine keeps falling over (flk 0.25.0).
+	RestartLoop  *RestartLoop  `json:"restart_loop"`
 	Release      int           `json:"release"`
 	IP           string        `json:"ip"`
 	CPUs         int           `json:"cpus"`
@@ -199,6 +201,18 @@ type CheckResult struct {
 	At       string   `json:"at"`
 	Since    string   `json:"since"` // when it began passing or failing
 	Detail   string   `json:"detail"`
+	// A check that restarts its machine (on_failure = "restart", flk
+	// 0.22.0): after Failures failed scheduled runs in a row. FailedRuns
+	// is the row so far, Restarts how often it did, GaveUp that flk
+	// stopped restarting until the check passes again. Absent otherwise.
+	OnFailure  string `json:"on_failure"`
+	Failures   int    `json:"failures"`
+	FailedRuns int    `json:"failed_runs"`
+	Restarts   int    `json:"restarts"`
+	GaveUp     bool   `json:"gave_up"`
+	// Action is what a scheduled run did about a failure ("restarted",
+	// or why not); in check --json only.
+	Action string `json:"action"`
 }
 
 // Failing reports a check whose last run failed.
@@ -283,6 +297,14 @@ type SSHMount struct {
 type Restart struct {
 	Policy  string `json:"policy"` // on-failure, always, never
 	Retries int    `json:"retries"`
+}
+
+// RestartLoop says the restart policy brought the machine back Restarts
+// times within WindowSecs (flk 0.25.0): it keeps falling over.
+type RestartLoop struct {
+	At         string `json:"at"`
+	Restarts   int    `json:"restarts"`
+	WindowSecs int    `json:"window_secs"`
 }
 
 // Restarts is the restart policy's running count; null when it hasn't acted.

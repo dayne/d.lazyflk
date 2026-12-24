@@ -120,10 +120,11 @@ func TestCheckRestartEvents(t *testing.T) {
 	if eventLevel(restart.Type) != 1 || eventLevel(gaveUp.Type) != 2 || !eventOfKind("checks", restart) || !eventOfKind("problems", gaveUp) {
 		t.Error("check.restart warns, check.gave_up is bad, both are checks")
 	}
-	for _, typ := range []string{"machine.stopped", "machine.started"} {
-		if w := reasonWords(flk.Event{Type: typ, Reason: "check"}); w != "restarted by its check, which kept failing" {
-			t.Errorf("%s: %q", typ, w)
-		}
+	if w := reasonWords(flk.Event{Type: "machine.stopped", Reason: "check"}); w != "its check kept failing: flk restarts it" {
+		t.Errorf("stopped: %q", w)
+	}
+	if w := reasonWords(flk.Event{Type: "machine.started", Reason: "check", Detail: "restarted (check alive kept failing)"}); w != "" {
+		t.Errorf("started, flk's detail says it already: %q", w)
 	}
 }
 

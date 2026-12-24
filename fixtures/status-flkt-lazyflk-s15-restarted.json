@@ -1,0 +1,152 @@
+{
+  "app": {
+    "name": "flkt-lazyflk-s15",
+    "release": {
+      "version": 1,
+      "tag": "flk.local/flkt-lazyflk-s15:v1",
+      "path": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s15/images/v1.ext4",
+      "source": "Dockerfile",
+      "created_at": "2026-12-24T04:09:11Z",
+      "config": {
+        "cpus": 1,
+        "memory_mb": 256,
+        "env": {
+          "MOTD": "flk shadow server",
+          "SAVE_SECONDS": "2"
+        },
+        "mount_specs": [
+          {
+            "source": "world",
+            "destination": "/data"
+          }
+        ],
+        "internal_port": 35565,
+        "internal_protocol": "tcp",
+        "ports": [
+          {
+            "proto": "tcp",
+            "port": 35565,
+            "internal_port": 35565
+          }
+        ],
+        "kill_timeout": 30,
+        "kernel_args": null,
+        "stdin": "console",
+        "restart": {
+          "policy": "on-failure",
+          "retries": 10
+        },
+        "bind": null,
+        "checks": [
+          {
+            "name": "alive",
+            "type": "exec",
+            "grace_period": 60,
+            "interval": 60,
+            "on_failure": "restart",
+            "failures": 1,
+            "command": [
+              "sh",
+              "-c",
+              "test ! -e /data/fail"
+            ],
+            "timeout": 10
+          },
+          {
+            "name": "mem",
+            "type": "memory",
+            "grace_period": 60,
+            "interval": 60,
+            "max_percent": 90,
+            "timeout": 10
+          }
+        ],
+        "huge_pages": null,
+        "internal_hosts": false,
+        "log_max_mb": null,
+        "on_host_stop": "stop"
+      },
+      "warnings": [
+
+      ],
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      }
+    },
+    "home": "/home/dayne/.local/share/flk/apps/flkt-lazyflk-s15",
+    "config_path": "/tmp/claude-1000/s/480770049600/scratchpad/s15/flk.toml"
+  },
+  "machines": [
+    {
+      "id": "392e9cb54c8de4",
+      "name": "hidden-aurora-9166",
+      "state": "started",
+      "desired_state": "started",
+      "pid": 1685283,
+      "restart": {
+        "policy": "on-failure",
+        "retries": 10
+      },
+      "restarts": null,
+      "restart_loop": null,
+      "release": 1,
+      "ip": "172.30.0.19",
+      "cpus": 1,
+      "memory_mb": 256,
+      "huge_pages": null,
+      "internal_port": 35565,
+      "ports": [
+        {
+          "proto": "tcp",
+          "port": 35565,
+          "internal_port": 35565
+        }
+      ],
+      "volumes": [
+        {
+          "volume": "vol_c0acf2bb15284c3e",
+          "destination": "/data"
+        }
+      ],
+      "root_disk_mb": 609,
+      "internal_names": [
+
+      ],
+      "checks": {
+        "alive": {
+          "type": "exec",
+          "interval": 60,
+          "ok": null,
+          "at": null,
+          "since": null,
+          "detail": null,
+          "on_failure": "restart",
+          "failures": 1,
+          "failed_runs": 0,
+          "restarts": 1,
+          "gave_up": false
+        },
+        "mem": {
+          "type": "memory",
+          "interval": 60,
+          "ok": null,
+          "at": null,
+          "since": null,
+          "detail": null
+        }
+      },
+      "kernel": {
+        "version": "6.18.62+",
+        "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+      },
+      "snapshot": null,
+      "resumed_at": null,
+      "created_at": "2026-12-24T04:09:11Z",
+      "updated_at": "2026-12-24T04:10:06Z"
+    }
+  ],
+  "ssh_mounts": [
+
+  ]
+}

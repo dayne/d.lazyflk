@@ -39,6 +39,7 @@ type job struct {
 	exits   map[int]string // exit statuses that aren't the command breaking, and what they mean
 	nowrap  bool           // cut long lines (tables) instead of wrapping them
 	shape   string         // JSON output lazyflk draws once it is over (actions.Shape*)
+	out     []string       // with a shape: the command's stdout, kept off the screen until then
 }
 
 func (j *job) running() bool { return j.ended.IsZero() }
@@ -121,6 +122,10 @@ func (m *Model) jobStarted(msg jobStartMsg) tea.Cmd {
 func (m *Model) jobChunk(msg jobChunkMsg) tea.Cmd {
 	j := msg.j
 	for _, l := range msg.lines {
+		if j.shape != "" && !l.Stderr { // the JSON: drawn when it is whole
+			j.out = append(j.out, cleanLog(l.Text))
+			continue
+		}
 		j.lines = append(j.lines, classifyJobLine(l))
 	}
 	if drop := len(j.lines) - jobLines; drop > 0 {
@@ -131,7 +136,7 @@ func (m *Model) jobChunk(msg jobChunkMsg) tea.Cmd {
 	}
 	j.err = j.stream.Err()
 	if j.shape == actions.ShapeStopCheck {
-		j.lines = stopCheckLines(j.lines)
+		j.lines = stopCheckLines(j.out, j.lines)
 	}
 	return m.jobEnded(j)
 }

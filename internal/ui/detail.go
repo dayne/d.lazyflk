@@ -128,6 +128,10 @@ func (m *Model) machineOverview(a flk.App, mc flk.Machine) []string {
 	if r := mc.Restart; r != nil {
 		out = append(out, field("restart", restartText(*r, mc.Restarts)))
 	}
+	if l := mc.RestartLoop; l != nil { // flk 0.25.0
+		out = append(out, field("", styleBad.Render(fmt.Sprintf("keeps falling over: brought back %s within %s", times(l.Restarts), span(time.Duration(l.WindowSecs)*time.Second)))+
+			styleDim.Render(" (since "+when(l.At)+"; its log says why: l)")))
+	}
 	out = append(out, m.checkLines(mc)...)
 	for i, p := range mc.Ports {
 		label := ""

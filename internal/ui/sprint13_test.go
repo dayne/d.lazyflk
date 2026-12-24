@@ -9,12 +9,8 @@ import (
 	"github.com/dayne/d.lazyflk/fixtures"
 )
 
-func textLines(s string) []logLine {
-	var out []logLine
-	for _, l := range strings.Split(strings.TrimRight(s, "\n"), "\n") {
-		out = append(out, logLine{text: l})
-	}
-	return out
+func textLines(s string) []string {
+	return strings.Split(strings.TrimRight(s, "\n"), "\n")
 }
 
 func joined(lines []logLine) string {
@@ -33,7 +29,8 @@ func TestStopCheckAnswers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	lines := stopCheckLines(append(textLines(string(raw)), logLine{text: "warning: slow", kind: logError}))
+	// what flk says while it waits is stderr, and plain text to the job
+	lines := stopCheckLines(textLines(string(raw)), []logLine{{text: "==> Waiting up to 10m for 1 app", kind: logHeader}, {text: "warning: slow"}})
 	s := joined(lines)
 	if lines[0].text != "1 app objects to a stop of the host now." || lines[0].kind != logBanner {
 		t.Errorf("the verdict comes first: %+v", lines[0])
@@ -58,16 +55,16 @@ func TestStopCheckAnswers(t *testing.T) {
 	if strings.Contains(string(raw), `"ok": true`) || strings.Contains(string(raw), `"ok": false`) {
 		t.Skip("an app on the host has before_host_stop now: the fixture has answers")
 	}
-	if s := joined(stopCheckLines(textLines(string(raw)))); !strings.HasPrefix(s, "Nothing objects, but nothing was asked: none of the ") {
+	if s := joined(stopCheckLines(textLines(string(raw)), nil)); !strings.HasPrefix(s, "Nothing objects, but nothing was asked: none of the ") {
 		t.Errorf("nobody asked isn't a yes:\n%s", s)
 	}
 
 	// what isn't flk's JSON stays as flk printed it
 	plain := []logLine{{text: "Error: unknown option --check", kind: logError}}
-	if got := stopCheckLines(plain); len(got) != 1 || got[0].text != plain[0].text {
+	if got := stopCheckLines(nil, plain); len(got) != 1 || got[0].text != plain[0].text {
 		t.Errorf("an error stays: %+v", got)
 	}
-	if got := joined(stopCheckLines(textLines("[]"))); !strings.HasPrefix(got, "No app has a running machine") {
+	if got := joined(stopCheckLines(textLines("[]"), nil)); !strings.HasPrefix(got, "No app has a running machine") {
 		t.Errorf("no running app: %s", got)
 	}
 }
@@ -88,7 +85,10 @@ func TestStopCheckRunsEverywhere(t *testing.T) {
 		if s := screen(m); !strings.Contains(s, "R  safe to reboot?  ask each running app") {
 			t.Fatalf("%q: on the menu, not greyed:\n%s", mode, s)
 		}
-		press(m, "R")
+		press(m, "R") // the form (flk 0.21.0): ask once is the default
+		for i := 0; i < 4 && m.confirm == nil && m.form != nil; i++ {
+			press(m, "enter")
+		}
 		s := screen(m)
 		if m.confirm == nil || !strings.Contains(s, "$ flk stop-all --check --json") || !strings.Contains(s, "Stops nothing.") {
 			t.Fatalf("%q: asks first, saying what runs: note %q\n%s", mode, m.note, s)

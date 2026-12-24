@@ -1,0 +1,36 @@
+{"at":"2026-12-24T04:07:57.989Z","app":"flkt-lazyflk-s15","machine":null,"type":"deploy.started","release":1,"detail":"deploy, new machines"}
+{"at":"2026-12-24T04:07:58.033Z","app":"flkt-lazyflk-s15","machine":"e9e226d5785898","type":"machine.created","release":1,"detail":"Machine e9e226d5785898 [crimson-meadow-4209] created","kernel":"6.18.62+"}
+{"at":"2026-12-24T04:07:59.234Z","app":"flkt-lazyflk-s15","machine":"e9e226d5785898","type":"check.passed","release":1,"detail":"alive (exec /busybox test \\! -e /fail) in 1s"}
+{"at":"2026-12-24T04:08:59.305Z","app":"flkt-lazyflk-s15","machine":"e9e226d5785898","type":"check.failed","release":1,"detail":"mem (memory under 90%) didn't pass within 60s (last try: in machine e9e226d5785898: cat: not found in the machine (PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin))"}
+{"at":"2026-12-24T04:08:59.306Z","app":"flkt-lazyflk-s15","machine":null,"type":"deploy.failed","release":1,"detail":"v1 failed its health checks on new machine e9e226d5785898: check mem (memory under 90%) didn't pass within 60s (last try: in machine e9e226d5785898: cat: not found in the machine (PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin)). Nothing older to go back to; fix it and deploy again (logs: flk logs -i e9e226d5785898 --no-tail)"}
+{"at":"2026-12-24T04:09:09.840Z","app":"flkt-lazyflk-s15","machine":"e9e226d5785898","type":"machine.stopped","release":1,"reason":"destroy"}
+{"at":"2026-12-24T04:09:09.844Z","app":"flkt-lazyflk-s15","machine":"e9e226d5785898","type":"machine.destroyed","release":1}
+{"at":"2026-12-24T04:09:11.866Z","app":"flkt-lazyflk-s15","machine":null,"type":"deploy.started","release":1,"detail":"deploy, new machines"}
+{"at":"2026-12-24T04:09:12.017Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.forwarded","detail":"10.47.11.3:tcp/35565 -> 172.30.0.19:35565"}
+{"at":"2026-12-24T04:09:12.018Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.created","release":1,"detail":"Machine 392e9cb54c8de4 [hidden-aurora-9166] created","kernel":"6.18.62+"}
+{"at":"2026-12-24T04:09:13.193Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.passed","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail) in 1s"}
+{"at":"2026-12-24T04:09:13.196Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.passed","release":1,"detail":"mem (memory under 90%) in 0s"}
+{"at":"2026-12-24T04:09:13.197Z","app":"flkt-lazyflk-s15","machine":null,"type":"deploy.succeeded","release":1,"detail":"deploy"}
+{"at":"2026-12-24T04:10:02.982Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.failed","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail): exit 1"}
+{"at":"2026-12-24T04:10:02.986Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.restart","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail) failed 1 runs in a row: restarting the machine (restart 1 of 3)","check":"alive","failed_runs":1,"restart":1,"of":3}
+{"at":"2026-12-24T04:10:06.594Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.stopped","release":1,"reason":"check"}
+{"at":"2026-12-24T04:10:06.638Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.dropped","detail":"10.47.11.3:tcp/35565 (was -> 172.30.0.19:35565)"}
+{"at":"2026-12-24T04:10:06.734Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.forwarded","detail":"10.47.11.3:tcp/35565 -> 172.30.0.19:35565"}
+{"at":"2026-12-24T04:10:06.734Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.started","release":1,"detail":"Machine 392e9cb54c8de4 [hidden-aurora-9166] restarted (check alive kept failing)","kernel":"6.18.62+","reason":"check"}
+{"at":"2026-12-24T04:12:02.848Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.failed","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail): exit 1"}
+{"at":"2026-12-24T04:12:02.852Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.passed","release":1,"detail":"mem (memory under 90%)"}
+{"at":"2026-12-24T04:12:02.853Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.restart","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail) failed 1 runs in a row: restarting the machine (restart 2 of 3)","check":"alive","failed_runs":1,"restart":2,"of":3}
+{"at":"2026-12-24T04:12:06.261Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.stopped","release":1,"reason":"check"}
+{"at":"2026-12-24T04:12:06.305Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.dropped","detail":"10.47.11.3:tcp/35565 (was -> 172.30.0.19:35565)"}
+{"at":"2026-12-24T04:12:06.397Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.forwarded","detail":"10.47.11.3:tcp/35565 -> 172.30.0.19:35565"}
+{"at":"2026-12-24T04:12:06.398Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.started","release":1,"detail":"Machine 392e9cb54c8de4 [hidden-aurora-9166] restarted (check alive kept failing)","kernel":"6.18.62+","reason":"check"}
+{"at":"2026-12-24T04:14:04.593Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.failed","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail): exit 1"}
+{"at":"2026-12-24T04:14:04.596Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.passed","release":1,"detail":"mem (memory under 90%)"}
+{"at":"2026-12-24T04:14:04.597Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.restart","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail) failed 1 runs in a row: restarting the machine (restart 3 of 3)","check":"alive","failed_runs":1,"restart":3,"of":3}
+{"at":"2026-12-24T04:14:08.004Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.stopped","release":1,"reason":"check"}
+{"at":"2026-12-24T04:14:08.054Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.dropped","detail":"10.47.11.3:tcp/35565 (was -> 172.30.0.19:35565)"}
+{"at":"2026-12-24T04:14:08.144Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"port.forwarded","detail":"10.47.11.3:tcp/35565 -> 172.30.0.19:35565"}
+{"at":"2026-12-24T04:14:08.145Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"machine.started","release":1,"detail":"Machine 392e9cb54c8de4 [hidden-aurora-9166] restarted (check alive kept failing)","kernel":"6.18.62+","reason":"check"}
+{"at":"2026-12-24T04:16:06.006Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.failed","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail): exit 1"}
+{"at":"2026-12-24T04:16:06.008Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.gave_up","release":1,"detail":"alive (exec sh -c test\\ \\!\\ -e\\ /data/fail) still fails after 3 restarts: flk leaves the machine running and restarts it no more until the check passes","check":"alive","restarts":3}
+{"at":"2026-12-24T04:16:06.011Z","app":"flkt-lazyflk-s15","machine":"392e9cb54c8de4","type":"check.passed","release":1,"detail":"mem (memory under 90%)"}

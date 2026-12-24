@@ -437,7 +437,36 @@ sprint 15's.
 - The recaptured minecraft log is 40 lines of one stack trace; two
   tests that wanted a stamped line among them now take any 40 lines.
 
-### Sprint 15, proposed: checks that act (flk 0.21.0, 0.22.0, 0.25.0)
+### Sprint 15: checks that act (lazyflk 0.15.0; agreed and done 2026-12-23)
+
+Built as proposed below, all five. How it went:
+
+- Live, with `--test-apps flkt-`, on `flkt-lazyflk-s15` (flk's
+  mcshadow on port 35565, since destroyed; no backups): an exec check
+  with `on_failure = "restart"`, `failures = 1`, made to fail by a
+  file on its volume. flk restarted the machine three times in six
+  minutes and gave up; the Overview's check line, the Events tab and
+  Needs attention seen at the end. Safe to reboot? with waiting: the
+  app objected ("1 player on") until its file was removed, then the
+  job ended with "Nothing objects".
+- That run found a bug of sprint 13: the answers were drawn from the
+  job's text lines, and flk's stderr is text there too, so with
+  anything on stderr the JSON stayed raw. The job now keeps a shaped
+  command's stdout apart.
+- Not seen live: test notify beyond "no notify command yet" (mud has
+  none: yours to set; and under `--test-apps` a host command is
+  refused); the restart loop (tests with flk's field as documented;
+  flk's `tests/apps` have nothing that exits again and again within
+  the sprint's time).
+- Fixtures: not recaptured, flk is still 0.25.0 (14c5529); five new
+  test-only ones from the test app.
+- Reported to flk (its TODO.md "For lazyflk", and a message): a
+  memory check needs `cat` in the guest; "1 failed runs"; a wish for
+  the gave-up state in `flk context`'s step.
+- Not built, on purpose: `action` of `check --json` (check now shows
+  flk's own text output, which says it).
+
+### As proposed: checks that act (flk 0.21.0, 0.22.0, 0.25.0)
 
 - A check's `on_failure`, `failures`, `failed_runs`, `restarts`,
   `gave_up` on the machine's check lines; `action` of `check --json`.

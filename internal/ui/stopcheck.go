@@ -15,27 +15,23 @@ import (
 // answers: the verdict first, then the apps that object, the ones that
 // agree and the ones flk had nothing to ask.
 
-// stopCheckLines turns the command's output into what the job shows.
-// Output that isn't flk's JSON (an error, an older flk) stays as it is.
-func stopCheckLines(lines []logLine) []logLine {
-	var js, rest []logLine
-	for _, l := range lines {
-		if l.kind == logText {
-			js = append(js, l)
-		} else {
-			rest = append(rest, l) // stderr: flk's errors and warnings
-		}
-	}
-	var b strings.Builder
-	for _, l := range js {
-		b.WriteString(l.text)
-		b.WriteByte('\n')
-	}
+// stopCheckLines turns the command's output into what the job shows:
+// out is its stdout (flk's JSON), said what it printed beside it (stderr:
+// errors, and with --wait-hooks who objected while it waited). Output
+// that isn't flk's JSON (an error, an older flk) stays as it is.
+func stopCheckLines(out []string, said []logLine) []logLine {
 	var answers []flk.StopAnswer
-	if err := json.Unmarshal([]byte(b.String()), &answers); err != nil {
-		return lines
+	if err := json.Unmarshal([]byte(strings.Join(out, "\n")), &answers); err != nil {
+		for _, l := range out {
+			said = append(said, logLine{text: l, lower: strings.ToLower(l)})
+		}
+		return said
 	}
-	return append(stopAnswerLines(answers), rest...)
+	lines := stopAnswerLines(answers)
+	if len(said) > 0 {
+		lines = append(lines, logLine{})
+	}
+	return append(lines, said...)
 }
 
 func stopAnswerLines(answers []flk.StopAnswer) []logLine {

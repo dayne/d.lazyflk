@@ -327,6 +327,8 @@ func unmount(t Target) []Action {
 		}}}
 }
 
+var waitTimeRE = regexp.MustCompile(`^[0-9]+[smh]$`)
+
 // ShapeStopCheck is the JSON of flk stop-all --check --json.
 const ShapeStopCheck = "stop-check"
 
@@ -1391,6 +1393,27 @@ func hostActions(t Target) []Action {
 		if running == 0 {
 			ask.Disabled = "nothing running: no app to ask"
 		}
+		if t.has("--wait-hooks", "stop-all") { // flk 0.21.0
+			const once, wait = "ask once", "wait until nothing objects"
+			ask.Fields = []Field{{Name: "how", Label: "do", Choices: []string{once, wait},
+				Help: "wait: asks again every 15s until no app objects, and still stops nothing"},
+				{Name: "for", Label: "wait at most", Default: "10m", Help: "when waiting: 90s, 10m, 2h"}}
+			ask.check = func(v map[string]string) string {
+				if v["how"] == wait && !waitTimeRE.MatchString(strings.TrimSpace(or(v["for"], "10m"))) {
+					return "wait at most: a time like 90s, 10m or 2h"
+				}
+				return ""
+			}
+			askOnce := ask.build
+			ask.build = func(v map[string]string) Command {
+				c := askOnce(v)
+				if v["how"] == wait {
+					c.Args = []string{"stop-all", "--check", "--wait-hooks", strings.TrimSpace(v["for"]), "--json"}
+					c.Warn = "Stops nothing. Runs the [flk] before_host_stop command of each app with a running machine, again every 15s until none objects or the time is up. Interrupt it (ctrl+c) to stop waiting."
+				}
+				return c
+			}
+		}
 		acts = append(acts, ask)
 	}
 	acts = append(acts, portsSync(), pruneImages,
@@ -1416,6 +1439,20 @@ func hostActions(t Target) []Action {
 	}
 	if set, ok := HostSettings(t, ""); ok {
 		acts = append(acts, set)
+	}
+	if t.has("--test-notify", "check") { // flk 0.22.0
+		try := Action{Key: "N", Label: "test notify", Help: "run the host's notify command now with a sample event, and show how it went (flk check --test-notify)",
+			Confirm: Ask, Long: true, build: func(map[string]string) Command {
+				return Command{Args: []string{"check", "--test-notify"},
+					Warn: "Runs the notify command of host.toml with a sample event (type notify.test): whoever it tells is told. Nothing else changes."}
+			}}
+		switch {
+		case t.HostConfig == nil:
+			try.Disabled = "loading the settings…"
+		case t.HostConfig.Value("notify") == "":
+			try.Disabled = "no notify command yet: settings (c), notify"
+		}
+		acts = append(acts, try)
 	}
 	if fix, ok := SetupFix(t.Help); ok {
 		// flk 0.11.0 refuses while a machine is suspended: a new

@@ -500,7 +500,13 @@ func reasonWords(e flk.Event) string {
 	case "policy":
 		return "its restart policy"
 	case "check": // flk 0.22.0: a check with on_failure = "restart"
-		return "restarted by its check, which kept failing"
+		if !down { // flk's own detail says it: "restarted (check NAME kept failing)"
+			if strings.Contains(e.Detail, "kept failing") {
+				return ""
+			}
+			return "after its check restarted it"
+		}
+		return "its check kept failing: flk restarts it"
 	case "secrets":
 		return "flk secrets set"
 	case "extend":

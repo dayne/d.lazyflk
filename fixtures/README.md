@@ -31,6 +31,7 @@ digests only.
 | events-backups.txt | `flk events --all --json --since 14d`, the `backup.*` lines only and none of a `flkt-*` app: the Backups tab's history |
 | backups-all.json | `flk volumes backups --all --json` (every app's in one call, flk 0.19.0: the host's Backups and Disk tabs) |
 | volumes-flkt-lazyflk-s14.json / context-flkt-lazyflk-s14.json | `flk -a flkt-lazyflk-s14 volumes list --json` / `context --json`: a test app (flk's `tests/apps/static`, since destroyed) whose flk.toml has `[flk.backup] none = ["data"]` (`no_backup`), after a restore `--from` a file over `data` (a leftover) and one `--as data_restored`. Test-only |
+| status-flkt-lazyflk-s15-restarted.json / -gave-up.json, context-flkt-lazyflk-s15.json, events-check-restart.txt, check-gave-up.json | `flk -a flkt-lazyflk-s15 status --json` (after the first restart, and after flk gave up), `context --json`, `events --json`, `check --json`: a test app (flk's `tests/apps/mcshadow`, since destroyed) with an exec check `on_failure = "restart"`, `failures = 1`, made to fail, and a `memory` check (flk 0.22.0, 0.25.0). Test-only |
 | stop-check.json | `flk stop-all --check --json` (the host menu's "safe to reboot?"; stops nothing) |
 | stop-check-flkt.json | the same with three test apps running (`flkt-lazyflk-s13a/b/c`, from flk's `tests/apps/static` without its mount, since destroyed): a's `[flk] before_host_stop` objects, b's agrees, c has none. Test-only |
 | config-flkt-lazyflk-s13a.json | `flk -a flkt-lazyflk-s13a config show --json`: an app with `before_host_stop`. Test-only |

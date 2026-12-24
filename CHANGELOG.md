@@ -21,6 +21,36 @@ How versions work:
 
 ## Unreleased
 
+## 0.15.0 (2026-12-23)
+
+Checks that act, and waiting for a quiet moment. TODO.md, sprint 15.
+
+### Added
+
+- **A check that restarts its machine (flk 0.22.0).** On a machine's
+  Overview, a check with `on_failure = "restart"` has a second line:
+  "restarts the machine after 3 failed runs in a row", how many failed
+  so far, "restarted it twice", and once flk stopped trying "gave up
+  after 3 restarts: left as it is until the check passes". On the
+  Events tabs a stop for it says "its check kept failing: flk restarts
+  it".
+- **A machine that keeps falling over (flk 0.25.0).** Its Overview
+  says "keeps falling over: brought back 3 times within 1h". flk's own
+  step for it shows under Needs attention as every step does.
+- **Safe to reboot? can wait (host menu, R; flk 0.21.0).** "wait until
+  nothing objects" asks the apps again every 15s, for a time you give
+  (10m), and still stops nothing: `flk stop-all --check --wait-hooks
+  TIME`. What flk said while it waited stays under the answers.
+- **Test notify (host menu, N; flk 0.22.0).** Runs the host's notify
+  command with a sample event (`flk check --test-notify`). Offered
+  once host.toml has a `notify` command; not under `--read-only`,
+  since whoever the command tells is told.
+
+### Fixed
+
+- Safe to reboot? drew flk's JSON raw when flk also printed to stderr
+  (it does while waiting).
+
 ## 0.14.0 (2026-12-23)
 
 What flk 0.18 to 0.23 brought to backups, and a few words for 0.22's

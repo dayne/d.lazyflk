@@ -110,8 +110,41 @@ func (m *Model) checkLines(mc flk.Machine) []string {
 		}
 		out = append(out, field(label, fmt.Sprintf("%s %-*s  %s · %s", icon, nameW, n, said,
 			styleDim.Render(strings.TrimSpace(c.Type+" · "+how)))))
+		if act := checkActs(c); act != "" {
+			out = append(out, field("", strings.Repeat(" ", nameW+4)+act))
+		}
 	}
 	return out
+}
+
+// checkActs is what a check does about failing (on_failure = "restart",
+// flk 0.22.0) and how far that has come; "" for one that only reports.
+func checkActs(c flk.CheckResult) string {
+	if c.OnFailure == "" {
+		return ""
+	}
+	if c.OnFailure != "restart" {
+		return styleDim.Render("on failure: " + c.OnFailure)
+	}
+	s := "restarts the machine after " + plural(max(c.Failures, 1), "failed run") + " in a row"
+	if c.GaveUp {
+		return styleBad.Render("gave up after "+plural(c.Restarts, "restart")) +
+			styleDim.Render(": left as it is until the check passes")
+	}
+	if c.Failing() && c.FailedRuns > 0 {
+		s += fmt.Sprintf(" · %d failed so far", c.FailedRuns)
+	}
+	if c.Restarts > 0 {
+		return styleDim.Render(s+" · ") + styleWarn.Render("restarted it "+times(c.Restarts))
+	}
+	return styleDim.Render(s)
+}
+
+func times(n int) string {
+	if n == 1 {
+		return "once"
+	}
+	return fmt.Sprintf("%d times", n)
 }
 
 // doctor is flk doctor's last report, if it has loaded.

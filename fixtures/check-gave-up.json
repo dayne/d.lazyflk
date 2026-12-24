@@ -1,0 +1,28 @@
+[
+  {
+    "app": "flkt-lazyflk-s15",
+    "machine": "392e9cb54c8de4",
+    "name": "alive",
+    "type": "exec",
+    "what": "exec sh -c test\\ \\!\\ -e\\ /data/fail",
+    "interval": 60,
+    "ok": false,
+    "at": "2026-12-24T04:16:19Z",
+    "since": "2026-12-24T04:16:06Z",
+    "detail": "exit 1",
+    "failed_runs": 2,
+    "changed": null
+  },
+  {
+    "app": "flkt-lazyflk-s15",
+    "machine": "392e9cb54c8de4",
+    "name": "mem",
+    "type": "memory",
+    "what": "memory under 90%",
+    "interval": 60,
+    "ok": true,
+    "at": "2026-12-24T04:16:19Z",
+    "since": "2026-12-24T04:16:06Z",
+    "changed": null
+  }
+]
