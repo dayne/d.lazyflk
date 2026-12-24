@@ -21,6 +21,43 @@ How versions work:
 
 ## Unreleased
 
+## 0.17.0 (2026-12-23)
+
+The other host, to look at. TODO.md, sprint 17.
+
+### Added
+
+- **Other flk hosts in the tree (flk 0.24.0).** When this host knows
+  other flk hosts (`flk peers`), each comes last in the tree: its
+  name, a line for the host (health, how many warnings, its flk
+  version when it isn't this host's), then its apps with their
+  machines, volumes and ports. They are asked together, over ssh,
+  every 30s (`flk context --all --peers --json`), apart from this
+  host's own refresh: a slow or dead ssh holds nothing up. A host
+  that can't be asked says why and keeps what it last said, with its
+  age. With no peers, or a flk before 0.24.0, nothing changes.
+- **An app on another host has the same tabs**, read there: the
+  command shown is the one you would type (`flk -H nexus -a APP
+  releases --json`). Overview comes from that host's context; Logs
+  (and following them), Ports, Volumes, Releases, Secrets and Config
+  as on this host; Events are read every 30s (`flk -H HOST events
+  --all --json --since 7d`), not followed.
+- **The other host's own tabs:** Health (flk version, address, boot,
+  its checks' problems with flk's hints, flk's services) and Events.
+- **Needs attention** lists what another host's flk says needs doing,
+  led by the host's name, and a host that can't be asked.
+- **`/` finds an app by its host** (`/nexus`).
+
+### Changed
+
+- **lazyflk only looks at another host.** Its apps' menus keep what
+  looks (logs, build log, check now); every key that would change
+  something answers "on nexus: lazyflk only looks at another host; to
+  act there: ssh -t nexus lazyflk", and a command for another host is
+  refused where commands run unless it only looks. The file browser
+  reads a volume there and writes nothing.
+- README: other hosts, and `FLK_SSH` for one shared ssh connection.
+
 ## 0.16.0 (2026-12-23)
 
 The file browser writes. TODO.md, sprint 16.

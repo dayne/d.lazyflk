@@ -59,7 +59,7 @@ func (m *Model) filterNodes(nodes []node) []node {
 	whole := map[int]bool{} // apps that match by themselves
 	some := map[int]bool{}  // apps with a machine or volume that matches
 	for i, a := range m.apps {
-		whole[i] = hasWords(appWords(a, len(appProblems(a, problemSteps(*m.hc)))), words)
+		whole[i] = hasWords(appWords(a, len(appProblems(a, m.steps()))), words)
 		for _, mc := range a.Machines {
 			some[i] = some[i] || hasWords(machineWords(mc), words)
 		}

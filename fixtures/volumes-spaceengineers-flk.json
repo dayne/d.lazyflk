@@ -1,0 +1,39 @@
+[
+  {
+    "id": "vol_22aefa66317819ad",
+    "name": "sedata",
+    "size_gb": 5,
+    "path": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "restored_from": "sedata5-20261213T062132Z.ext4",
+    "restored_from_app": "flkt-se-vol",
+    "attached_machine": "5d34f5a0f63a71",
+    "created_at": "2026-12-13T06:21:40Z"
+  },
+  {
+    "id": "vol_2acf7be21e863b7e",
+    "name": "sedata_before_mods",
+    "size_gb": 5,
+    "path": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_2acf7be21e863b7e.ext4",
+    "restored_from": "sedata-20261219T233713Z.ext4",
+    "attached_machine": null,
+    "created_at": "2026-12-19T23:41:04Z"
+  },
+  {
+    "id": "vol_708020bf8389481a",
+    "name": "sedata_before_eos",
+    "size_gb": 5,
+    "path": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_708020bf8389481a.ext4",
+    "restored_from": "sedata-20261221T020821Z.ext4",
+    "attached_machine": null,
+    "created_at": "2026-12-21T02:13:31Z"
+  },
+  {
+    "id": "vol_a8263588264c094f",
+    "name": "sedata_era24",
+    "size_gb": 5,
+    "path": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_a8263588264c094f.ext4",
+    "restored_from": "sedata-20261219T030149Z.ext4",
+    "attached_machine": null,
+    "created_at": "2026-12-22T20:01:58Z"
+  }
+]

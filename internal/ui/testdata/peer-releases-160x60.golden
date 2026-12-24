@@ -1,0 +1,60 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps                                   │ spaceengineers-flk@nexus ─  Overview  Logs  Events  Ports  Volumes  Releases  Secrets  Config                       │
+│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
+│   ● polar-river-2416 ✔                 │ $ flk -H nexus -a spaceengineers-flk releases --json                                                                │
+│   ▢ endata 10GB (external)             │                                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ v50  2026-12-24 06:58Z  Dockerfile  current                                                                         │
+│ ▾ minecraft-flk  1/1 ●                 │      build log: /home/dayne/.local/share/flk/apps/spaceengineers-flk/builds/v50.log                                 │
+│   ● mellow-aurora-7882 ✔               │      sent from mud:/home/dayne/spaceengineers.flk at 048d9e6cbe, with uncommitted changes                           │
+│   ▢ world 40GB (external)              │      kernel 6.18.62+                                                                                                │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │      on bold-canyon-3723                                                                                            │
+│ ▾ mqtt-flk  1/1 ●                      │      backed up first: sedata (before_deploy)                                                                        │
+│   ● hidden-comet-2020                  │ v49  2026-12-24 03:32Z  Dockerfile  kept                                                                            │
+│   ▢ mqttdata 1GB                       │      sent from mud:/home/dayne/spaceengineers.flk at d3f6ba0bf4, with uncommitted changes                           │
+│   ⇄ 10.47.11.3: tcp/1883               │      backed up first: sedata (before_deploy)                                                                        │
+│ ▾ vintagestory-flk  1/1 ●              │ v48  2026-12-23 23:54Z  Dockerfile  pruned                                                                          │
+│   ● frosty-river-2714                  │      sent from mud:/home/dayne/spaceengineers.flk at 09dd14a99d, with uncommitted changes                           │
+│   ▢ vsdata 40GB (external)             │      backed up first: sedata (before_deploy)                                                                        │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ v47  2026-12-23 03:51Z  Dockerfile  pruned                                                                          │
+│ ▸ gate-flk  stopped                    │      sent from mud:/home/dayne/spaceengineers.flk at 7a5a1d37aa, with uncommitted changes                           │
+│ ▸ ncm  stopped                         │      backed up first: sedata (before_deploy)                                                                        │
+│ ▸ opencode-sandbox  stopped            │ v46  2026-12-22 23:09Z  Dockerfile  pruned                                                                          │
+│ ▸ redditp  stopped                     │      sent from mud:/home/dayne/spaceengineers.flk at e59678f980, with uncommitted changes                           │
+│ ▸ valheim-flk  stopped                 │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v45  2026-12-22 16:03Z  Dockerfile  pruned                                                                          │
+│ Host                                   │      sent from mud:/home/dayne/spaceengineers.flk at 418c0882c2, with uncommitted changes                           │
+│   health ✔                             │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v44  2026-12-21 18:44Z  Dockerfile  pruned                                                                          │
+│ ▸ Storage  fullest 67%                 │      sent from mud:/home/dayne/spaceengineers.flk at 140eee7ad6                                                     │
+│                                        │      backed up first: sedata (before_deploy)                                                                        │
+│ ▸ Podman  48 images                    │ v43  2026-12-21 12:14Z  Dockerfile  pruned                                                                          │
+│                                        │      sent from mud:/home/dayne/spaceengineers.flk at f417b29a26                                                     │
+│ ▸ Services  4 running                  │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v42  2026-12-21 10:59Z  Dockerfile  pruned                                                                          │
+│ nexus                                  │      sent from mud:/home/dayne/spaceengineers.flk at 93642cc2f0                                                     │
+│   health ✔ 1!                          │      backed up first: sedata (before_deploy)                                                                        │
+│ ▾ spaceengineers-flk  1/1 ●            │ v41  2026-12-21 10:15Z  Dockerfile  pruned                                                                          │
+│   ● bold-canyon-3723 ✔                 │      sent from mud:/home/dayne/spaceengineers.flk at 71ff2e94eb                                                     │
+│   ▢ sedata 5GB                         │      backed up first: sedata (before_deploy)                                                                        │
+│   ▢ sedata_before_mods 5GB             │ v40  2026-12-21 10:10Z  Dockerfile  pruned                                                                          │
+│   ▢ sedata_before_eos 5GB              │      sent from mud:/home/dayne/spaceengineers.flk at 8200951a17                                                     │
+│   ▢ sedata_era24 5GB                   │      backed up first: sedata (before_deploy)                                                                        │
+│   ⇄ udp/27016                          │ v39  2026-12-21 09:50Z  Dockerfile  pruned                                                                          │
+│                                        │      sent from mud:/home/dayne/spaceengineers.flk at 3dbfe23598                                                     │
+│                                        │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v38  2026-12-21 06:36Z  Dockerfile  pruned                                                                          │
+│                                        │      sent from mud:/home/dayne/spaceengineers.flk at 67b65d7720                                                     │
+│                                        │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v37  2026-12-21 04:17Z  Dockerfile  pruned                                                                          │
+│                                        │      sent from mud:/home/dayne/spaceengineers.flk at 5b8f1b7a57, with uncommitted changes                           │
+│                                        │      backed up first: sedata (before_deploy)                                                                        │
+│                                        │ v36  2026-12-21 02:53Z  Dockerfile  pruned                                                                          │
+│                                        │      sent from mud:/home/dayne/spaceengineers.flk at 7f5851f0b6                                                     │
+│                                        │ … 116 more (pgdn)                                                                                                   │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ! nexus: optional: backups go to /mnt/backups/flk: 109.4GB now, about 814.0GB at their keep counts; 572.5GB free; xfs: copies of volumes on it are instant:  │
+│   that's tight (119% of 681.9GB) -> lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space                    │
+│ ○ 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter look  l logs  i rows  a attention  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

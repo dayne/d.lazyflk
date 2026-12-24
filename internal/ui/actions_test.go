@@ -238,7 +238,7 @@ func TestTypedConfirm(t *testing.T) {
 }
 
 func TestReadOnly(t *testing.T) {
-	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), Disk: fixtureDisk, Demo: true, ReadOnly: true})
+	m := New(Options{Client: flk.New(oneHost()), Disk: fixtureDisk, Demo: true, ReadOnly: true})
 	send(m, tea.WindowSizeMsg{Width: 80, Height: 24})
 	send(m, runCmd(m.Init())...)
 	if s := screen(m); strings.Contains(s, "enter actions") || !strings.Contains(s, "read-only") {
@@ -267,7 +267,7 @@ func TestReadOnly(t *testing.T) {
 // Under --read-only the menus keep what only looks: check now (flk check),
 // logs, the record, health, the build log. Nothing that changes anything.
 func TestReadOnlyLooks(t *testing.T) {
-	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), Disk: fixtureDisk, Demo: true, ReadOnly: true})
+	m := New(Options{Client: flk.New(oneHost()), Disk: fixtureDisk, Demo: true, ReadOnly: true})
 	send(m, tea.WindowSizeMsg{Width: 160, Height: 48})
 	send(m, runCmd(m.Init())...)
 	if !strings.Contains(screen(m), "enter look") {
@@ -430,7 +430,7 @@ exit 0
 // isRead is a command lazyflk runs on its own to show things, not an action.
 func isRead(argv []string) bool {
 	line := strings.Join(argv, " ")
-	for _, p := range []string{"context --all --json", "doctor --json", "machine stats --all --json", "disk --json", "images --json", "help --all --json", "ssh mounts --json"} {
+	for _, p := range []string{"context --all --peers --json", "-H ", "context --all --json", "doctor --json", "machine stats --all --json", "disk --json", "images --json", "help --all --json", "ssh mounts --json"} {
 		if strings.HasPrefix(line, p) {
 			return true
 		}

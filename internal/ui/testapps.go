@@ -62,6 +62,9 @@ func (m *Model) readGuard(c actions.Command) string {
 	if m.opt.ReadOnly && !c.Read {
 		return "read-only: only what looks runs (started with --read-only)"
 	}
+	if c.Program == "" {
+		return m.peerGuard(c.Args, c.Read)
+	}
 	return ""
 }
 

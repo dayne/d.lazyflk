@@ -69,7 +69,7 @@ func (m *Model) consoleMachine() (flk.App, flk.Machine, bool) {
 }
 
 func (m *Model) openAttach() tea.Cmd {
-	if m.opt.ReadOnly {
+	if m.looking() {
 		m.note = "read-only: the console is off (it types into the app)"
 		return nil
 	}
@@ -132,7 +132,7 @@ func attachAbout(args []string) []string {
 // openShell offers a shell in the selected machine (flk ssh console,
 // flk 25b23ad).
 func (m *Model) openShell() tea.Cmd {
-	if m.opt.ReadOnly {
+	if m.looking() {
 		m.note = "read-only: the shell is off"
 		return nil
 	}

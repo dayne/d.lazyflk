@@ -75,6 +75,22 @@ for a in json.load(open('context-all.json'))['apps']:
 " | while read -r app; do F -a "$app" volumes backups --json > "backups-$app.json"; done
 F volumes backups --all --json > backups-all.json # the same in one call (flk 0.19.0), for the host's tabs
 F events --all --json --since 14d | grep '"type":"backup\.' | grep -v '"app":"flkt-' > events-backups.txt
+# the other host (flk peers; flk 0.24.0): every host's context in one
+# call, and what the tabs of one of its apps read there with -H. No log
+# of it: a real server's log, and mask_log knows Minecraft's lines only
+# (the fake serves logs-boot.txt for any peer's log). Its events without
+# a detail's free text of who is on.
+PEER=nexus
+PAPP=spaceengineers-flk
+# a Steam account's ID (17 digits, 7656119...) names a person: zeroed
+mask_ids() { sed -E 's/7656119[0-9]{10}/76561190000000000/g'; }
+F context --all --peers --json | mask_ids > context-all-peers.json
+F -H $PEER -a $PAPP releases --json | mask_ids > releases-$PAPP.json
+F -H $PEER -a $PAPP volumes list --json > volumes-$PAPP.json
+F -H $PEER -a $PAPP secrets list --json > secrets-$PAPP.json
+F -H $PEER -a $PAPP config show --json | mask_ids > config-$PAPP.json
+F -H $PEER -a $PAPP volumes backups --json > backups-$PAPP.json
+F -H $PEER events --all --json --since 7d | grep -v '"app":"flkt-' | tail -n 200 > events-peer.txt
 F config show --host > config-host.json
 F machine stats --all --json > machine-stats.json
 F disk --json > disk.json

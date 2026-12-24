@@ -20,6 +20,17 @@ terminal), `--refresh 5s` (0 loads once), `--flk PATH`, `--version`,
 `--test-apps flkt-` (actions only on apps named `flkt-*`; everything else
 stays readable: for trying things out next to real apps).
 
+Other hosts: when this host knows other flk hosts (`flk peers`; flk
+0.24.0 or later), each shows under the tree with its health and its
+apps, asked over ssh every 30s (`flk context --all --peers --json`). An
+app there has the same tabs, read with `flk -H HOST`. lazyflk only looks
+at another host: nothing is started, stopped, deployed or changed there
+from here; for that, `ssh -t HOST lazyflk`. Each read logs in again
+unless ssh shares a connection; flk takes your ssh command from
+`FLK_SSH` (see `flk help remote`), for example:
+
+    export FLK_SSH="ssh -o ControlMaster=auto -o ControlPersist=120 -o ControlPath=$XDG_RUNTIME_DIR/flk-ssh/%C"
+
 Mouse: click a tree row, a tab, a menu or palette entry, a Needs attention
 entry (again to run its fix) or a footer key; the wheel scrolls what's
 under it. Clicking the selected app or section folds it. With the mouse on, select

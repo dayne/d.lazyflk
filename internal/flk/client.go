@@ -93,7 +93,7 @@ func decode[T any](c *Client, ctx context.Context, args ...string) (T, error) {
 }
 
 // CommandLine renders args the way the admin would type them.
-func CommandLine(args ...string) string { return CommandLineFor("flk", args...) }
+func CommandLine(args ...string) string { return CommandLineFor("flk", Route(args)...) }
 
 // CommandLineFor renders another program's command line (podman,
 // systemctl...) the same way.
@@ -107,6 +107,17 @@ func CommandLineFor(prog string, args ...string) string {
 	}
 	return strings.Join(parts, " ")
 }
+
+// Peers asks every peer this host knows for its context, over ssh, in
+// one call (flk 0.24.0). Only Peers of the answer is used: this host's
+// own part comes from HostContext, on its own clock.
+func (c *Client) Peers(ctx context.Context) ([]PeerContext, error) {
+	hc, err := decode[HostContext](c, ctx, PeersArgs...)
+	return hc.Peers, err
+}
+
+// PeersArgs is that call.
+var PeersArgs = []string{"context", "--all", "--peers", "--json"}
 
 func (c *Client) HostContext(ctx context.Context) (HostContext, error) {
 	return decode[HostContext](c, ctx, "context", "--all", "--json")

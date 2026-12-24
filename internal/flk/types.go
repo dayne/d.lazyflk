@@ -28,6 +28,8 @@ type HostContext struct {
 	// NextStepsDetail is NextSteps again, in order, each with what it's
 	// about and its kind (flk 40ae7f4); nil from an older flk.
 	NextStepsDetail []StepDetail `json:"next_steps_detail"`
+	// Peers is set by context --all --peers only (flk 0.24.0).
+	Peers []PeerContext `json:"peers"`
 }
 
 // StepDetail is one next step: Text is the next_steps string exactly;
@@ -94,6 +96,59 @@ type App struct {
 	Volumes    []Volume  `json:"volumes"`
 	Secrets    []string  `json:"secrets"`
 	Ports      PortTable `json:"ports"`
+	// Peer is the other host this app runs on, "" for this host's own.
+	// lazyflk sets it (from context --all --peers) and names such an app
+	// APP@HOST: see Route.
+	Peer string `json:"-"`
+}
+
+// Plain is the app's name as its own host knows it.
+func (a App) Plain() string {
+	if a.Peer != "" {
+		return strings.TrimSuffix(a.Name, "@"+a.Peer)
+	}
+	return a.Name
+}
+
+// PeerContext is one of the peers of `flk context --all --peers --json`
+// (flk 0.24.0): another flk host this one knows, asked over ssh. Context
+// is that host's own context --all, nil when it couldn't be asked (Why).
+type PeerContext struct {
+	Name      string       `json:"name"`
+	Reachable bool         `json:"reachable"`
+	Why       string       `json:"why"`
+	Context   *HostContext `json:"context"`
+}
+
+// Route makes a command about an app on another host one flk sends
+// there. Inside lazyflk such an app is named APP@HOST (an app's name has
+// no @), so everything that takes an app's name works for it unchanged;
+// here, the one place, `-a APP@HOST ...` becomes `-H HOST -a APP ...`,
+// which is also what the admin would type. Other commands pass as is.
+func Route(args []string) []string {
+	for i, a := range args {
+		if a == "--" {
+			break
+		}
+		if (a == "-a" || a == "--app") && i+1 < len(args) {
+			name, host, ok := strings.Cut(args[i+1], "@")
+			if !ok || name == "" || host == "" {
+				return args
+			}
+			out := append([]string{"-H", host}, args[:i+1]...)
+			out = append(out, name)
+			return append(out, args[i+2:]...)
+		}
+	}
+	return args
+}
+
+// Routed is the host a command goes to (its leading -H), "" for this one.
+func Routed(args []string) string {
+	if r := Route(args); len(r) >= 2 && r[0] == "-H" {
+		return r[1]
+	}
+	return ""
 }
 
 type Release struct {

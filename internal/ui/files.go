@@ -204,8 +204,8 @@ func (m *Model) openEntry(e flk.FileEntry) tea.Cmd {
 // copyOut opens the copy-out form for p, to the directory lazyflk
 // started in.
 func (m *Model) copyOut(p string) tea.Cmd {
-	if m.opt.ReadOnly {
-		m.note = "read-only: copying out is off (started with --read-only)"
+	if m.looking() {
+		m.note = "read-only: copying out is off (" + m.lookWhy() + ")"
 		return nil
 	}
 	a, _, ok := m.fileVolume()
@@ -230,7 +230,7 @@ func (m *Model) canWrite() bool {
 // volume, not under --read-only, with a flk that writes. A running
 // machine still refuses them, with the reason.
 func (m *Model) writable() bool {
-	return m.files.backup == "" && !m.opt.ReadOnly && m.canWrite()
+	return m.files.backup == "" && !m.looking() && m.canWrite()
 }
 
 // fileWrite opens the form of a write in the listed directory: p copies
@@ -241,8 +241,8 @@ func (m *Model) fileWrite(k string, es []flk.FileEntry) tea.Cmd {
 	switch {
 	case !ok:
 		return nil
-	case m.opt.ReadOnly:
-		m.note = "read-only: nothing in a volume changes (started with --read-only)"
+	case m.looking():
+		m.note = "read-only: nothing in a volume changes (" + m.lookWhy() + ")"
 		return nil
 	case !m.canWrite():
 		m.note = "this flk's files command only reads: copy in, mkdir and rm came later"

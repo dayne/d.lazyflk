@@ -56,7 +56,7 @@ func (m *Model) paletteMatches() []actions.Entry {
 	if !ok {
 		return nil
 	}
-	all := actions.Palette(h, m.selectedApp(), m.opt.ReadOnly)
+	all := actions.Palette(h, m.selectedApp(), m.looking())
 	q := strings.ToLower(strings.TrimSpace(m.palette.query))
 	if q == "" {
 		return all

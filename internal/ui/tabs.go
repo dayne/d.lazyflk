@@ -27,6 +27,8 @@ func tabNames(k nodeKind) []string {
 		return []string{"Health", "Events", "Services", "Ports", "Disk", "Backups", "Images"}
 	case kindVolume:
 		return []string{"Overview", "Backups"}
+	case kindPeer:
+		return []string{"Health", "Events"}
 	}
 	return []string{"Overview"}
 }
@@ -343,6 +345,9 @@ func (m *Model) gotFetched(msg fetchedMsg) {
 	f.loading, f.at, f.err = false, m.now(), msg.err
 	if msg.err == nil {
 		f.val = msg.val
+		if list, ok := msg.val.([]flk.PeerContext); ok {
+			m.gotPeers(list)
+		}
 	}
 }
 
@@ -355,6 +360,19 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 	if n.kind == kindSection {
 		_, lines := m.sectionDetail(n, w)
 		return lines
+	}
+	if p := m.peerOf(n); p != nil { // another host: its context, and its events read there
+		switch {
+		case n.kind == kindPeer && tab == "Events":
+			return m.peerEventLines(*p, "", "", w)
+		case n.kind == kindPeer:
+			return m.peerHealth(*p, w)
+		case tab == "Events" && n.kind == kindMachine:
+			a := m.apps[n.app]
+			return m.peerEventLines(*p, a.Plain(), a.Machines[n.machine].ID, w)
+		case tab == "Events":
+			return m.peerEventLines(*p, m.apps[n.app].Plain(), "", w)
+		}
 	}
 	if tab == "Events" { // from the events stream, not a command per tab
 		switch n.kind {
@@ -404,7 +422,7 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		case "Logs":
 			return append(out, m.logPreview(v, h-len(out))...)
 		case "Config":
-			if !m.opt.ReadOnly {
+			if !m.looking() {
 				out = append(out, styleDim.Render("E edits flk.toml in your editor; d deploys it"), "")
 			}
 			return append(out, m.configTab(v, w, len(out))...)
@@ -423,7 +441,7 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 				m.addRow(tabRow{id: "backup " + b.File, bak: &b}, base+line)
 			})
 			lines = m.markRows(lines, base, len(volumeBackups(a.Volumes[n.volume], v)))
-			if m.rowsOn && len(lines) > 0 && m.opt.ReadOnly {
+			if m.rowsOn && len(lines) > 0 && m.looking() {
 				lines[len(lines)-1] = styleDim.Render("f its files: in the backup under the cursor · esc back")
 			} else if m.rowsOn && len(lines) > 0 {
 				lines[len(lines)-1] = styleDim.Render("t restore · a restore as new · v verify · c copy · f its files: from the backup under the cursor · esc back")
@@ -506,7 +524,11 @@ func (m *Model) appPortLines(a flk.App) []string {
 		}
 	}
 	if len(ips) > 0 {
-		out = append(out, "", styleDim.Render("from this host: "+strings.Join(ips, " ")))
+		from := "from this host: "
+		if a.Peer != "" {
+			from = "from " + a.Peer + " itself: "
+		}
+		out = append(out, "", styleDim.Render(from+strings.Join(ips, " ")))
 	}
 	return out
 }
@@ -758,11 +780,11 @@ func (m *Model) releaseLines(a flk.App, rels []flk.Release, w int) []string {
 	switch {
 	case m.rowsOn:
 		hint := "enter the release whole · l its build log · r roll back to it · esc back"
-		if m.opt.ReadOnly {
+		if m.looking() {
 			hint = "enter the release whole · l its build log · esc back"
 		}
 		out = append(out, "", styleDim.Render(hint))
-	case kept > 0 && m.opt.ReadOnly:
+	case kept > 0 && m.looking():
 		out = append(out, "", styleDim.Render("kept: its image is there · pruned: its image is gone · i: go through them"))
 	case kept > 0:
 		out = append(out, "", styleDim.Render("kept: can be rolled back to (enter, r) · pruned: its image is gone · i: go through them"))

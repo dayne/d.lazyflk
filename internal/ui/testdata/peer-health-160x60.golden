@@ -1,0 +1,60 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps                                   │ nexus ─  Health  Events                                                                                             │
+│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
+│   ● polar-river-2416 ✔                 │ $ flk context --all --peers --json  (asked every 30s)                                                               │
+│   ▢ endata 10GB (external)             │                                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ flk       0.25.1                                                                                                    │
+│ ▾ minecraft-flk  1/1 ●                 │ address   10.47.11.85                                                                                               │
+│   ● mellow-aurora-7882 ✔               │ booted    2026-12-21 18:48Z                                                                                         │
+│   ▢ world 40GB (external)              │ apps      1 · 1 of 1 machine started                                                                                │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
+│ ▾ mqtt-flk  1/1 ●                      │ ! backups go to /mnt/backups/flk: 109.4GB now, about 814.0GB at their keep counts; 572.5GB free; xfs: copies of     │
+│   ● hidden-comet-2020                  │   volumes on it are instant: that's tight (119% of 681.9GB)                                                         │
+│   ▢ mqttdata 1GB                       │     lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space           │
+│   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
+│ ▾ vintagestory-flk  1/1 ●              │ services                                                                                                            │
+│   ● frosty-river-2714                  │   flk-net.service        active (exited)                                                                            │
+│   ▢ vsdata 40GB (external)             │   flk-machines.service   active (exited)                                                                            │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   flk-tmux.service       active (running)                                                                           │
+│ ▸ gate-flk  stopped                    │   flk-check.timer        active (waiting)                                                                           │
+│ ▸ ncm  stopped                         │   flk-check.service      inactive (dead)                                                                            │
+│ ▸ opencode-sandbox  stopped            │                                                                                                                     │
+│ ▸ redditp  stopped                     │ lazyflk only looks at another host: its apps' tabs read there (flk -H nexus ...), and nothing is started, stopped   │
+│ ▸ valheim-flk  stopped                 │ or changed from here. Its disk, images and backups as a host, and acting on it: ssh -t nexus lazyflk.               │
+│                                        │                                                                                                                     │
+│ Host                                   │                                                                                                                     │
+│   health ✔                             │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Podman  48 images                    │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Services  4 running                  │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ nexus                                  │                                                                                                                     │
+│   health ✔ 1!                          │                                                                                                                     │
+│ ▾ spaceengineers-flk  1/1 ●            │                                                                                                                     │
+│   ● bold-canyon-3723 ✔                 │                                                                                                                     │
+│   ▢ sedata 5GB                         │                                                                                                                     │
+│   ▢ sedata_before_mods 5GB             │                                                                                                                     │
+│   ▢ sedata_before_eos 5GB              │                                                                                                                     │
+│   ▢ sedata_era24 5GB                   │                                                                                                                     │
+│   ⇄ udp/27016                          │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ! nexus: optional: backups go to /mnt/backups/flk: 109.4GB now, about 814.0GB at their keep counts; 572.5GB free; xfs: copies of volumes on it are instant:  │
+│   that's tight (119% of 681.9GB) -> lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space                    │
+│ ○ 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter look  l logs  a attention  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

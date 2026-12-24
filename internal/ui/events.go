@@ -263,7 +263,7 @@ func (m *Model) eventLines(app, machine string, w int) []string {
 		out = append(out, styleDim.Render("no events yet"))
 	case m.rowsOn:
 		hint := "enter the event whole · g go to its app or machine · l a deploy's build log · f a host problem's fix · esc back"
-		if m.opt.ReadOnly {
+		if m.looking() {
 			hint = "enter the event whole · g go to its app or machine · l a deploy's build log · esc back"
 		}
 		out[1] = styleDim.Render(hint)

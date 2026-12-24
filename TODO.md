@@ -402,6 +402,60 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 17 (lazyflk 0.17.0; agreed and done 2026-12-23)
+
+The other host, to look at (Dayne: one tree, `FLK_SSH` left to him).
+flk 0.24.0's `context --all --peers --json` is one call for every
+peer's whole context; `-H HOST` sends any command there.
+
+- [x] Peers in the tree, last: name, the host's line, its apps
+  (`internal/ui/peers.go`). Loaded apart (30s; 10m when there are
+  none), an unreachable one keeps its last answer.
+- [x] An app there is `APP@HOST` inside lazyflk; `flk.Route` turns
+  `-a APP@HOST ...` into `-H HOST -a APP ...` at the one place flk is
+  run, and in every command shown. So every tab's source works
+  unchanged.
+- [x] The peer's own tabs: Health and Events. Events of a peer and its
+  apps are read (7 days), not followed.
+- [x] Needs attention: a peer's steps and an unreachable peer.
+- [x] Only looks: `looking()` (read-only, or the selection is on a
+  peer) where `--read-only` was asked before; `peerGuard` where
+  commands run.
+- [x] Fixtures: `context-all-peers.json`, five of
+  `spaceengineers-flk`'s, `events-peer.txt`. The tests' fake knows no
+  peer unless asked (`newDemoPeers`), so the old snapshots stand;
+  `--demo` shows nexus.
+
+### How it went
+
+- Live, with `--test-apps flkt-`, reads only, against nexus and its
+  `spaceengineers-flk`: the tree's section, every tab of the app,
+  following its log, the host's Health; the app's menu kept build
+  log, logs and check now; `d` answered "on nexus: lazyflk only looks
+  at another host". Nothing was run that changes anything there.
+- A Steam account's ID was in the app's env (`SE_ADMINS`), which
+  flk's context and `config show` carry: `capture.sh` zeroes such IDs
+  (`mask_ids`). The server's name (`SE_NAME`) is in the fixtures as
+  it is: Dayne to say if that should be masked too. No log of the
+  peer's app is captured (a real server's; `mask_log` knows
+  Minecraft's lines only).
+- Not seen live: a peer that can't be asked (tests: `gotPeers` with
+  flk's shape for it); a peer with another flk version (the line is
+  drawn from the versions; nexus has the same).
+- Not built, on purpose: a cursor on a peer's event rows (`i`), the
+  "since boot" lines for a peer, stats (cpu, memory) of its machines
+  (`machine stats` is per host), a second app's fixtures.
+- The whole fixture set was not recaptured (flk is still 0.25.1);
+  only the new peer files were captured.
+
+### Next: sprint 18, to be proposed
+
+- Acting on a peer: a rule for `--test-apps` there, a `flkt-*` app on
+  nexus to try it on, typed confirms that name the host.
+- The peer's Disk, Images and host Backups tabs (`-H HOST disk
+  --json` and the like); its machines' stats.
+- `flk files cp` across hosts, restore `--from` for an app on a peer.
+
 ## Plan: sprint 16 (lazyflk 0.16.0; agreed and done 2026-12-23)
 
 The file browser writes: flk's `files cp` into a volume, `files
@@ -921,9 +975,8 @@ machine (`flkt-lazyflk-s6`, since destroyed).
 
 ### Parked
 
-- Other hosts (`-H`, `flk peers`, `[flk] host`): nothing built. `ssh -t
-  HOST lazyflk` is the way once lazyflk is installed there; a README
-  line when it is.
+- Other hosts: looked at since sprint 17 (lazyflk 0.17.0); acting on
+  them is sprint 18's to propose. `ssh -t HOST lazyflk` acts there.
 - flkforge ("New app…"): on hold until Dayne says.
 
 ## Future

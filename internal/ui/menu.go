@@ -108,7 +108,7 @@ func (m *Model) menuActions() ([]actions.Action, string) {
 		}
 		acts, title = m.testOnly(append(actions.For(t), m.appActions(n)...), t.App.Name), name
 	}
-	if m.opt.ReadOnly {
+	if m.looking() {
 		acts = lookOnly(acts)
 	}
 	return acts, title
@@ -123,11 +123,15 @@ func (m *Model) openMenu() tea.Cmd {
 	if !ok || !n.selectable() {
 		return nil
 	}
+	if n.kind == kindPeer {
+		m.note = m.lookWhy()
+		return nil
+	}
 	m.menu = &menuView{key: n.key(m.apps)}
-	if m.opt.ReadOnly {
+	if m.looking() {
 		if acts, _ := m.menuActions(); len(acts) == 0 {
 			m.menu = nil
-			m.note = "read-only: actions are off (started with --read-only)"
+			m.note = "read-only: actions are off (" + m.lookWhy() + ")"
 			return nil
 		}
 	}
@@ -145,7 +149,7 @@ func (m *Model) openMenu() tea.Cmd {
 				cmds = append(cmds, m.want(m.backupSource(a.Name)))
 			}
 		}
-		if a.ConfigPath != "" {
+		if a.ConfigPath != "" && a.Peer == "" {
 			cmds = append(cmds, m.want(m.appActionsSource(a)))
 		}
 		return tea.Batch(cmds...)

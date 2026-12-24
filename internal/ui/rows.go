@@ -417,7 +417,7 @@ func (m *Model) eventBoxLines() []string {
 	if strings.HasPrefix(e.Type, "deploy.") && m.canBuildLog() {
 		keys = append(keys, "l", "build log")
 	}
-	if e.Type == "host.problem" && !m.opt.ReadOnly {
+	if e.Type == "host.problem" && !m.looking() {
 		keys = append(keys, "f", "fix")
 	}
 	m.footPairs = keys
@@ -704,7 +704,7 @@ func (m *Model) relBoxLines() []string {
 	if r.BuildLog != "" && m.canBuildLog() {
 		keys = append(keys, "l", "build log")
 	}
-	if !m.opt.ReadOnly && r.Image && !r.Failed() && !r.Current {
+	if !m.looking() && r.Image && !r.Failed() && !r.Current {
 		keys = append(keys, "r", "roll back to it")
 	}
 	if m.rollbackLine(r) != "" { // also read-only: copying runs nothing
@@ -719,7 +719,7 @@ func (m *Model) relBoxLines() []string {
 func (m *Model) backupKey(b flk.Backup, k string) tea.Cmd {
 	switch k {
 	case "enter":
-		if m.opt.ReadOnly {
+		if m.looking() {
 			m.note = "f its files: in " + b.File
 			return nil
 		}

@@ -8,7 +8,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/flk"
 )
 
@@ -141,7 +140,7 @@ func TestMouseAttentionAndPalette(t *testing.T) {
 }
 
 func TestNoMouse(t *testing.T) {
-	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), NoMouse: true})
+	m := New(Options{Client: flk.New(oneHost()), NoMouse: true})
 	if m.View().MouseMode != tea.MouseModeNone {
 		t.Error("--no-mouse")
 	}

@@ -43,11 +43,14 @@ type Model struct {
 	width, height int
 	now           func() time.Time
 
-	hc      *flk.HostContext // last good `flk context --all --json`
-	raw     *flk.HostContext // the last quick (--no-host) one, before doctor's merged in
-	apps    []flk.App        // hc.Apps, problems first
-	err     error            // last load error, shown alongside stale data
-	loading bool
+	hc         *flk.HostContext // last good `flk context --all --json`
+	raw        *flk.HostContext // the last quick (--no-host) one, before doctor's merged in
+	apps       []flk.App        // hc.Apps, problems first; then the peers' (named APP@HOST)
+	local      int              // how many of apps are this host's
+	peers      []peer           // the other hosts, as last asked
+	peersAsked bool             // they have been asked once
+	err        error            // last load error, shown alongside stale data
+	loading    bool
 
 	nodes  []node
 	cursor int                   // index into nodes; always a selectable node once loaded
@@ -219,7 +222,7 @@ func (m *Model) sync() tea.Cmd {
 			cmds = append(cmds, m.want(src))
 		}
 	}
-	cmds = append(cmds, m.wantProviders())
+	cmds = append(cmds, m.wantProviders(), m.wantPeers(n, tab))
 	return tea.Batch(cmds...)
 }
 
@@ -310,7 +313,7 @@ func (m *Model) update(msg tea.Msg) tea.Cmd {
 	case editDoneMsg:
 		return m.editDone(msg)
 	case sendLineMsg:
-		if m.opt.ReadOnly {
+		if m.looking() {
 			return nil
 		}
 		return m.sendLine(msg)
@@ -477,8 +480,8 @@ func (m *Model) quit() tea.Cmd {
 // shortcut runs a main-view action key: s starts or stops the selected
 // machine, d deploys the selected app (or the app of a selected child).
 func (m *Model) shortcut(k string) tea.Cmd {
-	if m.opt.ReadOnly {
-		m.note = "read-only: actions are off (started with --read-only)"
+	if m.looking() {
+		m.note = "read-only: actions are off (" + m.lookWhy() + ")"
 		return nil
 	}
 	n, ok := m.selected()
@@ -560,7 +563,7 @@ func (m *Model) openLogs() tea.Cmd {
 		sel = n.machine
 	}
 	m.logs = newLogsView(m.opt.Client, a.Name, a.Machines, sel)
-	m.logs.canSend = !m.opt.ReadOnly
+	m.logs.canSend = !m.looking()
 	m.logs.bootWhy = "flk's command table isn't in yet: try again"
 	if h, ok := m.flkHelp(); ok {
 		m.logs.bootWhy = h.Needs(flk.FeatBootLog)
@@ -571,7 +574,7 @@ func (m *Model) openLogs() tea.Cmd {
 // openSendLine follows the machine's logs with the > prompt open, so the
 // answer to the line shows up right below it.
 func (m *Model) openSendLine() tea.Cmd {
-	if m.opt.ReadOnly {
+	if m.looking() {
 		m.note = "read-only: sending to the console is off"
 		return nil
 	}
@@ -627,7 +630,7 @@ func (m *Model) setContext(hc flk.HostContext) {
 	}
 	hc.NextSteps = attentionSteps(hc) // stopped on purpose: the panel's last line, not a step
 	m.hc = &hc
-	m.apps = sortApps(hc.Apps, problemSteps(hc))
+	m.mergeApps()
 	m.rebuild(key)
 }
 
@@ -656,13 +659,14 @@ func (m *Model) rebuild(key string) {
 	auto := map[string]bool{} // healthy apps folded to fit
 	filtered := strings.TrimSpace(m.filterText()) != ""
 	build := func() []node {
-		nodes := buildTree(m.hc, m.apps, func(a flk.App) bool {
+		folded := func(a flk.App) bool {
 			if filtered { // what matches may be inside: nothing stays folded
 				return false
 			}
 			return m.isFolded("app/"+a.Name, m.appRuns(a), auto[a.Name] || m.appQuiet(a))
-		}, sections...)
-		return m.filterNodes(nodes)
+		}
+		nodes := buildTree(m.hc, m.apps[:m.local], folded, sections...)
+		return m.filterNodes(append(nodes, m.peerNodes(folded)...))
 	}
 	m.nodes = build()
 	for i := len(m.apps) - 1; i >= 0 && !filtered && m.height > 0 && len(m.nodes) > m.treeHeight(); i-- { // from the bottom up
@@ -680,15 +684,17 @@ func (m *Model) rebuild(key string) {
 			}
 		}
 	}
-	for i, n := range m.nodes {
-		if n.selectable() {
-			m.cursor = i
-			return
+	for _, app := range []bool{true, false} { // an app first: on another host when the filter left only that
+		for i, n := range m.nodes {
+			if n.selectable() && (!app || n.kind == kindApp) {
+				m.cursor = i
+				return
+			}
 		}
 	}
 }
 
-func (m *Model) appHealthy(a flk.App) bool { return len(appProblems(a, problemSteps(*m.hc))) == 0 }
+func (m *Model) appHealthy(a flk.App) bool { return len(appProblems(a, m.steps())) == 0 }
 
 // appQuiet is an app stopped on purpose with nothing else wrong: it folds
 // by itself and sorts last.
@@ -827,6 +833,7 @@ func (m *Model) attnItems() []attnItem {
 		}
 		items = append(items, it)
 	}
+	items = append(items, m.peerAttention()...)
 	for _, s := range m.diskWarnings() {
 		items = append(items, attnItem{icon: styleWarn.Render("!"), text: s})
 	}
@@ -1190,7 +1197,7 @@ func fitPairs(pairs []string, w int) []string {
 // runnable is key/label pairs without the keys that change something,
 // under --read-only: a footer names only what works there.
 func (m *Model) runnable(pairs []string, changing ...string) []string {
-	if !m.opt.ReadOnly {
+	if !m.looking() {
 		return pairs
 	}
 	var out []string
@@ -1230,7 +1237,7 @@ func (m *Model) footerKeys() []string {
 	if m.filter != "" {
 		keys = []string{"esc", "all apps", "↑↓", "move", "tab", "tabs"}
 	}
-	if !m.opt.ReadOnly {
+	if !m.looking() {
 		keys = append(keys, "enter", "actions")
 		if n, ok := m.selected(); ok {
 			switch {
@@ -1245,7 +1252,7 @@ func (m *Model) footerKeys() []string {
 			}
 		}
 	}
-	if m.opt.ReadOnly {
+	if m.looking() {
 		keys = append(keys, "enter", "look")
 	}
 	keys = append(keys, "l", "logs")

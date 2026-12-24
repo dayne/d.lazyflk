@@ -211,7 +211,7 @@ func (m *Model) providerAttention() []attnItem {
 		for _, it := range items {
 			for _, p := range it.Problems {
 				a := attnItem{icon: styleWarn.Render("!"), text: p}
-				if it.Fix != nil && !m.opt.ReadOnly {
+				if it.Fix != nil && !m.looking() {
 					f := *it.Fix
 					a.fix = &f
 				}
@@ -255,7 +255,7 @@ func (m *Model) appActions(n node) []actions.Action {
 		return nil
 	}
 	a := m.apps[n.app]
-	if a.ConfigPath == "" {
+	if a.ConfigPath == "" || a.Peer != "" { // another host's file isn't here to read
 		return nil
 	}
 	f := m.cache[m.appActionsSource(a).cmd]

@@ -8,7 +8,6 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/flk"
 )
 
@@ -146,7 +145,7 @@ func TestLogsSearch(t *testing.T) {
 // [ and ] cycle all machines, then each one, restarting the stream.
 func TestLogsMachines(t *testing.T) {
 	m1, m2 := flk.Machine{ID: "aaa", Name: "one"}, flk.Machine{ID: "bbb", Name: "two"}
-	v := newLogsView(flk.New(flk.NewFake(fixtures.FS)), "app", []flk.Machine{m1, m2}, -1)
+	v := newLogsView(flk.New(oneHost()), "app", []flk.Machine{m1, m2}, -1)
 	var seen []string
 	for range 4 {
 		v.key(key("]"), 76, 10)

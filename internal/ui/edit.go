@@ -44,7 +44,7 @@ func fileSum(path string) [32]byte {
 // openEdit offers to open an app's file in the editor; it hands over the
 // terminal like the console, after saying so.
 func (m *Model) openEdit(app, file string) tea.Cmd {
-	if m.opt.ReadOnly {
+	if m.looking() {
 		m.note = "read-only: editing is off"
 		return nil
 	}

@@ -21,6 +21,7 @@ const (
 	kindHost
 	kindProvider // an item of a provider's section (Storage, Podman, Services)
 	kindSection  // a provider's heading: folds, and says how it is when folded
+	kindPeer     // another flk host (flk peers): its own line, above its apps
 )
 
 // node is one line of the left tree. app, machine and volume index into
@@ -34,6 +35,7 @@ type node struct {
 	prov    int // kindProvider: the provider, and its item
 	item    int
 	pkey    string // kindProvider: the item's stable key
+	peer    int    // kindPeer: index into the model's peers (text is its name)
 	folded  bool   // kindApp, kindSection: its lines are hidden
 }
 
@@ -56,6 +58,8 @@ func (n node) key(apps []flk.App) string {
 		return "prov/" + n.pkey
 	case kindSection:
 		return "section/" + n.text
+	case kindPeer:
+		return "peer/" + n.text
 	}
 	return ""
 }
@@ -293,23 +297,28 @@ func buildTree(hc *flk.HostContext, apps []flk.App, folded func(a flk.App) bool,
 		nodes = append(nodes, node{kind: kindInfo, text: "no apps: flk help first-app"})
 	}
 	for i, a := range apps {
-		f := folded(a)
-		nodes = append(nodes, node{kind: kindApp, app: i, folded: f})
-		if f {
-			continue
-		}
-		for j := range a.Machines {
-			nodes = append(nodes, node{kind: kindMachine, app: i, machine: j})
-		}
-		for j := range a.Volumes {
-			nodes = append(nodes, node{kind: kindVolume, app: i, volume: j})
-		}
-		if len(portKeys(a.Ports, true)) > 0 {
-			nodes = append(nodes, node{kind: kindPorts, app: i})
-		}
+		nodes = append(nodes, appNodes(i, a, folded(a))...)
 	}
 	nodes = append(nodes, node{kind: kindInfo}, node{kind: kindHeading, text: "Host"}, node{kind: kindHost})
 	return append(nodes, extra...)
+}
+
+// appNodes is an app's line and, unless folded, what it has.
+func appNodes(i int, a flk.App, f bool) []node {
+	nodes := []node{{kind: kindApp, app: i, folded: f}}
+	if f {
+		return nodes
+	}
+	for j := range a.Machines {
+		nodes = append(nodes, node{kind: kindMachine, app: i, machine: j})
+	}
+	for j := range a.Volumes {
+		nodes = append(nodes, node{kind: kindVolume, app: i, volume: j})
+	}
+	if len(portKeys(a.Ports, true)) > 0 {
+		nodes = append(nodes, node{kind: kindPorts, app: i})
+	}
+	return nodes
 }
 
 // treeLine renders one node, without the selection highlight.
@@ -331,6 +340,11 @@ func (m *Model) treeLine(n node) string {
 			return "  health " + styleOK.Render("✔")
 		}
 		return "  health " + styleBad.Render(fmt.Sprintf("✘ %d", len(m.hc.Host.Problems)))
+	case kindPeer:
+		if n.peer < len(m.peers) {
+			return m.peerLine(m.peers[n.peer])
+		}
+		return ""
 	}
 	a := m.apps[n.app]
 	switch n.kind {
@@ -341,12 +355,12 @@ func (m *Model) treeLine(n node) string {
 		if started < len(a.Machines) || len(a.Machines) == 0 {
 			icon = styleDim.Render("○")
 		}
-		s := fmt.Sprintf("%s %s  %d/%d %s", arrow, a.Name, started, len(a.Machines), icon)
+		s := fmt.Sprintf("%s %s  %d/%d %s", arrow, a.Plain(), started, len(a.Machines), icon)
 		switch {
-		case len(appProblems(a, problemSteps(*m.hc))) > 0:
+		case len(appProblems(a, m.steps())) > 0:
 			s += " " + styleBad.Render("!")
 		case appParked(a):
-			s = styleDim.Render(fmt.Sprintf("%s %s  %s", arrow, a.Name, parkedWord(a)))
+			s = styleDim.Render(fmt.Sprintf("%s %s  %s", arrow, a.Plain(), parkedWord(a)))
 		}
 		return s
 	case kindMachine:

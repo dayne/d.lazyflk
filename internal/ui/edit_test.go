@@ -11,7 +11,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/flk"
 	"github.com/dayne/d.lazyflk/internal/providers"
 )
@@ -53,7 +52,7 @@ func TestEditOffer(t *testing.T) {
 		t.Errorf("app actions:\n%s", screen(m))
 	}
 
-	ro := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), Demo: true, ReadOnly: true})
+	ro := New(Options{Client: flk.New(oneHost()), Demo: true, ReadOnly: true})
 	send(ro, tea.WindowSizeMsg{Width: 100, Height: 30})
 	send(ro, runCmd(ro.Init())...)
 	press(ro, "E")

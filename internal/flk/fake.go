@@ -17,6 +17,9 @@ type Fake struct {
 	// Fail, if set, decides whether an action (a streamed command with no
 	// fixture) fails, and how.
 	Fail func(args []string) error
+	// NoPeers: a host that knows no other (flk's context has no --peers
+	// answer to give): most tests are about one host.
+	NoPeers bool
 
 	mu     sync.Mutex
 	calls  [][]string
@@ -55,7 +58,7 @@ func (f *Fake) Run(ctx context.Context, args ...string) ([]byte, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, &Error{Args: args, Err: err}
 	}
-	if name, ok := fixtureFor(args); ok {
+	if name, ok := fixtureFor(args); ok && !(f.NoPeers && name == "context-all-peers.json") {
 		out, err := f.read(name)
 		if err == nil && (name != "machine-status.json" || recordMatches(out, args[len(args)-1])) {
 			return out, nil
@@ -82,12 +85,21 @@ func (f *Fake) read(name string) ([]byte, error) {
 
 // fixtureFor maps a command line to its fixture file name.
 func fixtureFor(args []string) (string, bool) {
+	// a command for another host (-H HOST, or -a APP@HOST): that host's
+	// fixtures are named by its apps, which this host has none of
+	peer := false
+	if args = Route(args); len(args) >= 2 && args[0] == "-H" {
+		args, peer = args[2:], true
+	}
 	app := ""
 	if len(args) >= 2 && (args[0] == "-a" || args[0] == "--app") {
 		app, args = args[1], args[2:]
 	}
 	cmd := strings.Join(args, " ")
 	if len(args) > 0 && args[0] == "events" {
+		if peer {
+			return "events-peer.txt", true
+		}
 		if hasAny(args, "--since") && !hasAny(args, "-f", "--follow") {
 			return "events-backups.txt", true // the Backups tab's history
 		}
@@ -102,6 +114,7 @@ func fixtureFor(args []string) (string, bool) {
 			"context --all":                  "context-all.txt",
 			"context --all --json":           "context-all.json",
 			"context --all --json --no-host": "context-all-nohost.json",
+			"context --all --peers --json":   "context-all-peers.json",
 			"machine stats --all --json":     "machine-stats.json",
 			"disk --json":                    "disk.json",
 			"images --json":                  "images.json",
@@ -125,6 +138,8 @@ func fixtureFor(args []string) (string, bool) {
 		return "status-" + app + ".json", true
 	case cmd == "check --json", len(args) == 4 && args[0] == "check" && args[1] == "-i" && args[3] == "--json":
 		return "check-failing.json", true // any app's: a test app with one check failing
+	case peer && len(args) > 0 && args[0] == "logs" && !hasAny(args, "-f", "--follow"):
+		return "logs-boot.txt", true // an app's on another host: no real server's log is kept (capture.sh)
 	case len(args) > 0 && args[0] == "logs" && hasAny(args, "--boot") && !hasAny(args, "-f", "--follow"):
 		return "logs-boot.txt", true // any machine's: a test app's boot
 	case len(args) >= 2 && args[0] == "releases" && args[1] == "log": // any app's, any release's: a test app's build (see fixtures/README.md)

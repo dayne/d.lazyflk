@@ -8,7 +8,6 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/dayne/d.lazyflk/fixtures"
 	"github.com/dayne/d.lazyflk/internal/flk"
 )
 
@@ -112,7 +111,7 @@ func TestPaletteNotHere(t *testing.T) {
 		t.Errorf("secrets set:\n%s", screen(m))
 	}
 
-	ro := New(Options{Client: flk.New(flk.NewFake(fixtures.FS)), Demo: true, ReadOnly: true})
+	ro := New(Options{Client: flk.New(oneHost()), Demo: true, ReadOnly: true})
 	send(ro, tea.WindowSizeMsg{Width: 80, Height: 24})
 	send(ro, runCmd(ro.Init())...)
 	press(ro, ":")

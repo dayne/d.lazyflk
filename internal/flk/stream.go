@@ -93,7 +93,7 @@ const killAfter = 10 * time.Second
 // command builds a flk process in its own process group, so an interrupt
 // reaches everything it started (as Ctrl-C would) and nothing else.
 func (x Exec) command(stdin string, args []string) *exec.Cmd {
-	cmd := exec.Command(x.Path, args...)
+	cmd := exec.Command(x.Path, Route(args)...)
 	cmd.Env = append(os.Environ(), "NO_COLOR=1")
 	if stdin != "" {
 		cmd.Stdin = strings.NewReader(stdin)
@@ -290,7 +290,7 @@ func TextStream(ctx context.Context, text string, follow bool) *Stream {
 // attach): the caller hands it the terminal (tea.ExecProcess) and waits.
 // It's not in a process group of its own, so the terminal's keys reach it.
 func (x Exec) Interactive(args ...string) *exec.Cmd {
-	return exec.Command(x.Path, args...)
+	return exec.Command(x.Path, Route(args)...)
 }
 
 // Interactiver is a Runner that can give a command the terminal.

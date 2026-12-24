@@ -1,0 +1,260 @@
+{
+  "file": "/home/dayne/.local/share/flk/src/spaceengineers-flk/flk.toml",
+  "parsed": {
+    "app": "spaceengineers-flk",
+    "kill_timeout": 90,
+    "build": {
+      "dockerfile": "Dockerfile",
+      "args": {
+        "STEAM_BUILDID": "26815074",
+        "TORCH_BUILD": "404",
+        "TORCH_SHA256": "c887ebd34be90f62f3c88dc77369e3bb2906b180f957775eeadd65f8f6b4d913",
+        "WINETRICKS_TAG": "20260125"
+      }
+    },
+    "env": {
+      "TZ": "America/Anchorage",
+      "WINEDEBUG": "fixme-all",
+      "SE_NAME": "ModZer0 SE Nexus",
+      "SE_WORLD": "world",
+      "SE_TEMPLATE": "Star System",
+      "SE_PORT": "27016",
+      "SE_SLOTS": "6",
+      "SE_NETWORK": "eos",
+      "SE_CONSOLE": "1",
+      "SE_BLOCK_LIMITS": "GLOBALLY",
+      "SE_TOTAL_PCU": "600000",
+      "SE_BLOCK_TYPE_LIMITS": "Drill:400,InteriorTurret:400,GatlingTurret:300,MissileTurret:200,Antenna:200,Assembler:80,Refinery:80,Blast Furnace:80,ExtendedPistonBase:150,MotorStator:150,MotorAdvancedStator:150",
+      "SE_BRIDGE": "1",
+      "SE_GAME_MODE": "Survival",
+      "SE_ONLINE_MODE": "PUBLIC",
+      "SE_AUTOSAVE_MIN": "5",
+      "SE_PAUSE_EMPTY": "1",
+      "SE_WORKER_WAKE": "1",
+      "SE_PERF_EVERY": "5",
+      "SE_INVENTORY_MULT": "6",
+      "SE_BLOCK_INVENTORY_MULT": "3",
+      "SE_HARVEST_MULT": "2",
+      "SE_CHARACTER_REMOVAL_MIN": "0",
+      "SE_OXYGEN": "1",
+      "SE_AIRTIGHT": "1",
+      "SE_AUTORESPAWN": "0",
+      "SE_FOOD_RATE": "0.2",
+      "SE_PROGRESSION": "1",
+      "SE_LIGHTNING_DAMAGE": "1",
+      "SE_METEORS": "0",
+      "SE_ECONOMY": "1",
+      "SE_SPAWN_DISTANCE": "30000",
+      "SE_MAX_FLOATING": "200",
+      "SE_START_TIMEOUT": "900",
+      "SE_TICK_TIMEOUT": "30",
+      "SE_CHAT": "1",
+      "SE_ADMINS": "76561190000000000",
+      "SE_WHITELIST": "",
+      "RESTART_DELAY": "10",
+      "MAX_RESTARTS": "5",
+      "RESTART_WINDOW": "600",
+      "STOP_TIMEOUT": "60"
+    },
+    "restart": [
+      {
+        "policy": "on-failure",
+        "retries": 1
+      }
+    ],
+    "flk": {
+      "host": "nexus",
+      "keep_releases": 2,
+      "stdin": "null",
+      "rootfs_extra_mb": 2048,
+      "log_max_mb": 25,
+      "backup": {
+        "mode": "pause",
+        "verify": "bin/se-verify-backup",
+        "changed": "bin/se-changed",
+        "post": [
+          "bin/se-backup-size"
+        ],
+        "before_deploy": true,
+        "keep": 24,
+        "keep_daily": 14,
+        "keep_weekly": 8
+      }
+    },
+    "checks": {
+      "ready": {
+        "type": "log",
+        "match": "\"type\":\"server.online\"",
+        "grace_period": "10m"
+      },
+      "data-disk": {
+        "type": "disk",
+        "path": "/data",
+        "max_percent": 85,
+        "interval": "30m"
+      },
+      "root-disk": {
+        "type": "disk",
+        "path": "/",
+        "max_percent": 90,
+        "interval": "30m"
+      },
+      "backup-size": {
+        "type": "exec",
+        "command": [
+          "sh",
+          "-c",
+          "f=/run/se-backup-mb; [ ! -s $f ] || [ \"$(cat $f)\" -lt 8192 ]"
+        ],
+        "interval": "1h"
+      }
+    },
+    "deploy": {
+      "preflight": "bin/se-preflight",
+      "before_roll": "bin/se-preflight roll"
+    },
+    "vm": [
+      {
+        "cpus": 4,
+        "memory": "16gb"
+      }
+    ],
+    "mounts": [
+      {
+        "source": "sedata",
+        "destination": "/data"
+      }
+    ],
+    "services": [
+      {
+        "internal_port": 27016,
+        "protocol": "udp",
+        "ports": [
+          {
+            "port": 27016
+          }
+        ]
+      }
+    ]
+  },
+  "machine_config": {
+    "cpus": 4,
+    "memory_mb": 16384,
+    "env": {
+      "TZ": "America/Anchorage",
+      "WINEDEBUG": "fixme-all",
+      "SE_NAME": "ModZer0 SE Nexus",
+      "SE_WORLD": "world",
+      "SE_TEMPLATE": "Star System",
+      "SE_PORT": "27016",
+      "SE_SLOTS": "6",
+      "SE_NETWORK": "eos",
+      "SE_CONSOLE": "1",
+      "SE_BLOCK_LIMITS": "GLOBALLY",
+      "SE_TOTAL_PCU": "600000",
+      "SE_BLOCK_TYPE_LIMITS": "Drill:400,InteriorTurret:400,GatlingTurret:300,MissileTurret:200,Antenna:200,Assembler:80,Refinery:80,Blast Furnace:80,ExtendedPistonBase:150,MotorStator:150,MotorAdvancedStator:150",
+      "SE_BRIDGE": "1",
+      "SE_GAME_MODE": "Survival",
+      "SE_ONLINE_MODE": "PUBLIC",
+      "SE_AUTOSAVE_MIN": "5",
+      "SE_PAUSE_EMPTY": "1",
+      "SE_WORKER_WAKE": "1",
+      "SE_PERF_EVERY": "5",
+      "SE_INVENTORY_MULT": "6",
+      "SE_BLOCK_INVENTORY_MULT": "3",
+      "SE_HARVEST_MULT": "2",
+      "SE_CHARACTER_REMOVAL_MIN": "0",
+      "SE_OXYGEN": "1",
+      "SE_AIRTIGHT": "1",
+      "SE_AUTORESPAWN": "0",
+      "SE_FOOD_RATE": "0.2",
+      "SE_PROGRESSION": "1",
+      "SE_LIGHTNING_DAMAGE": "1",
+      "SE_METEORS": "0",
+      "SE_ECONOMY": "1",
+      "SE_SPAWN_DISTANCE": "30000",
+      "SE_MAX_FLOATING": "200",
+      "SE_START_TIMEOUT": "900",
+      "SE_TICK_TIMEOUT": "30",
+      "SE_CHAT": "1",
+      "SE_ADMINS": "76561190000000000",
+      "SE_WHITELIST": "",
+      "RESTART_DELAY": "10",
+      "MAX_RESTARTS": "5",
+      "RESTART_WINDOW": "600",
+      "STOP_TIMEOUT": "60"
+    },
+    "mount_specs": [
+      {
+        "source": "sedata",
+        "destination": "/data"
+      }
+    ],
+    "internal_port": 27016,
+    "internal_protocol": "udp",
+    "ports": [
+      {
+        "proto": "udp",
+        "port": 27016,
+        "internal_port": 27016
+      }
+    ],
+    "kill_timeout": 90,
+    "kernel_args": null,
+    "stdin": "null",
+    "restart": {
+      "policy": "on-failure",
+      "retries": 1
+    },
+    "bind": null,
+    "checks": [
+      {
+        "name": "ready",
+        "type": "log",
+        "grace_period": 600,
+        "match": "\"type\":\"server.online\""
+      },
+      {
+        "name": "data-disk",
+        "type": "disk",
+        "grace_period": 60,
+        "interval": 1800,
+        "path": "/data",
+        "max_percent": 85,
+        "timeout": 10
+      },
+      {
+        "name": "root-disk",
+        "type": "disk",
+        "grace_period": 60,
+        "interval": 1800,
+        "path": "/",
+        "max_percent": 90,
+        "timeout": 10
+      },
+      {
+        "name": "backup-size",
+        "type": "exec",
+        "grace_period": 60,
+        "interval": 3600,
+        "command": [
+          "sh",
+          "-c",
+          "f=/run/se-backup-mb; [ ! -s $f ] || [ \"$(cat $f)\" -lt 8192 ]"
+        ],
+        "timeout": 10
+      }
+    ],
+    "huge_pages": null,
+    "internal_hosts": false,
+    "log_max_mb": 25,
+    "on_host_stop": "stop"
+  },
+  "preflight": "bin/se-preflight",
+  "before_roll": "bin/se-preflight roll",
+  "local_before": null,
+  "local_after": null,
+  "before_host_stop": null,
+  "warnings": [],
+  "image_warnings": []
+}

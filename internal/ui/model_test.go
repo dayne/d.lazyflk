@@ -83,6 +83,12 @@ func press(m *Model, keys ...string) {
 }
 
 func newDemo(fsys fs.FS) *Model {
+	m := newDemoPeers(fsys)
+	fake(m).NoPeers = true // one host; the peers' tests use newDemoPeers
+	return m
+}
+
+func newDemoPeers(fsys fs.FS) *Model {
 	m := New(Options{Client: flk.New(flk.NewFake(fsys)), Disk: fixtureDisk, Demo: true,
 		Host:       (&providers.Fake{FS: fsys, Files: providers.DemoFiles}).For,
 		AppActions: providers.DemoAppActions(fsys),
@@ -378,7 +384,7 @@ func TestTabs(t *testing.T) {
 
 // Tab data loads once, then again only when stale.
 func TestTabFetchCaching(t *testing.T) {
-	fake := flk.NewFake(fixtures.FS)
+	fake := oneHost()
 	m := New(Options{Client: flk.New(fake)})
 	now := time.Date(2026, 10, 12, 8, 0, 0, 0, time.UTC)
 	m.now = func() time.Time { return now }
@@ -480,7 +486,7 @@ func TestProblemsFirst(t *testing.T) {
 			"zeta: machine z1 [z-one] is stopped; start it: flk machine start z1 (and this step is long enough to need a second line here)",
 			"b", "c", "d", "e"},
 	}
-	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS))})
+	m := New(Options{Client: flk.New(oneHost())})
 	send(m, tea.WindowSizeMsg{Width: 80, Height: 24})
 	send(m, contextMsg{gen: m.loadGen, hc: hc})
 	if m.apps[0].Name != "zeta" {
@@ -526,7 +532,7 @@ func TestStoppedOnPurpose(t *testing.T) {
 		NextSteps: []string{step("aaa", "a1"), step("bbb", "b1"), step("mixed", "m2"),
 			"crashy: machine c1 [c1-name] kept failing; its restart policy gave up after 3 restarts: flk logs -i c1 --no-tail"},
 	}
-	m := New(Options{Client: flk.New(flk.NewFake(fixtures.FS))})
+	m := New(Options{Client: flk.New(oneHost())})
 	send(m, tea.WindowSizeMsg{Width: 100, Height: 30})
 	send(m, contextMsg{gen: m.loadGen, hc: hc})
 	var order []string
@@ -657,7 +663,7 @@ func TestConfigLines(t *testing.T) {
 
 // Opening the app's menu loads its releases, so roll back can offer them.
 func TestMenuLoadsReleases(t *testing.T) {
-	fake := flk.NewFake(fixtures.FS)
+	fake := oneHost()
 	m := New(Options{Client: flk.New(fake)})
 	send(m, tea.WindowSizeMsg{Width: 160, Height: 48})
 	send(m, runCmd(m.Init())...)
@@ -878,4 +884,12 @@ func TestImageWarnings(t *testing.T) {
 	if got := ansi.Strip(lines[1]); !strings.HasPrefix(got, "  fix: add CMD") {
 		t.Errorf("then its fix: %q", got)
 	}
+}
+
+// oneHost is the fixtures' flk on a host that knows no other: what most
+// tests are about. The peers' tests use newDemoPeers.
+func oneHost() *flk.Fake {
+	f := flk.NewFake(fixtures.FS)
+	f.NoPeers = true
+	return f
 }

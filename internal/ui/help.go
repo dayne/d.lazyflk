@@ -20,7 +20,10 @@ var mainHelp = struct {
 		"itself when something there goes wrong. Apps you stopped come last, folded, and " +
 		"are one line at the bottom, not problems. Each tab shows the command that fills it, and every " +
 		"action shows the command it runs before running it (L lists them all). " +
-		"Changes show as they happen (flk events --follow); the Events tabs list them.",
+		"Changes show as they happen (flk events --follow); the Events tabs list them. " +
+		"Other flk hosts this one knows (flk peers) come last, each with its health and its apps, " +
+		"asked over ssh now and then: their tabs read there (flk -H HOST), and lazyflk only looks " +
+		"at them. To act on one: ssh -t HOST lazyflk.",
 	keys: []helpKey{
 		{"↑ ↓  k j", "move in the tree"},
 		{"← →", "fold or unfold an app or a section (enter opens a section too)"},

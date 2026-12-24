@@ -34,6 +34,8 @@ func (m *Model) detail(n node) (string, []string) {
 		return a.Name + " / ports", portLines(a.Ports, "")
 	case kindHost:
 		return "Host", m.hostOverview()
+	case kindPeer:
+		return n.text, nil // its tabs are drawn by tabBody, which knows the width
 	}
 	return "", nil
 }
@@ -80,7 +82,7 @@ func (m *Model) appOverview(a flk.App) []string {
 	for _, mt := range m.mounts(a.Name, "") {
 		out = append(out, styleLabel.Render("mounted")+" "+mountText(mt))
 	}
-	probs, infos := appProblems(a, problemSteps(*m.hc)), infoSteps(a, *m.hc)
+	probs, infos := appProblems(a, m.steps()), infoSteps(a, *m.hc)
 	if len(probs)+len(infos) > 0 {
 		out = append(out, "")
 	}

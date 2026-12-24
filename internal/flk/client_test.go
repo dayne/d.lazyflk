@@ -253,6 +253,33 @@ func TestEveryFixtureServed(t *testing.T) {
 	c.Run(ctx, "ssh", "mounts", "--json")
 	c.Run(ctx, "-a", "minecraft-flk", "check", "--json")
 	c.Run(ctx, "-a", "minecraft-flk", "logs", "-i", "225d", "--boot", "--no-tail")
+	// the other host (flk 0.24.0): every host's context in one call, and
+	// an app there by the name lazyflk gives it, APP@HOST
+	peers, err := c.Peers(ctx)
+	if err != nil || len(peers) == 0 || !peers[0].Reachable || peers[0].Context == nil || len(peers[0].Context.Apps) == 0 {
+		t.Fatalf("peers: %+v, %v", peers, err)
+	}
+	papp := peers[0].Context.Apps[0].Name + "@" + peers[0].Name
+	if r, err := c.Releases(ctx, papp); err != nil || len(r) == 0 {
+		t.Errorf("a peer app's releases: %v", err)
+	}
+	if v, err := c.Volumes(ctx, papp); err != nil || len(v) == 0 {
+		t.Errorf("a peer app's volumes: %v", err)
+	}
+	c.Secrets(ctx, papp)
+	c.ConfigShow(ctx, papp)
+	c.Backups(ctx, papp)
+	c.Run(ctx, "-H", peers[0].Name, "events", "--all", "--json", "--since", "7d")
+	if got := f.Calls()[len(f.Calls())-2]; got[0] != "-a" || got[1] != papp {
+		t.Errorf("the fake is given the name as lazyflk has it: %v", got)
+	}
+	if got := CommandLine("-a", papp, "volumes", "backups", "--json"); got != "flk -H "+peers[0].Name+" -a "+peers[0].Context.Apps[0].Name+" volumes backups --json" {
+		t.Errorf("shown as typed: %s", got)
+	}
+	if Routed([]string{"-a", papp, "stop"}) != peers[0].Name || Routed([]string{"-a", "minecraft-flk", "stop"}) != "" ||
+		Routed([]string{"exec", "--", "-a", papp}) != "" {
+		t.Error("Routed")
+	}
 	c.QuickContext(ctx)
 	c.Stats(ctx)
 	c.DiskUse(ctx)
