@@ -1,0 +1,58 @@
+[
+  {
+    "repo": "flk.local/spaceengineers-flk",
+    "tag": "v51",
+    "id": "de3d52ca45a0",
+    "size_bytes": 13453343049,
+    "created_at": "2026-12-24T07:51:01Z",
+    "app": "spaceengineers-flk",
+    "release": 51,
+    "orphan": false,
+    "trial": false,
+    "current": true,
+    "in_use": true,
+    "running": true
+  },
+  {
+    "repo": "flk.local/spaceengineers-flk",
+    "tag": "build",
+    "id": "9b9af32beac8",
+    "size_bytes": 13453343043,
+    "created_at": "2026-12-24T07:47:16Z",
+    "app": "spaceengineers-flk",
+    "release": null,
+    "orphan": false,
+    "trial": true,
+    "current": false,
+    "in_use": false,
+    "running": false
+  },
+  {
+    "repo": "flk.local/spaceengineers-flk",
+    "tag": "v50",
+    "id": "5ab41deb563e",
+    "size_bytes": 13453341003,
+    "created_at": "2026-12-24T06:57:21Z",
+    "app": "spaceengineers-flk",
+    "release": 50,
+    "orphan": false,
+    "trial": false,
+    "current": false,
+    "in_use": false,
+    "running": false
+  },
+  {
+    "repo": "flk.local/spaceengineers-flk",
+    "tag": "v49",
+    "id": "a01271f21e73",
+    "size_bytes": 13453300044,
+    "created_at": "2026-12-24T03:25:36Z",
+    "app": "spaceengineers-flk",
+    "release": 49,
+    "orphan": false,
+    "trial": false,
+    "current": false,
+    "in_use": false,
+    "running": false
+  }
+]

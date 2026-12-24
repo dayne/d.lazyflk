@@ -22,8 +22,10 @@ stays readable: for trying things out next to real apps).
 
 Other hosts: when this host knows other flk hosts (`flk peers`; flk
 0.24.0 or later), each shows under the tree with its health and its
-apps, asked over ssh every 30s (`flk context --all --peers --json`). An
-app there has the same tabs, read with `flk -H HOST`. lazyflk only looks
+apps, asked over ssh every 30s (`flk context --all --peers --json`). The
+host and an app there have the same tabs as here, read with `flk -H
+HOST` while open (not the filesystems' fill, nor the Storage, Podman
+and Services sections, which read this machine). lazyflk only looks
 at another host: nothing is started, stopped, deployed or changed there
 from here; for that, `ssh -t HOST lazyflk`. Each read logs in again
 unless ssh shares a connection; flk takes your ssh command from

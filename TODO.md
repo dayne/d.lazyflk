@@ -402,6 +402,45 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 18 (lazyflk 0.18.0; agreed and done 2026-12-23)
+
+The other host, in full view; still read-only.
+
+- [x] The peer's Services, Ports, Disk, Backups, Images: `Model.as`
+  swaps in the peer's context and apps for the length of a draw or a
+  sync, `viewHost` puts `-H HOST` on every source, `flk.Client.On`
+  sends it. So the host's renderers draw a peer unchanged.
+- [x] Health from the peer's own `doctor --json`.
+- [x] Its machines' stats on Overview.
+- [x] Its own command table (`flkHelp` goes by the selection's host).
+- [x] The row cursor on its Events (events carry `APP@HOST`).
+- [x] Fixtures: `peer-*.json` (seven host-level reads of nexus).
+
+### How it went
+
+- Live, `--test-apps flkt-`, reads only, against nexus: every host
+  tab, the app's Overview with cpu and memory, `i`, enter and `g` on
+  its Events. This host's Backups tab back at 9 volumes.
+- Found on the way, a slip of sprint 17 that went out in 0.17.0: the
+  host's Backups tab (and what Disk says can be freed) walked every
+  app in the tree, the peer's too, so nexus's four volumes showed on
+  mud as never backed up. Fixed (`m.apps[:m.local]`); a test compares
+  the tab with and without a peer.
+- The peer's fixtures were captured an hour apart (its app was
+  deployed in between: v50 in the context, v51 in images): a full
+  `capture.sh` run would take them together.
+- Not built: the filesystems' fill for a peer (df is local), a row
+  cursor on the peer's Backups tab (its rows lead to actions).
+- Not seen live: two hosts on different flk versions (both 0.25.1).
+
+### Next: sprint 19, to be proposed (acting on a peer)
+
+Needs Dayne's word on three things first: the `--test-apps` prefix
+holding on every host; a `flkt-*` app made on nexus for the live
+check (the first change there from here); which host-wide actions a
+peer gets (the ones that look only, as proposed). Confirms would name
+the host. Files across hosts and restore `--from` go with it.
+
 ## Plan: sprint 17 (lazyflk 0.17.0; agreed and done 2026-12-23)
 
 The other host, to look at (Dayne: one tree, `FLK_SSH` left to him).
@@ -447,14 +486,6 @@ peer's whole context; `-H HOST` sends any command there.
   (`machine stats` is per host), a second app's fixtures.
 - The whole fixture set was not recaptured (flk is still 0.25.1);
   only the new peer files were captured.
-
-### Next: sprint 18, to be proposed
-
-- Acting on a peer: a rule for `--test-apps` there, a `flkt-*` app on
-  nexus to try it on, typed confirms that name the host.
-- The peer's Disk, Images and host Backups tabs (`-H HOST disk
-  --json` and the like); its machines' stats.
-- `flk files cp` across hosts, restore `--from` for an app on a peer.
 
 ## Plan: sprint 16 (lazyflk 0.16.0; agreed and done 2026-12-23)
 

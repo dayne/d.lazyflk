@@ -15,16 +15,16 @@ import (
 // data is missing, and the tab says which flk change brings it.
 
 func (m *Model) doctorSource() *source {
-	return flkSource([]string{"doctor", "--json"}, 30*time.Second, m.opt.Client.Doctor)
+	return flkSource([]string{"doctor", "--json"}, 30*time.Second, m.client().Doctor)
 }
 
 // mountsSource lists the ssh mounts of every app (flk 0.5.0); nil on a
 // flk without them, or before its command table is in.
 func (m *Model) mountsSource() *source {
-	if h, ok := m.flkHelp(); !ok || !h.Has(flk.FeatSSHMount) {
+	if h, ok := m.flkHelp(); !ok || !h.Has(flk.FeatSSHMount) || viewHost != "" { // flk ssh isn't sent to another host
 		return nil
 	}
-	return flkSource([]string{"ssh", "mounts", "--json"}, 15*time.Second, m.opt.Client.SSHMounts)
+	return flkSource([]string{"ssh", "mounts", "--json"}, 15*time.Second, m.client().SSHMounts)
 }
 
 // mounts are an app's ssh mounts (one machine's when id isn't ""), if
@@ -81,15 +81,15 @@ func mountText(mt flk.SSHMount) string {
 }
 
 func (m *Model) statsSource() *source {
-	return flkSource([]string{"machine", "stats", "--all", "--json"}, 5*time.Second, m.opt.Client.Stats)
+	return flkSource([]string{"machine", "stats", "--all", "--json"}, 5*time.Second, m.client().Stats)
 }
 
 func (m *Model) diskUseSource() *source {
-	return flkSource([]string{"disk", "--json"}, 30*time.Second, m.opt.Client.DiskUse)
+	return flkSource([]string{"disk", "--json"}, 30*time.Second, m.client().DiskUse)
 }
 
 func (m *Model) imagesSource() *source {
-	return flkSource([]string{"images", "--json"}, 30*time.Second, m.opt.Client.Images)
+	return flkSource([]string{"images", "--json"}, 30*time.Second, m.client().Images)
 }
 
 // quick reports whether polling can skip the host checks (G5): flk said
@@ -167,11 +167,17 @@ func (m *Model) schemaWarning() string {
 
 // stats is the live numbers of a machine, if loaded (G4).
 func (m *Model) stats(id string) (flk.MachineStats, bool) {
-	if f := m.cache[m.statsSource().cmd]; f != nil {
-		all, _ := f.val.([]flk.MachineStats)
-		for _, s := range all {
-			if s.ID == id {
-				return s, true
+	keys := []string{m.statsSource().cmd}
+	for _, p := range m.peers { // a machine on another host: that host's numbers
+		keys = append(keys, m.onKey(p.name, m.statsSource))
+	}
+	for _, k := range keys {
+		if f := m.cache[k]; f != nil {
+			all, _ := f.val.([]flk.MachineStats)
+			for _, s := range all {
+				if s.ID == id {
+					return s, true
+				}
 			}
 		}
 	}
@@ -390,6 +396,15 @@ func (m *Model) hasEngineStore() bool {
 // 0.14.0; before it flk's dry run, in its words: counts, no sizes),
 // images of apps that are gone, what restores kept aside, and backups no
 // keep rule holds.
+// freeHint says where the command that frees is: this host's menu, or,
+// for another host, there.
+func freeHint(cmd string) string {
+	if viewHost != "" {
+		return "on " + viewHost + ": " + cmd
+	}
+	return "host menu: F, free space (" + cmd + ")"
+}
+
 func (m *Model) freeables(du flk.DiskUse) []freeable {
 	var out []freeable
 	if es := du.EngineStore; es != nil {
@@ -399,14 +414,14 @@ func (m *Model) freeables(du flk.DiskUse) []freeable {
 				about = "at most " // whole image sizes: shared layers counted twice
 			}
 			out = append(out, freeable{fmt.Sprintf("%s%s of %s's store: %s flk doesn't keep", about, human(es.FreeableBytes), or(es.Engine, "the engine"), plural(es.FreeableImages, "image")),
-				"host menu: F, free space (" + or(es.Prune, "flk images prune") + ")"})
+				freeHint(or(es.Prune, "flk images prune"))})
 		}
 	} else if f := m.cache[m.pruneLookSource().cmd]; f != nil {
 		text, _ := f.val.(string)
 		for _, l := range strings.Split(text, "\n") {
 			l = strings.TrimSuffix(strings.TrimSpace(l), ":")
 			if rest, ok := strings.CutPrefix(l, "Would remove "); ok && !strings.HasPrefix(rest, "0 ") {
-				out = append(out, freeable{rest, "host menu: F, free space (flk images prune)"})
+				out = append(out, freeable{rest, freeHint("flk images prune")})
 			}
 		}
 	}
@@ -432,7 +447,7 @@ func (m *Model) freeables(du flk.DiskUse) []freeable {
 	}
 	var n int
 	var bytes int64
-	for _, a := range m.apps {
+	for _, a := range m.apps[:m.local] {
 		all, _ := m.hostBackups(a.Name)
 		for _, b := range all {
 			if b.KeptAs != nil && len(b.KeptAs) == 0 { // flk 0.10.0: no rule holds it

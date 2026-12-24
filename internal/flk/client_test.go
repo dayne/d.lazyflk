@@ -273,6 +273,28 @@ func TestEveryFixtureServed(t *testing.T) {
 	if got := f.Calls()[len(f.Calls())-2]; got[0] != "-a" || got[1] != papp {
 		t.Errorf("the fake is given the name as lazyflk has it: %v", got)
 	}
+	// its host's own reads: the client for that host sends each with -H
+	on := c.On(peers[0].Name)
+	if d, err := on.Doctor(ctx); err != nil || len(d.Checks) == 0 {
+		t.Errorf("a peer's doctor: %v", err)
+	}
+	if du, err := on.DiskUse(ctx); err != nil || len(du.Apps) == 0 {
+		t.Errorf("a peer's disk: %v", err)
+	}
+	on.Images(ctx)
+	on.Stats(ctx)
+	on.AllBackups(ctx)
+	on.Ports(ctx)
+	on.HostConfig(ctx)
+	if h, err := on.Help(ctx); err != nil || len(h.Commands) == 0 {
+		t.Errorf("a peer's command table: %v", err)
+	}
+	if got := f.Calls()[len(f.Calls())-1]; got[0] != "-H" || got[1] != peers[0].Name || got[2] != "help" {
+		t.Errorf("sent with -H: %v", got)
+	}
+	if got := OnHost("nexus", []string{"-a", papp, "status"}); got[0] != "-H" || got[2] != "-a" || len(got) != 5 {
+		t.Errorf("an app that names its host isn't sent twice: %v", got)
+	}
 	if got := CommandLine("-a", papp, "volumes", "backups", "--json"); got != "flk -H "+peers[0].Name+" -a "+peers[0].Context.Apps[0].Name+" volumes backups --json" {
 		t.Errorf("shown as typed: %s", got)
 	}

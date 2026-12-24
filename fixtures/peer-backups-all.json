@@ -1,0 +1,1249 @@
+[
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": null,
+    "release": 50,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-24T07:52:29Z",
+    "seconds": 5.7,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 51,
+    "verify": "clean",
+    "verified_at": "2026-12-24T07:52:30Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8613850 bytes, SANDBOX_0_0_0_.sbs 61907679 bytes, 5 of the game's own backups",
+    "file": "sedata-20261224T075224Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T075224Z.ext4",
+    "bytes_used": 2457485312,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 50,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T07:00:49Z",
+    "seconds": 10.8,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T07:00:49Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8478306 bytes, SANDBOX_0_0_0_.sbs 61891352 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T07:01:46Z",
+        "ok": true,
+        "seconds": 56.5
+      }
+    ],
+    "file": "sedata-20261224T070038Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T070038Z.ext4",
+    "bytes_used": 2453688320,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": null,
+    "release": 49,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-24T06:59:18Z",
+    "seconds": 5.2,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 50,
+    "verify": "clean",
+    "verified_at": "2026-12-24T06:59:18Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8478306 bytes, SANDBOX_0_0_0_.sbs 61891352 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T07:04:06Z",
+        "ok": true,
+        "seconds": 55.4
+      }
+    ],
+    "file": "sedata-20261224T065912Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T065912Z.ext4",
+    "bytes_used": 2452246528,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 49,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T06:01:51Z",
+    "seconds": 11.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T06:01:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8472391 bytes, SANDBOX_0_0_0_.sbs 63615355 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T06:02:50Z",
+        "ok": true,
+        "seconds": 58.9
+      }
+    ],
+    "file": "sedata-20261224T060138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T060138Z.ext4",
+    "bytes_used": 2462949376,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 49,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T05:01:51Z",
+    "seconds": 12.1,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T05:01:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8347710 bytes, SANDBOX_0_0_0_.sbs 64537223 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T05:02:49Z",
+        "ok": true,
+        "seconds": 58.2
+      }
+    ],
+    "file": "sedata-20261224T050138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T050138Z.ext4",
+    "bytes_used": 2462892032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 49,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T04:01:19Z",
+    "seconds": 11.3,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T04:01:19Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8369703 bytes, SANDBOX_0_0_0_.sbs 63545539 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T04:02:14Z",
+        "ok": true,
+        "seconds": 55.4
+      }
+    ],
+    "file": "sedata-20261224T040107Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T040107Z.ext4",
+    "bytes_used": 2461982720,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": null,
+    "release": 48,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-24T03:32:28Z",
+    "seconds": 5.5,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 49,
+    "verify": "clean",
+    "verified_at": "2026-12-24T03:32:28Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8336839 bytes, SANDBOX_0_0_0_.sbs 63544059 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T03:36:35Z",
+        "ok": true,
+        "seconds": 54.6
+      }
+    ],
+    "file": "sedata-20261224T033222Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T033222Z.ext4",
+    "bytes_used": 2455703552,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 48,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T03:00:51Z",
+    "seconds": 12.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T03:00:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8319273 bytes, SANDBOX_0_0_0_.sbs 62352318 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T03:01:49Z",
+        "ok": true,
+        "seconds": 58.3,
+        "pruned_at": "2026-12-24T07:04:06Z"
+      }
+    ],
+    "file": "sedata-20261224T030039Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T030039Z.ext4",
+    "bytes_used": 2453553152,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 48,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T02:00:51Z",
+    "seconds": 12.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T02:00:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8366702 bytes, SANDBOX_0_0_0_.sbs 60503673 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T02:01:44Z",
+        "ok": true,
+        "seconds": 52.8,
+        "pruned_at": "2026-12-24T07:01:46Z"
+      }
+    ],
+    "file": "sedata-20261224T020039Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T020039Z.ext4",
+    "bytes_used": 2428997632,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 48,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T01:01:51Z",
+    "seconds": 11.8,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T01:01:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8226190 bytes, SANDBOX_0_0_0_.sbs 58845330 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T01:02:49Z",
+        "ok": true,
+        "seconds": 58.6,
+        "pruned_at": "2026-12-24T06:02:50Z"
+      }
+    ],
+    "file": "sedata-20261224T010139Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T010139Z.ext4",
+    "bytes_used": 2424733696,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 48,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-24T00:00:53Z",
+    "seconds": 13.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-24T00:00:53Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8214976 bytes, SANDBOX_0_0_0_.sbs 59207244 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T00:01:57Z",
+        "ok": true,
+        "seconds": 64.0,
+        "pruned_at": "2026-12-24T05:02:49Z"
+      }
+    ],
+    "file": "sedata-20261224T000039Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261224T000039Z.ext4",
+    "bytes_used": 2424274944,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": null,
+    "release": 47,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-23T23:55:12Z",
+    "seconds": 8.1,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 48,
+    "verify": "clean",
+    "verified_at": "2026-12-23T23:55:12Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8214976 bytes, SANDBOX_0_0_0_.sbs 59207244 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-24T00:00:40Z",
+        "ok": true,
+        "seconds": 56.6,
+        "pruned_at": "2026-12-24T04:02:14Z"
+      }
+    ],
+    "file": "sedata-20261223T235503Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T235503Z.ext4",
+    "bytes_used": 2419515392,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T23:00:53Z",
+    "seconds": 14.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T23:00:53Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8217312 bytes, SANDBOX_0_0_0_.sbs 59130229 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T23:01:45Z",
+        "ok": true,
+        "seconds": 51.6,
+        "pruned_at": "2026-12-24T03:36:35Z"
+      }
+    ],
+    "file": "sedata-20261223T230039Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T230039Z.ext4",
+    "bytes_used": 2413645824,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T22:02:51Z",
+    "seconds": 12.2,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T22:02:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8318433 bytes, SANDBOX_0_0_0_.sbs 59040547 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T22:03:46Z",
+        "ok": true,
+        "seconds": 55.3,
+        "pruned_at": "2026-12-24T03:01:49Z"
+      }
+    ],
+    "file": "sedata-20261223T220239Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T220239Z.ext4",
+    "bytes_used": 2416873472,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T21:00:50Z",
+    "seconds": 11.8,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T21:00:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8218948 bytes, SANDBOX_0_0_0_.sbs 57715945 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T21:01:47Z",
+        "ok": true,
+        "seconds": 56.6,
+        "pruned_at": "2026-12-24T02:01:44Z"
+      }
+    ],
+    "file": "sedata-20261223T210039Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T210039Z.ext4",
+    "bytes_used": 2414493696,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T20:02:50Z",
+    "seconds": 11.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T20:02:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8221986 bytes, SANDBOX_0_0_0_.sbs 60855569 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T20:03:44Z",
+        "ok": true,
+        "seconds": 54.1,
+        "pruned_at": "2026-12-24T01:02:49Z"
+      }
+    ],
+    "file": "sedata-20261223T200238Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T200238Z.ext4",
+    "bytes_used": 2429579264,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T19:01:49Z",
+    "seconds": 10.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T19:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8200038 bytes, SANDBOX_0_0_0_.sbs 58205765 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T19:02:43Z",
+        "ok": true,
+        "seconds": 53.0,
+        "pruned_at": "2026-12-24T00:01:57Z"
+      }
+    ],
+    "file": "sedata-20261223T190138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T190138Z.ext4",
+    "bytes_used": 2410070016,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T18:00:49Z",
+    "seconds": 10.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T18:00:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8164769 bytes, SANDBOX_0_0_0_.sbs 56440042 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T18:01:47Z",
+        "ok": true,
+        "seconds": 57.6,
+        "pruned_at": "2026-12-24T00:00:40Z"
+      }
+    ],
+    "file": "sedata-20261223T180038Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T180038Z.ext4",
+    "bytes_used": 2398490624,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T17:01:50Z",
+    "seconds": 11.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T17:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8158098 bytes, SANDBOX_0_0_0_.sbs 56440315 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T17:02:45Z",
+        "ok": true,
+        "seconds": 54.7,
+        "pruned_at": "2026-12-23T23:01:45Z"
+      }
+    ],
+    "file": "sedata-20261223T170139Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T170139Z.ext4",
+    "bytes_used": 2405244928,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T16:01:50Z",
+    "seconds": 11.0,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T16:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8207385 bytes, SANDBOX_0_0_0_.sbs 58440422 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T16:02:47Z",
+        "ok": true,
+        "seconds": 57.3,
+        "pruned_at": "2026-12-23T22:03:46Z"
+      }
+    ],
+    "file": "sedata-20261223T160138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T160138Z.ext4",
+    "bytes_used": 2406170624,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T15:01:49Z",
+    "seconds": 10.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T15:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8089285 bytes, SANDBOX_0_0_0_.sbs 56438039 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T15:02:48Z",
+        "ok": true,
+        "seconds": 58.6,
+        "pruned_at": "2026-12-23T21:01:47Z"
+      }
+    ],
+    "file": "sedata-20261223T150138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T150138Z.ext4",
+    "bytes_used": 2401906688,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T14:02:49Z",
+    "seconds": 10.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T14:02:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8050636 bytes, SANDBOX_0_0_0_.sbs 58579429 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T14:03:46Z",
+        "ok": true,
+        "seconds": 56.1,
+        "pruned_at": "2026-12-23T20:03:44Z"
+      }
+    ],
+    "file": "sedata-20261223T140238Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T140238Z.ext4",
+    "bytes_used": 2409082880,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T13:01:49Z",
+    "seconds": 10.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T13:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8074370 bytes, SANDBOX_0_0_0_.sbs 58410899 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T13:02:46Z",
+        "ok": true,
+        "seconds": 56.1,
+        "pruned_at": "2026-12-23T19:02:43Z"
+      }
+    ],
+    "file": "sedata-20261223T130138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T130138Z.ext4",
+    "bytes_used": 2411462656,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T12:00:49Z",
+    "seconds": 10.8,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T12:00:49Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 8068795 bytes, SANDBOX_0_0_0_.sbs 58409934 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T12:02:44Z",
+        "ok": true,
+        "seconds": 114.4,
+        "pruned_at": "2026-12-23T18:01:47Z"
+      }
+    ],
+    "file": "sedata-20261223T120038Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T120038Z.ext4",
+    "bytes_used": 2407944192,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 47,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T08:01:49Z",
+    "seconds": 10.8,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-23T08:01:50Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 7934955 bytes, SANDBOX_0_0_0_.sbs 58908097 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-23T08:02:47Z",
+        "ok": true,
+        "seconds": 57.4
+      }
+    ],
+    "file": "sedata-20261223T080138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261223T080138Z.ext4",
+    "bytes_used": 2410778624,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 44,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-22T08:01:50Z",
+    "seconds": 11.9,
+    "window_seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-22T08:01:51Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 7659280 bytes, SANDBOX_0_0_0_.sbs 55544116 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-22T08:02:50Z",
+        "ok": true,
+        "seconds": 59.5
+      }
+    ],
+    "file": "sedata-20261222T080138Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261222T080138Z.ext4",
+    "bytes_used": 2364645376,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 38,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-21T08:02:13Z",
+    "seconds": 11.0,
+    "verify": "clean",
+    "verified_at": "2026-12-21T08:02:13Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 7480134 bytes, SANDBOX_0_0_0_.sbs 55611660 bytes, 5 of the game's own backups",
+    "file": "sedata-20261221T080202Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261221T080202Z.ext4",
+    "bytes_used": 4972023808,
+    "kept_as": [
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 33,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-20T08:01:13Z",
+    "seconds": 11.0,
+    "verify": "clean",
+    "verified_at": "2026-12-20T08:01:13Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 6393158 bytes, SANDBOX_0_0_0_.sbs 49434096 bytes, 5 of the game's own backups",
+    "file": "sedata-20261220T080102Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261220T080102Z.ext4",
+    "bytes_used": 4967841792,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-19T03:01:59Z",
+    "seconds": 10.4,
+    "verify": "clean",
+    "verified_at": "2026-12-19T03:01:59Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 1078536 bytes, SANDBOX_0_0_0_.sbs 44611180 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-19T19:02:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 4 min before the newest backup",
+    "file": "sedata-20261219T030149Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261219T030149Z.ext4",
+    "bytes_used": 4949614592,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-18T08:02:12Z",
+    "seconds": 10.0,
+    "verify": "clean",
+    "verified_at": "2026-12-18T08:02:12Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 940207 bytes, SANDBOX_0_0_0_.sbs 46400892 bytes, 5 of the game's own backups",
+    "file": "sedata-20261218T080202Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261218T080202Z.ext4",
+    "bytes_used": 4949614592,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-17T08:01:12Z",
+    "seconds": 10.0,
+    "verify": "clean",
+    "verified_at": "2026-12-17T08:01:12Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 594654 bytes, SANDBOX_0_0_0_.sbs 45196698 bytes, 5 of the game's own backups",
+    "file": "sedata-20261217T080102Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261217T080102Z.ext4",
+    "bytes_used": 4949610496,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-15T17:02:12Z",
+    "seconds": 9.6,
+    "verify": "clean",
+    "verified_at": "2026-12-15T17:02:12Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 539473 bytes, SANDBOX_0_0_0_.sbs 44346284 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-17T04:02:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 15 min before the newest backup",
+    "file": "sedata-20261215T170202Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261215T170202Z.ext4",
+    "bytes_used": 4948979712,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-15T08:01:12Z",
+    "seconds": 10.1,
+    "verify": "clean",
+    "verified_at": "2026-12-15T08:01:12Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 533375 bytes, SANDBOX_0_0_0_.sbs 45124480 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-15T15:02:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 18 min before the newest backup",
+    "file": "sedata-20261215T080102Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261215T080102Z.ext4",
+    "bytes_used": 4948979712,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 26,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-14T08:02:13Z",
+    "seconds": 10.8,
+    "verify": "clean",
+    "verified_at": "2026-12-14T08:02:13Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 509633 bytes, SANDBOX_0_0_0_.sbs 45590033 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-14T15:01:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 45 min before the newest backup",
+    "file": "sedata-20261214T080202Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261214T080202Z.ext4",
+    "bytes_used": 4948963328,
+    "kept_as": [
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_22aefa66317819ad",
+    "volume": "sedata",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_22aefa66317819ad.ext4",
+    "machine": "5d34f5a0f63a71",
+    "release": 23,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-13T06:25:23Z",
+    "seconds": 6.8,
+    "verify": "clean",
+    "verified_at": "2026-12-13T06:25:23Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 528786 bytes, SANDBOX_0_0_0_.sbs 44967116 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-13T23:02:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 2 min before the newest backup",
+    "file": "sedata-20261213T062516Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261213T062516Z.ext4",
+    "bytes_used": 1386893312,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_57d049fea6d665bd",
+    "volume": "sedata",
+    "size_gb": 20,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_57d049fea6d665bd.ext4",
+    "machine": null,
+    "release": 19,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-12T08:57:00Z",
+    "seconds": 9.6,
+    "reason": "before_deploy",
+    "for_release": 20,
+    "verify": "clean",
+    "verified_at": "2026-12-12T08:57:00Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 447165 bytes, SANDBOX_0_0_0_.sbs 43594815 bytes, 5 of the game's own backups",
+    "file": "sedata-20261212T085650Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261212T085650Z.ext4",
+    "bytes_used": 6269804544,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_57d049fea6d665bd",
+    "volume": "sedata",
+    "size_gb": 20,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_57d049fea6d665bd.ext4",
+    "machine": "6b41b786b6efb4",
+    "release": 17,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-11T08:01:09Z",
+    "seconds": 6.7,
+    "verify": "clean",
+    "verified_at": "2026-12-11T08:01:09Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 489538 bytes, SANDBOX_0_0_0_.sbs 29161482 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-11T15:01:02Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 32 min before the newest backup",
+    "file": "sedata-20261211T080102Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261211T080102Z.ext4",
+    "bytes_used": 1460207616,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_57d049fea6d665bd",
+    "volume": "sedata",
+    "size_gb": 20,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_57d049fea6d665bd.ext4",
+    "machine": "6b41b786b6efb4",
+    "release": 14,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-06T06:01:59Z",
+    "seconds": 5.9,
+    "verify": "clean",
+    "verified_at": "2026-12-06T06:01:59Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 270332 bytes, SANDBOX_0_0_0_.sbs 5173483 bytes, 5 of the game's own backups",
+    "checked_at": "2026-12-08T18:01:53Z",
+    "checked_detail": "changed hook: nobody on, and the world was last saved 45 min before the newest backup",
+    "file": "sedata-20261206T060153Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata/sedata-20261206T060153Z.ext4",
+    "bytes_used": 485203968,
+    "kept_as": [
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_2acf7be21e863b7e",
+    "volume": "sedata_before_mods",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_2acf7be21e863b7e.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T19:03:39Z",
+    "seconds": 5.3,
+    "window_seconds": 0,
+    "verify": "clean",
+    "verified_at": "2026-12-21T19:03:39Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 1147504 bytes, SANDBOX_0_0_0_.sbs 43443885 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-21T21:42:50Z",
+        "ok": true,
+        "seconds": 70.6
+      }
+    ],
+    "file": "sedata_before_mods-20261221T190334Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata_before_mods/sedata_before_mods-20261221T190334Z.ext4",
+    "bytes_used": 1625292800,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_708020bf8389481a",
+    "volume": "sedata_before_eos",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_708020bf8389481a.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T19:03:45Z",
+    "seconds": 5.5,
+    "window_seconds": 0,
+    "verify": "clean",
+    "verified_at": "2026-12-21T19:03:45Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 6460391 bytes, SANDBOX_0_0_0_.sbs 50931172 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-21T21:43:37Z",
+        "ok": true,
+        "seconds": 47.5
+      }
+    ],
+    "file": "sedata_before_eos-20261221T190340Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata_before_eos/sedata_before_eos-20261221T190340Z.ext4",
+    "bytes_used": 2128220160,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "spaceengineers-flk",
+    "volume_id": "vol_a8263588264c094f",
+    "volume": "sedata_era24",
+    "size_gb": 5,
+    "source": "/home/dayne/.local/share/flk/apps/spaceengineers-flk/volumes/vol_a8263588264c094f.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-22T20:02:13Z",
+    "seconds": 5.5,
+    "window_seconds": 0,
+    "verify": "clean",
+    "verified_at": "2026-12-22T20:02:13Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: se-verify-backup: ok: world 'world': Sandbox.sbc 1078536 bytes, SANDBOX_0_0_0_.sbs 44611180 bytes, 5 of the game's own backups",
+    "copies": [
+      {
+        "to": "mud-flk-copy:/data/backup/flk-nexus",
+        "at": "2026-12-22T20:03:08Z",
+        "ok": true,
+        "seconds": 55.6
+      }
+    ],
+    "file": "sedata_era24-20261222T200207Z.ext4",
+    "path": "/mnt/backups/flk/spaceengineers-flk/sedata_era24/sedata_era24-20261222T200207Z.ext4",
+    "bytes_used": 1460424704,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  }
+]

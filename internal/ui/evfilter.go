@@ -63,7 +63,7 @@ func (m *Model) eventKind() string { return eventKinds[m.evKind%len(eventKinds)]
 
 // eventsSinceSource is every event since a duration back, oldest first.
 func (m *Model) eventsSinceSource(since string) *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"events", "--all", "--json", "--since", since}, 5*time.Minute,
 		func(ctx context.Context) (eventsSince, error) {
 			out, err := c.Run(ctx, "events", "--all", "--json", "--since", since)

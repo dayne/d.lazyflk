@@ -34,6 +34,7 @@ digests only.
 | status-flkt-lazyflk-s15-restarted.json / -gave-up.json, context-flkt-lazyflk-s15.json, events-check-restart.txt, check-gave-up.json | `flk -a flkt-lazyflk-s15 status --json` (after the first restart, and after flk gave up), `context --json`, `events --json`, `check --json`: a test app (flk's `tests/apps/mcshadow`, since destroyed) with an exec check `on_failure = "restart"`, `failures = 1`, made to fail, and a `memory` check (flk 0.22.0, 0.25.0). Test-only |
 | context-all-peers.json | `flk context --all --peers --json` (flk 0.24.0: this host and each peer's own context; a Steam account ID in an app's env is zeroed by `capture.sh`) |
 | releases-, volumes-, secrets-, config-, backups-spaceengineers-flk.json | the same commands as minecraft-flk's, with `-H nexus`: an app on the peer (no log of it: the fake serves `logs-boot.txt`) |
+| peer-doctor.json, peer-disk.json, peer-images.json, peer-machine-stats.json, peer-backups-all.json, peer-ports-list.json, peer-config-host.json | the host's own reads, on the peer: `flk -H nexus doctor --json` and so on, for its host tabs |
 | events-peer.txt | `flk -H nexus events --all --json --since 7d`, the last 200 lines, no test apps |
 | stop-check.json | `flk stop-all --check --json` (the host menu's "safe to reboot?"; stops nothing) |
 | stop-check-flkt.json | the same with three test apps running (`flkt-lazyflk-s13a/b/c`, from flk's `tests/apps/static` without its mount, since destroyed): a's `[flk] before_host_stop` objects, b's agrees, c has none. Test-only |

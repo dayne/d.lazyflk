@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "ok": true,
+  "checks": [
+    {
+      "id": "kvm",
+      "label": "/dev/kvm read/write",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "bridge",
+      "label": "bridge flkbr0",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "taps",
+      "label": "tap pool 16/16",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "ip_forward",
+      "label": "ipv4 forwarding",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "firecracker",
+      "label": "firecracker /home/dayne/.local/share/flk/bin/firecracker",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "kernel",
+      "label": "guest kernel /home/dayne/.local/share/flk/kernel/vmlinux",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "bin:tmux",
+      "label": "tmux",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "bin:mkfs.ext4",
+      "label": "mkfs.ext4",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "bin:fakeroot",
+      "label": "fakeroot",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "engine",
+      "label": "container engine (podman)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "short_names",
+      "label": "podman resolves short image names (FROM ruby:3.3)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "port_helper",
+      "label": "port helper (host ports from 1024)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "boot_service",
+      "label": "boot service (machines come back after a reboot)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "exit_hook",
+      "label": "exit hook (/home/dayne/Projects/d.flk/bin/flk)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "tmux_server",
+      "label": "machines run under flk-tmux.service (stopped gracefully at shutdown)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "memory",
+      "label": "memory: 62.7G, 48.6G available; machines are set to use 16.0G",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "disk:/home",
+      "label": "disk /home (flk's state): 58% used, 98.2GB free",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "backup_space",
+      "label": "backups go to /mnt/backups/flk: 109.4GB now, about 814.1GB at their keep counts; 572.4GB free; xfs: copies of volumes on it are instant: that's tight (119% of 681.9GB)",
+      "status": "warn",
+      "hint": "lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space",
+      "needs_root": false
+    },
+    {
+      "id": "backup_copies",
+      "label": "backups are copied to mud-flk-copy:/data/backup/flk-nexus",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "image_store",
+      "label": "podman's image store: 12.9GB, nothing much to prune",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "agent",
+      "label": "flk-agent built (flk exec in releases deployed from now on)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    },
+    {
+      "id": "check_runner",
+      "label": "checks with an interval run every minute (flk-check.timer)",
+      "status": "pass",
+      "hint": null,
+      "needs_root": false
+    }
+  ],
+  "services": [
+    {
+      "unit": "flk-net.service",
+      "installed": true,
+      "enabled": true,
+      "active": "active",
+      "sub": "exited",
+      "result": "success",
+      "since": "2026-12-21T18:48:43Z"
+    },
+    {
+      "unit": "flk-machines.service",
+      "installed": true,
+      "enabled": true,
+      "active": "active",
+      "sub": "exited",
+      "result": "success",
+      "since": "2026-12-21T18:48:44Z"
+    },
+    {
+      "unit": "flk-tmux.service",
+      "installed": true,
+      "enabled": true,
+      "active": "active",
+      "sub": "running",
+      "result": "success",
+      "since": "2026-12-21T18:48:43Z"
+    },
+    {
+      "unit": "flk-check.timer",
+      "installed": true,
+      "enabled": true,
+      "active": "active",
+      "sub": "waiting",
+      "result": "success",
+      "since": "2026-12-24T07:54:04Z"
+    },
+    {
+      "unit": "flk-check.service",
+      "installed": true,
+      "enabled": false,
+      "active": "inactive",
+      "sub": "dead",
+      "result": "success",
+      "since": "2026-12-24T07:54:04Z"
+    }
+  ],
+  "kernel": {
+    "path": "/home/dayne/.local/share/flk/kernel/vmlinux",
+    "version": "6.18.62+",
+    "sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7"
+  },
+  "memory": {
+    "total_mb": 64210,
+    "available_mb": 49784,
+    "machines_mb": 16384,
+    "running_mb": 16384,
+    "reserve_mb": null
+  },
+  "setup": {
+    "user": "dayne",
+    "at": "2026-12-06T07:43:03Z",
+    "version": "0.9.0",
+    "checks": {
+      "ufw": {
+        "status": "pass",
+        "detail": "ufw allows forwarding on flkbr0"
+      },
+      "firewalld": {
+        "status": "skip",
+        "detail": "firewalld is not running"
+      },
+      "docker": {
+        "status": "skip",
+        "detail": "no DOCKER-USER chain (no Docker firewall here)"
+      },
+      "sudoers": {
+        "status": "pass",
+        "detail": "dayne may run /usr/local/libexec/flk-ports without a password"
+      }
+    }
+  }
+}

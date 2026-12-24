@@ -90,6 +90,14 @@ F -H $PEER -a $PAPP volumes list --json > volumes-$PAPP.json
 F -H $PEER -a $PAPP secrets list --json > secrets-$PAPP.json
 F -H $PEER -a $PAPP config show --json | mask_ids > config-$PAPP.json
 F -H $PEER -a $PAPP volumes backups --json > backups-$PAPP.json
+# the peer's own host tabs: the same reads as this host's, there
+F -H $PEER doctor --json > peer-doctor.json
+F -H $PEER disk --json > peer-disk.json
+F -H $PEER images --json > peer-images.json
+F -H $PEER machine stats --all --json > peer-machine-stats.json
+F -H $PEER volumes backups --all --json > peer-backups-all.json
+F -H $PEER ports list --json > peer-ports-list.json
+F -H $PEER config show --host > peer-config-host.json
 F -H $PEER events --all --json --since 7d | grep -v '"app":"flkt-' | tail -n 200 > events-peer.txt
 F config show --host > config-host.json
 F machine stats --all --json > machine-stats.json

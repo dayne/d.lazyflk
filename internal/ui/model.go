@@ -184,11 +184,25 @@ func (m *Model) sync() tea.Cmd {
 	}
 	n := m.nodes[m.cursor]
 	tab := m.tabName(n)
-	cmds := []tea.Cmd{m.want(m.tabSource(n, tab)), m.want(m.diskSource()),
+	// this host's own, whatever is selected: the header and Needs
+	// attention read them
+	cmds := []tea.Cmd{m.want(m.diskSource()),
 		m.want(m.helpSource())} // what this flk can do (options and commands newer flks add); cached for an hour
 	if m.quick() {
 		cmds = append(cmds, m.want(m.doctorSource()))
 	}
+	if p := m.peerOf(n); p != nil && n.kind == kindPeer { // another host's tabs: loaded as that host
+		m.as(*p, func() { cmds = append(cmds, m.want(m.doctorSource()), m.syncNode(node{kind: kindHost}, tab)) })
+	} else {
+		cmds = append(cmds, m.syncNode(n, tab))
+	}
+	cmds = append(cmds, m.wantProviders(), m.wantPeers(n, tab))
+	return tea.Batch(cmds...)
+}
+
+// syncNode is what a selection's tab needs loaded.
+func (m *Model) syncNode(n node, tab string) tea.Cmd {
+	cmds := []tea.Cmd{m.want(m.tabSource(n, tab))}
 	if tab == "Overview" && n.kind == kindVolume {
 		cmds = append(cmds, m.want(m.configSource(m.apps[n.app].Name))) // whether its mount has discard
 		if m.canDiscardLeftovers() {
@@ -209,10 +223,10 @@ func (m *Model) sync() tea.Cmd {
 			cmds = append(cmds, m.want(s))
 		}
 	}
-	if n.kind == kindHost && tab == "Health" && m.ev != nil && m.ev.off == "" {
+	if viewHost == "" && n.kind == kindHost && tab == "Health" && m.ev != nil && m.ev.off == "" {
 		cmds = append(cmds, m.want(m.eventsSinceSource(hostStartSpan))) // what came back at the last host start
 	}
-	if tab == "Events" {
+	if viewHost == "" && tab == "Events" {
 		if src := m.eventSpanSource(); src != nil {
 			cmds = append(cmds, m.want(src))
 		}
@@ -222,7 +236,6 @@ func (m *Model) sync() tea.Cmd {
 			cmds = append(cmds, m.want(src))
 		}
 	}
-	cmds = append(cmds, m.wantProviders(), m.wantPeers(n, tab))
 	return tea.Batch(cmds...)
 }
 

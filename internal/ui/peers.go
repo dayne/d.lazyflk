@@ -36,8 +36,51 @@ type peer struct {
 
 // canPeers reports a flk that asks its peers (context --peers).
 func (m *Model) canPeers() bool {
-	h, ok := m.flkHelp()
-	return ok && h.HasOption([]string{"context"}, "--peers")
+	if f := m.cache[flk.CommandLine("help", "--all", "--json")]; f != nil { // this host's own table
+		h, ok := f.val.(flk.Help)
+		return ok && h.HasOption([]string{"context"}, "--peers")
+	}
+	return false
+}
+
+// viewHost is the other host whose tabs are being drawn or loaded right
+// now, "" for this one: every source then names it (flk -H HOST ...) and
+// asks it. Set by as, for the length of one call, on the UI's goroutine.
+var viewHost string
+
+// client is flk on the host in view.
+func (m *Model) client() *flk.Client { return m.opt.Client.On(viewHost) }
+
+// as runs f with another host in view: its context for the model's, its
+// apps (by their own names) for the apps, and every source's command
+// sent there. The host's tabs are drawn so, by the code that draws this
+// host's. Not run for a peer that never answered.
+func (m *Model) as(p peer, f func()) {
+	if p.ctx == nil {
+		return
+	}
+	hc, apps, local, was := m.hc, m.apps, m.local, viewHost
+	var mine []flk.App
+	for _, a := range apps {
+		if a.Peer == p.name {
+			a.Name = a.Plain()
+			mine = append(mine, a)
+		}
+	}
+	m.hc, m.apps, m.local, viewHost = p.ctx, mine, len(mine), p.name
+	defer func() { m.hc, m.apps, m.local, viewHost = hc, apps, local, was }()
+	f()
+}
+
+// onKey is the cache key a source has for another host.
+func (m *Model) onKey(host string, src func() *source) string {
+	was := viewHost
+	viewHost = host
+	defer func() { viewHost = was }()
+	if s := src(); s != nil {
+		return s.cmd
+	}
+	return ""
 }
 
 // peersSource is the call, nil with a flk that hasn't got it.
@@ -271,38 +314,39 @@ func (m *Model) peerHealth(p peer, w int) []string {
 		started += startedCount(a)
 	}
 	out = append(out, styleLabel.Render("apps     ")+fmt.Sprintf(" %d · %d of %s started", apps, started, plural(machines, "machine")), "")
-	if len(c.Host.Problems) == 0 {
-		out = append(out, styleOK.Render("✔")+" its checks pass")
-	}
-	for _, pr := range c.Host.Problems {
-		icon := styleWarn.Render("!")
-		if pr.Status == "fail" {
-			icon = styleBad.Render("✘")
+	var d flk.Doctor
+	asked := false
+	m.as(p, func() { d, asked = m.doctor() })
+	if asked { // its own doctor: every check, and its memory
+		if mem := memoryLine(d.Memory); mem != "" {
+			out = append(out[:len(out)-1], styleLabel.Render("memory   ")+" "+mem, "")
 		}
-		for i, l := range wrap(pr.Label, w-2) {
-			if i == 0 {
-				out = append(out, icon+" "+l)
-			} else {
-				out = append(out, "  "+l)
+		out = append(out, styleDim.Render("$ "+flk.CommandLine("-H", p.name, "doctor", "--json")), "")
+		out = append(out, doctorLines(d, w)...)
+	} else { // until it answers: what its context says is wrong
+		if len(c.Host.Problems) == 0 {
+			out = append(out, styleOK.Render("✔")+" its checks pass")
+		}
+		for _, pr := range c.Host.Problems {
+			icon := styleWarn.Render("!")
+			if pr.Status == "fail" {
+				icon = styleBad.Render("✘")
+			}
+			for i, l := range wrap(pr.Label, w-2) {
+				if i == 0 {
+					out = append(out, icon+" "+l)
+				} else {
+					out = append(out, "  "+l)
+				}
+			}
+			for _, l := range wrap(pr.Hint, w-4) {
+				out = append(out, styleDim.Render("    "+l))
 			}
 		}
-		for _, l := range wrap(pr.Hint, w-4) {
-			out = append(out, styleDim.Render("    "+l))
-		}
-	}
-	if len(c.Host.Services) > 0 {
-		out = append(out, "", styleLabel.Render("services"))
-	}
-	for _, s := range c.Host.Services {
-		state := s.Active + " (" + s.Sub + ")"
-		if !s.Installed {
-			state = "not installed"
-		}
-		out = append(out, fmt.Sprintf("  %-22s %s", s.Unit, state))
 	}
 	out = append(out, "")
-	for _, l := range wrap("lazyflk only looks at another host: its apps' tabs read there (flk -H "+p.name+" ...), and nothing is started, stopped or changed from here. "+
-		"Its disk, images and backups as a host, and acting on it: ssh -t "+p.name+" lazyflk.", w) {
+	for _, l := range wrap("lazyflk only looks at another host: its tabs and its apps' read there (flk -H "+p.name+" ...), and nothing is started, stopped or changed from here. "+
+		"To act on it, and for how full its disks are: ssh -t "+p.name+" lazyflk.", w) {
 		out = append(out, styleDim.Render(l))
 	}
 	return out
@@ -312,7 +356,8 @@ func (m *Model) peerHealth(p peer, w int) []string {
 const peerEventsSince = "7d"
 
 // peerEventsSource is a peer's events, oldest first: read now and then,
-// not followed (one more ssh held open per host otherwise).
+// not followed (one more ssh held open per host otherwise). Their apps
+// are named as lazyflk names them, APP@HOST.
 func (m *Model) peerEventsSource(host string) *source {
 	c := m.opt.Client
 	args := []string{"-H", host, "events", "--all", "--json", "--since", peerEventsSince}
@@ -328,6 +373,9 @@ func (m *Model) peerEventsSource(host string) *source {
 				continue
 			}
 			e.Raw = l
+			if e.App != "" {
+				e.App += "@" + host
+			}
 			evs = append(evs, e)
 		}
 		return evs, nil
@@ -335,22 +383,20 @@ func (m *Model) peerEventsSource(host string) *source {
 }
 
 // peerEventLines is the Events tab of a peer, or of an app or machine
-// there (app is its name on that host), newest first.
+// there (app as lazyflk names it), newest first, with the row cursor.
 func (m *Model) peerEventLines(p peer, app, machine string, w int) []string {
 	src := m.peerEventsSource(p.name)
-	out := []string{styleDim.Render("$ " + src.cmd + "  (read every " + peersTTL.String() + ", not followed)"), ""}
+	out := []string{styleDim.Render("$ " + src.cmd + "  (read every " + peersTTL.String() + ", not followed)"), "", ""}
 	f := m.cache[src.cmd]
 	switch {
 	case f == nil || (f.val == nil && f.err == nil):
-		return append(out, styleDim.Render("reading…"))
-	case f.err != nil:
+		return append(out[:1], "", styleDim.Render("reading…"))
+	case f.err != nil && f.val == nil:
+		out = out[:1]
 		for _, l := range wrap(f.err.Error(), w) {
 			out = append(out, styleBad.Render(l))
 		}
-		if f.val == nil {
-			return out
-		}
-		out = append(out, styleDim.Render("(showing the last good result)"), "")
+		return out
 	}
 	evs, _ := f.val.(eventsSince)
 	kind := m.eventKind()
@@ -366,26 +412,51 @@ func (m *Model) peerEventLines(p peer, app, machine string, w int) []string {
 			older++
 			continue
 		}
+		ev := e
+		m.addRow(tabRow{id: e.At + " " + e.Type + " " + e.App + " " + e.Machine, event: &ev}, len(out))
 		out = append(out, m.eventLine(e, app == ""))
 		n++
+	}
+	m.settleRows()
+	if m.rowsOn {
+		for i, r := range m.tabRows {
+			out[r.line] = m.rowMark(i) + out[r.line]
+		}
 	}
 	head := fmt.Sprintf("%s in the last %s · showing %s (t)", plural(n, "event"), peerEventsSince, kind)
 	if older > 0 {
 		head += fmt.Sprintf(" · %d older not shown", older)
 	}
-	out[1] = styleDim.Render(head)
-	if n == 0 {
+	if f.err != nil {
+		head += "  (the last read failed: " + firstLine(f.err.Error()) + ")"
+	}
+	out[2] = styleDim.Render(head)
+	switch {
+	case n == 0:
 		out = append(out, styleDim.Render("no such events"))
+	case m.rowsOn:
+		out[1] = styleDim.Render("enter the event whole · g go to its app or machine · l a deploy's build log · esc back")
+	default:
+		out[1] = styleDim.Render("i: go through them (the event whole, its build log, its app)")
 	}
 	return out
 }
 
-// wantPeers is what the peers need loaded now: the call itself, and the
-// events of the one whose Events tab is open.
+// wantPeers is what the peers need loaded now: the call itself, and for
+// the one the selection is on its flk's command table, the events of an
+// open Events tab, and its machines' live numbers under an Overview.
 func (m *Model) wantPeers(n node, tab string) tea.Cmd {
 	cmds := []tea.Cmd{m.want(m.peersSource())}
-	if p := m.peerOf(n); p != nil && tab == "Events" {
-		cmds = append(cmds, m.want(m.peerEventsSource(p.name)))
+	if p := m.peerOf(n); p != nil {
+		if tab == "Events" {
+			cmds = append(cmds, m.want(m.peerEventsSource(p.name)))
+		}
+		m.as(*p, func() {
+			cmds = append(cmds, m.want(m.helpSource()))
+			if tab == "Overview" && (n.kind == kindApp || n.kind == kindMachine) {
+				cmds = append(cmds, m.want(m.statsSource()))
+			}
+		})
 	}
 	return tea.Batch(cmds...)
 }

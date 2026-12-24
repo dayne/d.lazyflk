@@ -28,7 +28,7 @@ func tabNames(k nodeKind) []string {
 	case kindVolume:
 		return []string{"Overview", "Backups"}
 	case kindPeer:
-		return []string{"Health", "Events"}
+		return []string{"Health", "Events", "Services", "Ports", "Disk", "Backups", "Images"}
 	}
 	return []string{"Overview"}
 }
@@ -57,13 +57,13 @@ type fetchedMsg struct {
 }
 
 func flkSource[T any](args []string, ttl time.Duration, load func(context.Context) (T, error)) *source {
-	return &source{cmd: flk.CommandLine(args...), ttl: ttl,
+	return &source{cmd: flk.CommandLine(flk.OnHost(viewHost, args)...), ttl: ttl,
 		load: func(ctx context.Context) (any, error) { return load(ctx) }}
 }
 
 // textSource shows a command's output as is.
 func (m *Model) textSource(args []string, ttl time.Duration) *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource(args, ttl, func(ctx context.Context) (string, error) {
 		out, err := c.Run(ctx, args...)
 		return string(out), err
@@ -80,7 +80,7 @@ func logArgs(app, id string) []string {
 
 // tabSource is what feeds a tab, or nil when the context data is enough.
 func (m *Model) tabSource(n node, tab string) *source {
-	c := m.opt.Client
+	c := m.client()
 	switch n.kind {
 	case kindApp:
 		app := m.apps[n.app].Name
@@ -130,14 +130,14 @@ func (m *Model) tabSource(n node, tab string) *source {
 // releasesSource lists an app's releases: the Releases tab, and the
 // versions roll back offers.
 func (m *Model) releasesSource(app string) *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"-a", app, "releases", "--json"}, 15*time.Second,
 		func(ctx context.Context) ([]flk.Release, error) { return c.Releases(ctx, app) })
 }
 
 // hostConfigSource is host.toml's settings, for the host menu's form.
 func (m *Model) hostConfigSource() *source {
-	return flkSource([]string{"config", "show", "--host"}, 5*time.Second, m.opt.Client.HostConfig)
+	return flkSource([]string{"config", "show", "--host"}, 5*time.Second, m.client().HostConfig)
 }
 
 // releases is an app's releases if loaded, else nil.
@@ -171,7 +171,7 @@ func (m *Model) releases(app string) []flk.Release {
 
 // backupSource lists an app's volume backups (flk volumes backups).
 func (m *Model) backupSource(app string) *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"-a", app, "volumes", "backups", "--json"}, 30*time.Second,
 		func(ctx context.Context) ([]flk.Backup, error) { return c.Backups(ctx, app) })
 }
@@ -179,7 +179,7 @@ func (m *Model) backupSource(app string) *source {
 // allBackupsSource lists every app's backups in one call (flk volumes
 // backups --all, flk 0.19.0): what the host's tabs read.
 func (m *Model) allBackupsSource() *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"volumes", "backups", "--all", "--json"}, 30*time.Second,
 		func(ctx context.Context) ([]flk.Backup, error) { return c.AllBackups(ctx) })
 }
@@ -197,7 +197,7 @@ func (m *Model) hostBackupSources() []*source {
 		return []*source{m.allBackupsSource()}
 	}
 	var out []*source
-	for _, a := range m.apps {
+	for _, a := range m.apps[:m.local] {
 		if len(a.Volumes) > 0 {
 			out = append(out, m.backupSource(a.Name))
 		}
@@ -234,7 +234,7 @@ func (m *Model) hostBackups(app string) ([]flk.Backup, string) {
 // with what the context leaves out, the images restores kept aside (flk
 // 0.14.0).
 func (m *Model) volumesSource(app string) *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"-a", app, "volumes", "list", "--json"}, 30*time.Second,
 		func(ctx context.Context) ([]flk.Volume, error) { return c.Volumes(ctx, app) })
 }
@@ -277,6 +277,9 @@ func (m *Model) backups(app string) ([]flk.Backup, string) {
 
 // diskSource is df over flk's state dir and every volume's directory.
 func (m *Model) diskSource() *source {
+	if viewHost != "" { // df runs on this host: another's Disk tab is flk's own sizes
+		return m.diskUseSource()
+	}
 	if m.opt.Disk == nil || m.hc == nil {
 		return nil
 	}
@@ -365,13 +368,17 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		switch {
 		case n.kind == kindPeer && tab == "Events":
 			return m.peerEventLines(*p, "", "", w)
-		case n.kind == kindPeer:
+		case n.kind == kindPeer && tab == "Health":
 			return m.peerHealth(*p, w)
+		case n.kind == kindPeer: // the host's tabs, drawn as that host
+			out := []string{styleBad.Render("can't be asked: " + firstLine(p.why))}
+			m.as(*p, func() { out = m.tabBody(node{kind: kindHost}, tab, w, h) })
+			return out
 		case tab == "Events" && n.kind == kindMachine:
 			a := m.apps[n.app]
-			return m.peerEventLines(*p, a.Plain(), a.Machines[n.machine].ID, w)
+			return m.peerEventLines(*p, a.Name, a.Machines[n.machine].ID, w)
 		case tab == "Events":
-			return m.peerEventLines(*p, m.apps[n.app].Plain(), "", w)
+			return m.peerEventLines(*p, m.apps[n.app].Name, "", w)
 		}
 	}
 	if tab == "Events" { // from the events stream, not a command per tab
@@ -459,6 +466,13 @@ func (m *Model) tabBody(n node, tab string, w, h int) []string {
 		return append(out, imageLines(v)...)
 	case flk.PortsList:
 		return append(out, m.hostPortLines(v)...)
+	case flk.DiskUse: // another host's Disk tab
+		out = append(out, m.diskUseLines(v, w)...)
+		out = append(out, "")
+		for _, l := range wrap("How full its filesystems are isn't shown: df is read on the host lazyflk runs on. ssh -t "+viewHost+" lazyflk shows it.", w) {
+			out = append(out, styleDim.Render(l))
+		}
+		return out
 	case []host.Disk:
 		out = append(out, diskLines(v)...)
 		if f := m.cache[m.diskUseSource().cmd]; f != nil {

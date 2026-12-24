@@ -191,8 +191,10 @@ func TestPeerHealth(t *testing.T) {
 	m := peerModel(t, 160, 60)
 	n := goToPeer(t, m, kindPeer)
 	s := screen(m)
-	for _, want := range []string{"nexus ─  Health  Events", "$ flk context --all --peers --json", "flk ", "address", "10.47.11.85", "booted",
-		"backups go to /mnt/backups/flk", "flk-machines.service", "only looks at another host"} {
+	settle(m) // its doctor
+	s = screen(m)
+	for _, want := range []string{"nexus ─  Health  Events  Services  Ports  Disk  Backups  Images", "$ flk context --all --peers --json", "flk ", "address", "10.47.11.85", "booted",
+		"backups go to /mnt/backups/flk", "$ flk -H nexus doctor --json", "memory", "only looks at another host"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("no %q in\n%s", want, s)
 		}
@@ -249,5 +251,106 @@ func TestPeersNeedFlk(t *testing.T) {
 	f.val = h
 	if m.peersSource() != nil {
 		t.Error("asked of a flk without --peers")
+	}
+}
+
+// Sprint 18: the other host's own tabs, drawn as that host by the code
+// that draws this host's, each from the same command with -H.
+func TestPeerHostTabs(t *testing.T) {
+	m := peerModel(t, 160, 60)
+	goToPeer(t, m, kindPeer)
+	for _, c := range []struct{ tab, cmd, want string }{
+		{"Services", "$ flk -H nexus doctor --json", "flk-machines.service"},
+		{"Ports", "$ flk -H nexus ports list --json", "udp/27016 → 10.47.11.85:27016"},
+		{"Disk", "$ flk -H nexus disk --json", peerApp},
+		{"Backups", "$ flk -H nexus volumes backups --all --json", peerApp + " / sedata"},
+		{"Images", "$ flk -H nexus images --json", peerApp},
+	} {
+		m.setTabNamed(c.tab)
+		settle(m)
+		settle(m)
+		s := screen(m)
+		for _, want := range []string{c.cmd, c.want} {
+			if !strings.Contains(s, want) {
+				t.Errorf("%s: no %q in\n%s", c.tab, want, s)
+			}
+		}
+		for _, not := range []string{"demo mode has no captured output", "minecraft-flk /", "mqtt-flk /", "$ df "} {
+			if strings.Contains(s, not) {
+				t.Errorf("%s: %q, which is this host's, in\n%s", c.tab, not, s)
+			}
+		}
+		snap(t, m, "peer-"+strings.ToLower(c.tab))
+	}
+	// what was swapped for the drawing is back
+	if viewHost != "" || m.local == len(m.apps) || m.hc.Host.Address == "10.47.11.85" {
+		t.Errorf("the view is this host's again: %q %d of %d, %s", viewHost, m.local, len(m.apps), m.hc.Host.Address)
+	}
+	// this host's Backups tab has this host's volumes only
+	goTo(m, kindHost)
+	m.setTabNamed("Backups")
+	settle(m)
+	settle(m)
+	if s := screen(m); strings.Contains(s, peerApp+" / sedata") || !strings.Contains(s, "minecraft-flk / world") {
+		t.Errorf("this host's backups:\n%s", s)
+	}
+	one := demoModel(t, 160, 60)
+	goTo(one, kindHost)
+	one.setTabNamed("Backups")
+	settle(one)
+	settle(one)
+	head := func(m *Model) string {
+		for _, l := range strings.Split(screen(m), "\n") {
+			if strings.Contains(l, " volumes: ") {
+				return strings.TrimSpace(strings.Trim(l[strings.Index(l, "│")+3:], "│ "))
+			}
+		}
+		return ""
+	}
+	if a, b := head(m), head(one); a == "" || !strings.HasSuffix(a, b[strings.Index(b, "volumes:"):]) {
+		t.Errorf("with a peer %q, without %q", a, b)
+	}
+}
+
+// A peer app's machines show their live numbers, from that host.
+func TestPeerStats(t *testing.T) {
+	m := peerModel(t, 160, 60)
+	goToPeer(t, m, kindApp)
+	settle(m)
+	if s := screen(m); !strings.Contains(s, "cpu ") || !strings.Contains(s, " used · up ") {
+		t.Errorf("no live numbers:\n%s", s)
+	}
+	found := false
+	for _, c := range fake(m).Calls() {
+		found = found || strings.Join(c, " ") == "-H nexus machine stats --all --json"
+	}
+	if !found {
+		t.Errorf("calls: %v", fake(m).Calls())
+	}
+}
+
+// The row cursor on a peer's events: the event whole, and to its app.
+func TestPeerEventRows(t *testing.T) {
+	m := peerModel(t, 160, 60)
+	goToPeer(t, m, kindPeer)
+	m.setTabNamed("Events")
+	settle(m)
+	screen(m) // the rows are laid out when drawn
+	press(m, "i")
+	screen(m)
+	if !m.rowsOn || len(m.tabRows) == 0 {
+		t.Fatalf("no rows:\n%s", screen(m))
+	}
+	press(m, "enter")
+	if m.eventBox == nil || !strings.Contains(screen(m), peerApp) {
+		t.Fatalf("the event whole:\n%s", screen(m))
+	}
+	press(m, "esc")
+	for i := 0; i < 40 && m.tabRows[m.rowCur].event.App == ""; i++ {
+		press(m, "down")
+	}
+	press(m, "g")
+	if n, _ := m.selected(); n.kind < kindApp || n.kind > kindPorts || m.apps[n.app].Name != peerApp+"@nexus" {
+		t.Errorf("g goes to its app on that host:\n%s", screen(m))
 	}
 }

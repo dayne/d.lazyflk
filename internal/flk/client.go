@@ -70,6 +70,36 @@ const DefaultTimeout = 30 * time.Second
 
 func New(r Runner) *Client { return &Client{Runner: r, Timeout: DefaultTimeout} }
 
+// On is the client for another flk host: every command goes there with
+// -H HOST, unless it names its host already (-H, or -a APP@HOST).
+func (c *Client) On(host string) *Client {
+	if host == "" {
+		return c
+	}
+	return &Client{Runner: onHost{host, c.Runner}, Timeout: c.Timeout}
+}
+
+// OnHost is args as On(host) sends them.
+func OnHost(host string, args []string) []string {
+	if args = Route(args); host == "" || (len(args) > 0 && args[0] == "-H") {
+		return args
+	}
+	return append([]string{"-H", host}, args...)
+}
+
+type onHost struct {
+	host string
+	r    Runner
+}
+
+func (o onHost) Run(ctx context.Context, args ...string) ([]byte, error) {
+	return o.r.Run(ctx, OnHost(o.host, args)...)
+}
+
+func (o onHost) Stream(ctx context.Context, stdin string, args ...string) (*Stream, error) {
+	return o.r.Stream(ctx, stdin, OnHost(o.host, args)...)
+}
+
 // Run runs one flk command under the client's timeout.
 func (c *Client) Run(ctx context.Context, args ...string) ([]byte, error) {
 	if c.Timeout > 0 {

@@ -1,0 +1,60 @@
+┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
+│ Apps                                   │ nexus ─  Health  Events  Services  Ports  Disk  Backups  Images                                                     │
+│ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
+│   ● polar-river-2416 ✔                 │ $ flk -H nexus volumes backups --all --json, flk -H nexus events --all --json --since 14d                           │
+│   ▢ endata 10GB (external)             │                                                                                                                     │
+│   ⇄ 10.47.11.3: udp/15637              │ 4 volumes: 4 fine · 102G of backups                                                                                 │
+│ ▾ minecraft-flk  1/1 ●                 │                                           Dec 11   today                                                            │
+│   ● mellow-aurora-7882 ✔               │ ✔ spaceengineers-flk / sedata             ··●●●·●●●●●●●●                                                            │
+│   ▢ world 40GB (external)              │   newest 0s ago · checked clean · verified · 35 backups, 97G (holds 2.3G)                                           │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ ✔ spaceengineers-flk / sedata_before_eos  ··········●···                                                            │
+│ ▾ mqtt-flk  1/1 ●                      │   newest 2d 11h ago · checked clean · verified · copied · 1 backup, 2.0G (holds 2.0G)                               │
+│   ● hidden-comet-2020                  │ ✔ spaceengineers-flk / sedata_before_mods ··········●···                                                            │
+│   ▢ mqttdata 1GB                       │   newest 2d 11h ago · checked clean · verified · copied · 1 backup, 1.5G (holds 1.5G)                               │
+│   ⇄ 10.47.11.3: tcp/1883               │ ✔ spaceengineers-flk / sedata_era24       ···········●··                                                            │
+│ ▾ vintagestory-flk  1/1 ●              │   newest 34h 8m ago · checked clean · verified · copied · 1 backup, 1.4G (holds 1.4G)                               │
+│   ● frosty-river-2714                  │                                                                                                                     │
+│   ▢ vsdata 40GB (external)             │ ● backed up  ○ nothing new (backup --if-changed)  ✘ failed  · nothing                                               │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ its volumes are in the tree, under nexus                                                                            │
+│ ▸ gate-flk  stopped                    │                                                                                                                     │
+│ ▸ ncm  stopped                         │                                                                                                                     │
+│ ▸ opencode-sandbox  stopped            │                                                                                                                     │
+│ ▸ redditp  stopped                     │                                                                                                                     │
+│ ▸ valheim-flk  stopped                 │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ Host                                   │                                                                                                                     │
+│   health ✔                             │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Storage  fullest 67%                 │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Podman  48 images                    │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ ▸ Services  4 running                  │                                                                                                                     │
+│                                        │                                                                                                                     │
+│ nexus                                  │                                                                                                                     │
+│   health ✔ 1!                          │                                                                                                                     │
+│ ▾ spaceengineers-flk  1/1 ●            │                                                                                                                     │
+│   ● bold-canyon-3723 ✔                 │                                                                                                                     │
+│   ▢ sedata 5GB                         │                                                                                                                     │
+│   ▢ sedata_before_mods 5GB             │                                                                                                                     │
+│   ▢ sedata_before_eos 5GB              │                                                                                                                     │
+│   ▢ sedata_era24 5GB                   │                                                                                                                     │
+│   ⇄ udp/27016                          │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+│                                        │                                                                                                                     │
+├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ! nexus: optional: backups go to /mnt/backups/flk: 109.4GB now, about 814.0GB at their keep counts; 572.5GB free; xfs: copies of volumes on it are instant:  │
+│   that's tight (119% of 681.9GB) -> lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space                    │
+│ ○ 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑↓ move  tab tabs  enter look  l logs  a attention  ? help  q quit  : commands  / filter  H guides  ←→ fold  pgup/dn scroll                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

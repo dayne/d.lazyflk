@@ -22,13 +22,21 @@ type paletteView struct {
 
 // helpSource is flk's command table; it changes only when flk does.
 func (m *Model) helpSource() *source {
-	c := m.opt.Client
+	c := m.client()
 	return flkSource([]string{"help", "--all", "--json"}, time.Hour,
 		func(ctx context.Context) (flk.Help, error) { return c.Help(ctx) })
 }
 
+// flkHelp is the command table of the flk the selection is on: this
+// host's, or another's own (its flk may be older or newer).
 func (m *Model) flkHelp() (flk.Help, bool) {
-	if f := m.cache[m.helpSource().cmd]; f != nil {
+	key := m.helpSource().cmd
+	if n, ok := m.selected(); ok && viewHost == "" {
+		if p := m.peerOf(n); p != nil {
+			key = m.onKey(p.name, m.helpSource)
+		}
+	}
+	if f := m.cache[key]; f != nil {
 		h, ok := f.val.(flk.Help)
 		return h, ok
 	}

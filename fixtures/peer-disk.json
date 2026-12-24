@@ -1,0 +1,135 @@
+{
+  "state_dir": {
+    "path": "/home/dayne/.local/share/flk",
+    "bytes": 65097732096,
+    "apparent": 97641352442
+  },
+  "apps": [
+    {
+      "app": "spaceengineers-flk",
+      "images": {
+        "bytes": 33879416832,
+        "apparent": 57088671744
+      },
+      "rootfs": {
+        "bytes": 11311042560,
+        "apparent": 19037945856
+      },
+      "volumes": {
+        "bytes": 19866873856,
+        "apparent": 21474836480
+      },
+      "logs": {
+        "bytes": 3231744,
+        "apparent": 3228762
+      },
+      "snapshots": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "external_volumes": {
+        "bytes": 0,
+        "apparent": 0
+      },
+      "restore_leftovers": {
+        "bytes": 0,
+        "apparent": 0,
+        "count": 0
+      },
+      "total": {
+        "bytes": 65060564992,
+        "apparent": 97604682842
+      }
+    }
+  ],
+  "totals": {
+    "images": {
+      "bytes": 33879416832,
+      "apparent": 57088671744
+    },
+    "rootfs": {
+      "bytes": 11311042560,
+      "apparent": 19037945856
+    },
+    "volumes": {
+      "bytes": 19866873856,
+      "apparent": 21474836480
+    },
+    "logs": {
+      "bytes": 3231744,
+      "apparent": 3228762
+    },
+    "snapshots": {
+      "bytes": 0,
+      "apparent": 0
+    },
+    "external_volumes": {
+      "bytes": 0,
+      "apparent": 0
+    }
+  },
+  "backups": {
+    "dir": "/mnt/backups/flk",
+    "apps": {
+      "spaceengineers-flk": {
+        "bytes": 122459906048,
+        "apparent": 273804198972,
+        "volumes": {
+          "sedata": {
+            "bytes": 112296304640,
+            "apparent": 252329359400,
+            "count": 38
+          },
+          "sedata_before_mods": {
+            "bytes": 1625296896,
+            "apparent": 5368709942,
+            "count": 1
+          },
+          "sedata_before_eos": {
+            "bytes": 2128224256,
+            "apparent": 5368709941,
+            "count": 1
+          },
+          "sedata_era24": {
+            "bytes": 1460428800,
+            "apparent": 5368709936,
+            "count": 1
+          }
+        }
+      }
+    },
+    "bytes": 122459906048,
+    "apparent": 273804198972
+  },
+  "engine_store": {
+    "engine": "podman",
+    "path": "/home/dayne/.local/share/containers/storage",
+    "bytes": 13827214235,
+    "images": 54,
+    "freeable_bytes": 0,
+    "freeable_images": 2,
+    "estimate": "layers",
+    "prune": "flk images prune",
+    "at": "2026-12-24T07:54:53Z"
+  },
+  "filesystems": {
+    "state_dir": {
+      "path": "/home/dayne/.local/share/flk",
+      "device": "/dev/nvme1n1p2[/@home]",
+      "fstype": "btrfs",
+      "free_bytes": 105465208832,
+      "reflink": true
+    },
+    "backup_dir": {
+      "path": "/mnt/backups/flk",
+      "device": "/dev/mapper/vg_data-backups",
+      "fstype": "xfs",
+      "free_bytes": 614626652160,
+      "reflink": null
+    },
+    "backup_copy_to": {
+      "path": "mud-flk-copy:/data/backup/flk-nexus",
+      "remote": true
+    }
+  }
+}

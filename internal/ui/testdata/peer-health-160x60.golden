@@ -1,5 +1,5 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
-│ Apps                                   │ nexus ─  Health  Events                                                                                             │
+│ Apps                                   │ nexus ─  Health  Events  Services  Ports  Disk  Backups  Images                                                     │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ $ flk context --all --peers --json  (asked every 30s)                                                               │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
@@ -7,43 +7,43 @@
 │ ▾ minecraft-flk  1/1 ●                 │ address   10.47.11.85                                                                                               │
 │   ● mellow-aurora-7882 ✔               │ booted    2026-12-21 18:48Z                                                                                         │
 │   ▢ world 40GB (external)              │ apps      1 · 1 of 1 machine started                                                                                │
-│   ⇄ tcp/25565 udp/19132 tcp/19132      │                                                                                                                     │
-│ ▾ mqtt-flk  1/1 ●                      │ ! backups go to /mnt/backups/flk: 109.4GB now, about 814.0GB at their keep counts; 572.5GB free; xfs: copies of     │
-│   ● hidden-comet-2020                  │   volumes on it are instant: that's tight (119% of 681.9GB)                                                         │
-│   ▢ mqttdata 1GB                       │     lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space           │
-│   ⇄ 10.47.11.3: tcp/1883               │                                                                                                                     │
-│ ▾ vintagestory-flk  1/1 ●              │ services                                                                                                            │
-│   ● frosty-river-2714                  │   flk-net.service        active (exited)                                                                            │
-│   ▢ vsdata 40GB (external)             │   flk-machines.service   active (exited)                                                                            │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │   flk-tmux.service       active (running)                                                                           │
-│ ▸ gate-flk  stopped                    │   flk-check.timer        active (waiting)                                                                           │
-│ ▸ ncm  stopped                         │   flk-check.service      inactive (dead)                                                                            │
-│ ▸ opencode-sandbox  stopped            │                                                                                                                     │
-│ ▸ redditp  stopped                     │ lazyflk only looks at another host: its apps' tabs read there (flk -H nexus ...), and nothing is started, stopped   │
-│ ▸ valheim-flk  stopped                 │ or changed from here. Its disk, images and backups as a host, and acting on it: ssh -t nexus lazyflk.               │
-│                                        │                                                                                                                     │
-│ Host                                   │                                                                                                                     │
-│   health ✔                             │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▸ Storage  fullest 67%                 │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▸ Podman  48 images                    │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ ▸ Services  4 running                  │                                                                                                                     │
-│                                        │                                                                                                                     │
-│ nexus                                  │                                                                                                                     │
-│   health ✔ 1!                          │                                                                                                                     │
-│ ▾ spaceengineers-flk  1/1 ●            │                                                                                                                     │
-│   ● bold-canyon-3723 ✔                 │                                                                                                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132      │ memory    48.6G available of 62.7G · machines are set to use 16.0G                                                  │
+│ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
+│   ● hidden-comet-2020                  │ $ flk -H nexus doctor --json                                                                                        │
+│   ▢ mqttdata 1GB                       │                                                                                                                     │
+│   ⇄ 10.47.11.3: tcp/1883               │ ✔ /dev/kvm read/write                                                                                               │
+│ ▾ vintagestory-flk  1/1 ●              │ ✔ bridge flkbr0                                                                                                     │
+│   ● frosty-river-2714                  │ ✔ tap pool 16/16                                                                                                    │
+│   ▢ vsdata 40GB (external)             │ ✔ ipv4 forwarding                                                                                                   │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ ✔ firecracker /home/dayne/.local/share/flk/bin/firecracker                                                          │
+│ ▸ gate-flk  stopped                    │ ✔ guest kernel /home/dayne/.local/share/flk/kernel/vmlinux                                                          │
+│ ▸ ncm  stopped                         │ ✔ tmux                                                                                                              │
+│ ▸ opencode-sandbox  stopped            │ ✔ mkfs.ext4                                                                                                         │
+│ ▸ redditp  stopped                     │ ✔ fakeroot                                                                                                          │
+│ ▸ valheim-flk  stopped                 │ ✔ container engine (podman)                                                                                         │
+│                                        │ ✔ podman resolves short image names (FROM ruby:3.3)                                                                 │
+│ Host                                   │ ✔ port helper (host ports from 1024)                                                                                │
+│   health ✔                             │ ✔ boot service (machines come back after a reboot)                                                                  │
+│                                        │ ✔ exit hook (/home/dayne/Projects/d.flk/bin/flk)                                                                    │
+│ ▸ Storage  fullest 67%                 │ ✔ machines run under flk-tmux.service (stopped gracefully at shutdown)                                              │
+│                                        │ ✔ memory: 62.7G, 48.6G available; machines are set to use 16.0G                                                     │
+│ ▸ Podman  48 images                    │ ✔ disk /home (flk's state): 58% used, 98.2GB free                                                                   │
+│                                        │ ! backups go to /mnt/backups/flk: 109.4GB now, about 814.1GB at their keep counts; 572.4GB free; xfs: copies of     │
+│ ▸ Services  4 running                  │   volumes on it are instant: that's tight (119% of 681.9GB)                                                         │
+│                                        │   → lower backup_keep / [flk.backup] keep (or their _daily, _weekly), or give /mnt/backups/flk more space           │
+│ nexus                                  │ ✔ backups are copied to mud-flk-copy:/data/backup/flk-nexus                                                         │
+│   health ✔ 1!                          │ ✔ podman's image store: 12.9GB, nothing much to prune                                                               │
+│ ▾ spaceengineers-flk  1/1 ●            │ ✔ flk-agent built (flk exec in releases deployed from now on)                                                       │
+│   ● bold-canyon-3723 ✔                 │ ✔ checks with an interval run every minute (flk-check.timer)                                                        │
 │   ▢ sedata 5GB                         │                                                                                                                     │
-│   ▢ sedata_before_mods 5GB             │                                                                                                                     │
-│   ▢ sedata_before_eos 5GB              │                                                                                                                     │
-│   ▢ sedata_era24 5GB                   │                                                                                                                     │
-│   ⇄ udp/27016                          │                                                                                                                     │
+│   ▢ sedata_before_mods 5GB             │ Host setup  set up for dayne by root's setup-host.sh, 2026-12-06 07:43Z (flk 0.9.0)                                 │
+│   ▢ sedata_before_eos 5GB              │ – docker: no DOCKER-USER chain (no Docker firewall here)                                                            │
+│   ▢ sedata_era24 5GB                   │ – firewalld: firewalld is not running                                                                               │
+│   ⇄ udp/27016                          │ ✔ sudoers: dayne may run /usr/local/libexec/flk-ports without a password                                            │
+│                                        │ ✔ ufw: ufw allows forwarding on flkbr0                                                                              │
 │                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
-│                                        │                                                                                                                     │
+│                                        │ lazyflk only looks at another host: its tabs and its apps' read there (flk -H nexus ...), and nothing is started,   │
+│                                        │ stopped or changed from here. To act on it, and for how full its disks are: ssh -t nexus lazyflk.                   │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

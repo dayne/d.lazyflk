@@ -21,6 +21,41 @@ How versions work:
 
 ## Unreleased
 
+## 0.18.0 (2026-12-23)
+
+The other host, in full view. Still only looked at. TODO.md, sprint 18.
+
+### Added
+
+- **Another host's own tabs:** Services, Ports, Disk, Backups and
+  Images beside Health and Events, drawn by the code that draws this
+  host's, each from the same command sent there (`flk -H nexus doctor
+  --json`, `ports list`, `disk`, `volumes backups --all`, `images`).
+  Each is read while its tab is open.
+- **Its Health tab reads its own doctor:** every check with flk's
+  hint, the memory line, root's setup record.
+- **Live numbers for its machines** (cpu, memory, uptime) on an app's
+  and a machine's Overview there, from that host's `machine stats`.
+- **The row cursor on its Events** (`i`): the event whole, a deploy's
+  build log, `g` to its app or machine there.
+- **What is offered on another host goes by that host's flk**: its own
+  command table is read (`flk -H HOST help --all --json`), so two
+  hosts on different flk versions each show what theirs can do.
+
+### Fixed
+
+- **This host's Backups and Disk tabs counted another host's
+  volumes** (0.17.0): with a peer in the tree, its volumes showed
+  under this host as "never backed up". They are this host's only
+  again; the peer's are on the peer's own Backups tab.
+
+### Not shown for another host
+
+- How full its filesystems are (the Disk tab's bars come from `df` on
+  the host lazyflk runs on), and the Storage, Podman and Services
+  sections, which read this machine directly. `ssh -t HOST lazyflk`
+  shows them.
+
 ## 0.17.0 (2026-12-23)
 
 The other host, to look at. TODO.md, sprint 17.

@@ -108,6 +108,9 @@ func fixtureFor(args []string) (string, bool) {
 	if app == "" && len(args) == 2 && args[0] == "help" && !strings.HasPrefix(args[1], "-") {
 		return "help-" + args[1] + ".txt", true
 	}
+	if peer && app == "" && cmd == "help --all --json" {
+		return "help-all.json", true // the same flk on both hosts
+	}
 	if app == "" {
 		name, ok := map[string]string{
 			"context":                        "context.txt",
@@ -129,6 +132,9 @@ func fixtureFor(args []string) (string, bool) {
 			"check --host --json":            "check-host.json",
 			"ssh mounts --json":              "ssh-mounts.json",
 		}[cmd]
+		if ok && peer { // another host's own: peer-doctor.json, peer-disk.json...
+			name = "peer-" + name
+		}
 		return name, ok
 	}
 	switch {

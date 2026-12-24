@@ -45,7 +45,7 @@ func (m *Model) openFiles() tea.Cmd {
 }
 
 func (m *Model) lsSource() *source {
-	f, c := m.files, m.opt.Client
+	f, c := m.files, m.client()
 	app, vol, dir, b := f.app, f.vol, f.dir, f.backup
 	return flkSource(flk.FilesArgs(app, "ls", vol, dir, b, "--json"), 10*time.Second,
 		func(ctx context.Context) ([]flk.FileEntry, error) { return c.FilesLs(ctx, app, vol, dir, b) })

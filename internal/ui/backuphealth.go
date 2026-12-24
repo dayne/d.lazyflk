@@ -20,7 +20,7 @@ const healthDays = 14 // the strip: one mark a day
 
 // backupEventsSource is the backup.* events of the last healthDays days.
 func (m *Model) backupEventsSource() *source {
-	c := m.opt.Client
+	c := m.client()
 	since := fmt.Sprintf("%dd", healthDays)
 	return flkSource([]string{"events", "--all", "--json", "--since", since}, 5*time.Minute,
 		func(ctx context.Context) (backupEvents, error) {
@@ -94,7 +94,7 @@ func (m *Model) backupHealth() []volHealth {
 		return i, t, i >= 0 && i < healthDays
 	}
 	var out []volHealth
-	for _, a := range m.apps {
+	for _, a := range m.apps[:m.local] { // this host's (or, drawn as a peer, that one's)
 		all, errText := m.hostBackups(a.Name)
 		for _, v := range a.Volumes {
 			h := volHealth{app: a.Name, vol: v.Name, backups: volumeBackups(v, all)}
@@ -309,6 +309,9 @@ func (m *Model) backupHealthLines(w int) []string {
 		}
 	}
 	hint := "i: go through them; enter on one goes to the volume, where its actions are"
+	if viewHost != "" {
+		hint = "its volumes are in the tree, under " + viewHost
+	}
 	if m.rowsOn {
 		hint = "enter: go to the volume, where its actions are · esc back"
 	}

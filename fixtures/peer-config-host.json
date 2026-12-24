@@ -1,0 +1,10 @@
+{
+  "file": "/home/dayne/.config/flk/host.toml",
+  "settings": {
+    "backup_dir": "/mnt/backups/flk",
+    "backup_copy_to": "mud-flk-copy:/data/backup/flk-nexus",
+    "backup_copy_keep": 6,
+    "backup_copy_keep_daily": 7,
+    "backup_copy_keep_weekly": 8
+  }
+}
