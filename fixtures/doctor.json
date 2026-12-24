@@ -109,14 +109,14 @@
     },
     {
       "id": "memory",
-      "label": "memory: 30.6G, 11.0G available; machines are set to use 23.2G",
+      "label": "memory: 30.6G, 11.6G available; machines are set to use 23.2G",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "disk:/",
-      "label": "disk / (flk's state): 65% used, 69.7GB free",
+      "label": "disk / (flk's state): 65% used, 69.5GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -234,7 +234,7 @@
       "active": "active",
       "sub": "waiting",
       "result": "success",
-      "since": "2026-12-23T23:59:00Z"
+      "since": "2026-12-24T06:10:02Z"
     },
     {
       "unit": "flk-check.service",
@@ -243,7 +243,7 @@
       "active": "inactive",
       "sub": "dead",
       "result": "success",
-      "since": "2026-12-23T23:59:00Z"
+      "since": "2026-12-24T06:10:02Z"
     }
   ],
   "kernel": {
@@ -253,7 +253,7 @@
   },
   "memory": {
     "total_mb": 31364,
-    "available_mb": 11308,
+    "available_mb": 11872,
     "machines_mb": 23808,
     "running_mb": 23808,
     "reserve_mb": null

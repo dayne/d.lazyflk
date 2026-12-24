@@ -6,7 +6,7 @@
 │ ▸ vintagestory-flk  1/1 ●  │                                                 │
 │ ▸ gate-flk  stopped        │ machine 225d58f615e7e6 ● started 172.30.0.10 ✔  │
 │ ▸ ncm  stopped             │   mellow-aurora-7882 · 4 cpus · 11264MB · v14   │
-│ ▸ opencode-sandbox  stopp… │   cpu 6% · 10718MB used · up 27h 59m            │
+│ ▸ opencode-sandbox  stopp… │   cpu 2% · 10814MB used · up 34h 10m            │
 │ ▸ redditp  stopped         │                                                 │
 │ ▸ valheim-flk  stopped     │ ports  tcp/25565 → 10.47.11.3:25565             │
 │                            │        udp/19132 → 10.47.11.3:19132             │

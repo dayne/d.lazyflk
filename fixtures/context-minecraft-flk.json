@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.25.0",
+    "version": "0.25.1",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "reference": "flk help --all",
@@ -191,7 +191,7 @@
             "type": "tcp",
             "interval": 300,
             "ok": true,
-            "at": "2026-12-23T23:57:00Z",
+            "at": "2026-12-24T06:08:02Z",
             "since": "2026-12-22T20:01:39Z",
             "detail": null
           },
@@ -199,7 +199,7 @@
             "type": "tcp",
             "interval": 300,
             "ok": true,
-            "at": "2026-12-23T23:57:00Z",
+            "at": "2026-12-24T06:08:02Z",
             "since": "2026-12-22T20:01:39Z",
             "detail": null
           },
@@ -207,7 +207,7 @@
             "type": "disk",
             "interval": 3600,
             "ok": true,
-            "at": "2026-12-23T23:02:02Z",
+            "at": "2026-12-24T06:02:02Z",
             "since": "2026-12-22T20:01:39Z",
             "detail": null
           }

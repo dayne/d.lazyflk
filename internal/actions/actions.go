@@ -6,6 +6,8 @@ package actions
 
 import (
 	"fmt"
+	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -1068,6 +1070,102 @@ func CopyOut(a flk.App, vol, path, backup, dest string) Action {
 // restoredName is restore --as's default: NAME_restored, within 30.
 func restoredName(name string) string {
 	return name[:min(len(name), 30-len("_restored"))] + "_restored"
+}
+
+// VolumeInUse is why a volume can't be written now ("" when it can):
+// flk files writes, restores and moves need its machine stopped.
+func VolumeInUse(a flk.App, v flk.Volume) string {
+	for _, m := range a.Machines {
+		if m.ID == v.AttachedMachine && m.Started() {
+			return fmt.Sprintf("machine %s is using it: stop it first", machineName(m))
+		}
+	}
+	return ""
+}
+
+// CopyIn copies a file or directory of this host into dir of a volume:
+// flk files cp LOCAL VOL:DIR. The machine must be stopped; flk ends
+// with an e2fsck of the volume.
+func CopyIn(a flk.App, v flk.Volume, dir string) Action {
+	into := v.Name + ":" + dir
+	return Action{Key: "p", Label: "copy in", Help: "copy a file or directory of this host into " + into + " (flk files cp, machine stopped)",
+		Confirm: Ask, Long: true, Disabled: VolumeInUse(a, v),
+		Fields: []Field{{Name: "from", Label: "from", Required: true, Help: "a file or directory on this host; it keeps its name"},
+			{Name: "owner", Label: "owner", Help: "UID or UID:GID, as numbers; empty: the owner of " + dir}},
+		check: func(val map[string]string) string {
+			if o := strings.TrimSpace(val["owner"]); o != "" && !ownerRE.MatchString(o) {
+				return "owner: UID or UID:GID, as numbers"
+			}
+			return ""
+		},
+		build: func(val map[string]string) Command {
+			from := localPath(val["from"])
+			args := app(a, "files", "cp", from, into)
+			owner := "the owner of " + dir
+			if o := strings.TrimSpace(val["owner"]); o != "" {
+				args = append(args, "--owner", o)
+				owner = o
+			}
+			return Command{Args: args, Warn: "Copies " + from + " into " + into + ", owned by " + owner + ". A file of the same name there is replaced; " +
+				"a directory is copied with everything in it. flk then checks the volume (e2fsck). Its machine stays stopped until you start it."}
+		}}
+}
+
+// localPath is a path typed in a form, with a leading ~/ made the home
+// directory: flk gets it as typed, no shell in between.
+func localPath(p string) string {
+	p = strings.TrimSpace(p)
+	if rest, ok := strings.CutPrefix(p, "~/"); ok {
+		if home, err := os.UserHomeDir(); err == nil {
+			return filepath.Join(home, rest)
+		}
+	}
+	return p
+}
+
+// MakeDir makes a directory in dir of a volume: flk files mkdir.
+func MakeDir(a flk.App, v flk.Volume, dir string) Action {
+	return Action{Key: "n", Label: "new directory", Help: "make a directory in " + v.Name + ":" + dir + " (flk files mkdir, machine stopped)",
+		Confirm: Ask, Disabled: VolumeInUse(a, v),
+		Fields: []Field{{Name: "name", Label: "name", Required: true, Help: "one name, no /"},
+			{Name: "owner", Label: "owner", Help: "UID or UID:GID, as numbers; empty: the owner of " + dir}},
+		check: func(val map[string]string) string {
+			n := strings.TrimSpace(val["name"])
+			switch {
+			case n == "." || n == ".." || strings.Contains(n, "/"):
+				return "name: one name, no /"
+			}
+			if o := strings.TrimSpace(val["owner"]); o != "" && !ownerRE.MatchString(o) {
+				return "owner: UID or UID:GID, as numbers"
+			}
+			return ""
+		},
+		build: func(val map[string]string) Command {
+			at := v.Name + ":" + path.Join(dir, strings.TrimSpace(val["name"]))
+			args := app(a, "files", "mkdir", at)
+			if o := strings.TrimSpace(val["owner"]); o != "" {
+				args = append(args, "--owner", o)
+			}
+			return Command{Args: args, Warn: "Makes the directory " + at + ", then checks the volume (e2fsck). Its machine stays stopped until you start it."}
+		}}
+}
+
+// DeleteFile deletes one entry of a volume's directory: flk files rm,
+// with --recursive for a directory. Its name is typed to confirm.
+func DeleteFile(a flk.App, v flk.Volume, dir string, e flk.FileEntry) Action {
+	at := v.Name + ":" + path.Join(dir, e.Name)
+	return Action{Key: "d", Label: "delete", Help: "delete " + at + " (flk files rm, machine stopped)",
+		Confirm: Type, TypeName: e.Name, Long: e.Type == "dir", Disabled: VolumeInUse(a, v),
+		build: func(map[string]string) Command {
+			args := app(a, "files", "rm", at)
+			what := "the " + e.Type + " " + at
+			if e.Type == "dir" {
+				args = append(args, "--recursive")
+				what = "the directory " + at + " and everything in it"
+			}
+			return Command{Args: args, Warn: "Deletes " + what + ". There is no undo but a backup of " + v.Name +
+				" (b in the browser reads them). flk then checks the volume (e2fsck). Its machine stays stopped until you start it."}
+		}}
 }
 
 func volumeActions(t Target) []Action {

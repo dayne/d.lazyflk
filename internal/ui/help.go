@@ -78,14 +78,18 @@ var filesHelp = struct {
 }{
 	about: "A volume's files, or a backup's, through flk files (debugfs: no mount, no root). " +
 		"On a running machine's volume it's what's on disk now; the guest may still have " +
-		"newer writes in its cache. It only reads: changing files needs the machine " +
-		"stopped (flk files cp/rm/mkdir/chown in a shell).",
+		"newer writes in its cache. With the machine stopped, on the live volume, " +
+		"p copies a file or directory of this host in, n makes a directory and d deletes " +
+		"(flk files cp, mkdir, rm; each ends with a check of the volume). A backup is only read.",
 	keys: []helpKey{
 		{"↑ ↓  k j", "move"},
 		{"enter  → l", "open a directory, or read a text file (up to 1M)"},
 		{"← h  backspace", "up a directory (or back from a file)"},
 		{"b", "next source: the live volume, then each backup, newest first"},
 		{"c", "copy the selection (or the directory) out to this host"},
+		{"p", "copy a file or directory of this host into the directory shown"},
+		{"n", "make a directory in the directory shown"},
+		{"d", "delete the selection: its name is typed to confirm"},
 		{"r", "list again"},
 		{"esc  q", "back to the main view"},
 	},

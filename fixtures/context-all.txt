@@ -1,6 +1,6 @@
 # flk host overview
 
-flk 0.25.0  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
+flk 0.25.1  state: /home/dayne/.local/share/flk  source: /home/dayne/flk
 host: ready, address 10.47.11.3, boot service installed
 
 ## enshrouded-flk  (v14, 1/1 started)

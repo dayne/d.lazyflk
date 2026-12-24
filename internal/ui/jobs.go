@@ -160,6 +160,9 @@ func (m *Model) jobEnded(j *job) tea.Cmd {
 	if m.quitting && m.runningJob() == nil {
 		return tea.Quit
 	}
+	if m.files != nil { // a write in the browser: its listing again
+		return tea.Batch(m.reload(), m.want(m.lsSource()))
+	}
 	return m.reload()
 }
 

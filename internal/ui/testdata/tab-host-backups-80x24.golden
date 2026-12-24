@@ -7,13 +7,13 @@
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
 │ ▸ mqtt-flk  1/1 ●          │ 9 volumes: 6 fine, 3 never backed up · 215G of  │
 │ ▸ vintagestory-flk  1/1 ●  │   backups                                       │
-│ ▸ gate-flk  stopped        │                                 Dec 10   today  │
-│ ▸ ncm  stopped             │ ✔ mqtt-flk / mqttdata           ●●●●●●●●●●●●●●  │
-│ ▸ opencode-sandbox  stopp… │   newest 13h 42m ago · checked clean (journal   │
+│ ▸ gate-flk  stopped        │                                 Dec 11   today  │
+│ ▸ ncm  stopped             │ ✔ mqtt-flk / mqttdata           ●●●●●●●●●●●●●·  │
+│ ▸ opencode-sandbox  stopp… │   newest 19h 55m ago · checked clean (journal   │
 │ ▸ redditp  stopped         │   replayed) · not verified · copied · 7         │
 │ ▸ valheim-flk  stopped     │   backups, 383M (holds 33M)                     │
-│                            │ ✔ opencode-sandbox / code_work… ●●●●●●●●●●●●●●  │
-│ Host                       │   newest 13h 12m ago · checked clean · not      │
+│                            │ ✔ opencode-sandbox / code_work… ●●●●●●●●●●●●●·  │
+│ Host                       │   newest 19h 26m ago · checked clean · not      │
 │   health ✔                 │   verified · copied · 7 backups, 3.1G (holds    │
 │                            │   380M)                                         │
 │ ▸ Storage  fullest 67%     │ … 25 more (pgdn)                                │

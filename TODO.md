@@ -402,6 +402,45 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 16 (lazyflk 0.16.0; agreed and done 2026-12-23)
+
+The file browser writes: flk's `files cp` into a volume, `files
+mkdir` and `files rm` were the commands of flk's table lazyflk didn't
+offer. Next, sprint 17: other hosts (Dayne, 2026-12-23: "for 17 we can
+pick up the peers capabilities"; `flk peers` shows nexus with
+`spaceengineers-flk`; `apps list --peers`, `context --all --peers`
+from flk 0.24.0). To be proposed first.
+
+- [x] `p` copy in, `n` new directory, `d` delete (name typed) in the
+  browser, on the live volume (`actions.CopyIn`, `MakeDir`,
+  `DeleteFile`; `VolumeInUse` says why not).
+- [x] Refused with the reason on a running machine, a backup, under
+  `--read-only`, and on a real app under `--test-apps`.
+- [x] The listing reloads when the job ends.
+- [x] Fixtures at flk 0.25.1 (7d76e6f).
+- [ ] A test-only fixture of `flk context` after a check gave up, with
+  flk 0.25.1's words: not made. lazyflk shows flk's step as it comes,
+  so nothing here reads it; make one if a test ever needs it.
+
+### How it went
+
+- Live, with `--test-apps flkt-`, on `flkt-lazyflk-s16` (flk's
+  mcshadow on port 35566, since destroyed; no backups made): `p`
+  refused while the machine ran; after `flk stop`, a file copied in, a
+  directory made with owner 1000:1000, a directory copied into it,
+  then both deleted by typing their names. Each confirm read before
+  the key. On `gate-flk` (real, stopped) `n` answered "gate-flk isn't
+  a test app" and opened nothing.
+- flk prints nothing about its closing e2fsck when it passes, so the
+  job shows flk's own lines ("Copied into world", "Made …", "Deleted
+  …") and no more.
+- A slip: one command sent `p` (expected to be refused, and it was)
+  together with a `flk stop` of the test app and a refresh. Nothing
+  wrong came of it; still one step per command.
+- Not seen live: `--read-only` (tests), an older flk without `files
+  rm` (tests don't cover it either; the key says so by the command
+  table).
+
 ## Plan: sprint 14 (lazyflk 0.14.0; agreed 2026-12-23; done 2026-12-23)
 
 flk 0.18.0 to 0.23.0, as the flk session announced them, less what is

@@ -9,15 +9,15 @@
 │   ▢ world 40GB (external)              │ size      4 cpus · 11264MB                                                                                          │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ root disk 954MB (g in its menu grows it, until the next deploy)                                                     │
 │ ▾ mqtt-flk  1/1 ●                      │ kernel    6.18.62+                                                                                                  │
-│   ● hidden-comet-2020                  │ cpu       6% (100% = one host CPU; it has 4)                                                                        │
-│   ▢ mqttdata 1GB                       │ memory    10718MB used of 11264MB                                                                                   │
-│   ⇄ 10.47.11.3: tcp/1883               │ up        27h 59m                                                                                                   │
+│   ● hidden-comet-2020                  │ cpu       2% (100% = one host CPU; it has 4)                                                                        │
+│   ▢ mqttdata 1GB                       │ memory    10814MB used of 11264MB                                                                                   │
+│   ⇄ 10.47.11.3: tcp/1883               │ up        34h 10m                                                                                                   │
 │ ▾ vintagestory-flk  1/1 ●              │ pid       1255293 (firecracker)                                                                                     │
 │   ● frosty-river-2714                  │ restart   on-failure · 1 retry                                                                                      │
-│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 27h 56m · tcp · every 5m, last 1m ago                                              │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 27h 56m · disk · every 1h, last 55m ago                                            │
-│ ▸ gate-flk  stopped                    │           ✔ port     passing for 27h 56m · tcp · every 5m, last 1m ago                                              │
-│ ▸ ncm  stopped                         │           ✔ ready    passed 27h 56m ago · log · at deploys and check now (C)                                        │
+│   ▢ vsdata 40GB (external)             │ checks    ✔ bedrock  passing for 34h 9m · tcp · every 5m, last 3m ago                                               │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420    │           ✔ disk     passing for 34h 9m · disk · every 1h, last 9m ago                                              │
+│ ▸ gate-flk  stopped                    │           ✔ port     passing for 34h 9m · tcp · every 5m, last 3m ago                                               │
+│ ▸ ncm  stopped                         │           ✔ ready    passed 34h 9m ago · log · at deploys and check now (C)                                         │
 │ ▸ opencode-sandbox  stopped            │ ports     tcp/25565 → 10.47.11.3:25565                                                                              │
 │ ▸ redditp  stopped                     │           udp/19132 → 10.47.11.3:19132                                                                              │
 │ ▸ valheim-flk  stopped                 │           tcp/19132 → 10.47.11.3:19132                                                                              │

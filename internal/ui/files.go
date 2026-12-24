@@ -18,8 +18,9 @@ import (
 )
 
 // filesView browses a volume, or a backup of it, with flk files (flk
-// ef6f865): list directories, read text files, copy out. Read-only:
-// writes need the machine stopped and stay on the command line.
+// ef6f865): list directories, read text files, copy out. On the live
+// volume, with its machine stopped, it also writes: copy in, a new
+// directory, delete (flk files cp, mkdir, rm).
 type filesView struct {
 	app, vol string
 	backup   string // "" reads the live volume
@@ -174,6 +175,8 @@ func (m *Model) filesKey(msg tea.KeyPressMsg) tea.Cmd {
 			p = path.Join(f.dir, es[f.cursor].Name)
 		}
 		return m.copyOut(p)
+	case "p", "n", "d":
+		return m.fileWrite(k, es)
 	}
 	f.cursor = max(min(f.cursor, len(es)-1), 0)
 	return nil
@@ -215,6 +218,54 @@ func (m *Model) copyOut(p string) tea.Cmd {
 	}
 	f := m.files
 	return m.choose(f.app+" / "+f.vol, actions.CopyOut(a, f.vol, p, f.backup, strings.TrimRight(dest, "/")+"/"))
+}
+
+// canWrite reports a flk whose files command writes (cp in, mkdir, rm).
+func (m *Model) canWrite() bool {
+	h, ok := m.flkHelp()
+	return ok && h.HasCommand("files", "rm") && h.HasCommand("files", "mkdir")
+}
+
+// writable reports a listing where the write keys are shown: the live
+// volume, not under --read-only, with a flk that writes. A running
+// machine still refuses them, with the reason.
+func (m *Model) writable() bool {
+	return m.files.backup == "" && !m.opt.ReadOnly && m.canWrite()
+}
+
+// fileWrite opens the form of a write in the listed directory: p copies
+// in, n makes a directory, d deletes the entry under the cursor.
+func (m *Model) fileWrite(k string, es []flk.FileEntry) tea.Cmd {
+	f := m.files
+	a, v, ok := m.fileVolume()
+	switch {
+	case !ok:
+		return nil
+	case m.opt.ReadOnly:
+		m.note = "read-only: nothing in a volume changes (started with --read-only)"
+		return nil
+	case !m.canWrite():
+		m.note = "this flk's files command only reads: copy in, mkdir and rm came later"
+		return nil
+	case f.backup != "":
+		m.note = "a backup is only read: b goes back to the live volume"
+		return nil
+	}
+	var act actions.Action
+	switch k {
+	case "p":
+		act = actions.CopyIn(a, v, f.dir)
+	case "n":
+		act = actions.MakeDir(a, v, f.dir)
+	default:
+		if f.cursor >= len(es) {
+			m.note = "nothing here to delete"
+			return nil
+		}
+		act = actions.DeleteFile(a, v, f.dir, es[f.cursor])
+	}
+	act = m.testOnly([]actions.Action{act}, a.Name)[0]
+	return m.choose(f.app+" / "+f.vol+":"+f.dir, act)
 }
 
 // fileLines is the open file's text, or nil and why it isn't shown.
@@ -341,7 +392,14 @@ func (m *Model) filesScreen() string {
 			body = append(body, line)
 		}
 		m.addWheel(1, h-3, func(d int) { f.cursor = max(min(f.cursor+d, len(es)-1), 0) })
-		foot = m.hints("↑↓", "move", "enter", "open", "←", "up", "b", "live/backups", "c", "copy out", "r", "refresh", "esc", "close")
+		switch {
+		case !m.writable():
+			foot = m.hints("↑↓", "move", "enter", "open", "←", "up", "b", "live/backups", "c", "copy out", "r", "refresh", "esc", "close")
+		case inner < 108: // no room for all: moving and refresh go unsaid
+			foot = m.hints("enter", "open", "b", "backups", "c", "copy out", "p", "copy in", "n", "new dir", "d", "delete", "esc", "close")
+		default:
+			foot = m.hints("↑↓", "move", "enter", "open", "←", "up", "b", "live/backups", "c", "copy out", "p", "copy in", "n", "new dir", "d", "delete", "r", "refresh", "esc", "close")
+		}
 	}
 	if m.note != "" {
 		foot = styleWarn.Render(m.note)

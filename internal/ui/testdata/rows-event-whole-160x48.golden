@@ -16,7 +16,7 @@
 │   ● frosty-river-2714                  │     0.0s                                                                                                            │
 │   ▢ vsdata 40GB (external)             │   12-10 04:34:32  machine.suspended v1  flkt-lazyflk-s6 / c4d243d79db045  0.0GB of memory written in 0.2s  (someone │
 │   ⇄ 10.47.11.3: tcp/42420 ud┌ event ───────────────────────────────────────────────────────────────────────────────────────────┐                             │
-│ ▸ gate-flk  stopped         │ at        2026-12-06 05:02:27.543  (17d 18h ago; 05:02:27Z)                                      │                             │
+│ ▸ gate-flk  stopped         │ at        2026-12-06 05:02:27.543  (18d 1h ago; 05:02:27Z)                                       │                             │
 │ ▸ ncm  stopped              │ type      backup.skipped                                                                         │ 1s                          │
 │ ▸ opencode-sandbox  stopped │ app       flkt-lazyflk-s1                                                                        │79db045 [sunny-meadow-3041]  │
 │ ▸ redditp  stopped          │ machine   9f9dbafde59289                                                                         │                             │

@@ -7,9 +7,9 @@
     "pid": 137298,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 52.0,
+    "cpu_percent": 50.0,
     "rss_mb": 1518,
-    "uptime_s": 644131
+    "uptime_s": 666379
   },
   {
     "app": "gate-flk",
@@ -31,9 +31,9 @@
     "pid": 1255293,
     "cpus": 4,
     "memory_mb": 11264,
-    "cpu_percent": 6.0,
-    "rss_mb": 10718,
-    "uptime_s": 100773
+    "cpu_percent": 2.0,
+    "rss_mb": 10814,
+    "uptime_s": 123021
   },
   {
     "app": "mqtt-flk",
@@ -44,8 +44,8 @@
     "cpus": 1,
     "memory_mb": 256,
     "cpu_percent": 0.0,
-    "rss_mb": 91,
-    "uptime_s": 180926
+    "rss_mb": 93,
+    "uptime_s": 203174
   },
   {
     "app": "ncm",
@@ -100,11 +100,11 @@
     "id": "f8f979ffff11cf",
     "name": "frosty-river-2714",
     "state": "started",
-    "pid": 1121974,
+    "pid": 1569883,
     "cpus": 4,
     "memory_mb": 6144,
-    "cpu_percent": 46.0,
-    "rss_mb": 3456,
-    "uptime_s": 5651
+    "cpu_percent": 6.0,
+    "rss_mb": 3410,
+    "uptime_s": 12301
   }
 ]

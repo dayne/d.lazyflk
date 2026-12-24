@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ ↑↓ move  enter open  ← up  b live/backups  c copy out  r refresh  esc close  │
+│ enter open  b backups  c copy out  p copy in  n new dir  d delete  esc close │
 └──────────────────────────────────────────────────────────────────────────────┘

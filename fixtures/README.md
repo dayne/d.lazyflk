@@ -1,6 +1,6 @@
 # Fixtures
 
-Real output from the reference host (flk 0.25.0, commit 14c5529, 2026-12-23:
+Real output from the reference host (flk 0.25.1, commit 7d76e6f, 2026-12-23:
 nine apps, some of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:

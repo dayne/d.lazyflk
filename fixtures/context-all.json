@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.25.0",
+    "version": "0.25.1",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "kernel": {
@@ -61,7 +61,7 @@
         "active": "active",
         "sub": "waiting",
         "result": "success",
-        "since": "2026-12-23T23:59:00Z"
+        "since": "2026-12-24T06:10:02Z"
       },
       {
         "unit": "flk-check.service",
@@ -70,7 +70,7 @@
         "active": "inactive",
         "sub": "dead",
         "result": "success",
-        "since": "2026-12-23T23:59:00Z"
+        "since": "2026-12-24T06:10:02Z"
       }
     ]
   },
@@ -233,7 +233,7 @@
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-23T23:55:00Z",
+              "at": "2026-12-24T06:10:02Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             },
@@ -241,7 +241,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-23T23:05:00Z",
+              "at": "2026-12-24T06:05:01Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             }
@@ -613,7 +613,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-23T23:57:00Z",
+              "at": "2026-12-24T06:08:02Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             },
@@ -621,7 +621,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-23T23:57:00Z",
+              "at": "2026-12-24T06:08:02Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             },
@@ -629,7 +629,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-23T23:02:02Z",
+              "at": "2026-12-24T06:02:02Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             }
@@ -1528,7 +1528,7 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 1121974,
+          "pid": 1569883,
           "restart": {
             "policy": "on-failure",
             "retries": 1
@@ -1588,7 +1588,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-23T22:25:24Z"
+          "updated_at": "2026-12-24T02:45:23Z"
         }
       ],
       "volumes": [

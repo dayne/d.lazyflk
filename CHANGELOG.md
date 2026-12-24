@@ -21,6 +21,30 @@ How versions work:
 
 ## Unreleased
 
+## 0.16.0 (2026-12-23)
+
+The file browser writes. TODO.md, sprint 16.
+
+### Added
+
+- **Copy in, new directory, delete in the file browser.** On a
+  volume's live files (volume menu, `f`), with its machine stopped:
+  `p` copies a file or directory of this host into the directory shown
+  (`flk files cp LOCAL VOL:DIR`, with an optional `--owner`; a leading
+  `~/` in the path is your home), `n` makes a directory (`flk files
+  mkdir`, optional owner) and `d` deletes the entry under the cursor
+  (`flk files rm`, `--recursive` for a directory), confirmed by typing
+  its name. The listing reloads when the command ends.
+- Where nothing is written, the key says why: a running machine
+  ("stop it first"), a backup (only read), `--read-only`, an app that
+  isn't a test app under `--test-apps`, a flk without these commands.
+
+### Changed
+
+- The browser's footer names the new keys; on a narrow terminal it
+  leaves out moving and refresh (`r`), which still work.
+- Fixtures recaptured at flk 0.25.1.
+
 ## 0.15.0 (2026-12-23)
 
 Checks that act, and waiting for a quiet moment. TODO.md, sprint 15.

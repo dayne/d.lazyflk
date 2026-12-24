@@ -1,11 +1,5 @@
-┌ Logs ─ minecraft-flk / mellow-aurora-7882 ─────────────────────────────────────────────────────────────────────────────────────────────── paused · /RCON 7/7 ┐
+┌ Logs ─ minecraft-flk / mellow-aurora-7882 ───────────────────────────────────────────────────────────────────────────────────────────── paused · /RCON 13/13 ┐
 │ $ flk -a minecraft-flk logs -i 225d58f615e7e6 -n 1000 -f                                                                                                     │
-│     at knot//net.minecraft.network.codec.IdDispatchCodec.encode(IdDispatchCodec.java:14)                                                                     │
-│     at knot//net.minecraft.network.PacketEncoder.encode$mixinextras$wrapped$9(PacketEncoder.java:26)                                                         │
-│     at knot//net.minecraft.network.PacketEncoder.mixinextras$bridge$encode$mixinextras$wrapped$9$10(PacketEncoder.java)                                      │
-│     at knot//net.minecraft.network.PacketEncoder.md1e811f$fabric-networking-api-v1$lambda$wrapWithContext$0$0(PacketEncoder.java:558)                        │
-│     at java.base/jdk.internal.vm.ScopedValueContainer.runWithoutScope(Unknown Source)                                                                        │
-│     at java.base/jdk.internal.vm.ScopedValueContainer.run(Unknown Source)                                                                                    │
 │     at java.base/java.lang.ScopedValue$Carrier.run(Unknown Source)                                                                                           │
 │     at knot//net.minecraft.network.PacketEncoder.wrapMethod$zif000$fabric-networking-api-v1$wrapWithContext(PacketEncoder.java:558)                          │
 │     at knot//net.minecraft.network.PacketEncoder.encode(PacketEncoder.java)                                                                                  │
@@ -40,6 +34,12 @@
 │     at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)                                                   │
 │     at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)                                                                       │
 │     at java.base/java.lang.Thread.run(Unknown Source)                                                                                                        │
+│ [17:55:04] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                                                                   │
+│ [17:55:04] [RCON Client /172.30.0.1 #37/INFO]: Thread RCON Client /172.30.0.1 shutting down                                                                  │
+│ [17:55:05] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                                                                   │
+│ [17:55:05] [RCON Client /172.30.0.1 #38/INFO]: Thread RCON Client /172.30.0.1 shutting down                                                                  │
+│ [17:55:06] [RCON Listener #1/INFO]: Thread RCON Client /172.30.0.1 started                                                                                   │
+│ [17:55:06] [RCON Client /172.30.0.1 #39/INFO]: Thread RCON Client /172.30.0.1 shutting down                                                                  │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
 │                                                                                                                                                              │
