@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "flk": {
-    "version": "0.17.0",
+    "version": "0.25.0",
     "state_dir": "/home/dayne/.local/share/flk",
     "source": "/home/dayne/flk",
     "kernel": {
@@ -61,7 +61,7 @@
         "active": "active",
         "sub": "waiting",
         "result": "success",
-        "since": "2026-12-22T22:47:00Z"
+        "since": "2026-12-23T23:59:00Z"
       },
       {
         "unit": "flk-check.service",
@@ -70,7 +70,7 @@
         "active": "inactive",
         "sub": "dead",
         "result": "success",
-        "since": "2026-12-22T22:47:00Z"
+        "since": "2026-12-23T23:59:00Z"
       }
     ]
   },
@@ -196,6 +196,7 @@
             "retries": 1
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 14,
           "ip": "172.30.0.16",
           "cpus": 4,
@@ -232,7 +233,7 @@
               "type": "udp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-22T22:45:01Z",
+              "at": "2026-12-23T23:55:00Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             },
@@ -240,7 +241,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-22T22:05:00Z",
+              "at": "2026-12-23T23:05:00Z",
               "since": "2026-12-16T13:04:20Z",
               "detail": null
             }
@@ -371,6 +372,7 @@
             "retries": 10
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 5,
           "ip": "172.30.0.17",
           "cpus": 1,
@@ -564,6 +566,7 @@
             "retries": 1
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 14,
           "ip": "172.30.0.10",
           "cpus": 4,
@@ -610,7 +613,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-22T22:47:00Z",
+              "at": "2026-12-23T23:57:00Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             },
@@ -618,7 +621,7 @@
               "type": "tcp",
               "interval": 300,
               "ok": true,
-              "at": "2026-12-22T22:47:00Z",
+              "at": "2026-12-23T23:57:00Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             },
@@ -626,7 +629,7 @@
               "type": "disk",
               "interval": 3600,
               "ok": true,
-              "at": "2026-12-22T22:02:03Z",
+              "at": "2026-12-23T23:02:02Z",
               "since": "2026-12-22T20:01:39Z",
               "detail": null
             }
@@ -790,6 +793,7 @@
             "retries": 10
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 4,
           "ip": "172.30.0.15",
           "cpus": 1,
@@ -945,6 +949,7 @@
             "retries": 10
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 2,
           "ip": "172.30.0.13",
           "cpus": 4,
@@ -1063,6 +1068,7 @@
             "retries": 10
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 4,
           "ip": "172.30.0.12",
           "cpus": 2,
@@ -1189,6 +1195,7 @@
             "retries": 10
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 1,
           "ip": "172.30.0.18",
           "cpus": 1,
@@ -1352,6 +1359,7 @@
             "retries": 1
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 4,
           "ip": "172.30.0.14",
           "cpus": 4,
@@ -1520,12 +1528,13 @@
           "name": "frosty-river-2714",
           "state": "started",
           "desired_state": "started",
-          "pid": 1380497,
+          "pid": 1121974,
           "restart": {
             "policy": "on-failure",
             "retries": 1
           },
           "restarts": null,
+          "restart_loop": null,
           "release": 14,
           "ip": "172.30.0.11",
           "cpus": 4,
@@ -1579,7 +1588,7 @@
           "snapshot": null,
           "resumed_at": null,
           "created_at": "2026-10-13T04:32:06Z",
-          "updated_at": "2026-12-22T20:45:26Z"
+          "updated_at": "2026-12-23T22:25:24Z"
         }
       ],
       "volumes": [

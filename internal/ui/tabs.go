@@ -174,6 +174,60 @@ func (m *Model) backupSource(app string) *source {
 		func(ctx context.Context) ([]flk.Backup, error) { return c.Backups(ctx, app) })
 }
 
+// allBackupsSource lists every app's backups in one call (flk volumes
+// backups --all, flk 0.19.0): what the host's tabs read.
+func (m *Model) allBackupsSource() *source {
+	c := m.opt.Client
+	return flkSource([]string{"volumes", "backups", "--all", "--json"}, 30*time.Second,
+		func(ctx context.Context) ([]flk.Backup, error) { return c.AllBackups(ctx) })
+}
+
+// hasAllBackups reports a flk with volumes backups --all.
+func (m *Model) hasAllBackups() bool {
+	h, ok := m.flkHelp()
+	return ok && h.HasOption([]string{"volumes", "backups"}, "--all")
+}
+
+// hostBackupSources is the backups of every app, for the host's tabs:
+// one call where flk has it, else one per app with volumes.
+func (m *Model) hostBackupSources() []*source {
+	if m.hasAllBackups() {
+		return []*source{m.allBackupsSource()}
+	}
+	var out []*source
+	for _, a := range m.apps {
+		if len(a.Volumes) > 0 {
+			out = append(out, m.backupSource(a.Name))
+		}
+	}
+	return out
+}
+
+// hostBackups is backups for the host's tabs: an app's rows of the one
+// call (never nil once it is loaded: an app without backups has no row).
+func (m *Model) hostBackups(app string) ([]flk.Backup, string) {
+	if !m.hasAllBackups() {
+		return m.backups(app)
+	}
+	f := m.cache[m.allBackupsSource().cmd]
+	if f == nil {
+		return nil, ""
+	}
+	if all, ok := f.val.([]flk.Backup); ok && all != nil {
+		mine := []flk.Backup{}
+		for _, b := range all {
+			if b.App == app {
+				mine = append(mine, b)
+			}
+		}
+		return mine, ""
+	}
+	if f.err != nil {
+		return nil, "can't list backups: " + firstLine(f.err.Error())
+	}
+	return nil, ""
+}
+
 // volumesSource is an app's volumes as `flk volumes list` gives them:
 // with what the context leaves out, the images restores kept aside (flk
 // 0.14.0).
@@ -564,6 +618,9 @@ func backupLines(v flk.Volume, all []flk.Backup) []string { return backupRows(v,
 // begins at.
 func backupRows(v flk.Volume, all []flk.Backup, row func(b flk.Backup, line int)) []string {
 	mine := volumeBackups(v, all)
+	if len(mine) == 0 && v.NoBackup { // flk 0.23.0
+		return []string{styleDim.Render("no backups of " + v.Name + ", on purpose: the app's flk.toml names it in [flk.backup] none (enter: back it up anyway)")}
+	}
 	if len(mine) == 0 {
 		return []string{styleDim.Render("no backups of " + v.Name + " yet (enter: back up)")}
 	}

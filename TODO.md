@@ -402,6 +402,55 @@ from the cursor), 4, 5, and 6 if there is room.
 - `stop-all --suspend` as a host action (I6): it acts on every app;
   needs Dayne's yes and a rule for `--test-apps`.
 
+## Plan: sprint 14 (lazyflk 0.14.0; agreed 2026-12-23; done 2026-12-23)
+
+flk 0.18.0 to 0.23.0, as the flk session announced them, less what is
+sprint 15's.
+
+- [x] Backups in one call (`volumes backups --all --json`, 0.19.0) for
+  the host's Backups and Disk tabs (`hostBackups`); a volume's own
+  views keep the app's call.
+- [x] Restore a file (`volumes restore NAME --from FILE`, 0.20.0): two
+  actions on a volume, i (over it) and I (as new).
+- [x] The memory reserve (0.18.0) on the memory line; help for
+  `memory_reserve_mb`, `notify`, `notify_events` in the settings form
+  (flk's table has the keys and types, not what they mean).
+- [x] `no_backup` (0.23.0): the volume's Overview and Backups tab, the
+  host's Backups tab.
+- [x] From 0.22.0, the cheap parts: `check.restart` (warning) and
+  `check.gave_up` (bad), reason `check` in words.
+- [x] Fixtures at flk 0.25.0 (14c5529), `backups-all.json`.
+
+### How it went
+
+- Live, with `--test-apps flkt-`, on `flkt-lazyflk-s14` (flk's static
+  test app; since destroyed, its backups pruned with `--only` in both
+  dirs): the file was the app's own backup copy under
+  `backup_copy_to`. I as new (confirm read, y), then the machine
+  stopped and i over the volume (name typed): both ran, the second
+  left its `.before-restore` image. "none, on purpose" on the volume's
+  Overview and on the host's Backups tab, which named the one call.
+- A slip: one blind `r` after closing a job view (nothing happened on
+  a volume; it should not have been sent).
+- Not seen live: the memory reserve (mud has none set: yours to set),
+  the check events (no app has `on_failure`): tests only.
+- The recaptured minecraft log is 40 lines of one stack trace; two
+  tests that wanted a stamped line among them now take any 40 lines.
+
+### Sprint 15, proposed: checks that act (flk 0.21.0, 0.22.0, 0.25.0)
+
+- A check's `on_failure`, `failures`, `failed_runs`, `restarts`,
+  `gave_up` on the machine's check lines; `action` of `check --json`.
+- A gave-up machine and a restart loop (`restart_loop`,
+  `machine.restart_loop`) on the Overview and under Needs attention.
+- The `memory` check type reads well.
+- "test notify" on the host menu (`flk check --test-notify`).
+- "wait until nothing objects" on safe to reboot?
+  (`stop-all --check --wait-hooks TIME`).
+
+Parked with other hosts: `apps list --peers`, `context --all --peers`
+(flk 0.24.0), restore `--from` for an app on a peer.
+
 ## Plan: sprint 13 (lazyflk 0.13.0; agreed 2026-12-22; done 2026-12-22)
 
 "Safe to reboot?", on flk 0.17.0's `stop-all --check`. Decided by
@@ -536,8 +585,9 @@ rollback command.
 
 ### Still waiting on flk
 
-- Whether a volume is meant to have no backup; every app's backups in
-  one call (items 5 and 6 of 2026-12-21).
+- ~~Whether a volume is meant to have no backup; every app's backups
+  in one call (items 5 and 6 of 2026-12-21)~~: flk 0.23.0 and 0.19.0,
+  used by sprint 14. Nothing is waited for now.
 - ~~`stop-all --check`, for "Safe to reboot?"~~: flk 0.17.0, used by
   sprint 13.
 

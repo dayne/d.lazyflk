@@ -2,21 +2,21 @@
 │ Apps                       │ minecraft-flk / volume world                    │
 │ ▸ enshrouded-flk  1/1 ●    │  Overview  Backups                              │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882 ✔   │ … 12 above (pgup)                               │
-│   ▢ world 40GB (external)  │ › world-20261221T110005Z.ext4                   │
-│   ⇄ tcp/25565 udp/19132 t… │     2026-12-21 11:00Z · 21G used · checked      │
-│ ▸ mqtt-flk  1/1 ●          │       clean (journal replayed)                  │
-│ ▸ vintagestory-flk  1/1 ●  │     mode live · release v14 · took 27s          │
-│ ▸ gate-flk  stopped        │     kept as last, daily                         │
-│ ▸ ncm  stopped             │     current as of 2026-12-22 11:00Z: changed    │
-│ ▸ opencode-sandbox  stopp… │       hook: nothing new since then (checked:    │
-│ ▸ redditp  stopped         │       server start, players online, player      │
-│ ▸ valheim-flk  stopped     │       data, admin files, gamebus ledger): no    │
-│                            │       backup needed                             │
-│ Host                       │     verified clean 2026-12-21 11:00Z            │
-│   health ✔                 │     copied to /data/backup/flk 2026-12-21       │
-│                            │       11:13Z                                    │
-│ ▸ Storage  fullest 67%     │ … 59 more (pgdn)                                │
+│   ● mellow-aurora-7882 ✔   │ … 9 above (pgup)                                │
+│   ▢ world 40GB (external)  │     copied to /data/backup/flk 2026-12-23       │
+│   ⇄ tcp/25565 udp/19132 t… │       11:14Z                                    │
+│ ▸ mqtt-flk  1/1 ●          │                                                 │
+│ ▸ vintagestory-flk  1/1 ●  │ › world-20261222T194704Z.ext4                   │
+│ ▸ gate-flk  stopped        │     2026-12-22 19:47Z · 20G used · checked      │
+│ ▸ ncm  stopped             │       clean (journal replayed)                  │
+│ ▸ opencode-sandbox  stopp… │     mode live · release v14 · copied live 22s   │
+│ ▸ redditp  stopped         │       of 27s                                    │
+│ ▸ valheim-flk  stopped     │     kept as last, daily                         │
+│                            │     verified clean 2026-12-22 19:47Z            │
+│ Host                       │     copied to /data/backup/flk 2026-12-22       │
+│   health ✔                 │       19:59Z                                    │
+│                            │                                                 │
+│ ▸ Storage  fullest 67%     │ … 63 more (pgdn)                                │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │
 ├──────────────────────────────────────────────────────────────────────────────┤

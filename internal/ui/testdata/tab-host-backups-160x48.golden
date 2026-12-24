@@ -1,22 +1,22 @@
 ┌ lazyflk ─ host ready · address 10.47.11.3 (LAN 10.47.11.110) · boot service ok ──────────────────────────────────────────────────────────────────────── demo ┐
 │ Apps                                   │ Host ─  Health  Events  Services  Ports  Disk  Backups  Images                                                      │
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
-│   ● polar-river-2416 ✔                 │ $ flk -a APP volumes backups --json (each app), flk events --all --json --since 14d                                 │
+│   ● polar-river-2416 ✔                 │ $ flk volumes backups --all --json, flk events --all --json --since 14d                                             │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ 9 volumes: 6 fine, 3 never backed up · 217G of backups                                                              │
-│ ▾ minecraft-flk  1/1 ●                 │                                     Dec 9    today                                                                  │
+│   ⇄ 10.47.11.3: udp/15637              │ 9 volumes: 6 fine, 3 never backed up · 215G of backups                                                              │
+│ ▾ minecraft-flk  1/1 ●                 │                                     Dec 10   today                                                                  │
 │   ● mellow-aurora-7882 ✔               │ ✔ mqtt-flk / mqttdata               ●●●●●●●●●●●●●●                                                                  │
-│   ▢ world 40GB (external)              │   newest 12h 32m ago · checked clean (journal replayed) · not verified · copied · 7 backups, 421M (holds 33M)       │
+│   ▢ world 40GB (external)              │   newest 13h 42m ago · checked clean (journal replayed) · not verified · copied · 7 backups, 383M (holds 33M)       │
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ ✔ opencode-sandbox / code_workspace ●●●●●●●●●●●●●●                                                                  │
-│ ▾ mqtt-flk  1/1 ●                      │   newest 12h 2m ago · checked clean · not verified · copied · 7 backups, 3.1G (holds 380M)                          │
-│   ● hidden-comet-2020                  │ ✔ enshrouded-flk / endata           ○○●●●○○●●○○○○○                                                                  │
-│   ▢ mqttdata 1GB                       │   newest 5d 12h ago · checked clean (journal replayed) · verified · copied · 7 backups, 1.6G (holds 236M)           │
-│   ⇄ 10.47.11.3: tcp/1883               │ ✔ minecraft-flk / world             ○○●○○○○○○○○○●●                                                                  │
-│ ▾ vintagestory-flk  1/1 ●              │   newest 3h ago · checked clean (journal replayed) · verified · copied · 7 backups, 145G (holds 20G)                │
+│ ▾ mqtt-flk  1/1 ●                      │   newest 13h 12m ago · checked clean · not verified · copied · 7 backups, 3.1G (holds 380M)                         │
+│   ● hidden-comet-2020                  │ ✔ enshrouded-flk / endata           ○●●●○○●●○○○○○○                                                                  │
+│   ▢ mqttdata 1GB                       │   newest 6d 13h ago · checked clean (journal replayed) · verified · copied · 7 backups, 1.6G (holds 236M)           │
+│   ⇄ 10.47.11.3: tcp/1883               │ ✔ minecraft-flk / world             ○●○○○○○○○○○●●●                                                                  │
+│ ▾ vintagestory-flk  1/1 ●              │   newest 12h 57m ago · checked clean (journal replayed) · verified · copied · 7 backups, 145G (holds 20G)           │
 │   ● frosty-river-2714                  │ ✔ valheim-flk / vhdata              ●●●●●●●●●●●●●●                                                                  │
-│   ▢ vsdata 40GB (external)             │   newest 12h 2m ago · checked clean · verified · copied · 7 backups, 275M (holds 36M)                               │
+│   ▢ vsdata 40GB (external)             │   newest 13h 12m ago · checked clean · verified · copied · 7 backups, 271M (holds 36M)                              │
 │   ⇄ 10.47.11.3: tcp/42420 udp/42420    │ ✔ vintagestory-flk / vsdata         ●●●●●●●●●●●●●●                                                                  │
-│ ▸ gate-flk  stopped                    │   newest 12h 12m ago · checked clean · verified · copied · 7 backups, 66G (holds 9.0G)                              │
+│ ▸ gate-flk  stopped                    │   newest 13h 22m ago · checked clean · verified · copied · 7 backups, 65G (holds 9.1G)                              │
 │ ▸ ncm  stopped                         │ · gate-flk / gate_tailscale         ··············  never backed up                                                 │
 │ ▸ opencode-sandbox  stopped            │ · ncm / ncm                         ··············  never backed up                                                 │
 │ ▸ redditp  stopped                     │ · redditp / home                    ··············  never backed up                                                 │
@@ -27,7 +27,7 @@
 │                                        │                                                                                                                     │
 │ ▸ Storage  fullest 67%                 │                                                                                                                     │
 │                                        │                                                                                                                     │
-│ ▸ Podman  47 images                    │                                                                                                                     │
+│ ▸ Podman  48 images                    │                                                                                                                     │
 │                                        │                                                                                                                     │
 │ ▸ Services  4 running                  │                                                                                                                     │
 │                                        │                                                                                                                     │

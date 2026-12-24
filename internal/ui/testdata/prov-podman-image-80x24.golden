@@ -5,9 +5,9 @@
 │   /data/enshrouded 2%      │ $ podman ps -a --external --format json ·       │
 │   /data/minecraft 67%      │   podman images --format json                   │
 │   /data/valheim 1%         │                                                 │
-│   /data/vintagestory 33%   │ id        8b5a5b3da715                          │
+│   /data/vintagestory 34%   │ id        8b5a5b3da715                          │
 │   /data/flk-backups 59%    │ size      355M                                  │
-│   /data/backup 35%         │ created   2026-12-16T00:54:52Z                  │
+│   /data/backup 36%         │ created   2026-12-16T00:54:52Z                  │
 │                            │ names     docker.io/steamcmd/steamcmd:ubuntu-24 │
 │ ▾ Podman                   │ used      no container uses it                  │
 │   ◇ 90b644e77359 (untagge… │                                                 │

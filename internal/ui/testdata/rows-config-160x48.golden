@@ -27,7 +27,7 @@
 │                                        │     -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30             │
 │ ▸ Storage  fullest 67%                 │     -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5             │
 │                                        │     -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90           │
-│ ▸ Podman  47 images                    │     -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1  │
+│ ▸ Podman  48 images                    │     -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1  │
 │                                        │     -XX:+UseCompactObjectHeaders"                                                                                   │
 │ ▸ Services  4 running                  │   env.RESTART_DELAY           = "10"                                                                                │
 │                                        │   env.RESTART_WINDOW          = "600"                                                                               │

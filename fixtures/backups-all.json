@@ -1,0 +1,1338 @@
+[
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 14,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-17T10:00:08Z",
+    "seconds": 5.5,
+    "verify": "clean",
+    "verified_at": "2026-12-17T10:00:08Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-17T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5
+      }
+    ],
+    "checked_at": "2026-12-23T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261217T100002Z.ext4 (quiet night 6)",
+    "file": "endata-20261217T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261217T100002Z.ext4",
+    "bytes_used": 247304192,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": null,
+    "release": 13,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-16T13:03:59Z",
+    "seconds": 0.4,
+    "reason": "before_deploy",
+    "for_release": 14,
+    "verify": "clean",
+    "verified_at": "2026-12-16T13:03:59Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677156 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-16T13:04:28Z",
+        "ok": true,
+        "seconds": 8.6
+      }
+    ],
+    "file": "endata-20261216T130358Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261216T130358Z.ext4",
+    "bytes_used": 247287808,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 13,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-13T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-13T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-13T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5
+      }
+    ],
+    "checked_at": "2026-12-16T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261213T100002Z.ext4 (quiet night 3)",
+    "file": "endata-20261213T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261213T100002Z.ext4",
+    "bytes_used": 247283712,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": null,
+    "release": 12,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-12T21:25:44Z",
+    "seconds": 0.4,
+    "reason": "before_deploy",
+    "for_release": 13,
+    "verify": "clean",
+    "verified_at": "2026-12-12T21:25:44Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-12T21:26:14Z",
+        "ok": true,
+        "seconds": 8.4,
+        "pruned_at": "2026-12-17T10:00:16Z"
+      }
+    ],
+    "file": "endata-20261212T212544Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261212T212544Z.ext4",
+    "bytes_used": 247259136,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-11T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-11T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-11T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-16T13:04:28Z"
+      }
+    ],
+    "checked_at": "2026-12-12T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261211T100002Z.ext4 (quiet night 1)",
+    "file": "endata-20261211T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261211T100002Z.ext4",
+    "bytes_used": 247255040,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-07T10:00:09Z",
+    "seconds": 5.7,
+    "verify": "clean",
+    "verified_at": "2026-12-07T10:00:09Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677156 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-07T10:00:17Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-13T10:00:16Z"
+      }
+    ],
+    "checked_at": "2026-12-10T10:00:02Z",
+    "checked_detail": "changed hook: nobody played since endata-20261207T100003Z.ext4 (quiet night 3)",
+    "file": "endata-20261207T100003Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261207T100003Z.ext4",
+    "bytes_used": 247115776,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "enshrouded-flk",
+    "volume_id": "vol_592e3379d947fd0a",
+    "volume": "endata",
+    "size_gb": 10,
+    "source": "/data/enshrouded/endata.ext4",
+    "machine": "9c0506c2b04571",
+    "release": 12,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-05T10:00:07Z",
+    "seconds": 5.4,
+    "verify": "clean",
+    "verified_at": "2026-12-05T10:00:07Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: en-verify-backup: ok: world0.ksd 677172 bytes, 10 ring backups",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-05T10:00:16Z",
+        "ok": true,
+        "seconds": 8.5,
+        "pruned_at": "2026-12-12T21:26:14Z"
+      }
+    ],
+    "checked_at": "2026-12-06T10:00:05Z",
+    "checked_detail": "changed hook: nobody played since endata-20261205T100002Z.ext4 (quiet night 1)",
+    "file": "endata-20261205T100002Z.ext4",
+    "path": "/data/flk-backups/enshrouded-flk/endata/endata-20261205T100002Z.ext4",
+    "bytes_used": 247046144,
+    "kept_as": [
+      "last",
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T11:00:33Z",
+    "seconds": 27.0,
+    "window_seconds": 21.7,
+    "verify": "clean",
+    "verified_at": "2026-12-23T11:00:33Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-23T11:14:03Z",
+        "ok": true,
+        "seconds": 810.1
+      }
+    ],
+    "file": "world-20261223T110006Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261223T110006Z.ext4",
+    "bytes_used": 21815418880,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-22T19:47:32Z",
+    "seconds": 27.3,
+    "window_seconds": 22.0,
+    "verify": "clean",
+    "verified_at": "2026-12-22T19:47:32Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T19:59:43Z",
+        "ok": true,
+        "seconds": 731.2
+      }
+    ],
+    "file": "world-20261222T194704Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261222T194704Z.ext4",
+    "bytes_used": 21815410688,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-21T11:00:33Z",
+    "seconds": 27.3,
+    "verify": "clean",
+    "verified_at": "2026-12-21T11:00:33Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T11:13:06Z",
+        "ok": true,
+        "seconds": 753.5
+      }
+    ],
+    "checked_at": "2026-12-22T11:00:05Z",
+    "checked_detail": "changed hook: nothing new since then (checked: server start, players online, player data, admin files, gamebus ledger): no backup needed",
+    "file": "world-20261221T110005Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261221T110005Z.ext4",
+    "bytes_used": 22390816768,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-21T01:46:31Z",
+    "seconds": 27.5,
+    "verify": "clean",
+    "verified_at": "2026-12-21T01:59:05Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T01:59:05Z",
+        "ok": true,
+        "seconds": 754.0,
+        "pruned_at": "2026-12-23T11:14:03Z"
+      }
+    ],
+    "file": "world-20261221T014603Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261221T014603Z.ext4",
+    "bytes_used": 22390812672,
+    "kept_as": [
+      "last",
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-11T11:00:31Z",
+    "seconds": 26.4,
+    "verify": "clean",
+    "verified_at": "2026-12-21T01:59:06Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-11T11:13:05Z",
+        "ok": true,
+        "seconds": 752.9,
+        "pruned_at": "2026-12-22T19:59:43Z"
+      }
+    ],
+    "checked_at": "2026-12-20T11:00:05Z",
+    "checked_detail": "changed hook: nothing new since then (checked: server start, players online, player data, admin files, gamebus ledger): no backup needed",
+    "file": "world-20261211T110005Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261211T110005Z.ext4",
+    "bytes_used": 22378250240,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-07T11:00:45Z",
+    "seconds": 36.4,
+    "verify": "clean",
+    "verified_at": "2026-12-21T01:59:06Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-07T11:13:11Z",
+        "ok": true,
+        "seconds": 745.2,
+        "pruned_at": "2026-12-21T11:13:06Z"
+      }
+    ],
+    "checked_at": "2026-12-10T11:00:05Z",
+    "checked_detail": "changed hook: nothing new since then (checked: server start, players online, player data, admin files, gamebus ledger): no backup needed",
+    "file": "world-20261207T110009Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261207T110009Z.ext4",
+    "bytes_used": 22378246144,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "minecraft-flk",
+    "volume_id": "vol_28392490d0d4d4c7",
+    "volume": "world",
+    "size_gb": 40,
+    "source": "/data/minecraft/flk/world.ext4",
+    "machine": "225d58f615e7e6",
+    "release": 14,
+    "mode": "live",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-06T11:00:47Z",
+    "seconds": 38.6,
+    "verify": "clean",
+    "verified_at": "2026-12-21T01:59:06Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: mc-verify-backup: ok: level.dat valid, 5997 overworld regions, server jar and properties present",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-06T11:13:10Z",
+        "ok": true,
+        "seconds": 742.9,
+        "pruned_at": "2026-12-21T01:59:05Z"
+      }
+    ],
+    "file": "world-20261206T110008Z.ext4",
+    "path": "/data/flk-backups/minecraft-flk/world/world-20261206T110008Z.ext4",
+    "bytes_used": 22378246144,
+    "kept_as": [
+      "daily"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 4,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-23T10:15:07Z",
+    "seconds": 5.1,
+    "window_seconds": 0.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-23T10:15:08Z",
+        "ok": true,
+        "seconds": 1.2
+      }
+    ],
+    "file": "mqttdata-20261223T101502Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261223T101502Z.ext4",
+    "bytes_used": 34549760,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 4,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-22T10:15:06Z",
+    "seconds": 5.1,
+    "window_seconds": 0.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:15:07Z",
+        "ok": true,
+        "seconds": 1.2
+      }
+    ],
+    "file": "mqttdata-20261222T101501Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261222T101501Z.ext4",
+    "bytes_used": 34549760,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": null,
+    "release": 3,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T21:44:09Z",
+    "seconds": 0.1,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 4,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T21:44:15Z",
+        "ok": true,
+        "seconds": 4.7
+      }
+    ],
+    "file": "mqttdata-20261221T214409Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261221T214409Z.ext4",
+    "bytes_used": 34545664,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 3,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-21T10:15:07Z",
+    "seconds": 5.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T10:15:10Z",
+        "ok": true,
+        "seconds": 2.6,
+        "pruned_at": "2026-12-23T10:15:08Z"
+      }
+    ],
+    "file": "mqttdata-20261221T101502Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261221T101502Z.ext4",
+    "bytes_used": 74395648,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 3,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-20T10:15:06Z",
+    "seconds": 5.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-20T10:15:09Z",
+        "ok": true,
+        "seconds": 2.6,
+        "pruned_at": "2026-12-22T10:15:07Z"
+      }
+    ],
+    "file": "mqttdata-20261220T101501Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261220T101501Z.ext4",
+    "bytes_used": 74395648,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 3,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-19T10:15:06Z",
+    "seconds": 5.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-19T10:15:09Z",
+        "ok": true,
+        "seconds": 2.6,
+        "pruned_at": "2026-12-21T21:44:15Z"
+      }
+    ],
+    "file": "mqttdata-20261219T101501Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261219T101501Z.ext4",
+    "bytes_used": 74387456,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "mqtt-flk",
+    "volume_id": "vol_c08a914f1ed57c7e",
+    "volume": "mqttdata",
+    "size_gb": 1,
+    "source": "/home/dayne/.local/share/flk/apps/mqtt-flk/volumes/vol_c08a914f1ed57c7e.ext4",
+    "machine": "3b94db4908c652",
+    "release": 3,
+    "mode": "pause",
+    "check": "clean",
+    "journal_replayed": true,
+    "created_at": "2026-12-18T10:15:06Z",
+    "seconds": 5.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T10:15:09Z",
+        "ok": true,
+        "seconds": 2.6,
+        "pruned_at": "2026-12-21T10:15:10Z"
+      }
+    ],
+    "file": "mqttdata-20261218T101501Z.ext4",
+    "path": "/data/flk-backups/mqtt-flk/mqttdata/mqttdata-20261218T101501Z.ext4",
+    "bytes_used": 74387456,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-23T10:45:02Z",
+    "seconds": 1.0,
+    "window_seconds": 0,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-23T10:45:17Z",
+        "ok": true,
+        "seconds": 15.0
+      }
+    ],
+    "file": "code_workspace-20261223T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261223T104501Z.ext4",
+    "bytes_used": 398868480,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-22T10:45:03Z",
+    "seconds": 1.2,
+    "window_seconds": 0,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:45:18Z",
+        "ok": true,
+        "seconds": 15.1
+      }
+    ],
+    "file": "code_workspace-20261222T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261222T104501Z.ext4",
+    "bytes_used": 398868480,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T10:45:02Z",
+    "seconds": 1.1,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T10:45:21Z",
+        "ok": true,
+        "seconds": 18.3
+      }
+    ],
+    "file": "code_workspace-20261221T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261221T104501Z.ext4",
+    "bytes_used": 496685056,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-20T10:45:03Z",
+    "seconds": 1.2,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-20T10:45:21Z",
+        "ok": true,
+        "seconds": 18.3,
+        "pruned_at": "2026-12-23T10:45:17Z"
+      }
+    ],
+    "file": "code_workspace-20261220T104502Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261220T104502Z.ext4",
+    "bytes_used": 496685056,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-19T10:45:03Z",
+    "seconds": 1.3,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-19T10:45:21Z",
+        "ok": true,
+        "seconds": 18.4,
+        "pruned_at": "2026-12-22T10:45:18Z"
+      }
+    ],
+    "file": "code_workspace-20261219T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261219T104501Z.ext4",
+    "bytes_used": 496685056,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-18T10:45:03Z",
+    "seconds": 1.2,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T10:45:21Z",
+        "ok": true,
+        "seconds": 18.4,
+        "pruned_at": "2026-12-21T10:45:21Z"
+      }
+    ],
+    "file": "code_workspace-20261218T104502Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261218T104502Z.ext4",
+    "bytes_used": 496685056,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "opencode-sandbox",
+    "volume_id": "vol_c8d59e9e3f493c50",
+    "volume": "code_workspace",
+    "size_gb": 30,
+    "source": "/home/dayne/.local/share/flk/apps/opencode-sandbox/volumes/vol_c8d59e9e3f493c50.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-17T10:45:03Z",
+    "seconds": 1.2,
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-17T10:45:21Z",
+        "ok": true,
+        "seconds": 18.4,
+        "pruned_at": "2026-12-20T10:45:21Z"
+      }
+    ],
+    "file": "code_workspace-20261217T104501Z.ext4",
+    "path": "/data/flk-backups/opencode-sandbox/code_workspace/code_workspace-20261217T104501Z.ext4",
+    "bytes_used": 496685056,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-23T10:45:02Z",
+    "seconds": 0.1,
+    "window_seconds": 0,
+    "verify": "clean",
+    "verified_at": "2026-12-23T10:45:02Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-23T10:45:08Z",
+        "ok": true,
+        "seconds": 5.4
+      }
+    ],
+    "file": "vhdata-20261223T104502Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261223T104502Z.ext4",
+    "bytes_used": 37847040,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-22T10:45:03Z",
+    "seconds": 0.1,
+    "window_seconds": 0,
+    "verify": "clean",
+    "verified_at": "2026-12-22T10:45:03Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:45:08Z",
+        "ok": true,
+        "seconds": 5.3
+      }
+    ],
+    "file": "vhdata-20261222T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261222T104503Z.ext4",
+    "bytes_used": 37847040,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T10:45:03Z",
+    "seconds": 0.2,
+    "verify": "clean",
+    "verified_at": "2026-12-21T10:45:03Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T10:45:09Z",
+        "ok": true,
+        "seconds": 6.1
+      }
+    ],
+    "file": "vhdata-20261221T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261221T104503Z.ext4",
+    "bytes_used": 41775104,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-20T10:45:03Z",
+    "seconds": 0.1,
+    "verify": "clean",
+    "verified_at": "2026-12-20T10:45:04Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-20T10:45:10Z",
+        "ok": true,
+        "seconds": 6.2,
+        "pruned_at": "2026-12-23T10:45:08Z"
+      }
+    ],
+    "file": "vhdata-20261220T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261220T104503Z.ext4",
+    "bytes_used": 41775104,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-19T10:45:03Z",
+    "seconds": 0.2,
+    "verify": "clean",
+    "verified_at": "2026-12-19T10:45:03Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-19T10:45:09Z",
+        "ok": true,
+        "seconds": 6.1,
+        "pruned_at": "2026-12-22T10:45:08Z"
+      }
+    ],
+    "file": "vhdata-20261219T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261219T104503Z.ext4",
+    "bytes_used": 41775104,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-18T10:45:04Z",
+    "seconds": 0.2,
+    "verify": "clean",
+    "verified_at": "2026-12-18T10:45:04Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T10:45:10Z",
+        "ok": true,
+        "seconds": 6.1,
+        "pruned_at": "2026-12-21T10:45:09Z"
+      }
+    ],
+    "file": "vhdata-20261218T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261218T104503Z.ext4",
+    "bytes_used": 41775104,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "valheim-flk",
+    "volume_id": "vol_05773559ef9c2f4a",
+    "volume": "vhdata",
+    "size_gb": 10,
+    "source": "/data/valheim/vhdata.ext4",
+    "machine": null,
+    "release": null,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-17T10:45:03Z",
+    "seconds": 0.2,
+    "verify": "clean",
+    "verified_at": "2026-12-17T10:45:03Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vh-verify-backup: ok: world flktest, save 145 complete (148311 bytes db2, 1 marked save(s) kept)",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-17T10:45:09Z",
+        "ok": true,
+        "seconds": 6.2,
+        "pruned_at": "2026-12-20T10:45:10Z"
+      }
+    ],
+    "file": "vhdata-20261217T104503Z.ext4",
+    "path": "/data/flk-backups/valheim-flk/vhdata/vhdata-20261217T104503Z.ext4",
+    "bytes_used": 41775104,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 14,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-23T10:35:24Z",
+    "seconds": 16.9,
+    "window_seconds": 14.8,
+    "verify": "clean",
+    "verified_at": "2026-12-23T10:35:24Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8624MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-23T10:40:57Z",
+        "ok": true,
+        "seconds": 333.5
+      }
+    ],
+    "file": "vsdata-20261223T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261223T103507Z.ext4",
+    "bytes_used": 9814147072,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 14,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-22T10:35:24Z",
+    "seconds": 16.6,
+    "window_seconds": 14.5,
+    "verify": "clean",
+    "verified_at": "2026-12-22T10:35:24Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8453MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-22T10:40:52Z",
+        "ok": true,
+        "seconds": 327.6
+      }
+    ],
+    "file": "vsdata-20261222T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261222T103507Z.ext4",
+    "bytes_used": 9635069952,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": null,
+    "release": 13,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T18:10:01Z",
+    "seconds": 12.1,
+    "window_seconds": 0,
+    "reason": "before_deploy",
+    "for_release": 14,
+    "verify": "clean",
+    "verified_at": "2026-12-21T18:10:01Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8225MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T18:15:57Z",
+        "ok": true,
+        "seconds": 319.7
+      }
+    ],
+    "file": "vsdata-20261221T180949Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261221T180949Z.ext4",
+    "bytes_used": 9396924416,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-21T10:35:24Z",
+    "seconds": 16.6,
+    "verify": "clean",
+    "verified_at": "2026-12-21T10:35:24Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8225MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-21T10:41:14Z",
+        "ok": true,
+        "seconds": 349.7,
+        "pruned_at": "2026-12-23T10:40:57Z"
+      }
+    ],
+    "file": "vsdata-20261221T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261221T103507Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-20T10:35:23Z",
+    "seconds": 16.4,
+    "verify": "clean",
+    "verified_at": "2026-12-20T10:42:18Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8189MB, ModPaths Mods,/opt/vs-mods\nvs-verify-backup: deep: quick_check ok, 2428550 chunks, 6 players",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-20T10:41:14Z",
+        "ok": true,
+        "seconds": 350.6,
+        "pruned_at": "2026-12-22T10:40:52Z"
+      }
+    ],
+    "file": "vsdata-20261220T103507Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261220T103507Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": "f8f979ffff11cf",
+    "release": 13,
+    "mode": "stop",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-19T10:35:23Z",
+    "seconds": 16.6,
+    "verify": "clean",
+    "verified_at": "2026-12-19T10:35:23Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8189MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-19T10:41:14Z",
+        "ok": true,
+        "seconds": 350.7,
+        "pruned_at": "2026-12-21T18:15:57Z"
+      }
+    ],
+    "file": "vsdata-20261219T103506Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261219T103506Z.ext4",
+    "bytes_used": 10328236032,
+    "kept_as": [
+      "last"
+    ]
+  },
+  {
+    "app": "vintagestory-flk",
+    "volume_id": "vol_5a6b2f6636b00a10",
+    "volume": "vsdata",
+    "size_gb": 40,
+    "source": "/data/vintagestory/flk/vsdata.ext4",
+    "machine": null,
+    "release": 12,
+    "mode": "offline",
+    "check": "clean",
+    "journal_replayed": false,
+    "created_at": "2026-12-18T21:54:46Z",
+    "seconds": 13.8,
+    "reason": "before_deploy",
+    "for_release": 13,
+    "verify": "clean",
+    "verified_at": "2026-12-18T21:54:46Z",
+    "verify_detail": "e2fsck -n: clean; verify hook: passed: vs-verify-backup: ok: save /Saves/basheetoots.vcdbs 8188MB, ModPaths Mods,/opt/vs-mods",
+    "copies": [
+      {
+        "to": "/data/backup/flk",
+        "at": "2026-12-18T22:01:12Z",
+        "ok": true,
+        "seconds": 349.1,
+        "pruned_at": "2026-12-21T10:41:14Z"
+      }
+    ],
+    "file": "vsdata-20261218T215432Z.ext4",
+    "path": "/data/flk-backups/vintagestory-flk/vsdata/vsdata-20261218T215432Z.ext4",
+    "bytes_used": 10280742912,
+    "kept_as": [
+      "last"
+    ]
+  }
+]

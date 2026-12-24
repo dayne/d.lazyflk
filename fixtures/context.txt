@@ -1,6 +1,6 @@
 # flk context
 
-flk 0.17.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
+flk 0.25.0  state: /home/dayne/.local/share/flk  full reference: flk help --all
 
 ## Host
 ready

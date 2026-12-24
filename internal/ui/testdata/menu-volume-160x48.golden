@@ -10,29 +10,29 @@
 │   ⇄ tcp/25565 udp/19132 tcp/19132      │ created   2026-10-12 05:01Z                                                                                         │
 │ ▾ mqtt-flk  1/1 ●                      │                                                                                                                     │
 │   ● hidden-comet-2020                  │                                                                                                                     │
-│   ▢ mqttdata 1GB                       │                                                                                                                     │
-│   ⇄ 10.47.11.3: tcp/1883            ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────────────┐                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ f  browse files              look inside it, or a backup of it: list, read, cop… │                                     │
-│   ● frosty-river-2714               │ b  back up                   copy world to the backup dir, then prune old copies │                                     │
-│   ▢ vsdata 40GB (external)          │ v  verify                    check backups without changing them: e2fsck -n, th… │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ c  copy                      copy a backup off this disk or host (rsync), then … │                                     │
-│ ▸ gate-flk  stopped                 │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ ▸ ncm  stopped                      │ a  restore as new            copy a backup into a new volume, to test it or loo… │                                     │
-│ ▸ opencode-sandbox  stopped         │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ ▸ redditp  stopped                  │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ ▸ valheim-flk  stopped              │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
-│                                     │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
-│ Host                                │ T  trim                      give the blocks of deleted files back to the host … │                                     │
-│   health ✔                          │ D  unregister                attached to machine 225d58f615e7e6: destroy that m… │                                     │
-│                                     │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
-│ ▸ Storage  fullest 67%              │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
-│                                     │                                                                                  │                                     │
-│ ▸ Podman  47 images                 │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
-│                                     │ opens in lazyflk                                                                 │                                     │
-│ ▸ Services  4 running               ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
+│   ▢ mqttdata 1GB                    ┌ minecraft-flk / volume world ─ actions ──────────────────────────────────────────┐                                     │
+│   ⇄ 10.47.11.3: tcp/1883            │ f  browse files              look inside it, or a backup of it: list, read, cop… │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │ b  back up                   copy world to the backup dir, then prune old copies │                                     │
+│   ● frosty-river-2714               │ v  verify                    check backups without changing them: e2fsck -n, th… │                                     │
+│   ▢ vsdata 40GB (external)          │ c  copy                      copy a backup off this disk or host (rsync), then … │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │ t  restore                   machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ gate-flk  stopped                 │ a  restore as new            copy a backup into a new volume, to test it or loo… │                                     │
+│ ▸ ncm  stopped                      │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ opencode-sandbox  stopped         │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│ ▸ redditp  stopped                  │ F  restore from another app  copy another app's backup into a new volume of thi… │                                     │
+│ ▸ valheim-flk  stopped              │ i  restore a file            machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│                                     │ I  restore a file as new     copy an image file from anywhere into a new volume… │                                     │
+│ Host                                │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882] is usi… │                                     │
+│   health ✔                          │ T  trim                      give the blocks of deleted files back to the host … │                                     │
+│                                     │ D  unregister                attached to machine 225d58f615e7e6: destroy that m… │                                     │
+│ ▸ Storage  fullest 67%              │ X  destroy with data         attached to machine 225d58f615e7e6: destroy that m… │                                     │
+│                                     │ n  new volume                create a volume for [[mounts]] source = NAME        │                                     │
+│ ▸ Podman  48 images                 │                                                                                  │                                     │
+│                                     │ look inside it, or a backup of it: list, read, copy out (flk files)              │                                     │
+│ ▸ Services  4 running               │ opens in lazyflk                                                                 │                                     │
+│                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ ↑↓ enter choose (or press its key)  esc close                                    │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 │                                        │                                                                                                                     │

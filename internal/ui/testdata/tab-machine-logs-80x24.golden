@@ -5,17 +5,17 @@
 │   ● mellow-aurora-7882 ✔   │ $ flk -a minecraft-flk logs -i 225d58f615e7e6   │
 │   ▢ world 40GB (external)  │   -n 200 --no-tail                              │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │     at knot//io.netty.channel.SingleThreadIoEv… │
-│ ▸ vintagestory-flk  1/1 ●  │     at knot//io.netty.channel.SingleThreadIoEv… │
-│ ▸ gate-flk  stopped        │     at knot//io.netty.util.concurrent.SingleTh… │
-│ ▸ ncm  stopped             │     at knot//io.netty.util.internal.ThreadExec… │
-│ ▸ opencode-sandbox  stopp… │     at java.base/java.lang.Thread.run(Unknown … │
-│ ▸ redditp  stopped         │ [11:30:04] [RCON Listener #1/INFO]: Thread RCO… │
-│ ▸ valheim-flk  stopped     │ [11:30:04] [RCON Client /172.30.0.1 #8/INFO]: … │
-│                            │ [11:30:04] [RCON Listener #1/INFO]: Thread RCO… │
-│ Host                       │ [11:30:04] [RCON Client /172.30.0.1 #9/INFO]: … │
-│   health ✔                 │ [11:30:06] [RCON Listener #1/INFO]: Thread RCO… │
-│                            │ [11:30:06] [RCON Client /172.30.0.1 #10/INFO]:… │
+│ ▸ mqtt-flk  1/1 ●          │     at knot//io.netty.channel.epoll.AbstractEp… │
+│ ▸ vintagestory-flk  1/1 ●  │     at knot//io.netty.channel.epoll.AbstractEp… │
+│ ▸ gate-flk  stopped        │     at knot//io.netty.channel.epoll.AbstractEp… │
+│ ▸ ncm  stopped             │     at knot//io.netty.channel.epoll.EpollIoHan… │
+│ ▸ opencode-sandbox  stopp… │     at knot//io.netty.channel.epoll.EpollIoHan… │
+│ ▸ redditp  stopped         │     at knot//io.netty.channel.epoll.EpollIoHan… │
+│ ▸ valheim-flk  stopped     │     at knot//io.netty.channel.SingleThreadIoEv… │
+│                            │     at knot//io.netty.channel.SingleThreadIoEv… │
+│ Host                       │     at knot//io.netty.util.concurrent.SingleTh… │
+│   health ✔                 │     at knot//io.netty.util.internal.ThreadExec… │
+│                            │     at java.base/java.lang.Thread.run(Unknown … │
 │ ▸ Storage  fullest 67%     │ l: follow, search, wrap (full screen)           │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

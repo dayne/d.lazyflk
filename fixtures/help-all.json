@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.17.0",
+  "version": "0.25.0",
   "state_dir": "/home/dayne/.local/share/flk",
   "global_options": [
     {
@@ -27,7 +27,7 @@
   "commands": [
     {
       "name": "context",
-      "usage": "flk context [--all] [--json] [--no-host]",
+      "usage": "flk context [--all] [--json] [--no-host] [--peers]",
       "summary": "What flk sees right now: host health, the current app, machines, ports, next steps",
       "options": [
         {
@@ -47,13 +47,20 @@
             "--no-host"
           ],
           "description": "Skip the host checks (flk doctor): cheap enough to poll; host is just lan_ip"
+        },
+        {
+          "switches": [
+            "--peers"
+          ],
+          "description": "With --all: the other flk hosts this one knows too (flk peers), each asked over ssh"
         }
       ],
       "json": true,
       "notes": [
         "Run this first. It resolves the app the same way other commands do (-a APP, or flk.toml / fly.toml in the current directory) and works even when there is none.",
         "Also tidies machines that exited on their own, like status does.",
-        "--json: next_steps are plain strings; next_steps_detail has the same steps in the same order as {text, app, machine, kind}, kind one of problem, optional, stopped (a machine stopped on purpose), setup (what a new app still needs), info, ok."
+        "--json: next_steps are plain strings; next_steps_detail has the same steps in the same order as {text, app, machine, kind}, kind one of problem, optional, stopped (a machine stopped on purpose), setup (what a new app still needs), info, ok.",
+        "--all --peers --json adds peers: [{name, reachable, why, context}], context being that host's own context --all --json (null when it couldn't be asked; why says so), and host on every app, here and there: the name -H takes on this host."
       ]
     },
     {
@@ -129,7 +136,7 @@
       "notes": [
         "--json prints {\"schema\", \"ok\", \"checks\": [{\"id\", \"label\", \"status\", \"hint\"}], \"services\": [...], \"kernel\", \"memory\"}; id names what is checked and stays the same while the label's wording and numbers change (a check that finds several problems repeats it); status is pass, fail or warn. warn means flk works but an optional feature (port forwarding) is off; ok is false only when a check fails.",
         "services: flk-net.service, flk-machines.service and flk-tmux.service as systemd sees them: {\"unit\", \"installed\", \"enabled\", \"active\", \"sub\", \"result\", \"since\"}.",
-        "memory: {\"total_mb\", \"available_mb\", \"machines_mb\", \"running_mb\"}: the host's memory, what is free for more (a machine takes its memory as its guest uses it, so this already counts the running ones), the memory_mb of every machine that runs or should, and of those running now. flk only tells it: nothing warns."
+        "memory: {\"total_mb\", \"available_mb\", \"machines_mb\", \"running_mb\", \"reserve_mb\"}: the host's memory, what is free for more (a machine takes its memory as its guest uses it, so this already counts the running ones), the memory_mb of every machine that runs or should, and of those running now; reserve_mb is the host setting memory_reserve_mb (null: unset). Without a reserve flk only tells it; with one, the memory check warns when machines_mb plus the reserve is more than total_mb."
       ]
     },
     {
@@ -167,7 +174,7 @@
     },
     {
       "name": "stop-all",
-      "usage": "flk stop-all [--suspend] [--check] [--json]",
+      "usage": "flk stop-all [--suspend] [--check] [--wait-hooks TIME] [--json]",
       "summary": "Gracefully stop every running machine, remembering to resume them",
       "options": [
         {
@@ -184,6 +191,12 @@
         },
         {
           "switches": [
+            "--wait-hooks TIME"
+          ],
+          "description": "Ask the apps first and wait up to TIME (90s, 10m, 2h) until none objects; then stop them, or with --check stop nothing"
+        },
+        {
+          "switches": [
             "--json"
           ],
           "description": "Print JSON instead of a table"
@@ -192,6 +205,7 @@
       "json": true,
       "notes": [
         "--check is for the one about to reboot the host or restart flk's units: it stops nothing. For each app with a running machine it runs the app's [flk] before_host_stop command (on the host, in the app's directory, with FLK_APP and FLK_MACHINES; 60s at most) and prints what each said. A command that exits non-zero objects, and its last line is the reason (\"2 players on\"). Exit 0: nothing objects; exit 2: an app does. An app without the key isn't asked. --json (with --check): [{ app, machines: [ID], command, ok (true, false, or null when not asked), detail }]. The stop-all of a shutdown asks nobody: it can't be refused.",
+        "--wait-hooks TIME asks the same question again every 15s until no app objects, for TIME at most, and says who objects whenever that changes. flk stop-all --wait-hooks 10m then stops the machines; if an app still objects after TIME nothing is stopped and the exit code is 2. With --check it only waits: flk stop-all --check --wait-hooks 10m && sudo reboot. (--json prints the last answers; the waiting goes to stderr.)",
         "What the host does at shutdown (flk-machines.service): all machines stop in parallel, each with its kill_timeout, and `flk resume` brings them back.",
         "Run by a unit, it sends a host.stopping event first (shutdown: true when the host is going down, false when only flk's units stop).",
         "Machines of an app with [flk] on_host_stop = \"suspend\" are suspended instead (flk machine suspend): their memory goes to disk and flk resume goes on from it, so the app doesn't start again. One that can't be suspended (its release is from before flk 0.11, no room on disk) is stopped the usual way, and the output says why. --suspend does that for every machine this once: before host maintenance, say.",
@@ -339,7 +353,7 @@
       "notes": [
         "Reads flk.toml / fly.toml in the current directory, or with -a APP the file flk recorded at the app's last launch/deploy, so it works from anywhere.",
         "Creates machines on the first deploy (count from `flk scale count`, default 1); later deploys stop, update and reboot each machine in turn.",
-        "With health checks ([checks], services tcp_checks/http_checks, http_service checks; type tcp, http, or flk's log, exec, udp and disk), each machine must pass them before the next is updated. One that fails goes back to its previous release, the release is marked failed, and the deploy stops (exit 1).",
+        "With health checks ([checks], services tcp_checks/http_checks, http_service checks; type tcp, http, or flk's log, exec, udp, disk and memory), each machine must pass them before the next is updated. One that fails goes back to its previous release, the release is marked failed, and the deploy stops (exit 1).",
         "Without checks it waits up to 30s per machine for a tcp internal_port to accept connections, then warns but carries on. A udp one can't be waited for: add a [checks] type = \"udp\" (or \"log\") to have the deploy wait for the app.",
         "With [deploy] preflight = \"CMD\", the deploy first runs CMD on the host in the config's directory (env FLK_APP, FLK_RELEASE = the new version); a non-zero exit stops it before any backup or build, machines unchanged.",
         "With [deploy] before_roll = \"CMD\", it runs CMD the same way once the image is built, just before the first machine is touched (also FLK_IMAGE, the new image's tag): for what a long build may have changed, such as players joining. A non-zero exit stops the deploy with machines unchanged and no release; the image is kept, so the next deploy's build comes from the cache. `flk releases rollback` runs neither command.",
@@ -592,7 +606,7 @@
       "subcommands": [
         {
           "name": "list",
-          "usage": "flk apps list [--json]",
+          "usage": "flk apps list [--json] [--peers]",
           "summary": "All apps on this host",
           "aliases": [
             "ls"
@@ -603,9 +617,18 @@
                 "--json"
               ],
               "description": "Print JSON instead of a table"
+            },
+            {
+              "switches": [
+                "--peers"
+              ],
+              "description": "Also the apps on the other flk hosts this one knows (flk peers)"
             }
           ],
-          "json": true
+          "json": true,
+          "notes": [
+            "--peers asks every known peer over ssh at once and adds host to each app (--json too): the name -H takes here, so `flk -H HOST -a NAME status` is the next step. A peer that can't be asked is named on stderr and the command exits 1, with the other hosts' apps still listed."
+          ]
         },
         {
           "name": "destroy",
@@ -710,10 +733,12 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, memory_reserve_mb, name, notify, notify_events, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. Tables ([peers]) are edited in the file. flk help --all --json lists every key with its type (host_keys).",
             "Examples: flk config set backup_dir=/mnt/backups   flk config set backup_keep=5   flk config set bind=10.0.0.5,10.0.0.6",
             "bind=A,B (a comma) writes a list; one address stays a string.",
             "For flk doctor and the host checks: disk_warn_percent (default 90) warns when a disk under flk's state or volumes is that full; backup_warn_days (unset: not checked) warns when a volume that has backups has none that recent, which is how a backup job that stopped shows.",
+            "memory_reserve_mb (unset: not checked): memory kept for the host itself, for a host that is also somebody's desk. flk doctor warns when the memory of the machines that run or should, plus this, is more than the host has; a deploy or flk machine start that would pass it says so and goes on.",
+            "notify=CMD: a command flk runs (sh -c, in your home directory, 60s at most) when something goes wrong or recovers, with the event as JSON on stdin (and host) and FLK_EVENT, FLK_APP, FLK_MACHINE, FLK_DETAIL, FLK_HOST set. notify_events=TYPE,TYPE chooses the events (a type, check.* for a group, * for all); unset: check.failed, check.recovered, check.restart, check.gave_up, host.problem, host.recovered, machine.gave_up, machine.restart_loop. Try it: flk check --test-notify. Its output and failures are in /home/dayne/.local/share/flk/notify.log.",
             "Values are written to /home/dayne/.config/flk/host.toml (created if missing), and checked before the file is replaced (a bad value leaves it unchanged). Run `flk doctor` to verify."
           ]
         },
@@ -727,7 +752,7 @@
           ],
           "json": false,
           "notes": [
-            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, name, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. A key that isn't set is reported, not an error.",
+            "Known keys: backup_dir, backup_keep, address, bind, backup_copy_to, backup_copy_keep, backup_copy_warn_days, backup_warn_days, disk_warn_percent, image_store_warn_gb, memory_reserve_mb, name, notify, notify_events, backup_keep_daily, backup_keep_weekly, backup_copy_keep_daily, backup_copy_keep_weekly. A key that isn't set is reported, not an error.",
             "Checked like set before the file is replaced."
           ]
         }
@@ -1024,7 +1049,7 @@
     },
     {
       "name": "check",
-      "usage": "flk check [--all] [--instance ID] [--host] [--due] [--json]",
+      "usage": "flk check [--all] [--instance ID] [--host] [--due] [--test-notify] [--json]",
       "summary": "Run the [checks] of running machines now and keep what they find (flk status shows it)",
       "options": [
         {
@@ -1054,6 +1079,12 @@
         },
         {
           "switches": [
+            "--test-notify"
+          ],
+          "description": "Run the host's notify command now with a sample event (type notify.test), and say how it went"
+        },
+        {
+          "switches": [
             "--json"
           ],
           "description": "Print JSON instead of a table"
@@ -1061,7 +1092,9 @@
       ],
       "json": true,
       "notes": [
-        "A deploy runs an app's [checks] once. flk check runs them again on the machines that are running, one try each (a failed try is repeated once after 2s), and stores each result per machine: flk status and status --json (checks) show it, with since when. Checks only report: nothing is restarted.",
+        "A deploy runs an app's [checks] once. flk check runs them again on the machines that are running, one try each (a failed try is repeated once after 2s), and stores each result per machine: flk status and status --json (checks) show it, with since when. Checks only report, unless one asks for more with on_failure (below).",
+        "A check with on_failure = \"restart\" (and an interval) gets its machine restarted by the scheduled run (--due; never by flk check typed by hand) once it has failed `failures` runs in a row (default 3: about three minutes). Events: check.restart, then machine.stopped and machine.started with reason check. If it still fails after 3 restarts flk sends check.gave_up once and leaves the machine running; a pass starts the count again. A restart waits while another flk command (a deploy, a backup) is at work. status --json shows on_failure, failures, failed_runs, restarts and gave_up for such a check; a row of check --json gets action (restarted, gave_up, or why it wasn't restarted).",
+        "The host's notify command (flk config set notify=CMD) is run for check.failed, check.recovered, check.restart, check.gave_up, host.problem, host.recovered, machine.gave_up and machine.restart_loop (or the types in notify_events): flk help host. --test-notify tries it.",
         "Events go out when a result changes: check.failed (it passed before), check.recovered, and check.passed for the first pass since a boot. A check that keeps failing says so once.",
         "A check with interval = \"5m\" in flk.toml is run on its own: flk-check.timer (sudo /home/dayne/flk/setup-host.sh) runs flk check --all --due every minute. A failing check is tried every minute until it passes again. flk doctor says when checks have an interval and the timer isn't running.",
         "Not counted as failures: a check that hasn't passed yet within its grace_period after a boot (starting), and a machine flk is stopping, restarting or has paused for a backup. Stopped machines are skipped.",
@@ -1497,7 +1530,7 @@
       "notes": [
         "--json prints one object per line: { at, app, machine, type, release?, detail? }; at is UTC with milliseconds, and --since TIME includes events at TIME (so a reconnecting reader may see one twice).",
         "--follow --json prints one line that is no event, { at, type: \"follow.live\" }, after the history it starts with (--since, -n) and before the first new event, also when there is no history: what comes before it already happened, what comes after is happening now.",
-        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.rolled_back, machine.paused, machine.resumed, machine.suspended, machine.resume_failed, machine.destroyed, check.passed, check.failed, check.recovered, host.problem, host.recovered, host.started, host.stopping, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restore_leftovers_deleted, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
+        "Types: machine.created, machine.started, machine.updated, machine.restarted, machine.stopped, machine.exited, machine.gave_up, machine.restart_loop, machine.rolled_back, machine.paused, machine.resumed, machine.suspended, machine.resume_failed, machine.destroyed, check.passed, check.failed, check.recovered, check.restart, check.gave_up, host.problem, host.recovered, host.started, host.stopping, deploy.started, deploy.succeeded, deploy.failed, backup.succeeded, backup.failed, backup.skipped, backup.copied, backup.copy_failed, volume.restore_leftovers_deleted, volume.restored, volume.seeded, port.forwarded, port.dropped. The full list with meanings is in flk help --all.",
         "Kept in STATE/events.jsonl (rotated at 4MB to events.jsonl.1). --follow blocks by design; stop it with Ctrl-C."
       ]
     },
@@ -1863,6 +1896,7 @@
           ],
           "json": false,
           "notes": [
+            "A volume named in [flk.backup] none (a cache, what can be downloaded again) is left out unless you name it; deploys with before_deploy and doctor's age checks leave it out too, and flk volumes list says so (--json: no_backup).",
             "How the app is kept from writing comes from [flk.backup] in flk.toml (see flk help --all): by default its machine is stopped for the copy and started again; mode = \"live\" with pre/post hooks (e.g. save-off / save-on) copies while it runs.",
             "Copies are sparse, and instant on XFS/btrfs when the backup dir shares the volume's filesystem. With the volume on XFS/btrfs and the backup dir on another disk, the machine is stopped or paused only for an instant copy beside the volume; the copy to the backup dir follows once it runs again. The copy is checked with e2fsck (a copy of a running machine gets its journal replayed), which also frees the blocks of deleted files in it: a backup takes what the volume holds (df), not all it ever wrote.",
             "With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied there too (see flk volumes copy); a failed copy makes the command fail, but the backup is kept."
@@ -1919,7 +1953,7 @@
         },
         {
           "name": "backups",
-          "usage": "flk volumes backups [ID|NAME...] [--to DIR] [--json]",
+          "usage": "flk volumes backups [ID|NAME...] [--to DIR] [--all] [--latest] [--json]",
           "summary": "List a volume's backups (default: all of the app's volumes), newest first",
           "args": "[ID|NAME...]",
           "options": [
@@ -1931,16 +1965,31 @@
             },
             {
               "switches": [
+                "--all"
+              ],
+              "description": "Every app's volumes (no -a needed)"
+            },
+            {
+              "switches": [
+                "--latest"
+              ],
+              "description": "Only each volume's newest backup"
+            },
+            {
+              "switches": [
                 "--json"
               ],
               "description": "Print JSON instead of a table"
             }
           ],
-          "json": true
+          "json": true,
+          "notes": [
+            "--json: one row per backup, with app and volume. --all --latest --json is every volume's newest backup on this host in one call, for a tool that watches them (a volume without a backup has no row: flk volumes list names the volumes)."
+          ]
         },
         {
           "name": "restore",
-          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE] [--from-app APP] [--discard-previous]",
+          "usage": "flk volumes restore ID|NAME [BACKUP] [--to DIR] [--as NEW] [--path FILE] [--from-app APP] [--from FILE] [--discard-previous]",
           "summary": "Replace a volume's data with a backup (default: the latest); its machine must be stopped",
           "args": "ID|NAME [BACKUP]",
           "options": [
@@ -1970,6 +2019,12 @@
             },
             {
               "switches": [
+                "--from FILE"
+              ],
+              "description": "Restore the image file FILE instead of a backup in the backup dir (a copy kept elsewhere); for an app on another host, a file on this host"
+            },
+            {
+              "switches": [
                 "--discard-previous"
               ],
               "description": "Restore nothing: delete the images earlier restores of this volume kept aside (FILE.before-restore-TIME)"
@@ -1979,8 +2034,42 @@
           "notes": [
             "BACKUP is a file name from flk volumes backups, or part of it (e.g. its date). The current image is kept beside it as FILE.before-restore-TIME, not deleted: flk volumes list shows what is kept, and flk volumes restore NAME --discard-previous deletes it (and restores nothing).",
             "--as NEW copies the backup into a new, unattached volume while everything keeps running: to test a restore or look inside (flk files ls NEW:/). NAME may be a volume that's gone (its backups remain). If NEW is a [[mounts]] source, the next machine that needs one may attach it.",
-            "--from-app APP is how a backup gets into another app: flk -a TRIAL volumes restore NAME --from-app APP copies APP's backup of NAME into a new volume of TRIAL (named NAME unless --as), on the same host. Nothing of APP is stopped or changed, APP may be an app that's gone, and the volume is TRIAL's own: flk apps destroy TRIAL removes it. For a restore drill: a trial app whose [[mounts]] source is that name, this command, then flk deploy."
+            "--from-app APP is how a backup gets into another app: flk -a TRIAL volumes restore NAME --from-app APP copies APP's backup of NAME into a new volume of TRIAL (named NAME unless --as), on the same host. Nothing of APP is stopped or changed, APP may be an app that's gone, and the volume is TRIAL's own: flk apps destroy TRIAL removes it. For a restore drill: a trial app whose [[mounts]] source is that name, this command, then flk deploy.",
+            "--from FILE restores an ext4 image from anywhere: a copy at backup_copy_to, a backup made on another host. It is copied (FILE stays), its journal is replayed if it was taken from a running machine, and an image e2fsck can't repair is refused before the volume changes. With --as NEW it becomes a new volume. For an app on another host ([flk] host, -H) FILE is on this host and crosses over ssh (sparse: only the blocks in use are sent)."
           ]
+        },
+        {
+          "name": "receive",
+          "usage": "flk volumes receive ID|NAME [--from LABEL] [--bytes N] [--as NEW] [--path FILE]",
+          "summary": "Restore the one image of a tar stream on stdin (the far end of volumes restore --from on another host; run by flk itself)",
+          "args": "ID|NAME",
+          "options": [
+            {
+              "switches": [
+                "--from LABEL"
+              ],
+              "description": "What the image is called in messages (HOST:FILE)"
+            },
+            {
+              "switches": [
+                "--bytes N"
+              ],
+              "description": "Space the image takes, checked before any of it is read"
+            },
+            {
+              "switches": [
+                "--as NEW"
+              ],
+              "description": "Restore into a new volume NEW"
+            },
+            {
+              "switches": [
+                "--path FILE"
+              ],
+              "description": "With --as: the new volume's image"
+            }
+          ],
+          "json": false
         },
         {
           "name": "verify",
@@ -2521,7 +2610,7 @@
       "default": "tcp",
       "flk_only": false,
       "read": true,
-      "doc": "tcp, http, or flk's log, exec, udp and disk."
+      "doc": "tcp, http, or flk's log, exec, udp, disk and memory."
     },
     {
       "key": "checks.NAME.port",
@@ -2561,7 +2650,7 @@
       "default": null,
       "flk_only": false,
       "read": true,
-      "doc": "exec and disk (default 10) and udp (default 2): seconds per try."
+      "doc": "exec, disk and memory (default 10) and udp (default 2): seconds per try."
     },
     {
       "key": "checks.NAME.max_percent",
@@ -2571,7 +2660,7 @@
       "default": 90,
       "flk_only": true,
       "read": true,
-      "doc": "disk: fails when the filesystem holding path is this full or more."
+      "doc": "disk: fails when the filesystem holding path is this full or more. memory: when this much of the machine's memory is in use."
     },
     {
       "key": "checks.NAME.interval",
@@ -2582,6 +2671,26 @@
       "flk_only": false,
       "read": true,
       "doc": "Also try it this often while the machine runs (the flk-check timer, once a minute at most); results in flk status. Unset: only deploys run it."
+    },
+    {
+      "key": "checks.NAME.on_failure",
+      "table": "[checks.NAME]",
+      "name": "on_failure",
+      "type": "string",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "\"restart\": the flk-check timer restarts the machine once this check has failed `failures` runs in a row; at most 3 restarts until it passes again. Needs an interval. Unset: checks only report."
+    },
+    {
+      "key": "checks.NAME.failures",
+      "table": "[checks.NAME]",
+      "name": "failures",
+      "type": "integer",
+      "default": 3,
+      "flk_only": true,
+      "read": true,
+      "doc": "With on_failure: how many scheduled runs in a row the check must fail first (a failing check is tried every minute)."
     },
     {
       "key": "checks.NAME.match",
@@ -2852,6 +2961,16 @@
       "flk_only": true,
       "read": true,
       "doc": "A host command asked by `volumes backup --if-changed`: exit 10 means nothing is new (skip), anything else backs up."
+    },
+    {
+      "key": "flk.backup.none",
+      "table": "[flk.backup]",
+      "name": "none",
+      "type": "list",
+      "default": null,
+      "flk_only": true,
+      "read": true,
+      "doc": "Volumes meant to have no backups: left out by flk volumes backup (unless named), by before_deploy and by doctor's age checks."
     },
     {
       "key": "flk.backup.before_deploy",
@@ -3492,8 +3611,25 @@
       "max": 100000
     },
     {
+      "name": "memory_reserve_mb",
+      "type": "number",
+      "settable": true,
+      "min": 1,
+      "max": 16000000
+    },
+    {
       "name": "name",
       "type": "string",
+      "settable": true
+    },
+    {
+      "name": "notify",
+      "type": "string",
+      "settable": true
+    },
+    {
+      "name": "notify_events",
+      "type": "list",
       "settable": true
     },
     {

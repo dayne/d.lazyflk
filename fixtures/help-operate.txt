@@ -56,13 +56,57 @@ sends its event, when the volume mounted there is 90% full, while there
 is still time to grow it (`flk volumes extend`, or `flk machine extend`
 for `/`).
 
+A check of `type = "memory"` watches memory in the machine the same
+way: it fails when `max_percent` (default 90) of it is in use, and for
+one run when the guest's kernel killed a process for memory, naming the
+process. A game that grows until it is killed shows up here before
+players report it; `[[vm]] memory_mb` is the fix.
+
+**A check that restarts.** By default checks only report. A check with
+`on_failure = "restart"` has the timer restart its machine once it has
+failed 3 scheduled runs in a row (`failures = N` changes that):
+
+    [checks.answers]
+      type = "tcp"
+      port = 25565
+      interval = "1m"
+      on_failure = "restart"     # after 3 failed runs: about 3 minutes
+      failures = 3
+
+After 3 restarts that didn't help, flk stops restarting, sends
+`check.gave_up` and leaves the machine as it is until the check passes
+again. `flk status` shows the count; `flk events` has `check.restart`
+for each one. A restart waits while a deploy or a backup is at work,
+and `flk check` typed by hand never restarts anything.
+
+**Being told.** `flk config set notify=/path/to/command` names a
+command the host runs when something goes wrong or recovers: a check
+fails or recovers, a machine is restarted for its check or given up on,
+a host check starts or stops warning, the restart policy gives up on a
+machine. It gets the event as JSON on stdin (as in `flk events --json`,
+plus `host`) and `FLK_EVENT`, `FLK_APP`, `FLK_MACHINE`, `FLK_DETAIL`
+and `FLK_HOST` in its environment:
+
+    #!/bin/sh
+    # ~/bin/flk-alert: one line to ntfy
+    curl -s -d "$FLK_HOST: $FLK_EVENT $FLK_APP $FLK_DETAIL" https://ntfy.example/flk
+
+`flk check --test-notify` runs it now with a sample event (`type`
+`notify.test`) and shows what it printed. `notify_events` chooses other
+events (`flk config set notify_events=check.*,backup.failed`; `*` is
+every event). The command runs on its own, for 60s at most, and never
+holds up or fails the flk command that sent the event; its output and
+a line for each failure are in `~/.local/share/flk/notify.log`.
+
 The same timer watches the host: every 5 minutes it runs what
 `flk doctor` checks (the bridge and units, the port helper, room on the
 disks under flk's state and volumes, backups and their copies) and keeps
 each result. `flk events --all` gets `host.problem` when one starts to
 warn or fail and `host.recovered` when it passes again, once each.
 `flk check --host` runs them by hand and shows since when each has been
-failing. Two of them have a host setting (`flk config set`):
+failing. Some of them have a host setting (`flk config set`):
+`memory_reserve_mb` (unset: when set, warn when the machines' memory
+plus this much kept for the host itself is more than the host has),
 `disk_warn_percent` (90: warn when a disk is that full) and
 `backup_warn_days` (unset: when set, warn when a volume that is being
 backed up has no backup that recent, which is how a backup job that
@@ -201,7 +245,10 @@ volume. `flk volumes copy` sends one by hand (it skips what's already
 there), `flk volumes backups` shows where each backup's copy still is
 (`--json`: a copy pruned there has `pruned_at`), and
 `flk doctor` warns when a volume's newest copy is older than
-`backup_copy_warn_days` (8).
+`backup_copy_warn_days` (8). To restore from a copy, or from any image
+file: `flk volumes restore NAME --from FILE` (with `--as NEW` for a new
+volume); for an app on another host FILE is on the host you type at and
+is sent over (`flk help remote`).
 
 **Files in a volume.** `flk files ls|cat|cp|rm|mkdir|chown` work on a
 volume's files without mounting it or root (`VOL:PATH`, e.g.
@@ -309,6 +356,13 @@ A skip marks the newest backup as still current, and `flk doctor`'s
 backup-age warnings count from that, so they stay quiet through a quiet
 month and still show a job that died. If that backup's copy to
 `backup_copy_to` is missing, the skipping run makes it.
+
+**A volume that needs no backup.** A cache, or files the app downloads
+again, can be left out: `none = ["cache"]` under `[flk.backup]` in
+flk.toml. `flk volumes backup` then skips it (naming it still backs it
+up), deploys with `before_deploy` don't copy it, doctor doesn't ask
+about its age, and `flk volumes list` says it is meant that way, so a
+volume without backups is one you chose, not one you forgot.
 
 **A longer history.** `keep` counts backups, not days: three deploys
 with `before_deploy` backups in one afternoon push three nights out of

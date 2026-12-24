@@ -32,9 +32,10 @@ const eventShownMax = 1500
 // the last two follow a failure, so they're a warning.
 func eventLevel(t string) int {
 	switch {
-	case strings.HasSuffix(t, "failed"), t == "machine.gave_up":
+	case strings.HasSuffix(t, "failed"), t == "machine.gave_up", t == "check.gave_up":
 		return 2
-	case t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped", t == "host.problem":
+	case t == "check.restart", // flk 0.22.0: a check restarted its machine
+		t == "machine.exited", t == "machine.rolled_back", t == "machine.restarted", t == "port.dropped", t == "host.problem":
 		return 1
 	}
 	return 0

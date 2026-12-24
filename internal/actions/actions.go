@@ -1148,6 +1148,26 @@ func volumeActions(t Target) []Action {
 			}
 			return Command{Args: args, Warn: fmt.Sprintf("Copies the backup into a new, unattached volume %s (as big as %s). Nothing stops, and %s isn't touched.", as, v.Name, v.Name)}
 		}}
+	// an image file from anywhere, not a backup in the backup dir (flk 0.20.0)
+	fileHelp := "an ext4 image on this host: a copy at backup_copy_to, a backup made on another host; it is copied, the file stays"
+	fromFile := Action{Key: "i", Label: "restore a file", Help: "replace its data with an image file from anywhere (restore --from); the current image is kept aside",
+		Confirm: Type, TypeName: v.Name, Long: true, Disabled: inUse,
+		Fields: []Field{{Name: "file", Label: "image file", Required: true, Help: fileHelp}},
+		build: func(val map[string]string) Command {
+			return Command{Args: app(a, "volumes", "restore", v.Name, "--from", strings.TrimSpace(val["file"])),
+				Warn: fmt.Sprintf("Replaces %s's data with a copy of that file. flk replays its journal if it needs that, and refuses an image e2fsck can't repair before anything changes. The current image is kept next to it (.before-restore-…) until you delete it.", v.Name)}
+		}}
+	fromFileAs := Action{Key: "I", Label: "restore a file as new", Help: "copy an image file from anywhere into a new volume, to test it or look inside; nothing stops",
+		Confirm: Ask, Long: true,
+		Fields: []Field{{Name: "file", Label: "image file", Required: true, Help: fileHelp},
+			{Name: "as", Label: "new volume", Default: restoredName(v.Name), Required: true,
+				Help: "its name; if it's a [[mounts]] source, the next machine that needs one may attach it"}},
+		check: restoreAs.check,
+		build: func(val map[string]string) Command {
+			as := strings.TrimSpace(val["as"])
+			return Command{Args: app(a, "volumes", "restore", v.Name, "--from", strings.TrimSpace(val["file"]), "--as", as),
+				Warn: fmt.Sprintf("Copies that file into a new, unattached volume %s. Nothing stops, and %s isn't touched.", as, v.Name)}
+		}}
 	verify := Action{Key: "v", Label: "verify", Help: "check backups without changing them: e2fsck -n, then the app's verify hook",
 		Long: true,
 		Fields: []Field{{Name: "backup", Label: "backup", Choices: append(append([]string{}, backups...), "all"),
@@ -1249,6 +1269,9 @@ func volumeActions(t Target) []Action {
 	acts := []Action{browse, backup(t, &v), verify, cp, restore, restoreAs, extend, move}
 	if t.Help != nil && t.Help.Has(flk.FeatRestoreFromApp) {
 		acts = append(acts, restoreFromApp(a, v.Name))
+	}
+	if t.has("--from", "volumes", "restore") { // flk 0.20.0
+		acts = append(acts, fromFile, fromFileAs)
 	}
 	if t.Help != nil && t.Help.HasCommand("files", "chown") {
 		acts = append(acts, owner)
@@ -1464,6 +1487,9 @@ var settingHelp = map[string]string{
 	"backup_keep_weekly":      "the same for weeks",
 	"backup_copy_keep_daily":  "copies kept by day at backup_copy_to (default: backup_keep_daily)",
 	"backup_copy_keep_weekly": "copies kept by week there (default: backup_keep_weekly)",
+	"memory_reserve_mb":       "memory kept for the host itself, in MB: flk doctor warns when the machines and it pass what the host has (unset: none)",
+	"notify":                  "a command the host runs when a check fails or recovers, a machine is restarted for its check or given up on, or a host check changes; the event is JSON on its stdin",
+	"notify_events":           "which events run notify, when not flk's own choice (check.*,backup.failed)",
 }
 
 // tableSettings are host.toml tables ([peers]): config set writes one

@@ -73,6 +73,7 @@ import json
 for a in json.load(open('context-all.json'))['apps']:
     if a.get('volumes'): print(a['name'])
 " | while read -r app; do F -a "$app" volumes backups --json > "backups-$app.json"; done
+F volumes backups --all --json > backups-all.json # the same in one call (flk 0.19.0), for the host's tabs
 F events --all --json --since 14d | grep '"type":"backup\.' | grep -v '"app":"flkt-' > events-backups.txt
 F config show --host > config-host.json
 F machine stats --all --json > machine-stats.json

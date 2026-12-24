@@ -27,7 +27,7 @@
 │                             │ apps list           All apps on this host                                                        │                             │
 │ ▸ Storage  fullest 67%      │ apps destroy        Destroy an app, its machines and volumes                                     │                             │
 │                             │ apps prune          Remove container images (and with --backups, backups) left behind by apps t… │                             │
-│ ▸ Podman  47 images         │ config show         Print the parsed flk.toml / fly.toml (or host config with --host)            │                             │
+│ ▸ Podman  48 images         │ config show         Print the parsed flk.toml / fly.toml (or host config with --host)            │                             │
 │                             │ config set          Set host-level config values in /home/dayne/.config/flk/host.toml            │                             │
 │ ▸ Services  4 running       │ config unset        Remove host-level config values from /home/dayne/.config/flk/host.toml (flk… │                             │
 │                             │ machine list        Machines of the app                                                          │                             │
@@ -40,7 +40,7 @@
 │                             │ machine hosts-sync  Rewrite the internal hosts block in running machines that want it (run by f… │                             │
 │                             │ machine revive      Restart a machine that exited on its own, per its restart policy (run by fl… │                             │
 │                             │                                                                                                  │                             │
-│                             │ flk context [--all] [--json] [--no-host]                                                         │                             │
+│                             │ flk context [--all] [--json] [--no-host] [--peers]                                               │                             │
 ├ Needs attention ────────────├──────────────────────────────────────────────────────────────────────────────────────────────────┤─────────────────────────────┤
 │ ✔ nothing needs attention · │ type to find  ↑↓ choose  enter fill in and run  esc close                                        │                             │
 ├─────────────────────────────└──────────────────────────────────────────────────────────────────────────────────────────────────┘─────────────────────────────┤

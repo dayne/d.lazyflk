@@ -3,33 +3,34 @@
 │ ▾ enshrouded-flk  1/1 ●                │                                                                                                                     │
 │   ● polar-river-2416 ✔                 │ release v14 (of 14) · 2026-12-06 05:22Z                                                                             │
 │   ▢ endata 10GB (external)             │                                                                                                                     │
-│   ⇄ 10.47.11.3: udp/15637              │ machine 225d58f615e7e6 ● started 172.30.0.10 ✔                                                                      │
-│ ▾ minecraft-flk  1/1 ●                 │   mellow-aurora-7882 · 4 cpus · 11264MB · v14                                                                       │
-│   ● mellow-aurora-7882 ✔            ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────────────┐                                     │
-│   ▢ world 40GB (external)           │ Copy volumes (default: all of the app's) to the backup dir, then prune old       │                                     │
-│   ⇄ tcp/25565 udp/19132 tcp/19132   │ copies                                                                           │                                     │
-│ ▾ mqtt-flk  1/1 ●                   │ · How the app is kept from writing comes from [flk.backup] in flk.toml (see flk  │                                     │
-│   ● hidden-comet-2020               │   help --all): by default its machine is stopped for the copy and started again; │                                     │
-│   ▢ mqttdata 1GB                    │   mode = "live" with pre/post hooks (e.g. save-off / save-on) copies while it    │                                     │
-│   ⇄ 10.47.11.3: tcp/1883            │   runs.                                                                          │                                     │
-│ ▾ vintagestory-flk  1/1 ●           │ · Copies are sparse, and instant on XFS/btrfs when the backup dir shares the     │                                     │
-│   ● frosty-river-2714               │   volume's filesystem. With the volume on XFS/btrfs and the backup dir on        │                                     │
-│   ▢ vsdata 40GB (external)          │   another disk, the machine is stopped or paused only for an instant copy beside │                                     │
-│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │   the volume; the copy to the backup dir follows once it runs again. The copy is │                                     │
-│ ▸ gate-flk  stopped                 │   checked with e2fsck (a copy of a running machine gets its journal replayed),   │                                     │
-│ ▸ ncm  stopped                      │   which also frees the blocks of deleted files in it: a backup takes what the    │                                     │
-│ ▸ opencode-sandbox  stopped         │   volume holds (df), not all it ever wrote.                                      │                                     │
-│ ▸ redditp  stopped                  │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
-│ ▸ valheim-flk  stopped              │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
-│                                     │   the backup is kept.                                                            │                                     │
-│ Host                                │                                                                                  │                                     │
-│   health ✔                          │ app             [minecraft-flk▏                                                ] │                                     │
-│                                     │                 the app (-a); the selection's app by default                     │                                     │
-│ ▸ Storage  fullest 67%              │ ID|NAME...      [                                                              ] │                                     │
-│                                     │ --to DIR        [                                                              ] │                                     │
-│ ▸ Podman  47 images                 │ --keep N        [                                                              ] │                                     │
-│                                     │ --keep-daily N  [                                                              ] │                                     │
-│ ▸ Services  4 running               │ --keep-weekly N [                                                              ] │                                     │
+│   ⇄ 10.47.11.3: udp/15637           ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────────────┐                                     │
+│ ▾ minecraft-flk  1/1 ●              │ Copy volumes (default: all of the app's) to the backup dir, then prune old       │                                     │
+│   ● mellow-aurora-7882 ✔            │ copies                                                                           │                                     │
+│   ▢ world 40GB (external)           │ · A volume named in [flk.backup] none (a cache, what can be downloaded again) is │                                     │
+│   ⇄ tcp/25565 udp/19132 tcp/19132   │   left out unless you name it; deploys with before_deploy and doctor's age       │                                     │
+│ ▾ mqtt-flk  1/1 ●                   │   checks leave it out too, and flk volumes list says so (--json: no_backup).     │                                     │
+│   ● hidden-comet-2020               │ · How the app is kept from writing comes from [flk.backup] in flk.toml (see flk  │                                     │
+│   ▢ mqttdata 1GB                    │   help --all): by default its machine is stopped for the copy and started again; │                                     │
+│   ⇄ 10.47.11.3: tcp/1883            │   mode = "live" with pre/post hooks (e.g. save-off / save-on) copies while it    │                                     │
+│ ▾ vintagestory-flk  1/1 ●           │   runs.                                                                          │                                     │
+│   ● frosty-river-2714               │ · Copies are sparse, and instant on XFS/btrfs when the backup dir shares the     │                                     │
+│   ▢ vsdata 40GB (external)          │   volume's filesystem. With the volume on XFS/btrfs and the backup dir on        │                                     │
+│   ⇄ 10.47.11.3: tcp/42420 udp/42420 │   another disk, the machine is stopped or paused only for an instant copy beside │                                     │
+│ ▸ gate-flk  stopped                 │   the volume; the copy to the backup dir follows once it runs again. The copy is │                                     │
+│ ▸ ncm  stopped                      │   checked with e2fsck (a copy of a running machine gets its journal replayed),   │                                     │
+│ ▸ opencode-sandbox  stopped         │   which also frees the blocks of deleted files in it: a backup takes what the    │                                     │
+│ ▸ redditp  stopped                  │   volume holds (df), not all it ever wrote.                                      │                                     │
+│ ▸ valheim-flk  stopped              │ · With backup_copy_to in ~/.config/flk/host.toml, the new backup is then copied  │                                     │
+│                                     │   there too (see flk volumes copy); a failed copy makes the command fail, but    │                                     │
+│ Host                                │   the backup is kept.                                                            │                                     │
+│   health ✔                          │                                                                                  │                                     │
+│                                     │ app             [minecraft-flk▏                                                ] │                                     │
+│ ▸ Storage  fullest 67%              │                 the app (-a); the selection's app by default                     │                                     │
+│                                     │ ID|NAME...      [                                                              ] │                                     │
+│ ▸ Podman  48 images                 │ --to DIR        [                                                              ] │                                     │
+│                                     │ --keep N        [                                                              ] │                                     │
+│ ▸ Services  4 running               │ --keep-daily N  [                                                              ] │                                     │
+│                                     │ --keep-weekly N [                                                              ] │                                     │
 │                                     │ --mode MODE     [                                                              ] │                                     │
 │                                     │ --if-changed    ‹ no ›                                                           │                                     │
 │                                     │ --no-check      ‹ no ›                                                           │                                     │
@@ -39,7 +40,6 @@
 │                                     ├──────────────────────────────────────────────────────────────────────────────────┤                                     │
 │                                     │ tab ↑↓ field  ←→ choose  enter next step  esc cancel                             │                                     │
 │                                     └──────────────────────────────────────────────────────────────────────────────────┘                                     │
-│                                        │                                                                                                                     │
 │                                        │                                                                                                                     │
 ├ Needs attention ───────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox, redditp, valheim-flk                                                            │

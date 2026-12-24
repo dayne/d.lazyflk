@@ -356,6 +356,9 @@ type Volume struct {
 	// (FILE.before-restore-TIME; flk 0.14.0), deleted with `volumes
 	// restore NAME --discard-previous`.
 	RestoreLeftovers []RestoreLeftover `json:"restore_leftovers"`
+	// NoBackup: the app's flk.toml names it in [flk.backup] none (flk
+	// 0.23.0): it is meant to have no backups.
+	NoBackup bool `json:"no_backup"`
 }
 
 // RestoreLeftover is one image a restore kept aside.
@@ -456,6 +459,9 @@ type HostMemory struct {
 	AvailableMB int `json:"available_mb"`
 	MachinesMB  int `json:"machines_mb"`
 	RunningMB   int `json:"running_mb"`
+	// ReserveMB is the host setting memory_reserve_mb (flk 0.18.0):
+	// memory kept for the host itself. nil when unset or from an older flk.
+	ReserveMB *int `json:"reserve_mb"`
 }
 
 // SetupRecord is what root's setup-host.sh found when it checked its own

@@ -433,7 +433,7 @@ func (m *Model) freeables(du flk.DiskUse) []freeable {
 	var n int
 	var bytes int64
 	for _, a := range m.apps {
-		all, _ := m.backups(a.Name)
+		all, _ := m.hostBackups(a.Name)
 		for _, b := range all {
 			if b.KeptAs != nil && len(b.KeptAs) == 0 { // flk 0.10.0: no rule holds it
 				n++
@@ -632,7 +632,7 @@ func (m *Model) diskUseLines(du flk.DiskUse, w int) []string {
 // newestBackupBytes is what the newest backup of an app's volume holds,
 // 0 when the app's backups aren't loaded.
 func (m *Model) newestBackupBytes(app, vol string) int64 {
-	all, _ := m.backups(app)
+	all, _ := m.hostBackups(app)
 	for _, b := range all { // newest first
 		if b.Volume == vol {
 			return b.BytesUsed

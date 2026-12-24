@@ -140,5 +140,12 @@ func memoryLine(mem *flk.HostMemory) string {
 	if mem.MachinesMB > mem.TotalMB {
 		return s + " · " + styleWarn.Render(set+": more than the host has")
 	}
+	if r := mem.ReserveMB; r != nil && *r > 0 { // flk 0.18.0: memory_reserve_mb
+		kept := fmt.Sprintf("%s kept for the host", gb(*r))
+		if mem.MachinesMB+*r > mem.TotalMB {
+			return s + " · " + styleWarn.Render(set+", "+kept+": more than the host has")
+		}
+		return s + styleDim.Render(" · "+set+" · "+kept)
+	}
 	return s + styleDim.Render(" · "+set)
 }

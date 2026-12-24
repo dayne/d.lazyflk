@@ -16,7 +16,7 @@
 │ │ status              App and machine overview                             │ │
 │ │ start               Boot every stopped machine of the app (suspended on… │ │
 │ │                                                                          │ │
-│ │ flk context [--all] [--json] [--no-host]                                 │ │
+│ │ flk context [--all] [--json] [--no-host] [--peers]                       │ │
 ├ ├──────────────────────────────────────────────────────────────────────────┤─┤
 │ │ type to find  ↑↓ choose  enter fill in and run  esc close                │ │
 ├─└──────────────────────────────────────────────────────────────────────────┘─┤

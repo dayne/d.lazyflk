@@ -29,7 +29,7 @@
                      "size": 644245094400,
                      "fstype": "ext4",
                      "fssize": 632984600576,
-                     "fsavail": 407801647104,
+                     "fsavail": 404151934976,
                      "mountpoints": [
                          "/data/backup"
                      ],
@@ -91,7 +91,7 @@
                      "size": 217969590272,
                      "fstype": "ext4",
                      "fssize": 213949865984,
-                     "fsavail": 75007225856,
+                     "fsavail": 74837454848,
                      "mountpoints": [
                          "/"
                      ],
@@ -103,7 +103,7 @@
                      "size": 161061273600,
                      "fstype": "ext4",
                      "fssize": 157396975616,
-                     "fsavail": 100267102208,
+                     "fsavail": 99581374464,
                      "mountpoints": [
                          "/data/vintagestory"
                      ],
@@ -127,7 +127,7 @@
                      "size": 429496729600,
                      "fstype": "ext4",
                      "fssize": 421606629376,
-                     "fsavail": 166655848448,
+                     "fsavail": 167826845696,
                      "mountpoints": [
                          "/data/flk-backups"
                      ],

@@ -107,6 +107,7 @@ func fixtureFor(args []string) (string, bool) {
 			"images --json":                  "images.json",
 			"images prune --dry-run":         "images-prune-dry-run.txt",
 			"stop-all --check --json":        "stop-check.json",
+			"volumes backups --all --json":   "backups-all.json",
 			"help --all --json":              "help-all.json",
 			"doctor --json":                  "doctor.json",
 			"apps list --json":               "apps-list.json",

@@ -2,18 +2,18 @@
 │ Apps                       │ Host                                            │
 │ ▸ enshrouded-flk  1/1 ●    │ ‹ Services  Ports  Disk  Backups  Images        │
 │ ▾ minecraft-flk  1/1 ●     │                                                 │
-│   ● mellow-aurora-7882 ✔   │ $ flk -a APP volumes backups --json (each       │
-│   ▢ world 40GB (external)  │   app), flk events --all --json --since 14d     │
+│   ● mellow-aurora-7882 ✔   │ $ flk volumes backups --all --json, flk         │
+│   ▢ world 40GB (external)  │   events --all --json --since 14d               │
 │   ⇄ tcp/25565 udp/19132 t… │                                                 │
-│ ▸ mqtt-flk  1/1 ●          │ 9 volumes: 6 fine, 3 never backed up · 217G of  │
+│ ▸ mqtt-flk  1/1 ●          │ 9 volumes: 6 fine, 3 never backed up · 215G of  │
 │ ▸ vintagestory-flk  1/1 ●  │   backups                                       │
-│ ▸ gate-flk  stopped        │                                 Dec 9    today  │
+│ ▸ gate-flk  stopped        │                                 Dec 10   today  │
 │ ▸ ncm  stopped             │ ✔ mqtt-flk / mqttdata           ●●●●●●●●●●●●●●  │
-│ ▸ opencode-sandbox  stopp… │   newest 12h 32m ago · checked clean (journal   │
+│ ▸ opencode-sandbox  stopp… │   newest 13h 42m ago · checked clean (journal   │
 │ ▸ redditp  stopped         │   replayed) · not verified · copied · 7         │
-│ ▸ valheim-flk  stopped     │   backups, 421M (holds 33M)                     │
+│ ▸ valheim-flk  stopped     │   backups, 383M (holds 33M)                     │
 │                            │ ✔ opencode-sandbox / code_work… ●●●●●●●●●●●●●●  │
-│ Host                       │   newest 12h 2m ago · checked clean · not       │
+│ Host                       │   newest 13h 12m ago · checked clean · not      │
 │   health ✔                 │   verified · copied · 7 backups, 3.1G (holds    │
 │                            │   380M)                                         │
 │ ▸ Storage  fullest 67%     │ … 25 more (pgdn)                                │

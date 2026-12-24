@@ -34,17 +34,12 @@ type backupEvents []flk.Event
 
 // backupHealthSources is everything the tab reads.
 func (m *Model) backupHealthSources() []*source {
-	out := []*source{m.hostConfigSource(), m.backupEventsSource()}
-	for _, a := range m.apps {
-		if len(a.Volumes) > 0 {
-			out = append(out, m.backupSource(a.Name))
-		}
-	}
-	return out
+	return append([]*source{m.hostConfigSource(), m.backupEventsSource()}, m.hostBackupSources()...)
 }
 
-// Ranks, worst first. A volume never backed up is last and dim: flk can't
-// say whether that is meant (the schedule is the admin's own timer).
+// Ranks, worst first. A volume never backed up is last and dim: the
+// schedule is the admin's own timer. One its flk.toml names in
+// [flk.backup] none (flk 0.23.0) is meant to have none, and comes after.
 const (
 	rankBad = iota
 	rankStale
@@ -53,6 +48,7 @@ const (
 	rankOK
 	rankLoading
 	rankNever
+	rankNone
 )
 
 // volHealth is one volume's row.
@@ -99,7 +95,7 @@ func (m *Model) backupHealth() []volHealth {
 	}
 	var out []volHealth
 	for _, a := range m.apps {
-		all, errText := m.backups(a.Name)
+		all, errText := m.hostBackups(a.Name)
 		for _, v := range a.Volumes {
 			h := volHealth{app: a.Name, vol: v.Name, backups: volumeBackups(v, all)}
 			var lastSkip, lastFail time.Time
@@ -134,6 +130,12 @@ func (m *Model) backupHealth() []volHealth {
 				}
 			}
 			switch {
+			case v.NoBackup: // doctor passes it by too, whatever backups it has
+				h.rank, h.state = rankNone, "no backups, on purpose ([flk.backup] none)"
+				if n := len(h.backups); n > 0 {
+					made, _ := time.Parse(time.RFC3339, h.backups[0].CreatedAt)
+					h.state += fmt.Sprintf(" · %s kept, newest %s ago", plural(n, "backup"), span(now.Sub(made)))
+				}
 			case all == nil && errText != "":
 				h.rank, h.state = rankBad, errText
 			case all == nil:
@@ -216,7 +218,11 @@ func (m *Model) backupHealthLines(w int) []string {
 	rows := m.backupHealth()
 	now := m.now().UTC()
 	var out []string
-	for _, l := range wrapIndent("$ "+flk.CommandLine("-a", "APP", "volumes", "backups", "--json")+"  (each app), "+m.backupEventsSource().cmd, w) {
+	listed := flk.CommandLine("-a", "APP", "volumes", "backups", "--json") + "  (each app)"
+	if m.hasAllBackups() { // flk 0.19.0: one call
+		listed = m.allBackupsSource().cmd
+	}
+	for _, l := range wrapIndent("$ "+listed+", "+m.backupEventsSource().cmd, w) {
 		out = append(out, styleDim.Render(l))
 	}
 	if f := m.cache[m.backupEventsSource().cmd]; f != nil && f.err != nil {
@@ -243,6 +249,9 @@ func (m *Model) backupHealthLines(w int) []string {
 	if n := count[rankNever]; n > 0 {
 		head += fmt.Sprintf(", %d never backed up", n)
 	}
+	if n := count[rankNone]; n > 0 {
+		head += fmt.Sprintf(", %d meant to have none", n)
+	}
 	out = append(out, head+styleDim.Render(" · "+human(total)+" of backups"))
 	nameW = min(nameW, max(w-healthDays-4, 12))
 	out = append(out, styleDim.Render(fmt.Sprintf("  %-*s %s", nameW, "", stripHead(now))))
@@ -257,10 +266,14 @@ func (m *Model) backupHealthLines(w int) []string {
 			icon = styleBad.Render("✘")
 		case rankStale, rankCopy:
 			icon = styleWarn.Render("!")
-		case rankLoading, rankNever:
+		case rankLoading, rankNever, rankNone:
 			icon = styleDim.Render("·")
 		}
 		name := fit(r.app+" / "+r.vol, nameW)
+		if r.rank == rankNone {
+			out = append(out, icon+" "+styleDim.Render(name+" "+strings.Repeat("·", healthDays)+"  "+r.state))
+			continue
+		}
 		if r.rank == rankNever {
 			out = append(out, icon+" "+styleDim.Render(name+" "+strings.Repeat("·", healthDays)+"  never backed up"))
 			continue

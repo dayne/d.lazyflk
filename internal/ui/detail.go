@@ -256,6 +256,9 @@ func (m *Model) volumeOverview(a flk.App, v flk.Volume) []string {
 		out = append(out, field("", styleDim.Render("external: outside flk's state dir")))
 	}
 	out = append(out, field("attached", attached), field("created", when(v.CreatedAt)))
+	if v.NoBackup { // flk 0.23.0
+		out = append(out, field("backups", "none, on purpose"+styleDim.Render(" ([flk.backup] none in the app's flk.toml: flk volumes backup and doctor pass it by)")))
+	}
 	switch {
 	case v.RestoredFrom != "" && v.RestoredFromApp != "":
 		out = append(out, field("restored", "from "+v.RestoredFrom+" of "+v.RestoredFromApp+styleDim.Render(" (another app's backup)")))

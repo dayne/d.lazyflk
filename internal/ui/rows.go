@@ -499,6 +499,8 @@ func reasonWords(e flk.Event) string {
 		return "the host came up, or flk's services were restarted"
 	case "policy":
 		return "its restart policy"
+	case "check": // flk 0.22.0: a check with on_failure = "restart"
+		return "restarted by its check, which kept failing"
 	case "secrets":
 		return "flk secrets set"
 	case "extend":

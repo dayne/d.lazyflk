@@ -15,7 +15,7 @@
 │                            │     c4d243d79db045 [sunny-meadow-3041] started  │
 │ ▸ Storage  fullest 67%     │     again after the backup  (after a backup)    │
 │                            │   12-10 04:34:53  machine.stopped v1            │
-│ ▸ Podman  47 images        │     flkt-lazyflk-s6 / c4d243d79db045  to be     │
+│ ▸ Podman  48 images        │     flkt-lazyflk-s6 / c4d243d79db045  to be     │
 │                            │ … 299 more (pgdn)                               │
 ├ Needs attention ───────────┴─────────────────────────────────────────────────┤
 │ ✔ nothing needs attention · 5 apps stopped: gate-flk, ncm, opencode-sandbox… │

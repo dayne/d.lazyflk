@@ -21,6 +21,40 @@ How versions work:
 
 ## Unreleased
 
+## 0.14.0 (2026-12-23)
+
+What flk 0.18 to 0.23 brought to backups, and a few words for 0.22's
+checks that restart. TODO.md, sprint 14.
+
+### Added
+
+- **Restore a file (a volume's menu, i and I; needs flk 0.20.0).** An
+  ext4 image from anywhere (a copy at `backup_copy_to`, a backup made
+  on another host) restores over the volume (i: its machine stopped,
+  the volume's name typed, the current image kept aside) or into a new
+  volume (I: nothing stops). `flk volumes restore NAME --from FILE`.
+- **Volumes meant to have no backup (needs flk 0.23.0).** A volume the
+  app's flk.toml names in `[flk.backup] none` says "none, on purpose"
+  on its Overview and its Backups tab, and comes last on the host's
+  Backups tab ("1 meant to have none"), apart from the ones nobody
+  backed up yet.
+- **Memory kept for the host (flk 0.18.0).** With `memory_reserve_mb`
+  set, the memory line on the host's panel and Health says so ("4.0G
+  kept for the host"), and warns when the machines and it pass what
+  the host has. The settings form explains `memory_reserve_mb`,
+  `notify` and `notify_events`.
+- **A machine restarted by its check (flk 0.22.0).** `check.restart`
+  and `check.gave_up` are problems on the Events tabs, and a stop or
+  start with reason `check` says "restarted by its check, which kept
+  failing".
+
+### Changed
+
+- The host's Backups and Disk tabs read every app's backups in one
+  call (`flk volumes backups --all --json`, flk 0.19.0) where they
+  made one per app. An older flk is asked app by app as before.
+- Fixtures recaptured at flk 0.25.0.
+
 ## 0.13.0 (2026-12-22)
 
 "Safe to reboot?": ask the apps before a planned stop of the host.

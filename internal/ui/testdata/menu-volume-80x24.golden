@@ -9,11 +9,11 @@
 │ │ g  extend                    machine 225d58f615e7e6 [mellow-aurora-7882… │ │
 │ │ m  move                      machine 225d58f615e7e6 [mellow-aurora-7882… │ │
 │ │ F  restore from another app  copy another app's backup into a new volum… │ │
+│ │ i  restore a file            machine 225d58f615e7e6 [mellow-aurora-7882… │ │
+│ │ I  restore a file as new     copy an image file from anywhere into a ne… │ │
 │ │ o  owner                     machine 225d58f615e7e6 [mellow-aurora-7882… │ │
 │ │ T  trim                      give the blocks of deleted files back to t… │ │
-│ │ D  unregister                attached to machine 225d58f615e7e6: destro… │ │
-│ │ X  destroy with data         attached to machine 225d58f615e7e6: destro… │ │
-│ │ n  new volume                create a volume for [[mounts]] source = NA… │ │
+│ │    ↓ 3 more (their keys work too)                                        │ │
 │ │                                                                          │ │
 │ │ look inside it, or a backup of it: list, read, copy out (flk files)      │ │
 │ │ opens in lazyflk                                                         │ │

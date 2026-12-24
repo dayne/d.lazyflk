@@ -202,10 +202,8 @@ func (m *Model) sync() tea.Cmd {
 		}
 		cmds = append(cmds, m.want(m.diskUseSource()), m.want(m.imagesSource()), m.want(m.doctorSource()),
 			m.want(m.hostConfigSource())) // where the backups go: the df view shows those disks too
-		for _, a := range m.apps {
-			if len(a.Volumes) > 0 {
-				cmds = append(cmds, m.want(m.backupSource(a.Name)))
-			}
+		for _, s := range m.hostBackupSources() {
+			cmds = append(cmds, m.want(s))
 		}
 	}
 	if n.kind == kindHost && tab == "Health" && m.ev != nil && m.ev.off == "" {

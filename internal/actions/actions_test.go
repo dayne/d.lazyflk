@@ -1117,3 +1117,35 @@ func TestPruneLooksFirstAndDiscardPrevious(t *testing.T) {
 		}
 	}
 }
+
+// flk 0.20.0: an image file from anywhere restores over the volume (its
+// machine stopped, the name typed) or into a new one.
+func TestRestoreFromFile(t *testing.T) {
+	a := mc(t, hostContext(t))
+	var h flk.Help
+	b, _ := fixtures.FS.ReadFile("help-all.json")
+	if err := json.Unmarshal(b, &h); err != nil {
+		t.Fatal(err)
+	}
+	v := a.Volumes[0]
+	for _, x := range For(Target{Kind: Volume, App: a, Volume: v}) { // an older flk
+		if strings.HasPrefix(x.Label, "restore a file") {
+			t.Errorf("%s without flk's --from", x.Label)
+		}
+	}
+	acts := For(Target{Kind: Volume, App: a, Volume: v, Help: &h})
+	over := find(t, acts, "restore a file")
+	if over.Confirm != Type || over.TypeName != v.Name || over.Check(map[string]string{}) == "" {
+		t.Errorf("over the volume: %+v", over)
+	}
+	if l := over.Command(map[string]string{"file": " /mnt/usb/world.ext4 "}).Line(); l != "flk -a "+a.Name+" volumes restore "+v.Name+" --from /mnt/usb/world.ext4" {
+		t.Errorf("over the volume: %s", l)
+	}
+	asNew := find(t, acts, "restore a file as new")
+	if asNew.Disabled != "" || asNew.Confirm != Ask || asNew.Check(map[string]string{"file": "/x.ext4", "as": v.Name}) == "" {
+		t.Errorf("as new: %+v", asNew)
+	}
+	if l := asNew.Command(map[string]string{"file": "/x.ext4"}).Line(); l != "flk -a "+a.Name+" volumes restore "+v.Name+" --from /x.ext4 --as "+restoredName(v.Name) {
+		t.Errorf("as new: %s", l)
+	}
+}

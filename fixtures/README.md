@@ -1,6 +1,6 @@
 # Fixtures
 
-Real output from the reference host (flk 0.17.0, commit acef543, 2026-12-22:
+Real output from the reference host (flk 0.25.0, commit 14c5529, 2026-12-23:
 nine apps, some of them stopped on purpose, no doctor warnings),
 captured with the commands below by `./capture.sh` (read-only; run it
 with no `flkt-*` test apps on the host and no test run going, anyone's:
@@ -29,6 +29,8 @@ digests only.
 | logs-minecraft-flk.txt | `flk -a minecraft-flk logs -n 40 --no-tail`, through capture.sh's `mask_log`: a real server's log, so player names are player1, player2..., chat and commands are dropped, account UUIDs zeroed and outside addresses 203.0.113.1. The one fixture that isn't flk's output as it came |
 | backups-APP.json | `flk -a APP volumes backups --json`, for every app with a volume (the host's Backups tab reads them all) |
 | events-backups.txt | `flk events --all --json --since 14d`, the `backup.*` lines only and none of a `flkt-*` app: the Backups tab's history |
+| backups-all.json | `flk volumes backups --all --json` (every app's in one call, flk 0.19.0: the host's Backups and Disk tabs) |
+| volumes-flkt-lazyflk-s14.json / context-flkt-lazyflk-s14.json | `flk -a flkt-lazyflk-s14 volumes list --json` / `context --json`: a test app (flk's `tests/apps/static`, since destroyed) whose flk.toml has `[flk.backup] none = ["data"]` (`no_backup`), after a restore `--from` a file over `data` (a leftover) and one `--as data_restored`. Test-only |
 | stop-check.json | `flk stop-all --check --json` (the host menu's "safe to reboot?"; stops nothing) |
 | stop-check-flkt.json | the same with three test apps running (`flkt-lazyflk-s13a/b/c`, from flk's `tests/apps/static` without its mount, since destroyed): a's `[flk] before_host_stop` objects, b's agrees, c has none. Test-only |
 | config-flkt-lazyflk-s13a.json | `flk -a flkt-lazyflk-s13a config show --json`: an app with `before_host_stop`. Test-only |

@@ -18,9 +18,9 @@
 │   /data/enshrouded 2%                  │                                                                                                                     │
 │   /data/minecraft 67%                  │                                                                                                                     │
 │   /data/valheim 1%                  ┌ image docker.io/steamcmd/steamcmd:ubuntu-24 ─ actions ───────────────────────────┐                                     │
-│   /data/vintagestory 33%            │ c  copy: podman image rm docker.io/steamcm…  lazyflk doesn't delete images; pas… │                                     │
+│   /data/vintagestory 34%            │ c  copy: podman image rm docker.io/steamcm…  lazyflk doesn't delete images; pas… │                                     │
 │   /data/flk-backups 59%             │ p  copy: podman image prune                  removes images nothing uses or tag… │                                     │
-│   /data/backup 35%                  │                                                                                  │                                     │
+│   /data/backup 36%                  │                                                                                  │                                     │
 │                                     │ lazyflk doesn't delete images; paste it in a shell                               │                                     │
 │ ▾ Podman                            │ copies: podman image rm docker.io/steamcmd/steamcmd:ubuntu-24                    │                                     │
 │   ◇ 90b644e77359 (untagged) 7.7M    ├──────────────────────────────────────────────────────────────────────────────────┤                                     │

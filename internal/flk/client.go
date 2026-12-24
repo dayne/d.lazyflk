@@ -186,6 +186,12 @@ func (c *Client) Backups(ctx context.Context, app string) ([]Backup, error) {
 	return decode[[]Backup](c, ctx, "-a", app, "volumes", "backups", "--json")
 }
 
+// AllBackups is every app's backups in one call (flk 0.19.0); each row
+// has its app.
+func (c *Client) AllBackups(ctx context.Context) ([]Backup, error) {
+	return decode[[]Backup](c, ctx, "volumes", "backups", "--all", "--json")
+}
+
 // BackupEvents is the backup.* events since a time or a duration back
 // ("14d"), oldest first: flk events --all --json --since SINCE.
 func (c *Client) BackupEvents(ctx context.Context, since string) ([]Event, error) {

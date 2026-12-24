@@ -2,7 +2,7 @@
 │ ┌ volumes backup ─ minecraft-flk ──────────────────────────────────────────┐ │
 │ │ Copy volumes (default: all of the app's) to the backup dir, then prune   │ │
 │ │ old copies                                                               │ │
-│ │ · How the app is kept from writing comes from [flk.backup] in flk.toml   │ │
+│ │ · A volume named in [flk.backup] none (a cache, what can be downloaded   │ │
 │ │   … (flk help volumes backup)                                            │ │
 │ │                                                                          │ │
 │ │ app             [minecraft-flk▏                                        ] │ │

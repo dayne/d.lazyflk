@@ -109,14 +109,14 @@
     },
     {
       "id": "memory",
-      "label": "memory: 30.6G, 12.1G available; machines are set to use 23.2G",
+      "label": "memory: 30.6G, 11.0G available; machines are set to use 23.2G",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "disk:/",
-      "label": "disk / (flk's state): 65% used, 69.9GB free",
+      "label": "disk / (flk's state): 65% used, 69.7GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -144,14 +144,14 @@
     },
     {
       "id": "disk:/data/vintagestory",
-      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 36% used, 93.4GB free",
+      "label": "disk /data/vintagestory (volumes in /data/vintagestory/flk): 37% used, 92.7GB free",
       "status": "pass",
       "hint": null,
       "needs_root": false
     },
     {
       "id": "backup_space",
-      "label": "backups go to /data/flk-backups: 216.6GB now, about 286.6GB at their keep counts; 155.2GB free; full copies (ext4 has no reflinks)",
+      "label": "backups go to /data/flk-backups: 215.5GB now, about 287.0GB at their keep counts; 156.3GB free; full copies (ext4 has no reflinks)",
       "status": "pass",
       "hint": null,
       "needs_root": false
@@ -234,7 +234,7 @@
       "active": "active",
       "sub": "waiting",
       "result": "success",
-      "since": "2026-12-22T22:47:00Z"
+      "since": "2026-12-23T23:59:00Z"
     },
     {
       "unit": "flk-check.service",
@@ -243,7 +243,7 @@
       "active": "inactive",
       "sub": "dead",
       "result": "success",
-      "since": "2026-12-22T22:47:00Z"
+      "since": "2026-12-23T23:59:00Z"
     }
   ],
   "kernel": {
@@ -253,9 +253,10 @@
   },
   "memory": {
     "total_mb": 31364,
-    "available_mb": 12416,
+    "available_mb": 11308,
     "machines_mb": 23808,
-    "running_mb": 23808
+    "running_mb": 23808,
+    "reserve_mb": null
   },
   "setup": {
     "user": "dayne",
